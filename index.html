@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Video Style Catalog — รวมทุกสไตล์ทำคลิปพร้อม Preview</title>
+  <style>
+    @font-face {
+      font-family: 'LINESeedTH';
+      src: url('file:///Users/dovyqwe/Library/Containers/com.lemon.lvoverseas/Data/Library/Fonts/LINESeedSansTH_A_Bd.otf') format('opentype');
+      font-weight: 700;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #0b0d12;
+      --bg-elev: #121620;
+      --bg-card: #161b27;
+      --bg-card-hover: #1b2232;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f25c2a;
+      --accent-soft: rgba(242, 92, 42, 0.16);
+      --yellow: #facc15;
+      --green: #1e8e4a;
+      --cyan: #38bdf8;
+      --radius: 20px;
+      --font: 'LINESeedTH', -apple-system, BlinkMacSystemFont, 'Sukhumvit Set', 'Thonburi', 'Sarabun', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font);
+      background:
+        radial-gradient(900px 500px at 12% -10%, rgba(242, 92, 42, 0.14), transparent 60%),
+        radial-gradient(700px 450px at 88% 0%, rgba(56, 189, 248, 0.10), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    .hero {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 40px 24px 24px;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(242, 92, 42, 0.35);
+      color: #ffb199;
+      font-size: 13px;
+      margin-bottom: 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    h1 {
+      font-size: clamp(28px, 3.6vw, 44px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 680px;
+      font-weight: 400;
+    }
+
+    .stats-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .stat-box {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 18px;
+      min-width: 112px;
+    }
+    .stat-num { font-size: 22px; color: var(--text); line-height: 1.1; }
+    .stat-lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    /* Controls Bar */
+    .controls {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(18px);
+      background: rgba(11, 13, 18, 0.82);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .controls-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--muted);
+      font-family: var(--font);
+      font-size: 13.5px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .tab-btn:hover { color: var(--text); border-color: var(--border-strong); }
+    .tab-btn.active {
+      background: var(--text);
+      color: #0b0d12;
+      border-color: var(--text);
+    }
+    .tab-count {
+      font-size: 11.5px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.1);
+    }
+    .tab-btn.active .tab-count { background: rgba(11,13,18,0.14); }
+
+    .right-filters {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 16px;
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 13.5px;
+      width: 230px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .search-box:focus { border-color: var(--accent); }
+    .search-box::placeholder { color: #64748b; }
+
+    .ratio-pills { display: flex; gap: 6px; }
+    .ratio-btn {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font);
+      font-size: 12.5px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .ratio-btn.active {
+      border-color: var(--accent);
+      color: #ffb199;
+      background: var(--accent-soft);
+    }
+
+    /* Main Grid */
+    .main {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 28px 24px 80px;
+    }
+
+    .section-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 8px 0 18px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 22px;
+    }
+
+    /* Style Card */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      cursor: pointer;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+      background: var(--bg-card-hover);
+    }
+
+    /* Live Preview Stage */
+    .preview-wrap {
+      position: relative;
+      height: 236px;
+      background: #0a0c10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stage {
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.55);
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+    .stage.vertical { width: 120px; height: 212px; }
+    .stage.horizontal { width: 268px; height: 151px; }
+
+    .badge-row {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+      z-index: 5;
+    }
+    .pill {
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(11, 13, 18, 0.78);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #e2e8f0;
+      backdrop-filter: blur(8px);
+    }
+    .pill.hot {
+      background: rgba(242, 92, 42, 0.9);
+      border-color: rgba(255,255,255,0.25);
+      color: #fff;
+    }
+
+    .card-body {
+      padding: 18px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tag {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.06);
+      color: #cbd5e1;
+    }
+    .tag.skill-shopee { background: rgba(242, 92, 42, 0.16); color: #fda483; }
+    .tag.skill-tiktok { background: rgba(30, 142, 74, 0.22); color: #86efac; }
+    .tag.skill-hype { background: rgba(250, 204, 21, 0.16); color: #fde047; }
+    .tag.skill-motion { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; }
+
+    .card-title {
+      font-size: 17px;
+      line-height: 1.3;
+      color: var(--text);
+    }
+
+    .card-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.5;
+      font-weight: 400;
+    }
+
+    .best-for {
+      font-size: 12.5px;
+      color: #cbd5e1;
+      background: rgba(255,255,255,0.035);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .best-for strong { color: var(--yellow); font-weight: 700; }
+
+    .swatches {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+    .swatch {
+      width: 16px; height: 16px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .btn {
+      flex: 1;
+      border: 1px solid var(--border-strong);
+      background: rgba(255,255,255,0.05);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 12.5px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.16s;
+      text-align: center;
+    }
+    .btn:hover { background: rgba(255,255,255,0.12); }
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn.primary:hover { background: #ff6c3b; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 12, 0.78);
+      backdrop-filter: blur(10px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: min(960px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-elev);
+      border: 1px solid var(--border-strong);
+      border-radius: 24px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.65);
+      display: grid;
+      grid-template-columns: 320px 1fr;
+    }
+    @media (max-width: 780px) {
+      .modal { grid-template-columns: 1fr; }
+    }
+
+    .modal-left {
+      background: #090b10;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      border-right: 1px solid var(--border);
+    }
+
+    .modal-left .stage.vertical { width: 196px; height: 348px; }
+    .modal-left .stage.horizontal { width: 280px; height: 158px; }
+
+    .modal-right {
+      padding: 26px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .close-btn {
+      width: 34px; height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255,255,255,0.05);
+      color: var(--text);
+      font-size: 18px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .close-btn:hover { background: rgba(255,255,255,0.14); }
+
+    .detail-block {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 15px;
+    }
+    .detail-block h4 {
+      font-size: 13px;
+      color: var(--yellow);
+      margin-bottom: 6px;
+    }
+    .detail-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 13.5px;
+      color: #cbd5e1;
+    }
+    .detail-list li::before {
+      content: "• ";
+      color: var(--accent);
+    }
+
+    .prompt-box {
+      background: #0a0d14;
+      border: 1px dashed rgba(242, 92, 42, 0.55);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: #fde68a;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      word-break: break-word;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #1e8e4a;
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 200;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* ================= LIVE MINI-PREVIEW ANIMATIONS ================= */
+    .p-bg { position: absolute; inset: 0; }
+    .p-cap {
+      position: absolute;
+      left: 6%; right: 6%; bottom: 10%;
+      text-align: center;
+      font-size: 9px;
+      color: #fff;
+      text-shadow: 0 1px 4px #000, 0 0 2px #000;
+      line-height: 1.25;
+      z-index: 4;
+    }
+    .modal-left .p-cap { font-size: 13px; }
+    .p-cap .hl { color: #facc15; }
+
+    @keyframes slowZoom {
+      0%, 100% { transform: scale(1.00); }
+      50% { transform: scale(1.07); }
+    }
+    @keyframes sweepX {
+      0%, 15% { transform: scaleX(0); }
+      45%, 85% { transform: scaleX(1); }
+      100% { transform: scaleX(0); }
+    }
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+      50% { transform: translateY(-5px) rotate(1.5deg); }
+    }
+    @keyframes sheen {
+      0% { transform: translateX(-140%) skewX(-22deg); }
+      60%, 100% { transform: translateX(220%) skewX(-22deg); }
+    }
+    @keyframes riseBlur {
+      0% { opacity: 0; transform: translateY(8px); filter: blur(4px); }
+      18%, 82% { opacity: 1; transform: translateY(0); filter: blur(0); }
+      100% { opacity: 0; transform: translateY(-4px); filter: blur(2px); }
+    }
+    @keyframes blinkEyes {
+      0%, 44%, 50%, 100% { transform: scaleY(1); }
+      47% { transform: scaleY(0.12); }
+    }
+    @keyframes barGrow {
+      0% { transform: scaleX(0.15); }
+      55%, 85% { transform: scaleX(1); }
+      100% { transform: scaleX(0.15); }
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.2; }
+    }
+    @keyframes wobbleStep {
+      0%, 49% { transform: rotate(-3deg); }
+      50%, 100% { transform: rotate(2.5deg); }
+    }
+    @keyframes panBg {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(-10%); }
+    }
+    @keyframes flareSweep {
+      0%, 100% { opacity: 0.35; transform: translateX(-8%) scaleX(0.95); }
+      50% { opacity: 0.9; transform: translateX(8%) scaleX(1.1); }
+    }
+
+    /* Individual Preview Scenes */
+    /* Mode A */
+    .pv-mode-a { background: #f5f2eb; color: #111; }
+    .pv-os-win {
+      position: absolute; top: 10%; left: 10%; right: 10%; height: 42%;
+      background: #fff; border-radius: 8px; box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+      padding: 6px; animation: slowZoom 4s ease-in-out infinite;
+    }
+    .pv-os-dots { display: flex; gap: 3px; margin-bottom: 5px; }
+    .pv-os-dots span { width: 4px; height: 4px; border-radius: 50%; }
+    .pv-hl-bar {
+      position: relative; display: inline-block; padding: 1px 4px; font-size: 8px; z-index: 1;
+    }
+    .pv-hl-bar::before {
+      content: ""; position: absolute; inset: 0; background: #facc15; z-index: -1;
+      transform-origin: left; animation: sweepX 3.2s ease-in-out infinite;
+    }
+    .pv-green-cards {
+      position: absolute; left: 8%; right: 8%; top: 56%; height: 24%;
+      background: #1e8e4a;
+      background-image: linear-gradient(rgba(255,255,255,0.15) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.15) 1px, transparent 1px);
+      background-size: 12px 12px;
+      border-radius: 7px; display: flex; align-items: center; justify-content: center; gap: 4px; padding: 4px;
+    }
+    .pv-mini-card {
+      width: 26%; height: 70%; background: #fff; border-radius: 4px;
+      font-size: 6px; display: flex; align-items: center; justify-content: center; color: #111;
+    }
+
+    /* Mode B */
+    .pv-mode-b { background: #141720; color: #f5f2eb; }
+    .pv-doc-photo {
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 60% 35%, #5b4331 0%, #1c2230 65%, #0c0e14 100%);
+      animation: slowZoom 5s ease-in-out infinite;
+    }
+    .pv-doc-badge {
+      position: absolute; top: 14%; left: 10%; background: #facc15; color: #111;
+      font-size: 7px; padding: 2px 5px; border-radius: 3px;
+    }
+    .pv-doc-paper {
+      position: absolute; left: 10%; right: 10%; top: 34%;
+      background: #f5f2eb; color: #111; padding: 7px; border-radius: 4px;
+      border-left: 3px solid #f25c2a; font-size: 7.5px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.4);
+    }
+
+    /* Mode C */
+    .pv-mode-c { background: linear-gradient(180deg, #5ba4f5 0%, #9bd3ff 52%, #59a137 52%, #59a137 64%, #7a5434 64%); }
+    .pv-voxel-block {
+      position: absolute; left: 26%; top: 28%; width: 48%; height: 30%;
+      background: linear-gradient(135deg, #74c64b 0%, #4e8c31 55%, #376621 100%);
+      border: 2px solid #2b4e1a; box-shadow: 6px 6px 0 rgba(0,0,0,0.3);
+      animation: floatY 3s ease-in-out infinite;
+      display: flex; align-items: center; justify-content: center; font-size: 8px; color: #fff;
+    }
+    .pv-mc-hud {
+      position: absolute; left: 8%; right: 8%; bottom: 22%; height: 14px;
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px;
+      background: rgba(0,0,0,0.55); padding: 2px; border: 1px solid #9ca3af;
+    }
+    .pv-mc-hud span { background: rgba(255,255,255,0.18); }
+    .pv-mc-hud span:nth-child(3) { background: rgba(250,204,21,0.55); border: 1px solid #fff; }
+
+    /* Mode D */
+    .pv-mode-d { background: #1d2b53; }
+    .pv-pixel-canvas { width: 100%; height: 100%; image-rendering: pixelated; display: block; }
+
+    /* Mode F */
+    .pv-mode-f { background: radial-gradient(circle at 50% 42%, #29354d 0%, #0d111a 65%, #05070b 100%); }
+    .pv-noir-sil {
+      position: absolute; left: 50%; bottom: 18%; transform: translateX(-50%);
+      width: 54px; height: 96px;
+    }
+    .pv-noir-head {
+      width: 34px; height: 34px; border-radius: 50%; background: #040507;
+      margin: 0 auto; position: relative;
+      box-shadow: -2px 0 8px rgba(56, 189, 248, 0.65);
+    }
+    .pv-noir-eyes {
+      position: absolute; top: 13px; left: 7px; right: 7px; display: flex; justify-content: space-between;
+      animation: blinkEyes 3.5s infinite;
+    }
+    .pv-noir-eyes span { width: 7px; height: 4px; background: #fff; border-radius: 2px; box-shadow: 0 0 6px #fff; }
+    .pv-noir-body {
+      width: 52px; height: 58px; background: #040507; border-radius: 24px 24px 0 0; margin-top: 4px;
+      box-shadow: -2px 0 10px rgba(56, 189, 248, 0.45);
+    }
+
+    /* Mode F+ */
+    .pv-mode-fp { background: linear-gradient(180deg, #ff8c5a 0%, #f5b971 42%, #2b354f 72%, #171c2b 100%); }
+    .pv-sunbeam {
+      position: absolute; top: -20%; left: 10%; width: 55%; height: 120%;
+      background: linear-gradient(115deg, rgba(255,244,214,0.34), transparent 70%);
+      transform: skewX(-18deg);
+      animation: flareSweep 4.5s ease-in-out infinite;
+    }
+    .pv-fp-char {
+      position: absolute; bottom: 20%; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .pv-fp-head { width: 26px; height: 28px; border-radius: 50%; background: #f2c6a0; position: relative; }
+    .pv-fp-glasses { position: absolute; top: 11px; left: 3px; right: 3px; height: 6px; background: #0f172a; border-radius: 2px; }
+    .pv-fp-jacket { width: 44px; height: 48px; border-radius: 16px 16px 0 0; background: linear-gradient(135deg, #e05a47, #9e3223); margin-top: 2px; }
+
+    /* Mode G */
+    .pv-mode-g { background: linear-gradient(180deg, #1d3557 0%, #2c4b75 55%, #192434 100%); }
+    .pv-g-hud {
+      position: absolute; top: 8%; left: 5%; background: rgba(15,23,42,0.82);
+      border: 1px solid rgba(56,189,248,0.5); border-radius: 6px; padding: 3px 7px; font-size: 7.5px; color: #7dd3fc;
+    }
+    .pv-g-modal {
+      position: absolute; right: 7%; top: 20%; width: 46%;
+      background: rgba(15,23,42,0.85); border: 1px solid #facc15; border-radius: 8px;
+      padding: 6px; font-size: 7px; color: #fff; box-shadow: 0 0 18px rgba(250,204,21,0.25);
+    }
+    .pv-g-impact {
+      position: absolute; left: 7%; top: 44%; transform: rotate(-4deg);
+      color: #facc15; font-size: 11px; text-shadow: 0 2px 0 #000;
+    }
+
+    /* Mode H v2 */
+    .pv-mode-h { background: linear-gradient(180deg, #10203a 0%, #1f3c63 48%, #e07a5f 78%, #26222c 100%); }
+    .pv-h-flare {
+      position: absolute; top: 32%; left: -10%; right: -10%; height: 6px;
+      background: linear-gradient(90deg, transparent, #38bdf8, #fff, #38bdf8, transparent);
+      filter: blur(2px); animation: flareSweep 3.8s ease-in-out infinite;
+    }
+    .pv-h-char {
+      position: absolute; bottom: 20%; left: 50%; transform: translateX(-50%);
+      animation: slowZoom 4.2s ease-in-out infinite;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .pv-h-head {
+      width: 34px; height: 38px; border-radius: 50% 50% 45% 45%;
+      background: linear-gradient(110deg, #ffd6b0 0%, #eab085 68%, #c9865c 100%);
+      box-shadow: 3px 0 0 rgba(250, 204, 21, 0.55); position: relative;
+    }
+    .pv-h-hair { position: absolute; top: -4px; left: -2px; right: -2px; height: 18px; background: #1e2433; border-radius: 18px 18px 4px 4px; }
+    .pv-h-shirt { width: 52px; height: 48px; border-radius: 18px 18px 0 0; background: linear-gradient(135deg, #0d9488, #0f766e); margin-top: 2px; }
+
+    /* Mode I */
+    .pv-mode-i { background: linear-gradient(180deg, #ffd39b 0%, #ffeaad 48%, #d9c5a0 48%, #7d7369 78%); }
+    .pv-i-cart {
+      position: absolute; bottom: 24%; left: 16%; right: 16%; height: 34%;
+      background: #e66f3a; border-radius: 6px; border-top: 8px solid #c94622;
+      box-shadow: 0 10px 16px rgba(92,52,24,0.35);
+      animation: panBg 4.5s ease-in-out infinite;
+      display: flex; align-items: center; justify-content: center; font-size: 7.5px; color: #fff;
+    }
+    .pv-i-dapple {
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 20% 20%, rgba(255,248,200,0.4) 0%, transparent 40%),
+                  radial-gradient(circle at 80% 35%, rgba(255,235,170,0.35) 0%, transparent 35%);
+    }
+
+    /* TikTok Workflow A & B */
+    .pv-tt-a { background: linear-gradient(160deg, #273746 0%, #1c2833 50%, #3a2e25 100%); }
+    .pv-tt-footage {
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 50% 45%, rgba(250, 204, 21, 0.22), transparent 55%),
+                  linear-gradient(135deg, #2b4c59 0%, #1f2d38 55%, #4a3525 100%);
+      animation: slowZoom 4.2s ease-in-out infinite;
+    }
+    .pv-tt-vig { position: absolute; inset: 0; background: radial-gradient(circle, transparent 48%, rgba(0,0,0,0.58) 100%); }
+    .pv-tt-hook {
+      position: absolute; top: 14%; left: 6%; right: 6%; text-align: center; z-index: 3;
+    }
+    .pv-tt-hook .t1 { font-size: 11px; color: #fff; text-shadow: 1px 2px 4px rgba(0,0,0,0.75); }
+    .pv-tt-hook .t2 { font-size: 8.5px; color: #f0ff00; text-shadow: 1px 2px 4px rgba(0,0,0,0.75); }
+    .pv-tt-sub { animation: riseBlur 2.8s ease-in-out infinite; }
+    .pv-tt-wave {
+      position: absolute; left: 14%; right: 14%; top: 54%; height: 18px;
+      display: flex; align-items: center; justify-content: center; gap: 3px;
+    }
+    .pv-tt-wave span {
+      width: 3px; background: #86efac; border-radius: 3px;
+      animation: floatY 1.1s ease-in-out infinite;
+    }
+
+    /* ai100dohype */
+    .pv-hype { background: #f5f2eb; }
+    .pv-hype-top {
+      position: absolute; top: 8%; left: 8%; right: 8%; height: 34%;
+      background: #1c1e24; border-radius: 8px; padding: 6px; color: #fff; font-size: 7px;
+    }
+    .pv-hype-rec { display: inline-flex; align-items: center; gap: 3px; color: #ef4444; font-size: 6.5px; }
+    .pv-hype-rec i { width: 5px; height: 5px; border-radius: 50%; background: #ef4444; animation: pulseDot 1s infinite; display: inline-block; }
+    .pv-hype-bot {
+      position: absolute; top: 46%; left: 8%; right: 8%; bottom: 6%;
+      border-radius: 10px; background: linear-gradient(160deg, #3b4658, #1e2530);
+      overflow: hidden; animation: slowZoom 4s ease-in-out infinite;
+    }
+
+    /* Product Motion Styles 1-4 */
+    .pv-pm-1 { background: #080a0f; }
+    .pv-pm-glass {
+      position: absolute; top: 14%; left: 10%; right: 10%; height: 42%;
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 10px; overflow: hidden; display: flex; align-items: center; justify-content: center;
+      color: #f8fafc; font-size: 9px;
+    }
+    .pv-pm-glass::after {
+      content: ""; position: absolute; inset: 0; width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.22), transparent);
+      animation: sheen 3s ease-in-out infinite;
+    }
+    .pv-pm-bento {
+      position: absolute; top: 60%; left: 10%; right: 10%; height: 22%;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5px;
+    }
+    .pv-pm-bento div {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(245,158,11,0.35);
+      border-radius: 7px; display: flex; align-items: center; justify-content: center;
+      font-size: 8px; color: #f59e0b;
+    }
+
+    .pv-pm-2 { background: #f6f1e9; color: #1a1a1a; }
+    .pv-pm-polaroid {
+      position: absolute; top: 16%; left: 16%; right: 16%; height: 46%;
+      background: #fff; padding: 6px 6px 14px; box-shadow: 0 8px 18px rgba(0,0,0,0.18);
+      animation: wobbleStep 1.6s steps(1) infinite;
+    }
+    .pv-pm-polaroid-img { width: 100%; height: 100%; background: linear-gradient(135deg, #e05a47, #f4a261); border-radius: 2px; }
+
+    .pv-pm-3 { background: #0d0d0d; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4px; }
+    .pv-pm-k1 { font-size: 15px; color: #fff; letter-spacing: -0.02em; animation: riseBlur 2.2s ease-in-out infinite; }
+    .pv-pm-k2 { font-size: 13px; color: #0d0d0d; background: #d4ff00; padding: 2px 7px; border-radius: 4px; }
+
+    .pv-pm-4 { background: #f4f5f7; color: #111827; }
+    .pv-pm-uicard {
+      position: absolute; top: 18%; left: 10%; right: 10%; padding: 8px;
+      background: #fff; border-radius: 10px; box-shadow: 0 8px 18px rgba(17,24,39,0.1);
+      display: flex; flex-direction: column; gap: 6px; font-size: 7.5px;
+    }
+    .pv-pm-bar { height: 6px; background: #e5e7eb; border-radius: 99px; overflow: hidden; }
+    .pv-pm-bar i { display: block; height: 100%; background: #2563eb; transform-origin: left; animation: barGrow 3s ease-in-out infinite; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <div class="brand-pill"><span class="brand-dot"></span> Video Production Style Catalog</div>
+        <h1>คลังรูปแบบทำคลิปทั้งหมด (พร้อม Preview สด)</h1>
+        <p class="hero-sub">
+          รวมทุกโหมดและสไตล์จาก <strong>shopee100ai</strong>, <strong>tiktok-workflow</strong>, <strong>ai100dohype</strong> และ <strong>product-motion-styles</strong>
+          ให้กดดูตัวอย่างเคลื่อนไหว + รายละเอียดสเปก + ก๊อปปี้คำสั่งไปแปะในแชทได้ทันที ไม่ต้องเดาจากข้อความยาวๆ
+        </p>
+      </div>
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="stat-num" id="stat-total">16</div>
+          <div class="stat-lbl">สไตล์ทั้งหมด</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">4</div>
+          <div class="stat-lbl">ชุดสกิลหลัก</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">9:16 / 16:9</div>
+          <div class="stat-lbl">แนวตั้ง &amp; แนวนอน</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="controls">
+    <div class="controls-inner">
+      <div class="tabs" id="skill-tabs">
+        <button class="tab-btn active" data-skill="all">ทั้งหมด <span class="tab-count">16</span></button>
+        <button class="tab-btn" data-skill="shopee100ai">shopee100ai <span class="tab-count">9</span></button>
+        <button class="tab-btn" data-skill="tiktok-workflow">tiktok-workflow <span class="tab-count">2</span></button>
+        <button class="tab-btn" data-skill="ai100dohype">ai100dohype <span class="tab-count">1</span></button>
+        <button class="tab-btn" data-skill="product-motion-styles">product-motion-styles <span class="tab-count">4</span></button>
+      </div>
+      <div class="right-filters">
+        <div class="ratio-pills" id="ratio-pills">
+          <button class="ratio-btn active" data-ratio="all">ทุกสัดส่วน</button>
+          <button class="ratio-btn" data-ratio="9:16">9:16 แนวตั้ง</button>
+          <button class="ratio-btn" data-ratio="16:9">16:9 แนวนอน</button>
+        </div>
+        <input class="search-box" id="search-input" type="search" placeholder="ค้นหาสไตล์ เช่น 3D, เสียงดิบ, การ์ตูน..." />
+      </div>
+    </div>
+  </nav>
+
+  <main class="main">
+    <div class="section-banner">
+      <span id="result-label">แสดงทั้งหมด 16 สไตล์ — คลิกที่การ์ดใดก็ได้เพื่อดูรายละเอียดเต็ม &amp; ก๊อปปี้คำสั่ง</span>
+    </div>
+    <div class="grid" id="cards-grid"></div>
+  </main>
+
+  <!-- Detail Modal -->
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-left">
+        <div id="modal-preview-host"></div>
+        <div class="swatches" id="modal-swatches"></div>
+      </div>
+      <div class="modal-right">
+        <div class="modal-header">
+          <div>
+            <div class="card-meta" id="modal-meta" style="margin-bottom:8px;"></div>
+            <h2 id="modal-title" style="font-size:22px; line-height:1.25;"></h2>
+          </div>
+          <button class="close-btn" id="modal-close" aria-label="ปิด">&times;</button>
+        </div>
+        <p id="modal-desc" style="color:var(--muted); font-size:14px;"></p>
+
+        <div class="detail-block">
+          <h4>เหมาะกับงานแบบไหน</h4>
+          <p id="modal-best" style="font-size:13.5px; color:#e2e8f0;"></p>
+        </div>
+
+        <div class="detail-block">
+          <h4>องค์ประกอบภาพ / โมชัน / กติกาสำคัญ</h4>
+          <ul class="detail-list" id="modal-features"></ul>
+        </div>
+
+        <div class="detail-block">
+          <h4>สเปกเทคนิค &amp; เสียง</h4>
+          <ul class="detail-list" id="modal-specs"></ul>
+        </div>
+
+        <div>
+          <div style="font-size:12.5px; color:var(--muted); margin-bottom:6px;">คำสั่งพร้อมก๊อปปี้ไปวางในแชท:</div>
+          <div class="prompt-box" id="modal-prompt"></div>
+        </div>
+
+        <div class="card-actions" style="margin-top:4px;">
+          <button class="btn primary" id="modal-copy-btn">ก๊อปปี้คำสั่งสั่งทำสไตล์นี้</button>
+          <button class="btn" id="modal-close-btn">ปิดหน้าต่าง</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">ก๊อปปี้คำสั่งเรียบร้อยแล้ว! เอาไปวางในแชทได้เลย</div>
+
+  <script>
+    const STYLES = [
+      // ==================== shopee100ai (9 Modes) ====================
+      {
+        id: "shopee-mode-a",
+        skill: "shopee100ai",
+        skillLabel: "shopee100ai",
+        skillClass: "skill-shopee",
+        badge: "Mode A • 7-Scene",
+        hot: true,
+        title: "Mode A — Standard High-Converting Affiliate",
+        ratio: "9:16",
+        ratios: ["9:16"],
+        engine: "HyperFrames + GSAP • 60fps",
+        desc: "สไตล์ขายของ Shopee เต็มสูตร 7 ฉาก 14 โมชัน — เปิดด้วยหน้าต่าง Clean OS + ไฮไลต์เหลือง ตัดเข้าข่าว Vox กระดาษฉีก, การ์ดกระจก 3D, กราฟแท่ง, การ์ดพัดเขียว 3 ใบ และป้ายลดราคาตะกร้าส้ม",
+        bestFor: "คลิปป้ายยาสินค้า Shopee จากรูปภาพ + สเปก ที่อยากได้งานระดับโฆษณา 60fps ปิดการขายแรงๆ",
+        colors: ["#F5F2EB", "#F25C2A", "#FACC15", "#0F172A", "#1E8E4A"],
+        features: [
+          "Scene 1 Hook: Clean OS Frame + แถบไฮไลต์เหลืองปาดซ้ายไปขวา",
+          "Scene 2–3: การ์ดหนังสือพิมพ์ฉีก Vox + Stop-Motion + การ์ดกระจก 3D Tilt",
+          "Scene 4–5: คอลลาจ Seoul List + กรอบ Polaroid บนพื้น Navy + กราฟแท่งวิ่งตามตัวเลข",
+          "Scene 6–7: ตารางเขียว #1E8E4A การ์ดกางพัด 3 ใบ + ป้ายขีดฆ่าราคาเดิม & ปุ่มตะกร้าส้ม",
+          "ซับ Karaoke Word Highlight ทั่วทั้งคลิป + แฟลช Light Leak อุ่นๆ เปลี่ยนฉาก"
+        ],
+        specs: [
+          "1080×1920 (9:16) • 60fps • CRF 16",
+          "ฟอนต์ LINESeedSansTH_A_Bd • เสียง VO -14 LUFS + Retro Funk1095 (0.065)",
+          "Workflow: ส่งบทพากย์ ElevenLabs ให้ก่อน → รับ MP3 → ซิงก์เรนเดอร์จบในรอบเดียว"
+        ],
+        prompt: "ทำคลิปสไตล์ shopee100ai Mode A (Standard 7-Scene 14-Style) แนวตั้ง 9:16 จากรูปสินค้านี้ครับ ขอสคริปต์ ElevenLabs ก่อนเลย",
+        previewHtml: `
+          <div class="p-bg pv-mode-a">
+            <div class="pv-os-win">
+              <div class="pv-os-dots"><span style="background:#ef4444"></span><span style="background:#facc15"></span><span style="background:#22c55e"></span></div>
+              <div class="pv-hl-bar">ขายดีอันดับ 1!</div>
+            </div>
+            <div class="pv-green-cards">
+              <div class="pv-mini-card" style="transform:rotate(-5deg)">01</div>
+              <div class="pv-mini-card">02</div>
+              <div class="pv-mini-card" style="transform:rotate(5deg)">03</div>
+            </div>
+            <div class="p-cap">กด <span class="hl">ตะกร้าส้ม</span> เลย!</div>
+          </div>`
+      },
+      {
+        id: "shopee-mode-b",
+        skill: "shopee100ai",
+        skillLabel: "shopee100ai",
+        skillClass: "skill-shopee",
+        badge: "Mode B • Doc/Vox",
+        title: "Mode B — Mini-Documentary / Vox Science",
+        ratio: "9:16",
+        ratios: ["9:16"],
+        engine: "HyperFrames + GSAP • 60fps",
+        desc: "สารคดีสั้นสไตล์ Vox / NYT ความยาว 20–45 วิ แบ่งตอน CHAPTER 01..04 + FINAL VERDICT กล้องเคลื่อนช้าแบบ Slow Ken Burns ผสมภาพประกอบมาโครกับภาพสินค้าจริง",
+        bestFor: "สินค้าที่ต้องอธิบายกลไก วิทยาศาสตร์ ส่วนผสม หรือเล่าเรื่องให้น่าเชื่อถือแบบสารคดี",
+        colors: ["#141720", "#F5F2EB", "#FACC15", "#F25C2A"],
+        features: [
+          "โครงสร้าง CHAPTER 01..04 ปิดท้ายด้วย FINAL VERDICT",
+          "กล้องเคลื่อน Slow Ken Burns นุ่มนวล ดูพรีเมียม",
+          "ผสมภาพประกอบเชิงบรรณาธิการ/มาโครกับรูปสินค้าจริงของผู้ใช้",
+          "ซับ Karaoke Word Highlight อ่านชัดทุกคำ"
+        ],
+        specs: [
+          "1080×1920 (9:16) • 60fps • 20–45 วินาที",
+          "เสียง VO -14 LUFS + BGM + SFX เฉพาะจุดเปลี่ยนบท"
+        ],
+        prompt: "ทำคลิปสไตล์ shopee100ai Mode B (shopee100ai doc สารคดี Vox) แนวตั้ง 9:16 เรื่อง/สินค้านี้ครับ ส่งบท ElevenLabs มาก่อนเลย",
+        previewHtml: `
+          <div class="p-bg pv-mode-b">
+            <div class="pv-doc-photo"></div>
+            <div class="pv-doc-badge">CHAPTER 01</div>
+            <div class="pv-doc-paper"><strong>ทำไมถึงต่าง?</strong><br>เจาะลึกโครงสร้างจริง</div>
+            <div class="p-cap">สรุป <span class="hl">FINAL VERDICT</span></div>
+          </div>`
+      },
+      {
+        id: "shopee-mode-c",
+        skill: "shopee100ai",
+        skillLabel: "shopee100ai",
+        skillClass: "skill-shopee",
+        badge: "Mode C • Voxel 3D",
+        title: "Mode C — Voxel / Minecraft 3D Craft",
+        ratio: "9:16",
+        ratios: ["9:16"],
+        engine: "HyperFrames + AI Voxel • 60fps",
+        desc: "โลก 3D บล็อกสี่เหลี่ยมสไตล์ Minecraft Shader แสงอุ่น สนุก แปลกตา วางรูปสินค้าจริงซ้อนในฉากพร้อมแถบ Inventory HUD ด้านล่าง",
+        bestFor: "คอนเทนต์ป้ายยาที่อยากดึงความสนใจตั้งแต่ 1 วิแรกด้วยภาพโลก Voxel น่ารักๆ",
+        colors: ["#5BA4F5", "#59A137", "#7A5434", "#FACC15"],
+        features: [
+          "ฉาก 3D Voxel / Minecraft Shader แสงสวย",
+          "วางสินค้าจริงลอยเด่นกลางฉากพร้อมเงา",
+          "แถบ Minecraft Hotbar / Inventory HUD แสดงไอเทม",
+          "ซับ Karaoke สีเหลืองเด้งตามเสียงพากย์"
+        ],
+        specs: [
+          "1080×1920 (9:16) • 60fps • 20–40 วินาที",
+          "สร้างฉาก Voxel ด้วย AI image generator + ซ้อนแอนิเมชัน GSAP"
+        ],
+        prompt: "ทำคลิปสไตล์ shopee100ai Mode C (shopee100ai craft โลก Voxel/Minecraft) แนวตั้ง 9:16 ครับ",
+        previewHtml: `
+          <div class="p-bg pv-mode-c">
+            <div class="pv-voxel-block">3D CRAFT</div>
+            <div class="pv-mc-hud"><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="p-cap">ไอเทม <span class="hl">สายคราฟต์</span></div>
+          </div>`
+      },
+      {
+        id: "shopee-mode-d",
+        skill: "shopee100ai",
+        skillLabel: "shopee100ai",
+        skillClass: "skill-shopee",
+        badge: "Mode D • Pixel 60fps",
+        title: "Mode D — Live 60fps Pixel-Art Cartoon",
+        ratio: "9:16",
+        ratios: ["9:16"],
+        engine: "HTML5 Canvas Procedural • 60fps",
+        desc: "การ์ตูน Pixel-Art วาดสดด้วยโค้ด 100% (`135×240` ขยายคม 8×) ตัวละครกะพริบตา/โบกมือ, ฉากเลื่อน, โชว์กลไกภายในสดๆ + Popup สินค้าจริง",
+        bestFor: "คลิปเล่าเรื่องหรือสาธิตกลไกสินค้าแบบเกมเรโทร 8-bit/16-bit ที่ลื่น 60fps",
+        colors: ["#1D2B53", "#FF004D", "#FFEC27", "#29ADFF"],
+        features: [
+          "Native 135×240 pixel art ขยาย 8× ด้วย image-rendering: pixelated",
+          "ตัวละคร pixel กะพริบตา/โบกมือ + ยานพาหนะ/กลไก cutaway ขยับสด",
+          "Inventory Popup แสดงสินค้าจริง + ซับ Karaoke"
+        ],
+        specs: [
+          "1080×1920 (9:16) • 60fps Deterministic Canvas + GSAP",
+          "ไม่พึ่ง AI gen ภาพเลย — เร็ว คม ควบคุมได้ทุกพิกเซล"
+        ],
+        prompt: "ทำคลิปสไตล์ shopee100ai Mode D (shopee100ai pixel การ์ตูน Pixel-Art 60fps) แนวตั้ง 9:16 ครับ",
+        previewHtml: `
+          <div class="p-bg pv-mode-d">
+            <canvas class="pv-pixel-canvas" data-pixel="1" width="60" height="106"></canvas>
+            <div class="p-cap">8-BIT <span class="hl">LIVE PIXEL</span></div>
+          </div>`
+      },
+      {
+        id: "shopee-mode-f",
+        skill: "shopee100ai",
+        skillLabel: "shopee100ai",
+        skillClass: "skill-shopee",
+        badge: "Mode F • Noir Story",
+        title: "Mode F — Noir Character What-If Story",
+        ratio: "9:16",
+        ratios: ["9:16"],
+        engine: "Canvas + GSAP Camera • 60fps",
+        desc: "เล่าเรื่อง \"จะเกิดอะไรขึ้นถ้า...\" โทนภาพยนตร์ Noir มืดเท่ ตัวละครเงาดำ + ดวงตาขาวแสดงอารมณ์ + แสง Rim Light จ่อหน้า บนฉากสถานที่จริงของไทย",
+        bestFor: "เรื่องเล่าลึกลับ, วิกฤต, สถานการณ์จำลองระทึกขวัญ หรือ What-If โทนดาร์กเท่",
+        colors: ["#05070B", "#1E293B", "#38BDF8", "#FFFFFF"],
+        features: [
+          "ตัวละครเงาดำ + ดวงตาขาวแสดงอารมณ์ (ตกใจ/กังวล/หรี่ตา)",
+          "แสง Rim Light จากจอมือถือหรือไฟถนนตัดขอบเงา",
+          "ฉากสถานที่จริงมีเอกลักษณ์ไทย (ไม่ใช้แผนที่แบน/ไดอะแกรม)"
+        ],
+        specs: [
+          "1080×1920 (9:16) • 60fps HTML5 Canvas",
+          "Virtual Camera แพน/ซูม + ซับ Karaoke"
+        ],
+        prompt: "ทำคลิปสไตล์ shopee100ai Mode F (Noir เงาดำตาขาว) แนวตั้ง 9:16 เรื่อง...",
+        previewHtml: `
+          <div class="p-bg pv-mode-f">
+            <div class="pv-noir-sil">
+              <div class="pv-noir-head"><div class="pv-noir-eyes"><span></span><span></span></div></div>
+              <div class="pv-noir-body"></div>
+            </div>
+            <div class="p-cap">จะเกิดอะไรขึ้น <span class="hl">ถ้า...</span></div>
+          </div>`
+      },
+      {
+        id: "shopee-mode-fp",
+        skill: "shopee100ai",
+        skillLabel: "shopee100ai",
+        skillClass: "skill-shopee",
+        badge: "Mode F+ • Cinematic",
+        title: "Mode F+ — Cinematic Light + Multi-Shot",
+        ratio: "9:16",
+        ratios: ["9:16"],
+        engine: "Canvas + Film Grammar • 60fps",
+        desc: "ต่อยอดจาก Mode F ให้แสงสดชื่นมีมิติ (Golden Hour / Sunbeams) ตัวละครสตรีตแวร์ไร้เส้นขอบการ์ตูนหนา แตกช็อตหนังครบ LS / MS / OTS ผ่าไหล่ / ECU",
+        bestFor: "เรื่องเล่าตลก/ดราม่า/ไลฟ์สไตล์ที่มีบทสนทนา สลับมุมกล้องเหมือนซีรีส์",
+        colors: ["#FF8C5A", "#F5B971", "#E05A47", "#0D9488", "#171C2B"],
+        features: [
+          "แสง Golden Hour / Twilight / ลำแสง Sunbeams + ฝุ่นแสงลอย",
+          "ตัวละครสตรีตแวร์ไร้เส้นขอบดำหนา ใส่แว่นดำหรือตาขาว",
+          "แตกมุมกล้องภาพยนตร์ครบ: LS, MS, OTS ผ่าไหล่, ECU, Shot-Reverse-Shot"
+        ],
+        specs: [
+          "1080×1920 (9:16) • 60fps",
+          "ส่งบท ElevenLabs ประหยัดเครดิต + Snapshot Contact Sheet ก่อนเรนเดอร์จริง"
+        ],
+        prompt: "ทำคลิปสไตล์ shopee100ai Mode F+ (Cinematic แสงสวย + แตกช็อตหนัง) แนวตั้ง 9:16 เรื่อง...",
+        previewHtml: `
+          <div class="p-bg pv-mode-fp">
+            <div class="pv-sunbeam"></div>
+            <div class="pv-fp-char">
+              <div class="pv-fp-head"><div class="pv-fp-glasses"></div></div>
+              <div class="pv-fp-jacket"></div>
+            </div>
+            <div class="p-cap">มุมกล้อง <span class="hl">OTS / ECU</span></div>
+          </div>`
+      },
+      {
+        id: "shopee-mode-g",
+        skill: "shopee100ai",
+        skillLabel: "shopee100ai",
+        skillClass: "skill-shopee",
+        badge: "Mode G • 16:9 Survival",
+        title: "Mode G — @TongRodStory 16:9 Survival",
+        ratio: "16:9",
+        ratios: ["16:9"],
+        engine: "HyperFrames 16:9 • 30fps",
+        desc: "เล่าเรื่องยาว YouTube แนวนอนแนว \"ชาตินี้ต้องรอด\" ตัวละคร Flat-Shaded อารมณ์กวนๆ ผสมหน้าต่าง Game UI (`✦ เลือกโหมด`, `LEVEL UP`) และข้อความกระแทกเอียง -4°",
+        bestFor: "คลิปยาว YouTube 16:9 แนวเอาชีวิตรอด / กฎเหล็ก / เกมจำลองสถานการณ์ (แบ่ง 5 พาร์ต × 2 นาที)",
+        colors: ["#1D3557", "#38BDF8", "#FACC15", "#EF4444"],
+        features: [
+          "ตัวละคร Flat-Shaded ผิวอุ่น แก้มชมพู สีหน้ากวนๆ แยกอาชีพชัด",
+          "Game-System UI Modals: ✦ เลือกโหมด, LEVEL UP, กฎเหล็ก/คำเตือน",
+          "ข้อความกระแทกเอียง -4° สีเหลือง/แดง + HUD วันที่และสถิติมุมซ้ายบน"
+        ],
+        specs: [
+          "1920×1080 (16:9) • 30fps • รองรับคลิปยาว 10 นาที (5 พาร์ต × 2 นาที)",
+          "มุมกล้อง POV / ECU / OTS ผ่าไหล่ + ซับ 36px ด้านล่าง"
+        ],
+        prompt: "ทำคลิปสไตล์ shopee100ai Mode G (16:9 แนวนอน สไตล์เอาชีวิตรอด/Game UI) เรื่อง...",
+        previewHtml: `
+          <div class="p-bg pv-mode-g">
+            <div class="pv-g-hud">DAY 01 • HP 100%</div>
+            <div class="pv-g-modal"><strong style="color:#facc15">✦ เลือกโหมด</strong><br>A) หนีออกป่า<br>B) ซ่อนในตึก</div>
+            <div class="pv-g-impact">LEVEL UP!</div>
+            <div class="p-cap">กฎเหล็ก <span class="hl">เอาชีวิตรอด</span></div>
+          </div>`
+      },
+      {
+        id: "shopee-mode-h",
+        skill: "shopee100ai",
+        skillLabel: "shopee100ai",
+        skillClass: "skill-shopee",
+        badge: "Mode H v2 • ใช้ล่าสุด!",
+        hot: true,
+        title: "Mode H v2 — Cinema 2.5D Multi-Shot Engine",
+        ratio: "9:16 / 16:9",
+        ratios: ["9:16", "16:9"],
+        engine: "engine_3d.js • 30fps",
+        desc: "ตัวล่าสุดที่ใช้ทำเรื่อง ภาคใต้ไปเหนือ / หวย 12 ล้าน / กู๋หมอบ / แบมแบม! ตัวละคร Cel-Shaded ผิวอุ่น ลิปซิงก์ตามเสียงจริงแบบธรรมชาติ + เบลอฉากหลัง f/1.8 + แฟลร์ Anamorphic",
+        bestFor: "คลิปเล่าเรื่อง What-If / ตลกไหลๆ / สารคดีชีวิต ทั้งแนวตั้ง 9:16 (Reels/TikTok) และแนวนอน 16:9 (YouTube)",
+        colors: ["#10203A", "#FFD6B0", "#0D9488", "#38BDF8", "#FACC15"],
+        features: [
+          "รองรับทั้ง 9:16 แนวตั้ง และ 16:9 แนวนอนในเอนจินเดียว",
+          "ตัวละคร Cel-Shaded ผิวอุ่น (สลับเป็น noir ได้) มีท่าทาง 9 ท่า + กะพริบตา/เหลือบตา",
+          "Natural Lip-Sync ตามเสียง RMS จริง (ขยับปากเฉพาะบทพูด ไม่ขยับตอนเสียงบรรยาย!)",
+          "ฉากหลังไทย 18+ แบบ + เบลอตื้น f/1.8 + OTS ผ่าไหล่ + Anamorphic Flare + โบเก้"
+        ],
+        specs: [
+          "1080×1920 (9:16) หรือ 1920×1080 (16:9) • 30fps • CRF 16",
+          "Normalize -14 LUFS แบบคงจังหวะหายใจธรรมชาติ (ไม่หั่นเสียงรัวเกินไป)",
+          "ซับ LINESeedTH ใหญ่คม ขอบดำหนา ไฮไลต์คำเหลือง"
+        ],
+        prompt: "ทำคลิปสไตล์ shopee100ai Mode H v2 (Cinema 2.5D ตัวล่าสุด) แนวตั้ง 9:16 เรื่อง... ขอสคริปต์ ElevenLabs ก่อนครับ",
+        previewHtml: `
+          <div class="p-bg pv-mode-h">
+            <div class="pv-h-flare"></div>
+            <div class="pv-h-char">
+              <div class="pv-h-head"><div class="pv-h-hair"></div></div>
+              <div class="pv-h-shirt"></div>
+            </div>
+            <div class="p-cap">ลิปซิงก์ <span class="hl">2.5D Cinema</span></div>
+          </div>`
+      },
+      {
+        id: "shopee-mode-i",
+        skill: "shopee100ai",
+        skillLabel: "shopee100ai",
+        skillClass: "skill-shopee",
+        badge: "Mode I • Three.js 3D",
+        title: "Mode I — Three.js 2.5D/3D Warm Thai Diorama",
+        ratio: "9:16",
+        ratios: ["9:16"],
+        engine: "Three.js r186 WebGL • 60fps",
+        desc: "ฉากไดโอรามา 3D ถนนไทยแดดบ่ายอุ่นๆ (แรงบันดาลใจ PromptKUB) วัสดุ PBR ครบทั้งโหลแก้วหักเหแสง, สายไฟ Line2, เงาใบไม้ลอดแดดขยับตามลม พร้อมกล้อง 3D จริง",
+        bestFor: "คลิป 3D บรรยากาศอบอุ่นสไตล์ไทยๆ (รถเข็นชาเย็น หน้าโรงเรียน ซอยบ้าน) หรือโชว์ฉาก 3D หมุนกล้องได้",
+        colors: ["#FFD39B", "#E66F3A", "#D9C5A0", "#4A7C59"],
+        features: [
+          "Three.js r186 วัสดุครบ: MeshPhysicalMaterial แก้วใส, Toon พุ่มไม้, GLSL แดดลอดใบไม้",
+          "กล้อง 3D จริง Parallax / Push-In / Close-Up / 3/4 Orbit",
+          "มีทั้งโหมด Interactive Dev Sandbox (หมุนดูสด) และ HyperFrames 9:16 60fps Render"
+        ],
+        specs: [
+          "1080×1920 (9:16) • 60fps • WebGLRenderer + GSAP",
+          "Trigger: shopee100ai diorama / Mode I / PromptKUB 3D"
+        ],
+        prompt: "ทำคลิปสไตล์ shopee100ai diorama (Mode I Three.js 3D บรรยากาศไทยแดดอุ่น) แนวตั้ง 9:16 เรื่อง...",
+        previewHtml: `
+          <div class="p-bg pv-mode-i">
+            <div class="pv-i-dapple"></div>
+            <div class="pv-i-cart">ชาเย็น 30.-</div>
+            <div class="p-cap">3D <span class="hl">Thai Diorama</span></div>
+          </div>`
+      },
+
+      // ==================== tiktok-workflow (2 Modes) ====================
+      {
+        id: "tiktok-mode-a",
+        skill: "tiktok-workflow",
+        skillLabel: "tiktok-workflow",
+        skillClass: "skill-tiktok",
+        badge: "Mode A • B-Roll + บท",
+        hot: true,
+        title: "TikTok Workflow Mode A — ตัด B-Roll + ส่งบทพากย์ก่อน",
+        ratio: "9:16",
+        ratios: ["9:16"],
+        engine: "CapCut Desktop (macOS) • 60fps",
+        desc: "เอาฟุตเทจดิบที่ถ่ายแยกช็อตมาดู contact sheet แล้วคัดตัดเรียงเรื่อง 24–26 วิ ใส่ House Look ครบ + Slow Zoom Curve + ลดสเกลข้อความกันล้นขอบ แล้วส่งบทให้คุณพากย์ก่อนซิงค์ซับ",
+        bestFor: "คลิปรีวิวสินค้า/แกะกล่องที่ถ่ายเป็น B-Roll หลายคลิป (เช่น น้ำพุแมว, ฟิลเตอร์ Blue Streak 1218)",
+        colors: ["#273746", "#F0FF00", "#FFFFFF", "#1E8E4A"],
+        features: [
+          "คัดช็อตสวย เรียงเรื่อง Hook → Problem → Unbox → Feature → CTA (~24–26 วิ)",
+          "House Look: Whitening 25, Even 50, Vignette 26, Green Orange 15, D-Log M LUT + HSL",
+          "อัปเดตใหม่: Slow Zoom In/Out นุ่มๆ แบบ Curve + ลดสเกลข้อความบนอัตโนมัติกันล้น Safe Zone",
+          "Step 5: พอคุณอัดเสียงพากย์เสร็จ ซิงค์ภาพ 1-to-1 + ใส่ซับ Rising Blur-In ตรงเสียงเป๊ะ"
+        ],
+        specs: [
+          "CapCut 9.9.0 Native Draft (ซิงค์ครบ 3 ไฟล์ + capcut-cli lint 0 errors)",
+          "Retro Funk1095 (0.018) + SFX (Finger, Snap, Boom, Click, Pipipi)"
+        ],
+        prompt: "ทำ tiktok-workflow Mode A (ตัด B-Roll + ส่งบทพากย์ก่อน) ให้โปรเจกต์ ... ครับ",
+        previewHtml: `
+          <div class="p-bg pv-tt-a">
+            <div class="pv-tt-footage"></div>
+            <div class="pv-tt-vig"></div>
+            <div class="pv-tt-hook"><div class="t1">แกะน้ำพุแมว!</div><div class="t2">น้องกินน้ำเก่งขึ้น!</div></div>
+            <div class="p-cap pv-tt-sub">ซับ <span class="hl">Rising Blur-In</span></div>
+          </div>`
+      },
+      {
+        id: "tiktok-mode-b",
+        skill: "tiktok-workflow",
+        skillLabel: "tiktok-workflow",
+        skillClass: "skill-tiktok",
+        badge: "Mode B • เสียงดิบ (1219)",
+        hot: true,
+        title: "TikTok Workflow Mode B — ใช้เสียงดิบในคลิป ตัดเหลือ 1 เทค",
+        ratio: "9:16",
+        ratios: ["9:16"],
+        engine: "CapCut Desktop (macOS) • 60fps",
+        desc: "สำหรับคลิปพูดหน้ากล้องที่อัดยาวๆ มีพูดซ้ำ/เอาใหม่/เดดแอร์ — AI ฟังเสียงจริง ตัดเทคเสียออกหมดเหลือเทคที่ดีที่สุดเทคเดียวต่อช่วง คงเสียงพูดจริง ใส่ House Look + Slow Zoom + ซับจบในรอบเดียว",
+        bestFor: "คลิปรีวิวพูดหน้ากล้องที่ใช้เสียงพูดจริงในคลิปได้เลย (แบบ Project 1219 พัดลมคล้องคอ)",
+        colors: ["#1C2833", "#86EFAC", "#F0FF00", "#FFFFFF"],
+        features: [
+          "ฟังเสียงจริง + silencedetect ตัดคำว่า \"เอาใหม่\" / พูดซ้ำ / ช่วงเงียบออกหมด",
+          "คงเสียงพูดจริงของคุณ (volume: 1.0) ไม่ต้องไปอัดพากย์ทับใหม่",
+          "ใส่ House Look ครบ + Slow Zoom Curve สลับคัต + Auto Scale ข้อความกันล้นขอบ",
+          "ใส่ Hook + Key Points + ซับ Rising Blur-In ตรงเสียงพูดจริง พร้อม Export ทันที"
+        ],
+        specs: [
+          "CapCut 9.9.0 Native Draft (capcut-cli lint 0 errors · 0 warnings)",
+          "Retro Funk1095 (0.018) + SFX ตรงจังหวะคัตสำคัญ"
+        ],
+        prompt: "ทำ tiktok-workflow Mode B (ใช้เสียงดิบในคลิป ตัดเทคเสียเหลือ 1 เทค + ใส่ซับเลย) ให้โปรเจกต์ ... ครับ",
+        previewHtml: `
+          <div class="p-bg pv-tt-a">
+            <div class="pv-tt-footage"></div>
+            <div class="pv-tt-vig"></div>
+            <div class="pv-tt-hook"><div class="t1">พัดลมคล้องคอ!</div><div class="t2">5 ระดับ หนีบเอวได้!</div></div>
+            <div class="pv-tt-wave">
+              <span style="height:8px"></span><span style="height:16px"></span><span style="height:12px"></span><span style="height:18px"></span><span style="height:10px"></span><span style="height:14px"></span>
+            </div>
+            <div class="p-cap pv-tt-sub">เสียงพูดจริง <span class="hl">1 เทคเนียนๆ</span></div>
+          </div>`
+      },
+
+      // ==================== ai100dohype (1 Mode) ====================
+      {
+        id: "ai100dohype",
+        skill: "ai100dohype",
+        skillLabel: "ai100dohype",
+        skillClass: "skill-hype",
+        badge: "60fps Split-Screen",
+        title: "ai100dohype — Talking-Head 60fps Split-Screen Motion",
+        ratio: "9:16",
+        ratios: ["9:16"],
+        engine: "HyperFrames + GSAP • 60fps",
+        desc: "ตัดคลิปพูดหน้ากล้องแบบโปร 60fps ใน HyperFrames — ตัดช่องว่างพูด -14 LUFS สลับเต็มจอกับจอแบ่งครึ่ง (บนเป็นกราฟิกอธิบาย ล่างเป็นหน้าคนพูดวัดตำแหน่งเป๊ะ) ครบ 7 ซีนลายเซ็น",
+        bestFor: "คลิปพูดอธิบายเรื่อง AI / เทค / โปรดักต์ ที่อยากได้โมชันกราฟิกครึ่งจอบนเนี้ยบๆ แทนการตัดใน CapCut",
+        colors: ["#F5F2EB", "#1C1E24", "#F25C2A", "#1E8E4A", "#FACC15"],
+        features: [
+          "วัดตำแหน่งหน้าคนพูดก่อนจัดกรอบ Split-Screen (GPU clip-path) หน้าไม่ตกกรอบ",
+          "7 ซีนลายเซ็น: Hook, Timeline UI, Camcorder ● REC HUD, Spec Signal Card, Forest-Green 3 Fanned Cards, 3-Icon Row, Dark Charcoal CTA",
+          "ซูมหายใจเบาๆ 1.00–1.09x + ซับ Rising Blur-In สั้น 1–3 คำต่อจังหวะ"
+        ],
+        specs: [
+          "1080×1920 (9:16) • 60fps • CRF 16 • เสียง -14 LUFS",
+          "Retro Funk1095 (0.065) + SFX 6 ตัววางเฉพาะจุดเปลี่ยนฉาก"
+        ],
+        prompt: "ตัดคลิปนี้สไตล์ ai100dohype (60fps HyperFrames Split-Screen + 7 ซีนโมชัน) ครับ",
+        previewHtml: `
+          <div class="p-bg pv-hype">
+            <div class="pv-hype-top">
+              <div class="pv-hype-rec"><i></i> REC 00:12</div>
+              <div style="margin-top:4px; color:#facc15;">Timeline UI + Specs</div>
+            </div>
+            <div class="pv-hype-bot"></div>
+            <div class="p-cap">Split-Screen <span class="hl">60fps</span></div>
+          </div>`
+      },
+
+      // ==================== product-motion-styles (4 Styles) ====================
+      {
+        id: "pm-style-1",
+        skill: "product-motion-styles",
+        skillLabel: "product-motion-styles",
+        skillClass: "skill-motion",
+        badge: "Style 1 • Default",
+        title: "Style 1 — Dark Glass & Bento Spec (Apple Event)",
+        ratio: "9:16",
+        ratios: ["9:16"],
+        engine: "HyperFrames / Remotion • 30–60fps",
+        desc: "สไตล์เปิดตัวสินค้าสายเทคพรีเมียม พื้นดำ Obsidian การ์ดกระจกฝ้า Liquid Glass มีแสงสะท้อนเฉียงวิ่งผ่าน พร้อมตาราง Bento Grid ตัวเลขสเปกวิ่งขึ้นสดๆ",
+        bestFor: "แกดเจ็ต ไมโครโฟน หูฟัง กล้อง สมาร์ทโฮม และสินค้าราคาสูงที่ต้องการลุคหรู น่าเชื่อถือ",
+        colors: ["#080A0F", "#1A2640", "#F59E0B", "#38BDF8", "#F8FAFC"],
+        features: [
+          "กรอบสินค้ากระจกฝ้า + แสง Specular Light Sweep พาดเฉียง",
+          "Bento Grid แสดงสเปกพร้อมตัวเลขวิ่ง (เช่น 48kHz, 10g, 49 ชม.)",
+          "มีกราฟคลื่นเสียง / แถบแบต / สัญญาณขยับสด ไม่ใช่สไลด์นิ่ง"
+        ],
+        specs: [
+          "1080×1920 (9:16) • 20–30 วินาที • พร้อมโยนเข้า CapCut อัดเสียง",
+          "รองรับมาสคอต Chibi Reviewer (ไม่ใช้ตัวก้าง)"
+        ],
+        prompt: "ทำคลิปสินค้าด้วย product-motion-styles สไตล์ 1 (Dark Glass & Bento Spec) ครับ",
+        previewHtml: `
+          <div class="p-bg pv-pm-1">
+            <div class="pv-pm-glass">HERO PRODUCT</div>
+            <div class="pv-pm-bento"><div>48 kHz</div><div>49 ชม.</div></div>
+            <div class="p-cap">Dark Glass <span class="hl">Bento</span></div>
+          </div>`
+      },
+      {
+        id: "pm-style-2",
+        skill: "product-motion-styles",
+        skillLabel: "product-motion-styles",
+        skillClass: "skill-motion",
+        badge: "Style 2 • Editorial",
+        title: "Style 2 — Tactile Paper & Editorial Magazine",
+        ratio: "9:16",
+        ratios: ["9:16"],
+        engine: "HyperFrames / Remotion • 30–60fps",
+        desc: "ลุคนิตยสารทำมืออบอุ่น พื้นกระดาษครีม กรอบรูปโพลารอยด์แปะเทป ขยับเอียงจังหวะ Stop-Motion ±2° พร้อมป้ายไฮไลต์สีเหลือง/ส้มอิฐ แตกต่างจากคลิปเทมเพลตทั่วไป",
+        bestFor: "ไลฟ์สไตล์ สกินแคร์ ของแต่งบ้าน แฟชั่น และของใช้มินิมอล",
+        colors: ["#F6F1E9", "#1A1A1A", "#FFE600", "#E05A47"],
+        features: [
+          "พื้นผิวกระดาษครีม + กรอบ Polaroid ตัดแปะเทปมุม",
+          "เอฟเฟกต์ขยับเอียงแบบ Stop-Motion (±2°) มีชีวิตชีวา",
+          "ปาดแปรงไฮไลต์สีเหลือง/ส้มอิฐเน้นจุดขาย"
+        ],
+        specs: [
+          "1080×1920 (9:16) • 20–30 วินาที • ฟอนต์ LINESeedSansTH_A_Bd",
+          "Export ไฟล์สะอาดพร้อมอัดเสียงพากย์ใน CapCut"
+        ],
+        prompt: "ทำคลิปสินค้าด้วย product-motion-styles สไตล์ 2 (Tactile Paper & Editorial Magazine) ครับ",
+        previewHtml: `
+          <div class="p-bg pv-pm-2">
+            <div class="pv-pm-polaroid"><div class="pv-pm-polaroid-img"></div></div>
+            <div class="p-cap" style="color:#111; text-shadow:none; background:#ffe600; border-radius:4px;">Editorial Collage</div>
+          </div>`
+      },
+      {
+        id: "pm-style-3",
+        skill: "product-motion-styles",
+        skillLabel: "product-motion-styles",
+        skillClass: "skill-motion",
+        badge: "Style 3 • Kinetic",
+        title: "Style 3 — Kinetic Typography + Split-Focus",
+        ratio: "9:16",
+        ratios: ["9:16"],
+        engine: "HyperFrames / Remotion • 30–60fps",
+        desc: "เร้าใจ กระชับ ไม่อ้อมค้อม! พื้นดำด้าน + ตัวอักษรไทยตัวใหญ่กระแทกเข้าตามจังหวะ + แบ่งจอซูมเจาะจุดเด่นสินค้าพร้อมเส้นชี้และตัวเลขยักษ์",
+        bestFor: "คลิปยิงโปร แฟลชเซล ฮุคแรงๆ ปัญหา-ทางออก ที่ต้องการดึงสายตาให้หยุดดูทันที",
+        colors: ["#0D0D0D", "#FFFFFF", "#D4FF00", "#FF5C00"],
+        features: [
+          "พาดหัว Kinetic Typography กระแทกเข้าจังหวะบีต",
+          "Split-Screen เจาะดีเทลสินค้าพร้อมเส้น Leader-Line ชี้สเปก",
+          "คอนทราสต์จัด ดำ-ขาว + สีเน้นนีออน 1 สี อ่านง่ายบนมือถือ"
+        ],
+        specs: [
+          "1080×1920 (9:16) • 20–30 วินาที • High-Retention Hook",
+          "ปลอดภัยในโซน 12%–82% ไม่โดนปุ่ม TikTok บัง"
+        ],
+        prompt: "ทำคลิปสินค้าด้วย product-motion-styles สไตล์ 3 (Kinetic Typography + Split-Focus) ครับ",
+        previewHtml: `
+          <div class="p-bg pv-pm-3">
+            <div class="pv-pm-k1">เร็วกว่า 3 เท่า</div>
+            <div class="pv-pm-k2">FLASH DEAL!</div>
+          </div>`
+      },
+      {
+        id: "pm-style-4",
+        skill: "product-motion-styles",
+        skillLabel: "product-motion-styles",
+        skillClass: "skill-motion",
+        badge: "Style 4 • Interactive UI",
+        title: "Style 4 — Interactive App & Tactile UI Demo",
+        ratio: "9:16",
+        ratios: ["9:16"],
+        engine: "HyperFrames / Remotion • 30–60fps",
+        desc: "คลีน สบายตา แบบสาธิตฟังก์ชันจริง — พื้นเทาอ่อน การ์ดขาวเงาละมุน มีสวิตช์ Toggle เปิด-ปิด, สไลเดอร์เลื่อนค่า, แถบเปรียบเทียบ Before/After และเคอร์เซอร์กดโชว์",
+        bestFor: "สินค้าที่มีหลายโหมด/หลายฟังก์ชัน แอป อุปกรณ์เสริม หรือของที่ต้องโชว์วิธีปรับตั้งค่า",
+        colors: ["#F4F5F7", "#FFFFFF", "#111827", "#2563EB", "#F97316"],
+        features: [
+          "Animated Toggle Switches (เช่น Noise Reduction ON)",
+          "Live Sliders & Before/After Comparison Meters",
+          "เคอร์เซอร์กดสาธิตฟีเจอร์ทีละปุ่ม — คลีน ไม่มีตัวการ์ตูนรกจอ"
+        ],
+        specs: [
+          "1080×1920 (9:16) • 20–30 วินาที • Clean UI Showcase",
+          "พร้อมโยนเข้า CapCut อัดเสียงและใส่ซับได้ทันที"
+        ],
+        prompt: "ทำคลิปสินค้าด้วย product-motion-styles สไตล์ 4 (Interactive App & Tactile UI) ครับ",
+        previewHtml: `
+          <div class="p-bg pv-pm-4">
+            <div class="pv-pm-uicard">
+              <div style="display:flex; justify-content:space-between;"><span>Noise Cancel</span><strong style="color:#2563eb">ON</strong></div>
+              <div class="pv-pm-bar"><i></i></div>
+              <div style="display:flex; justify-content:space-between; color:#64748b;"><span>Before</span><span>After</span></div>
+            </div>
+            <div class="p-cap" style="color:#111827; text-shadow:none;">Interactive UI</div>
+          </div>`
+      }
+    ];
+
+    let activeSkill = "all";
+    let activeRatio = "all";
+    let searchQuery = "";
+    let currentModalStyle = null;
+
+    const gridEl = document.getElementById("cards-grid");
+    const resultLabel = document.getElementById("result-label");
+    const toastEl = document.getElementById("toast");
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("ก๊อปปี้คำสั่งเรียบร้อยแล้ว! เอาไปวางในแชทได้เลย"));
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        document.execCommand("copy"); document.body.removeChild(ta);
+        showToast("ก๊อปปี้คำสั่งเรียบร้อยแล้ว! เอาไปวางในแชทได้เลย");
+      }
+    }
+
+    function buildStage(style) {
+      const cls = style.ratio === "16:9" ? "horizontal" : "vertical";
+      return `<div class="stage ${cls}">${style.previewHtml}</div>`;
+    }
+
+    function renderGrid() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = STYLES.filter(s => {
+        if (activeSkill !== "all" && s.skill !== activeSkill) return false;
+        if (activeRatio !== "all" && !s.ratios.includes(activeRatio)) return false;
+        if (q) {
+          const hay = (s.title + " " + s.desc + " " + s.bestFor + " " + s.badge + " " + s.skill + " " + s.features.join(" ")).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      resultLabel.textContent = `แสดง ${filtered.length} จากทั้งหมด ${STYLES.length} สไตล์ — คลิกที่การ์ดเพื่อดูรายละเอียดเต็ม & ก๊อปปี้คำสั่ง`;
+
+      if (!filtered.length) {
+        gridEl.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:60px 20px; color:var(--muted);">ไม่พบสไตล์ที่ตรงกับคำค้นหา ลองล้างตัวกรองดูครับ</div>`;
+        return;
+      }
+
+      gridEl.innerHTML = filtered.map(s => `
+        <article class="card" data-id="${s.id}">
+          <div class="preview-wrap">
+            <div class="badge-row">
+              <span class="pill ${s.hot ? 'hot' : ''}">${s.badge}</span>
+              <span class="pill">${s.ratio}</span>
+            </div>
+            ${buildStage(s)}
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="tag ${s.skillClass}">${s.skillLabel}</span>
+              <span class="tag">${s.engine}</span>
+            </div>
+            <h3 class="card-title">${s.title}</h3>
+            <p class="card-desc">${s.desc}</p>
+            <div class="best-for"><strong>เหมาะกับ:</strong> ${s.bestFor}</div>
+            <div class="swatches">
+              ${s.colors.map(c => `<span class="swatch" style="background:${c}" title="${c}"></span>`).join("")}
+            </div>
+            <div class="card-actions">
+              <button class="btn" data-action="detail" data-id="${s.id}">ดูรายละเอียดเต็ม</button>
+              <button class="btn primary" data-action="copy" data-id="${s.id}">ก๊อปปี้คำสั่ง</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      startPixelCanvases();
+    }
+
+    function openModal(id) {
+      const s = STYLES.find(x => x.id === id);
+      if (!s) return;
+      currentModalStyle = s;
+      document.getElementById("modal-preview-host").innerHTML = buildStage(s);
+      document.getElementById("modal-swatches").innerHTML = s.colors.map(c =>
+        `<span class="swatch" style="background:${c}; width:20px; height:20px;" title="${c}"></span>`
+      ).join("");
+      document.getElementById("modal-meta").innerHTML = `
+        <span class="tag ${s.skillClass}">${s.skillLabel}</span>
+        <span class="tag">${s.badge}</span>
+        <span class="tag">${s.ratio}</span>
+        <span class="tag">${s.engine}</span>
+      `;
+      document.getElementById("modal-title").textContent = s.title;
+      document.getElementById("modal-desc").textContent = s.desc;
+      document.getElementById("modal-best").textContent = s.bestFor;
+      document.getElementById("modal-features").innerHTML = s.features.map(f => `<li>${f}</li>`).join("");
+      document.getElementById("modal-specs").innerHTML = s.specs.map(sp => `<li>${sp}</li>`).join("");
+      document.getElementById("modal-prompt").textContent = s.prompt;
+
+      document.getElementById("modal-backdrop").classList.add("open");
+      startPixelCanvases();
+    }
+
+    function closeModal() {
+      document.getElementById("modal-backdrop").classList.remove("open");
+    }
+
+    // Live procedural Pixel-Art canvas for Mode D previews
+    let pixelFrame = 0;
+    function drawPixelDemo(canvas) {
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      const w = canvas.width, h = canvas.height;
+      // Sky
+      ctx.fillStyle = "#1d2b53"; ctx.fillRect(0, 0, w, h);
+      // Stars
+      ctx.fillStyle = "#fff1e8";
+      for (let i = 0; i < 8; i++) {
+        const sx = (i * 19 + Math.floor(pixelFrame / 8)) % w;
+        const sy = 6 + (i * 7) % 28;
+        ctx.fillRect(sx, sy, 1, 1);
+      }
+      // Ground
+      ctx.fillStyle = "#008751"; ctx.fillRect(0, 66, w, 8);
+      ctx.fillStyle = "#ab5236"; ctx.fillRect(0, 74, w, h - 74);
+      // Cute bouncing pixel character
+      const bob = Math.floor(Math.sin(pixelFrame * 0.15) * 2);
+      const cx = 24, cy = 42 + bob;
+      ctx.fillStyle = "#ffccaa"; ctx.fillRect(cx, cy, 12, 10); // head
+      ctx.fillStyle = "#ff004d"; ctx.fillRect(cx - 1, cy - 3, 14, 4); // cap
+      ctx.fillStyle = "#111"; // eyes (blink)
+      if (pixelFrame % 40 > 3) {
+        ctx.fillRect(cx + 3, cy + 4, 2, 2);
+        ctx.fillRect(cx + 8, cy + 4, 2, 2);
+      }
+      ctx.fillStyle = "#29adff"; ctx.fillRect(cx + 1, cy + 10, 10, 12); // shirt
+      // Sparkle item
+      ctx.fillStyle = "#ffec27";
+      const spY = 26 + Math.floor(Math.cos(pixelFrame * 0.12) * 3);
+      ctx.fillRect(42, spY, 6, 6);
+      ctx.fillStyle = "#fff"; ctx.fillRect(44, spY + 2, 2, 2);
+    }
+
+    let pixelRafStarted = false;
+    function startPixelCanvases() {
+      if (pixelRafStarted) return;
+      pixelRafStarted = true;
+      function loop() {
+        pixelFrame++;
+        document.querySelectorAll("canvas[data-pixel]").forEach(drawPixelDemo);
+        requestAnimationFrame(loop);
+      }
+      loop();
+    }
+
+    // Event delegation
+    gridEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-action]");
+      if (btn) {
+        e.stopPropagation();
+        const id = btn.dataset.id;
+        if (btn.dataset.action === "copy") {
+          const s = STYLES.find(x => x.id === id);
+          if (s) copyText(s.prompt);
+        } else {
+          openModal(id);
+        }
+        return;
+      }
+      const card = e.target.closest(".card");
+      if (card) openModal(card.dataset.id);
+    });
+
+    document.getElementById("skill-tabs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab-btn");
+      if (!btn) return;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeSkill = btn.dataset.skill;
+      renderGrid();
+    });
+
+    document.getElementById("ratio-pills").addEventListener("click", (e) => {
+      const btn = e.target.closest(".ratio-btn");
+      if (!btn) return;
+      document.querySelectorAll(".ratio-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeRatio = btn.dataset.ratio;
+      renderGrid();
+    });
+
+    document.getElementById("search-input").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderGrid();
+    });
+
+    document.getElementById("modal-close").addEventListener("click", closeModal);
+    document.getElementById("modal-close-btn").addEventListener("click", closeModal);
+    document.getElementById("modal-backdrop").addEventListener("click", (e) => {
+      if (e.target.id === "modal-backdrop") closeModal();
+    });
+    document.getElementById("modal-copy-btn").addEventListener("click", () => {
+      if (currentModalStyle) copyText(currentModalStyle.prompt);
+    });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+
+    renderGrid();
+  </script>
+</body>
+</html>

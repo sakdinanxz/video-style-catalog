@@ -1019,6 +1019,31 @@
         min-height: 44px;
       }
     }
+    .pv-video-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: #070B14;
+      overflow: hidden;
+    }
+    .pv-video-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .pv-video-pill {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(7, 11, 20, 0.78);
+      border: 1.5px solid rgba(250, 204, 21, 0.75);
+      color: #facc15;
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
 
   </style>
 </head>
@@ -1035,7 +1060,7 @@
       </div>
       <div class="stats-row">
         <div class="stat-box">
-          <div class="stat-num" id="stat-total">16</div>
+          <div class="stat-num" id="stat-total">28</div>
           <div class="stat-lbl">สไตล์ทั้งหมด</div>
         </div>
         <div class="stat-box">
@@ -1053,9 +1078,9 @@
   <nav class="controls">
     <div class="controls-inner">
       <div class="tabs" id="skill-tabs">
-        <button class="tab-btn active" data-skill="all">ทั้งหมด <span class="tab-count" id="cnt-all">27</span></button>
+        <button class="tab-btn active" data-skill="all">ทั้งหมด <span class="tab-count" id="cnt-all">28</span></button>
         <button class="tab-btn" data-skill="tiktok-workflow">✂️ CapCut &amp; TikTok <span class="tab-count">5</span></button>
-        <button class="tab-btn" data-skill="shopee100ai">🛍️ Shopee 60fps <span class="tab-count">9</span></button>
+        <button class="tab-btn" data-skill="shopee100ai">🛍️ Shopee 60fps <span class="tab-count">10</span></button>
         <button class="tab-btn" data-skill="ai100dohype">⚡ ai100dohype <span class="tab-count">1</span></button>
         <button class="tab-btn" data-skill="product-motion-styles">🎨 Product Motion <span class="tab-count">4</span></button>
         <button class="tab-btn" data-skill="doc-3d">🎬 3D &amp; สารคดี <span class="tab-count">4</span></button>
@@ -1128,6 +1153,40 @@
 
   <script>
     const STYLES = [
+      // ==================== minecraftv1 (Featured Newest!) ====================
+      {
+        id: "shopee-minecraftv1",
+        skill: "shopee100ai",
+        skillLabel: "minecraftv1",
+        skillClass: "skill-shopee",
+        badge: "minecraftv1 • ใหม่ล่าสุด! 🔥",
+        hot: true,
+        title: "minecraftv1 — Ultra-Shader 3D Blocky Cinema (BSL 60fps)",
+        ratio: "9:16",
+        ratios: ["9:16"],
+        engine: "Three.js r186 + UnrealBloom • 60fps",
+        desc: "แม่แบบ Minecraft 3D แนวตั้งแสงเงาระดับ BSL / Complementary Shaders ตัวล่าสุด! ผสานตัวเอก Mode H v2 (ผมหน้าม้า & ปกเสื้อนูน 3D) พร้อมเงา 4K, น้ำสะท้อนท้องฟ้า PMREM, ตะเกียงไฟจริง, ลำแสง Godrays และ HDR Bloom (ดูตัวอย่างคลิปจริงเรื่อง “บ้าน 10 ชม. vs ครีเปอร์” ได้เลย!)",
+        bestFor: "คลิปเล่าเรื่อง Minecraft 3D แนวตั้ง 9:16 (ตลกหักมุม / Hardcore / แอ็กชันพายุสายฟ้า / อบอุ่นซึ้ง) ที่อยากได้แสงเงาอลังระดับหนัง 3D พร้อมเสียงพากย์ ElevenLabs",
+        colors: ["#FACC15", "#06B6D4", "#F97316", "#38BDF8", "#6B2E6B"],
+        features: [
+          "4K Subject-Tracked Soft Shadows + Warm Key vs Cool Shadow Chiaroscuro + Rim Light คมกริบ",
+          "PMREM Sky IBL ให้น้ำลำธาร กระดิ่งทอง และตะเกียงเหล็กสะท้อนแสงและท้องฟ้าสมจริง",
+          "EffectComposer + UnrealBloomPass (ตาเรืองแสง, สายฟ้า Charged Creeper, ตะเกียง, เหวลาวา)",
+          "4 โทนแสง Cinema ในตัว: Golden Hour · Dusk Lantern · Backlit Rim · Storm Bloom",
+          "ซิงก์เสียงพากย์ ElevenLabs (Zie) -14 LUFS + SFX เฉพาะทาง (ฟู่/สาดน้ำ/ฟ้าผ่า) + ซับคาราโอเกะ LINESeedTH"
+        ],
+        specs: [
+          "1080×1920 (9:16) • 60fps • Three.js r186 + HyperFrames + GSAP",
+          "Trigger Aliases: minecraftv1 / แม่แบบ minecraftv1 / มายคราฟ v1",
+          "Engine: engine_minecraftv1.js • คลิปตัวอย่างจริง: บ้าน 10 ชม. vs เสียงฟู่เดียว (38.2s 60fps VO)"
+        ],
+        prompt: "ใช้แม่แบบ minecraftv1 (Ultra-Shader 3D Blocky Cinema 9:16 60fps) ทำเรื่อง... ส่งบทพากย์ ElevenLabs มาให้ดูก่อนครับ",
+        previewHtml: `
+          <div class="pv-video-wrap">
+            <video src="media/minecraftv1_creeper_vo_preview.mp4" poster="media/minecraftv1_poster.jpg" autoplay loop muted playsinline preload="metadata"></video>
+            <div class="pv-video-pill">▶ คลิปจริง 60fps (คลิกเพื่อเปิดเสียง)</div>
+          </div>`
+      },
       // ==================== shopee100ai (9 Modes) ====================
       {
         id: "shopee-mode-a",
@@ -2055,6 +2114,15 @@
       if (!s) return;
       currentModalStyle = s;
       document.getElementById("modal-preview-host").innerHTML = buildStage(s);
+      const modalVid = document.querySelector("#modal-preview-host video");
+      if (modalVid) {
+        modalVid.controls = true;
+        modalVid.muted = false;
+        modalVid.currentTime = 0;
+        modalVid.play().catch(() => { modalVid.muted = true; modalVid.play().catch(() => {}); });
+        const pill = document.querySelector("#modal-preview-host .pv-video-pill");
+        if (pill) pill.remove();
+      }
       document.getElementById("modal-swatches").innerHTML = s.colors.map(c =>
         `<span class="swatch" style="background:${c}; width:20px; height:20px;" title="${c}"></span>`
       ).join("");
@@ -2076,6 +2144,7 @@
     }
 
     function closeModal() {
+      document.querySelectorAll("#modal-preview-host video").forEach(v => { v.pause(); v.muted = true; });
       document.getElementById("modal-backdrop").classList.remove("open");
     }
 
@@ -2151,7 +2220,9 @@
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       activeSkill = btn.dataset.skill;
-      renderGrid();
+      document.getElementById("stat-total").textContent = String(STYLES.length);
+    document.getElementById("cnt-all").textContent = String(STYLES.length);
+    renderGrid();
     });
 
     document.getElementById("ratio-pills").addEventListener("click", (e) => {
@@ -2160,12 +2231,16 @@
       document.querySelectorAll(".ratio-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       activeRatio = btn.dataset.ratio;
-      renderGrid();
+      document.getElementById("stat-total").textContent = String(STYLES.length);
+    document.getElementById("cnt-all").textContent = String(STYLES.length);
+    renderGrid();
     });
 
     document.getElementById("search-input").addEventListener("input", (e) => {
       searchQuery = e.target.value;
-      renderGrid();
+      document.getElementById("stat-total").textContent = String(STYLES.length);
+    document.getElementById("cnt-all").textContent = String(STYLES.length);
+    renderGrid();
     });
 
     document.getElementById("modal-close").addEventListener("click", closeModal);
@@ -2178,6 +2253,8 @@
     });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
 
+    document.getElementById("stat-total").textContent = String(STYLES.length);
+    document.getElementById("cnt-all").textContent = String(STYLES.length);
     renderGrid();
   </script>
 </body>

@@ -1060,7 +1060,7 @@
       </div>
       <div class="stats-row">
         <div class="stat-box">
-          <div class="stat-num" id="stat-total">28</div>
+          <div class="stat-num" id="stat-total">29</div>
           <div class="stat-lbl">สไตล์ทั้งหมด</div>
         </div>
         <div class="stat-box">
@@ -1078,8 +1078,8 @@
   <nav class="controls">
     <div class="controls-inner">
       <div class="tabs" id="skill-tabs">
-        <button class="tab-btn active" data-skill="all">ทั้งหมด <span class="tab-count" id="cnt-all">28</span></button>
-        <button class="tab-btn" data-skill="tiktok-workflow">✂️ CapCut &amp; TikTok <span class="tab-count">5</span></button>
+        <button class="tab-btn active" data-skill="all">ทั้งหมด <span class="tab-count" id="cnt-all">29</span></button>
+        <button class="tab-btn" data-skill="tiktok-workflow">✂️ CapCut &amp; TikTok <span class="tab-count">6</span></button>
         <button class="tab-btn" data-skill="shopee100ai">🛍️ Shopee 60fps <span class="tab-count">10</span></button>
         <button class="tab-btn" data-skill="ai100dohype">⚡ ai100dohype <span class="tab-count">1</span></button>
         <button class="tab-btn" data-skill="product-motion-styles">🎨 Product Motion <span class="tab-count">4</span></button>
@@ -1484,7 +1484,7 @@
           </div>`
       },
 
-      // ==================== tiktok-workflow (2 Modes) ====================
+      // ==================== tiktok-workflow (3 Modes) ====================
       {
         id: "tiktok-mode-a",
         skill: "tiktok-workflow",
@@ -1552,6 +1552,42 @@
               <span style="height:8px"></span><span style="height:16px"></span><span style="height:12px"></span><span style="height:18px"></span><span style="height:10px"></span><span style="height:14px"></span>
             </div>
             <div class="p-cap pv-tt-sub">เสียงพูดจริง <span class="hl">1 เทคเนียนๆ</span></div>
+          </div>`
+      },
+      {
+        id: "tiktok-mode-b-v2",
+        skill: "tiktok-workflow",
+        skillLabel: "tiktok-workflow",
+        skillClass: "skill-tiktok",
+        badge: "🧪 Mode B v2 • ทดลอง (กำลังพัฒนา)",
+        hot: true,
+        title: "TikTok Workflow Mode B v2 — เวอร์ชันทดลอง (กำลังพัฒนา)",
+        ratio: "9:16",
+        ratios: ["9:16"],
+        engine: "CapCut Desktop (macOS) • 60fps • Experimental",
+        desc: "เวอร์ชันทดลองที่กำลังพัฒนาต่อยอดจาก Mode B — คงสเปก House Look เดิมครบ แต่เพิ่มการตัดคำว่า \"นะครับ\" ที่พูดถี่เกินไปออกบ้าง ตัดกระชับขึ้น และบังคับรอบตรวจทานแบบคนดูจริง (ดูแล้วอยากซื้อไหม พูดวนไหม ฟังแล้วปวดหัวไหม) แล้วแก้ให้เรียบร้อยก่อนส่งงาน",
+        bestFor: "คลิปพูดหน้ากล้องขายของที่อยากให้เดินเรื่องคม กระชับ ลดคำลงท้ายซ้ำถี่ และเช็กจิตวิทยาคนซื้อก่อน Export (เวอร์ชันทดลองกำลังพัฒนา)",
+        colors: ["#1C2833", "#F59E0B", "#F0FF00", "#FFFFFF"],
+        features: [
+          "🧪 เวอร์ชันทดลองกำลังพัฒนา (แยกจาก Mode B เดิม เพื่อเปรียบเทียบผลลัพธ์)",
+          "ลดคำฟุ่มเฟือย \"นะครับ\" ที่พูดซ้ำถี่เกินไปออกในจุดที่ตัดเนียน (ทั้งเสียงและซับ) ไม่ให้คนดูรำคาญ",
+          "ตัดกระชับกว่าเดิม: ตัดเกริ่นยาว คำพูดวนซ้ำประเด็น และช่วงน้ำออกให้เข้าจุดขายไว",
+          "รอบตรวจทานมุมมองคนดูจริง: ฟังทวนหลังตัดเสร็จ เช็กว่าดูแล้วอยากซื้อไหม พูดวน/ปวดหัวไหม แล้วแก้จนลื่นก่อนปิดงาน"
+        ],
+        specs: [
+          "CapCut 9.9.0 Native Draft (House Look + Slow Zoom + Safe Zone + capcut-cli lint 0 errors)",
+          "สถานะ: เวอร์ชันทดลอง (Experimental / กำลังพัฒนา) — เก็บ Mode B เดิมไว้คู่กัน"
+        ],
+        prompt: "ทำ tiktok-workflow Mode B v2 (เวอร์ชันทดลองกำลังพัฒนา — ตัดนะครับออกบ้าง + ตัดกระชับ + ตรวจทานมุมมองคนดูจริง) ให้โปรเจกต์ ... ครับ",
+        previewHtml: `
+          <div class="p-bg pv-tt-a">
+            <div class="pv-tt-footage"></div>
+            <div class="pv-tt-vig"></div>
+            <div class="pv-tt-hook"><div class="t1">🧪 Mode B v2</div><div class="t2">กระชับ • ลดคำซ้ำ • น่าซื้อ!</div></div>
+            <div class="pv-tt-wave">
+              <span style="height:10px"></span><span style="height:18px"></span><span style="height:14px"></span><span style="height:20px"></span><span style="height:12px"></span><span style="height:16px"></span>
+            </div>
+            <div class="p-cap pv-tt-sub">เวอร์ชันทดลอง <span class="hl">กำลังพัฒนา</span></div>
           </div>`
       },
 

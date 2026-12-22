@@ -1044,6 +1044,31 @@
       border-radius: 999px;
       pointer-events: none;
     }
+    .pv-cover-showcase {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 50% 45%, #132241 0%, #070B14 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px;
+      overflow: hidden;
+    }
+    .pv-cover-showcase img {
+      height: 100%;
+      width: auto;
+      max-width: 48%;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 2px solid rgba(250, 204, 21, 0.72);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
+      display: block;
+    }
+    .pv-cover-showcase img.alt {
+      border-color: rgba(56, 189, 248, 0.72);
+    }
 
   </style>
 </head>
@@ -1060,7 +1085,7 @@
       </div>
       <div class="stats-row">
         <div class="stat-box">
-          <div class="stat-num" id="stat-total">29</div>
+          <div class="stat-num" id="stat-total">30</div>
           <div class="stat-lbl">สไตล์ทั้งหมด</div>
         </div>
         <div class="stat-box">
@@ -1078,9 +1103,9 @@
   <nav class="controls">
     <div class="controls-inner">
       <div class="tabs" id="skill-tabs">
-        <button class="tab-btn active" data-skill="all">ทั้งหมด <span class="tab-count" id="cnt-all">29</span></button>
+        <button class="tab-btn active" data-skill="all">ทั้งหมด <span class="tab-count" id="cnt-all">30</span></button>
         <button class="tab-btn" data-skill="tiktok-workflow">✂️ CapCut &amp; TikTok <span class="tab-count">6</span></button>
-        <button class="tab-btn" data-skill="shopee100ai">🛍️ Shopee 60fps <span class="tab-count">10</span></button>
+        <button class="tab-btn" data-skill="shopee100ai">🛍️ Shopee 60fps <span class="tab-count">11</span></button>
         <button class="tab-btn" data-skill="ai100dohype">⚡ ai100dohype <span class="tab-count">1</span></button>
         <button class="tab-btn" data-skill="product-motion-styles">🎨 Product Motion <span class="tab-count">4</span></button>
         <button class="tab-btn" data-skill="doc-3d">🎬 3D &amp; สารคดี <span class="tab-count">4</span></button>
@@ -1185,6 +1210,41 @@
           <div class="pv-video-wrap">
             <video src="media/minecraftv1_creeper_vo_preview.mp4" poster="media/minecraftv1_poster.jpg" autoplay loop muted playsinline preload="metadata"></video>
             <div class="pv-video-pill">▶ คลิปจริง 60fps (คลิกเพื่อเปิดเสียง)</div>
+          </div>`
+      },
+      // ==================== minecraftv1-cover (Viral 9:16 Thumbnail!) ====================
+      {
+        id: "shopee-minecraftv1-cover",
+        skill: "shopee100ai",
+        skillLabel: "minecraftv1-cover",
+        skillClass: "skill-shopee",
+        badge: "minecraftv1-cover • ใหม่ล่าสุด! 🔥",
+        hot: true,
+        title: "minecraftv1-cover — ปก 3D ไวรัลหน้า For You (9:16 Kids CTR)",
+        ratio: "9:16",
+        ratios: ["9:16"],
+        engine: "Three.js r186 + SVG 3D Typography • 1080×1920",
+        desc: "แม่แบบออกแบบปก 9:16 ไวรัลสำหรับหน้า For You & โปรไฟล์! จัดฉาก 3D จากตัวละครจริงในคลิปแบบไม่บังหน้า ผสานพาดหัวไทย 3D นูน Kanit Black, หัวใจ Hardcore พิกเซลแท้, ป้าย+ลูกศรชี้จุดพีก และเว้นระยะ TikTok Safe Zone เป๊ะทุกจุด",
+        bestFor: "ทำปกคลิป Minecraft / คลิปเล่าเรื่องเกม 9:16 ให้เด็กและสายเกมเมอร์หยุดไถแล้วกดเข้ามาดูทันทีบนหน้า For You และหน้าโปรไฟล์ TikTok / Shorts / Reels",
+        colors: ["#FACC15", "#F97316", "#38BDF8", "#EF4444", "#4ADE80"],
+        features: [
+          "จัดฉาก 3D พิเศษจากตัวละครจริงในคลิป (ตัวเอกหน้าแตกตื่นด้านซ้าย + ตัวร้าย/จุดพีกด้านขวา + ฉากลาวา/น้ำ/สายฟ้าด้านล่าง) โดยเว้นฟ้าด้านบนให้พาดหัวไม่บังหน้า 100%",
+          "พาดหัวไทย 3D นูน 2 บรรทัด (Kanit Black + SVG Gradient + ขอบดำหนา 22–30px) อ่านจบใน 0.3 วินาที สไตล์หักมุมชวนสงสัย",
+          "แถบ HUD + หัวใจ Minecraft Hardcore แบบพิกเซลแท้ 10 ดวง (เหลือ 1.5 ดวงกระตุ้นความตื่นเต้น)",
+          "ป้ายสติกเกอร์เรืองแสง + ลูกศรโค้งแดง-เหลืองชี้จุดพีก + ป้ายพูดตกใจ + แถบกระตุ้นคลิกด้านล่าง + เส้นสปีดไลน์",
+          "เว้นระยะ TikTok For You & Profile 3:4 Safe Zone ครบ (หัวข้อ Y=185–585px • แถบล่าง Y=1388px เหนือแถบแคปชั่น) พร้อมส่งให้ 2 เวอร์ชัน A/B + ภาพ Clean"
+        ],
+        specs: [
+          "1080×1920 PNG (9:16) • Headless Chrome + Three.js r186 + SVG Typography",
+          "Trigger Aliases: minecraftv1-cover / ปก minecraftv1 / ทำปกไวรัล minecraft / ทำปกหน้า For You",
+          "Golden Templates: video-agent/styles/minecraftv1/cover-template/ (Creeper 10 ชม. & Chicken Jockey 100 วัน)"
+        ],
+        prompt: "ใช้แม่แบบ minecraftv1-cover (ปก 3D ไวรัล 9:16 หน้า For You — พาดหัว 3D + หัวใจ Hardcore + ลูกศรชี้ + Safe Zone) ทำปกให้คลิป ... ครับ",
+        previewHtml: `
+          <div class="pv-cover-showcase">
+            <img src="media/minecraftv1_cover_creeper.jpg" alt="ปกไวรัล บ้าน 10 ชม. vs Creeper" loading="lazy" />
+            <img class="alt" src="media/minecraftv1_cover_chicken.jpg" alt="ปกไวรัล รอดมังกร 100 วัน แพ้ไก่ตัวเดียว" loading="lazy" />
+            <div class="pv-video-pill">🔥 2 ปกตัวอย่างจริง 9:16</div>
           </div>`
       },
       // ==================== shopee100ai (9 Modes) ====================

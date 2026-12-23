@@ -808,6 +808,27 @@
     .pv-pm-bar { height: 6px; background: #e5e7eb; border-radius: 99px; overflow: hidden; }
     .pv-pm-bar i { display: block; height: 100%; background: #2563eb; transform-origin: left; animation: barGrow 3s ease-in-out infinite; }
 
+    /* Hook Montage Highlight Strip (Mode B v2 + HookMix) */
+    .pv-tt-hm-strip {
+      position: absolute; left: 8%; right: 8%; top: 44%; height: 26%;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; z-index: 2;
+    }
+    .pv-tt-hm-cut {
+      border-radius: 6px; padding: 4px 3px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 2px;
+      background: rgba(15, 23, 42, 0.78); border: 1.5px solid rgba(240, 255, 0, 0.55);
+      color: #fff; font-size: 6.5px; text-align: center; line-height: 1.15;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+      animation: hmFlash 2.7s ease-in-out infinite;
+    }
+    .pv-tt-hm-cut:nth-child(2) { animation-delay: 0.9s; }
+    .pv-tt-hm-cut:nth-child(3) { animation-delay: 1.8s; }
+    .pv-tt-hm-cut b { color: #f0ff00; font-size: 7px; }
+    @keyframes hmFlash {
+      0%, 100% { transform: scale(0.95); border-color: rgba(255,255,255,0.2); opacity: 0.72; }
+      12%, 32% { transform: scale(1.06); border-color: #f0ff00; opacity: 1; box-shadow: 0 0 12px rgba(240,255,0,0.45); }
+    }
+
     /* Cross-site link pill */
     .hub-nav {
       display: flex;
@@ -1085,7 +1106,7 @@
       </div>
       <div class="stats-row">
         <div class="stat-box">
-          <div class="stat-num" id="stat-total">32</div>
+          <div class="stat-num" id="stat-total">33</div>
           <div class="stat-lbl">สไตล์ทั้งหมด</div>
         </div>
         <div class="stat-box">
@@ -1103,8 +1124,8 @@
   <nav class="controls">
     <div class="controls-inner">
       <div class="tabs" id="skill-tabs">
-        <button class="tab-btn active" data-skill="all">ทั้งหมด <span class="tab-count" id="cnt-all">32</span></button>
-        <button class="tab-btn" data-skill="tiktok-workflow">✂️ CapCut &amp; TikTok <span class="tab-count">6</span></button>
+        <button class="tab-btn active" data-skill="all">ทั้งหมด <span class="tab-count" id="cnt-all">33</span></button>
+        <button class="tab-btn" data-skill="tiktok-workflow">✂️ CapCut &amp; TikTok <span class="tab-count">7</span></button>
         <button class="tab-btn" data-skill="shopee100ai">🛍️ Shopee 60fps <span class="tab-count">11</span></button>
         <button class="tab-btn" data-skill="ai100dohype">⚡ ai100dohype <span class="tab-count">1</span></button>
         <button class="tab-btn" data-skill="product-motion-styles">🎨 Product Motion <span class="tab-count">4</span></button>
@@ -1613,7 +1634,7 @@
           </div>`
       },
 
-      // ==================== tiktok-workflow (3 Modes) ====================
+      // ==================== tiktok-workflow (4 Modes) ====================
       {
         id: "tiktok-mode-a",
         skill: "tiktok-workflow",
@@ -1717,6 +1738,44 @@
               <span style="height:10px"></span><span style="height:18px"></span><span style="height:14px"></span><span style="height:20px"></span><span style="height:12px"></span><span style="height:16px"></span>
             </div>
             <div class="p-cap pv-tt-sub">เวอร์ชันทดลอง <span class="hl">กำลังพัฒนา</span></div>
+          </div>`
+      },
+      {
+        id: "tiktok-mode-b-v2-hookmix",
+        skill: "tiktok-workflow",
+        skillLabel: "tiktok-workflow",
+        skillClass: "skill-tiktok",
+        badge: "⚡ Mode B v2 + Hook Montage • ตัดยำไฮไลท์เปิดคลิป",
+        hot: true,
+        title: "TikTok Workflow Mode B v2 + Hook Montage — ตัดยำไฮไลท์เปิดคลิป",
+        ratio: "9:16",
+        ratios: ["9:16"],
+        engine: "CapCut Desktop (macOS) • 60fps • Hook Overlay",
+        desc: "ต่อยอดจาก Mode B v2 — คัดช็อตเด็ดพิสูจน์สินค้าจากช่วงกลาง-ท้ายคลิปมาตัดยำเป็นไฮไลท์เปิดหัว 3–4 วินาทีแรกบน Overlay Video Track 1 (ปิดเสียง) ซิงก์ 1-to-1 กับเสียงพูดประโยคเปิดคลิปบน Track 0 พร้อมสลับข้อความ Hook สีเหลืองทีละจังหวะ + SFX ปั๊มทุกคัต (Finger patchon → click → Snap → Boom) และซูมเคิร์ฟ FreeCurveInOut ก่อนไหลเข้าเนื้อหารีวิวเต็ม",
+        bestFor: "คลิปรีวิวสินค้าที่มีช็อตโชว์ผลลัพธ์เด็ดๆ หลายมุม (เช่น แผ่นเย็นขึ้นไอ ไฟฉายสว่าง ลมเป่าเสื้อพอง) อยากหยุดนิ้วคนดูใน 3 วินาทีแรกโดยที่เสียงพูดยังไหลลื่นไม่สะดุด",
+        colors: ["#1C2833", "#F0FF00", "#38BDF8", "#FFFFFF"],
+        features: [
+          "⚡ Rapid Highlight Hook Montage (0.00–3.6s): ดึง 3 ช็อตเด็ดจากกลาง-ท้ายคลิปมาสับตัดยำ (0.85–0.95s/ช็อต) บน Overlay Track 1 ซิงก์ตรงคำพูดสำคัญในประโยคเปิด",
+          "สลับข้อความ Hook ล่างสีเหลือง (#F0FF00) ทีละจังหวะตามช็อตไฮไลท์ (≤ 20 chars/sec, Safe-Zone 100%) + SFX ปั๊มครบทุกจุดตัด (patchon → click → snap → boom)",
+          "ได้สเปก Mode B v2 ครบทุกข้อ: ตัดเดดแอร์ ≥ 0.25s + ลด \"นะครับ\" พอดีๆ + FreeCurveInOut แทร็กใบหน้า/สินค้า + Auto Retouch (Whitening 25 / Even 50) + รอบตรวจมุมคนดูจริง",
+          "สร้างเป็นโปรเจกต์แยก (*_HookMix) คู่กับเวอร์ชันปกติ เพื่อให้เปรียบเทียบและแก้ช็อตบน Track 1 ใน CapCut ต่อได้อิสระโดยไม่กระทบเสียงหลัก"
+        ],
+        specs: [
+          "CapCut 9.9.0 Native Draft (Track 0 เสียงจริง + Track 1 Overlay Highlight ปิดเสียง + FreeCurveInOut + Auto Retouch + capcut-cli lint 0 errors)",
+          "ต้นแบบอ้างอิง: โปรเจกต์ 40_Waist_Fan_HookMix (เป่าเข้าเสื้อพอง → แผ่นเย็นมีไอจริง → ไฟฉายแรง+SOS → แรง 200 ระดับ)"
+        ],
+        prompt: "ทำ tiktok-workflow Mode B v2 + Hook Montage (ตัดยำไฮไลท์ช็อตเด็ด 3–4 วิแรกบน Overlay Track 1 ซิงก์ตรงเสียงพูดเปิดคลิป + สลับข้อความ Hook เหลืองทีละจังหวะ + SFX ปั๊มทุกคัต + ตัดเดดแอร์กระชับ + ลดนะครับพอดีๆ + ซูมเคิร์ฟแทร็กใบหน้า + Auto Retouch + ตรวจมุมคนดูจริง) ให้โปรเจกต์ ... ครับ",
+        previewHtml: `
+          <div class="p-bg pv-tt-a">
+            <div class="pv-tt-footage"></div>
+            <div class="pv-tt-vig"></div>
+            <div class="pv-tt-hook"><div class="t1">⚡ Hook Montage</div><div class="t2">ตัดยำไฮไลท์ 3.5 วิแรก!</div></div>
+            <div class="pv-tt-hm-strip">
+              <div class="pv-tt-hm-cut"><b>0.0s</b><span>ช็อตเด็ด 1</span></div>
+              <div class="pv-tt-hm-cut"><b>1.0s</b><span>ช็อตเด็ด 2</span></div>
+              <div class="pv-tt-hm-cut"><b>1.9s</b><span>ช็อตเด็ด 3</span></div>
+            </div>
+            <div class="p-cap pv-tt-sub">เสียงพูดลื่น <span class="hl">ภาพสับหยุดนิ้ว</span></div>
           </div>`
       },
 

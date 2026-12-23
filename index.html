@@ -1085,7 +1085,7 @@
       </div>
       <div class="stats-row">
         <div class="stat-box">
-          <div class="stat-num" id="stat-total">30</div>
+          <div class="stat-num" id="stat-total">32</div>
           <div class="stat-lbl">สไตล์ทั้งหมด</div>
         </div>
         <div class="stat-box">
@@ -1103,12 +1103,12 @@
   <nav class="controls">
     <div class="controls-inner">
       <div class="tabs" id="skill-tabs">
-        <button class="tab-btn active" data-skill="all">ทั้งหมด <span class="tab-count" id="cnt-all">30</span></button>
+        <button class="tab-btn active" data-skill="all">ทั้งหมด <span class="tab-count" id="cnt-all">32</span></button>
         <button class="tab-btn" data-skill="tiktok-workflow">✂️ CapCut &amp; TikTok <span class="tab-count">6</span></button>
         <button class="tab-btn" data-skill="shopee100ai">🛍️ Shopee 60fps <span class="tab-count">11</span></button>
         <button class="tab-btn" data-skill="ai100dohype">⚡ ai100dohype <span class="tab-count">1</span></button>
         <button class="tab-btn" data-skill="product-motion-styles">🎨 Product Motion <span class="tab-count">4</span></button>
-        <button class="tab-btn" data-skill="doc-3d">🎬 3D &amp; สารคดี <span class="tab-count">4</span></button>
+        <button class="tab-btn" data-skill="doc-3d">🎬 3D &amp; สารคดี <span class="tab-count">6</span></button>
         <button class="tab-btn" data-skill="auto-publish">🤖 AI ตัดอัตโนมัติ &amp; โพสต์ <span class="tab-count">4</span></button>
       </div>
       <div class="right-filters">
@@ -1178,6 +1178,75 @@
 
   <script>
     const STYLES = [
+      // ==================== minecraft-stickman (2.5D Mascot + Real Mojang 3D!) ====================
+      {
+        id: "minecraft-stickman",
+        skill: "doc-3d",
+        skillLabel: "minecraft-stickman",
+        skillClass: "skill-shopee",
+        badge: "minecraft-stickman • ใหม่ล่าสุด! 🔥",
+        hot: true,
+        title: "minecraft-stickman — สติ๊กแมน 2.5D ในโลก Minecraft แท้ (60fps)",
+        ratio: "9:16",
+        ratios: ["9:16"],
+        engine: "Three.js Voxel/Round + Style 3 Rig + HyperFrames • 60fps",
+        desc: "สไตล์สติ๊กแมน 2.5D (Style 3 หน้าครีม cel-shade + ผ้าพันคอส้มปลิวได้ + ขอบสติกเกอร์ขาว) เข้าไปเล่นในโลก Minecraft 3D ที่ใช้เท็กซ์เจอร์ 16×16 และเสียงเกมแท้จาก Mojang 100%! สลับมุมมอง 3rd-Person กับ First-Person POV + โต๊ะคราฟต์ 2×2/3×3 + Top-Safe YouTube Shorts HUD (Hotbar & หัวใจอยู่ด้านบนไม่โดนบัง)",
+        bestFor: "คลิปเล่าเรื่องแนวตั้ง 9:16 สายมายคราฟตลกหักมุม / Hardcore 3 หัวใจ / ชาเลนจ์สุดปั่น / โลกกลม / เอาชีวิตรอดในนรก ที่ต้องการภาพเกมสมจริง 60fps + เสียงเกมแท้ + ซับไทยเด้ง 1–2 คำ",
+        colors: ["#FCFBF7", "#FF8A2B", "#4ADE80", "#EF4444", "#38BDF8"],
+        features: [
+          "ตัวละคร Style 3 เฉพาะช่อง: หัว 3/4 cel-shade + แขนขา Line Animation ปลายเรียว + ผ้าพันคอส้มปลิวตามท่า + ขอบสติกเกอร์ขาวตัดฉากมืด + รองรับถือโล่ Mojang แท้ / รองเท้าสไลม์ / รองเท้าทอง",
+          "โลก Minecraft 3D แท้ด้วย Culled Voxel Mesher + Per-Vertex AO (หรือโหมดโลกกลม Cursed Spheres) พร้อมม็อบ 3D (Creeper, Skeleton, Zombie, Piglin, Ghast) และระบบแตกบล็อกฟิสิกส์ 3,000 ชิ้น",
+          "สลับมุมมอง 3rd-Person ↔ First-Person POV (ต่อยต้นไม้ขึ้นรอยร้าว, วางน้ำ MLG, เปิดหน้าต่าง Crafting Table 2×2 และ 3×3 แท้)",
+          "YouTube Shorts Top-Safe HUD: ย้าย Hotbar + หลอดเลือดไว้โซนปลอดภัยด้านบน (top 186px / 294px) ไม่โดนแคปชั่นล่างหรือปุ่มขวาบัง + ซับ Kanit Black ขาวขอบดำ 1–2 คำ (top 1280px)",
+          "Workflow ส่งบท ElevenLabs (Zie) ให้เจนก่อน → ตัดเดดแอร์ -14 LUFS + Whisper ซิงก์เป๊ะ + ใส่เสียงเกมแท้จากคลัง Mojang (0% เสียง AI) แล้วเรนเดอร์ 60fps รอบเดียวจบ"
+        ],
+        specs: [
+          "1080×1920 (9:16) • 60fps • Three.js + HyperFrames + GSAP",
+          "Skill: ~/.agents/skills/minecraft-stickman/ • Asset Lib: ~/minecraft-asset-library/ (4,010 textures + 5,138 OGG)",
+          "ตอนตัวอย่างจริง: นรก 60 วิ · Hardcore 3 หัวใจ · รองเท้ากระโดดสูง Lv.100 · โลก Minecraft ทรงกลม"
+        ],
+        prompt: "ใช้สกิล minecraft-stickman ทำคลิป Minecraft 2.5D สติ๊กแมน 9:16 60fps (Style 3 + Top-Safe Shorts HUD + เสียงเกมแท้) เรื่อง... ส่งบทพากย์ ElevenLabs มาให้เจนก่อนเลยครับ",
+        previewHtml: `
+          <div class="pv-video-wrap">
+            <video src="media/mc_stickman_hardcore_preview.mp4" poster="media/mc_stickman_poster.jpg" autoplay loop muted playsinline preload="metadata"></video>
+            <div class="pv-video-pill">▶ คลิปจริง 60fps (Hardcore 3 หัวใจ)</div>
+          </div>`
+      },
+      // ==================== minecraft-stickman-cover (Style C Minimal Editorial!) ====================
+      {
+        id: "minecraft-stickman-cover",
+        skill: "doc-3d",
+        skillLabel: "minecraft-stickman-cover",
+        skillClass: "skill-shopee",
+        badge: "Style C Cover • ใหม่ล่าสุด! 🔥",
+        hot: true,
+        title: "minecraft-stickman-cover — ปก 9:16 สไตล์ C คลีนโมเดิร์น (LINE Seed ไร้ขอบดำ)",
+        ratio: "9:16",
+        ratios: ["9:16"],
+        engine: "Python Pillow + Real 3D Hero Frame + Mojang Stickers • 1080×1920",
+        desc: "แม่แบบปก 9:16 สไตล์ C ประจำช่องสำหรับ YouTube Shorts / TikTok / Reels! โดดเด่นด้วยพาดหัวไทยคลีนๆ ไร้เส้นขอบดำ (LINE Seed Sans TH Bold/Heavy สีขาวล้วน + เงานุ่ม) คู่ป้ายแคปซูลเรืองแสง Bai Jamjuree + ฉาก 3D จริงจากในคลิป + ป๊อปเอาต์สติกเกอร์ไอเทมพิกเซล Minecraft แท้ พร้อมชื่อคลิป แคปชั่น และคอมเมนต์ปักหมุด",
+        bestFor: "ทำปกคลิปซีรีส์ Minecraft Stickman 9:16 ให้หน้าโปรไฟล์ช่องคุมโทนสวยพรีเมียม อ่านง่ายในเสี้ยววินาทีแม้ย่อเล็กบนหน้าฟีด พร้อมก๊อปแคปชั่นโพสต์ได้ทันที",
+        colors: ["#FFFFFF", "#BEF264", "#38BDF8", "#EF4444", "#FACC15"],
+        features: [
+          "ฟอนต์พาดหัวสไตล์ C: LINE Seed Sans TH Bold (บรรทัดนำ 72–78px) + Heavy (คำหลัก 124–146px) สีขาวล้วนใช้เงานุ่มลึก — ไร้เส้นขอบดำหนาๆ ทำให้สระไทยคมสะอาด 100%",
+          "ป้ายแคปซูลเรืองแสง Bai Jamjuree Bold ปรับสีตามธีมตอน (Lime: LEVEL 100 · Red: HARDCORE MODE · Orange: NETHER SURVIVAL · Cyan: CURSED ROUND WORLD)",
+          "ฉากหลังดึงจากเฟรม 3D จริงของคลิป + ลบ HUD/ซับเดิมสะอาด + เส้นรัศมีสปีดไลน์ + ขอบมืด Vignette ดันตัวละครให้เด้งชัด",
+          "ป๊อปเอาต์สติกเกอร์ไอเทมพิกเซล Minecraft แท้ (Nearest-Neighbor ขอบขาว 10–12px) หรือลูกบอลบล็อก 3D + ป้ายเหลืองกระตุ้นคลิกด้านล่าง",
+          "แถมชุด Copy ครบพร้อมลง: ชื่อคลิป Shorts 3 แนว + แคปชั่นพร้อมแฮชแท็ก + คอมเมนต์ปักหมุดปั่นยอดคอมเมนต์"
+        ],
+        specs: [
+          "1080×1920 PNG (9:16) • Reusable CLI: ~/.agents/skills/minecraft-stickman-cover/make_cover_style_c.py",
+          "Trigger Aliases: minecraft-stickman-cover / ปกสไตล์ C / ทำปกและแคปชั่นมายคราฟ",
+          "คุมโทนครบ 4 ตอน: นรก · Hardcore 3 หัวใจ · รองเท้ากระโดดสูง LV.100 · โลกกลม"
+        ],
+        prompt: "ใช้สกิล minecraft-stickman-cover ทำปก 9:16 สไตล์ C (LINE Seed ขาวคลีนไร้ขอบดำ + ป้ายเรืองแสง + สติกเกอร์ไอเทมแท้) พร้อมชื่อคลิปและแคปชั่นให้คลิปนี้ครับ",
+        previewHtml: `
+          <div class="pv-cover-showcase">
+            <img src="media/mc_stickman_cover_round.jpg" alt="ปกสไตล์ C โลก Minecraft ทรงกลม" loading="lazy" />
+            <img class="alt" src="media/mc_stickman_cover_jump.jpg" alt="ปกสไตล์ C รองเท้ากระโดดสูง LV.100" loading="lazy" />
+            <div class="pv-video-pill">🔥 2 ปกจริงสไตล์ C (9:16)</div>
+          </div>`
+      },
       // ==================== minecraftv1 (Featured Newest!) ====================
       {
         id: "shopee-minecraftv1",

@@ -30,7 +30,7 @@ fi
 
 echo "==> [3/4] Pushing video-style-catalog (if changed)..."
 if [ -n "$(git -C "$CATALOG_DIR" status --porcelain)" ]; then
-  git -C "$CATALOG_DIR" add index.html downloads/ sync_downloads.mjs sync-all.sh .gitignore
+  git -C "$CATALOG_DIR" add index.html downloads/ media/ sync_downloads.mjs sync-all.sh .gitignore
   git -C "$CATALOG_DIR" commit -m "Sync catalog styles and encrypted .md downloads ($(date '+%Y-%m-%d %H:%M'))"
   git -C "$CATALOG_DIR" push origin main
 else

@@ -1,7 +1,23 @@
 {
-  "updatedAt": "2026-12-25 14:39",
-  "count": 34,
+  "updatedAt": "2026-12-25 23:36",
+  "count": 36,
   "items": [
+    {
+      "id": "minecraft-vertical-1m-zombie",
+      "filename": "minecraft-vertical-1m-zombie.md",
+      "bytes": 26733,
+      "sources": [
+        "minecraft-vertical-1m-zombie"
+      ]
+    },
+    {
+      "id": "minecraft-horizontal-16x9",
+      "filename": "minecraft-horizontal-16x9.md",
+      "bytes": 22258,
+      "sources": [
+        "minecraft-horizontal-16x9"
+      ]
+    },
     {
       "id": "hybrid-25d-camera",
       "filename": "hybrid-25d-camera.md",

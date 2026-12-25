@@ -30,6 +30,8 @@ const SKILL_ROOTS = [
 
 // Explicit style-id -> skill folder(s) mapping (auto-fallback parses skillLabel for any future style!)
 const STYLE_TO_SKILLS = {
+  "minecraft-vertical-1m-zombie": ["minecraft-vertical-1m-zombie"],
+  "minecraft-horizontal-16x9": ["minecraft-horizontal-16x9"],
   "hybrid-25d-camera": ["hybrid-25d-camera"],
   "minecraft-stickman": ["minecraft-stickman"],
   "minecraft-stickman-cover": ["minecraft-stickman-cover"],

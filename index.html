@@ -384,6 +384,107 @@
       color: #fff;
     }
     .btn.primary:hover { background: #ff6c3b; }
+    .btn.dl-btn {
+      flex: 0 0 auto;
+      background: rgba(250, 204, 21, 0.12);
+      border-color: rgba(250, 204, 21, 0.38);
+      color: #fde047;
+      padding: 9px 11px;
+      white-space: nowrap;
+    }
+    .btn.dl-btn:hover {
+      background: rgba(250, 204, 21, 0.22);
+      border-color: rgba(250, 204, 21, 0.65);
+      color: #fef08a;
+    }
+
+    /* Password Modal (Download Gate) */
+    .pw-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 12, 0.82);
+      backdrop-filter: blur(10px);
+      z-index: 160;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .pw-backdrop.open { display: flex; }
+
+    .pw-dialog {
+      width: min(440px, 100%);
+      background: var(--bg-elev);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 22px 22px 20px;
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .pw-dialog.shake { animation: pwShake 0.34s ease; }
+    @keyframes pwShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+    .pw-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .pw-title { font-size: 18px; line-height: 1.25; color: var(--text); }
+    .pw-sub { font-size: 13px; color: var(--muted); margin-top: 3px; font-weight: 400; }
+    .pw-file-chip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      background: #0a0d14;
+      border: 1px solid var(--border-strong);
+      color: #fde68a;
+      padding: 8px 11px;
+      border-radius: 10px;
+      word-break: break-all;
+    }
+    .pw-field { position: relative; display: flex; align-items: center; }
+    .pw-field input {
+      width: 100%;
+      background: #0a0d14;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 11px;
+      padding: 11px 44px 11px 14px;
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 17px;
+      letter-spacing: 0.16em;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .pw-field input:focus { border-color: var(--accent); }
+    .pw-field input.err { border-color: #ef4444; }
+    .pw-toggle {
+      position: absolute;
+      right: 8px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 5px 7px;
+      border-radius: 7px;
+      font-size: 15px;
+    }
+    .pw-toggle:hover { background: rgba(255,255,255,0.08); color: var(--text); }
+    .pw-status { min-height: 20px; font-size: 12.5px; color: #f87171; font-weight: 600; }
+    .pw-status.ok { color: #4ade80; }
+    .pw-actions { display: flex; gap: 8px; justify-content: flex-end; }
+    .pw-actions .btn { flex: 0 0 auto; padding: 9px 16px; }
+    .sync-badge {
+      font-size: 12px;
+      color: #94a3b8;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
 
     /* Modal */
     .modal-backdrop {
@@ -1097,7 +1198,7 @@
   <header class="hero">
     <div class="hero-top">
       <div>
-        <div class="hub-nav"><div class="brand-pill" style="margin-bottom:0"><span class="brand-dot"></span> Video Production Style Catalog</div><a class="hub-link" href="https://sakdinanxz.github.io/motion-picker/">✨ เปิด Motion Picker (132+ สไตล์) ↗</a></div>
+        <div class="hub-nav"><div class="brand-pill" style="margin-bottom:0"><span class="brand-dot"></span> Video Production Style Catalog</div><a class="hub-link" href="https://sakdinanxz.github.io/motion-picker/">✨ เปิด Motion Picker (132+ สไตล์) ↗</a><a class="hub-link" href="https://sakdinanxz.github.io/skills-manual/">📚 คลังคู่มือ Skills ↗</a></div>
         <h1>คลังรูปแบบทำคลิปทั้งหมด (พร้อม Preview สด)</h1>
         <p class="hero-sub">
           รวมทุกโหมดและสไตล์จาก <strong>shopee100ai</strong>, <strong>tiktok-workflow</strong>, <strong>ai100dohype</strong> และ <strong>product-motion-styles</strong>
@@ -1124,13 +1225,13 @@
   <nav class="controls">
     <div class="controls-inner">
       <div class="tabs" id="skill-tabs">
-        <button class="tab-btn active" data-skill="all">ทั้งหมด <span class="tab-count" id="cnt-all">33</span></button>
-        <button class="tab-btn" data-skill="tiktok-workflow">✂️ CapCut &amp; TikTok <span class="tab-count">7</span></button>
-        <button class="tab-btn" data-skill="shopee100ai">🛍️ Shopee 60fps <span class="tab-count">11</span></button>
-        <button class="tab-btn" data-skill="ai100dohype">⚡ ai100dohype <span class="tab-count">1</span></button>
-        <button class="tab-btn" data-skill="product-motion-styles">🎨 Product Motion <span class="tab-count">4</span></button>
-        <button class="tab-btn" data-skill="doc-3d">🎬 3D &amp; สารคดี <span class="tab-count">6</span></button>
-        <button class="tab-btn" data-skill="auto-publish">🤖 AI ตัดอัตโนมัติ &amp; โพสต์ <span class="tab-count">4</span></button>
+        <button class="tab-btn active" data-skill="all">ทั้งหมด <span class="tab-count" id="cnt-all">34</span></button>
+        <button class="tab-btn" data-skill="tiktok-workflow">✂️ CapCut &amp; TikTok <span class="tab-count" data-cnt="tiktok-workflow">7</span></button>
+        <button class="tab-btn" data-skill="shopee100ai">🛍️ Shopee 60fps <span class="tab-count" data-cnt="shopee100ai">11</span></button>
+        <button class="tab-btn" data-skill="ai100dohype">⚡ ai100dohype <span class="tab-count" data-cnt="ai100dohype">1</span></button>
+        <button class="tab-btn" data-skill="product-motion-styles">🎨 Product Motion <span class="tab-count" data-cnt="product-motion-styles">4</span></button>
+        <button class="tab-btn" data-skill="doc-3d">🎬 3D &amp; สารคดี <span class="tab-count" data-cnt="doc-3d">7</span></button>
+        <button class="tab-btn" data-skill="auto-publish">🤖 AI ตัดอัตโนมัติ &amp; โพสต์ <span class="tab-count" data-cnt="auto-publish">4</span></button>
       </div>
       <div class="right-filters">
         <div class="ratio-pills" id="ratio-pills">
@@ -1144,8 +1245,9 @@
   </nav>
 
   <main class="main">
-    <div class="section-banner">
-      <span id="result-label">แสดงทั้งหมด 16 สไตล์ — คลิกที่การ์ดใดก็ได้เพื่อดูรายละเอียดเต็ม &amp; ก๊อปปี้คำสั่ง</span>
+    <div class="section-banner" style="flex-wrap:wrap; gap:10px;">
+      <span id="result-label">แสดงทั้งหมด 34 สไตล์ — คลิกที่การ์ดเพื่อดูรายละเอียดเต็ม ก๊อปปี้คำสั่ง หรือกด 🔒 โหลด .md</span>
+      <span class="sync-badge" id="sync-badge">🔒 โหลดไฟล์ .md ได้ทุกสไตล์ (ต้องใส่รหัสผ่าน)</span>
     </div>
     <div class="grid" id="cards-grid"></div>
   </main>
@@ -1187,18 +1289,74 @@
           <div class="prompt-box" id="modal-prompt"></div>
         </div>
 
-        <div class="card-actions" style="margin-top:4px;">
+        <div class="card-actions" style="margin-top:4px; flex-wrap:wrap;">
           <button class="btn primary" id="modal-copy-btn">ก๊อปปี้คำสั่งสั่งทำสไตล์นี้</button>
+          <button class="btn dl-btn" id="modal-download-btn" type="button">🔒 โหลดไฟล์ .md</button>
           <button class="btn" id="modal-close-btn">ปิดหน้าต่าง</button>
         </div>
       </div>
     </div>
   </div>
 
+  <!-- Password Gate Modal for Downloading .md Skill Files -->
+  <div class="pw-backdrop" id="pw-backdrop" role="dialog" aria-modal="true" aria-labelledby="pw-title">
+    <form class="pw-dialog" id="pw-form" autocomplete="off">
+      <div class="pw-head">
+        <div>
+          <h3 class="pw-title" id="pw-title">🔒 กรุณาใส่รหัสผ่านก่อนดาวน์โหลด</h3>
+          <p class="pw-sub">ใส่รหัสผ่านที่ถูกต้องเพื่อปลดล็อกและดาวน์โหลดไฟล์สกิล .md ฉบับเต็ม</p>
+        </div>
+        <button class="close-btn" id="pw-close" type="button" aria-label="ปิด">&times;</button>
+      </div>
+      <div class="pw-file-chip" id="pw-file-label">📄 skill.md</div>
+      <div class="pw-field">
+        <input id="pw-input" type="password" inputmode="numeric" placeholder="ใส่รหัสผ่าน..." autocomplete="off" required />
+        <button class="pw-toggle" id="pw-toggle" type="button" title="แสดง/ซ่อนรหัสผ่าน" aria-label="แสดงหรือซ่อนรหัสผ่าน">👁</button>
+      </div>
+      <div class="pw-status" id="pw-status" role="alert" aria-live="polite"></div>
+      <div class="pw-actions">
+        <button class="btn" id="pw-cancel" type="button">ยกเลิก</button>
+        <button class="btn primary" id="pw-submit" type="submit">ยืนยันและดาวน์โหลด</button>
+      </div>
+    </form>
+  </div>
+
   <div class="toast" id="toast">ก๊อปปี้คำสั่งเรียบร้อยแล้ว! เอาไปวางในแชทได้เลย</div>
 
   <script>
     const STYLES = [
+      // ==================== hybrid-25d-camera (2.5D Ink-Outline + 3D Spherical Orbital Camera) ====================
+      {
+        id: "hybrid-25d-camera",
+        skill: "doc-3d",
+        skillLabel: "hybrid-25d-camera",
+        skillClass: "skill-doc",
+        badge: "🆕 2.5D Ink + 3D Orbit",
+        hot: true,
+        title: "Hybrid 2.5D Ink-Outline — กล้อง 3D โคจร 25°–55° + ตัวละครเวกเตอร์ 2D",
+        ratio: "9:16",
+        ratios: ["9:16"],
+        engine: "Three.js 3D World + Y-Billboard 2D Characters • 60fps",
+        desc: "สไตล์เล่าเรื่อง/ความรู้แนวตั้ง 9:16 ที่ผสานโลก 3D เต็มใบ (ท้องฟ้าทรงกระบอก 360° + พร็อพมีพารัลแลกซ์จริง) กับตัวละครเวกเตอร์ 2D เส้นหมึกคมชัด (#231B2E) ที่หันหน้าเข้ากล้องแบบ Y-Billboard และทอดเงาลงพื้นจริง",
+        bestFor: "คลิปเล่าเรื่องประวัติศาสตร์ เกร็ดความรู้ หรือสตอรี่แอนิเมชันสั้นที่ต้องการมุมกล้องโคจร 3 มิติสุดลื่นแบบงานอนิเมชันมืออาชีพ",
+        colors: ["#231B2E", "#F59E0B", "#7C3AED", "#FFFFFF"],
+        features: [
+          "Spherical 3D Orbital Camera (25°–55°): โคจรรอบตัวละครพร้อมเปลี่ยนระยะรัศมี เกิดพารัลแลกซ์ฉากหลังแท้ (ไม่ใช้ Push-in แบนๆ)",
+          "Bright Unlit-Tinted Y-Billboard Characters: ตัวละคร 2D สว่างสดใสด้วย MeshBasicMaterial + customDepthMaterial ทอดเงา 3D จริงลงพื้น",
+          "Curved 360° Sky Cylinder: ท้องฟ้าทรงกระบอกโค้ง 360° กวาดกล้องกว้างแค่ไหนก็ไม่หลุดขอบฟ้า + ย้อมสีตัวละครตามบรรยากาศฉาก (Day/Sunset/Dark Hold)"
+        ],
+        specs: [
+          "9:16 (1080×1920) • 60fps • Three.js + HyperFrames • Canvas ตัวละคร 768×1024 เส้นหมึก 11px",
+          "ต้นแบบอ้างอิง: สไตล์ Pirate Eye-Patch Orbital Camera"
+        ],
+        prompt: "ใช้สกิล hybrid-25d-camera สร้างคลิปเล่าเรื่อง 2.5D Ink-Outline 9:16 60fps พร้อมมุมกล้อง 3D Spherical Orbital เรื่อง... ครับ",
+        previewHtml: `
+          <div class="p-bg pv-3d-exp" style="background:radial-gradient(circle at 50% 25%, #3b2d6b, #111322 72%);">
+            <div style="font-size:9px;color:#c4b5fd;font-weight:800;letter-spacing:0.06em;">ORBIT 25°–55°</div>
+            <div style="width:42px;height:52px;border-radius:14px;background:#fff;border:3px solid #231B2E;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 8px 18px rgba(0,0,0,0.45);animation:floatY 2.6s ease-in-out infinite;">🧭</div>
+            <div class="p-cap">2.5D <span class="hl">ORBITAL</span></div>
+          </div>`
+      },
       // ==================== minecraft-stickman (2.5D Mascot + Real Mojang 3D!) ====================
       {
         id: "minecraft-stickman",
@@ -2295,7 +2453,7 @@
         return true;
       });
 
-      resultLabel.textContent = `แสดง ${filtered.length} จากทั้งหมด ${STYLES.length} สไตล์ — คลิกที่การ์ดเพื่อดูรายละเอียดเต็ม & ก๊อปปี้คำสั่ง`;
+      resultLabel.textContent = `แสดง ${filtered.length} จากทั้งหมด ${STYLES.length} สไตล์ — คลิกที่การ์ดเพื่อดูรายละเอียด ก๊อปปี้คำสั่ง หรือกด 🔒 .md เพื่อดาวน์โหลด`;
 
       if (!filtered.length) {
         gridEl.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:60px 20px; color:var(--muted);">ไม่พบสไตล์ที่ตรงกับคำค้นหา ลองล้างตัวกรองดูครับ</div>`;
@@ -2323,8 +2481,9 @@
               ${s.colors.map(c => `<span class="swatch" style="background:${c}" title="${c}"></span>`).join("")}
             </div>
             <div class="card-actions">
-              <button class="btn" data-action="detail" data-id="${s.id}">ดูรายละเอียดเต็ม</button>
-              <button class="btn primary" data-action="copy" data-id="${s.id}">ก๊อปปี้คำสั่ง</button>
+              <button class="btn" data-action="detail" data-id="${s.id}">รายละเอียด</button>
+              <button class="btn dl-btn" data-action="download" data-id="${s.id}" title="ดาวน์โหลดไฟล์สกิล .md (ต้องใส่รหัสผ่าน)">🔒 .md</button>
+              <button class="btn primary" data-action="copy" data-id="${s.id}">ก๊อปปี้</button>
             </div>
           </div>
         </article>
@@ -2429,6 +2588,9 @@
         if (btn.dataset.action === "copy") {
           const s = STYLES.find(x => x.id === id);
           if (s) copyText(s.prompt);
+        } else if (btn.dataset.action === "download") {
+          const s = STYLES.find(x => x.id === id);
+          if (s) openPasswordModal(s);
         } else {
           openModal(id);
         }
@@ -2437,6 +2599,227 @@
       const card = e.target.closest(".card");
       if (card) openModal(card.dataset.id);
     });
+
+    /* ============================================================
+       PASSWORD-PROTECTED .MD SKILL DOWNLOAD (AES-256-GCM / PBKDF2)
+       ============================================================ */
+    const PW_VERIFIER = {
+      iterations: 120000,
+      salt: "Z3i1PUac9QkL8LVRavSg2w==",
+      hash: "YOT3YXYh0iOrohR7+lrjD8sGYcF9rtkwO4MxOb7yBUI=",
+    };
+    const pwBackdrop = document.getElementById("pw-backdrop");
+    const pwForm = document.getElementById("pw-form");
+    const pwInput = document.getElementById("pw-input");
+    const pwToggle = document.getElementById("pw-toggle");
+    const pwStatus = document.getElementById("pw-status");
+    const pwSubmit = document.getElementById("pw-submit");
+    const pwFileLabel = document.getElementById("pw-file-label");
+    let pendingStyle = null;
+    const encCache = new Map();
+
+    function fromBase64(b64) {
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes;
+    }
+
+    function timingSafeEqual(a, b) {
+      if (a.length !== b.length) return false;
+      let diff = 0;
+      for (let i = 0; i < a.length; i++) diff |= a[i] ^ b[i];
+      return diff === 0;
+    }
+
+    async function verifyPassword(password) {
+      if (!window.crypto || !window.crypto.subtle) {
+        throw new Error("เบราว์เซอร์ไม่รองรับ Web Crypto (กรุณาเปิดผ่าน HTTPS หรือ localhost)");
+      }
+      const km = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveBits"]);
+      const bits = await crypto.subtle.deriveBits(
+        { name: "PBKDF2", salt: fromBase64(PW_VERIFIER.salt), iterations: PW_VERIFIER.iterations, hash: "SHA-256" },
+        km,
+        256
+      );
+      return timingSafeEqual(new Uint8Array(bits), fromBase64(PW_VERIFIER.hash));
+    }
+
+    async function decryptStylePackage(styleId, password) {
+      if (!window.crypto || !window.crypto.subtle) {
+        throw new Error("เบราว์เซอร์ไม่รองรับ Web Crypto (กรุณาเปิดผ่าน HTTPS หรือ localhost)");
+      }
+      let payload = encCache.get(styleId);
+      if (!payload) {
+        const res = await fetch(`downloads/${encodeURIComponent(styleId)}.enc.json`, { cache: "no-store" });
+        if (res.status === 404) return null;
+        if (!res.ok) throw new Error(`โหลดไฟล์เข้ารหัสไม่สำเร็จ (HTTP ${res.status})`);
+        payload = await res.json();
+        encCache.set(styleId, payload);
+      }
+      const km = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveKey"]);
+      const aesKey = await crypto.subtle.deriveKey(
+        { name: "PBKDF2", salt: fromBase64(payload.salt), iterations: payload.iterations, hash: "SHA-256" },
+        km,
+        { name: "AES-GCM", length: 256 },
+        false,
+        ["decrypt"]
+      );
+      const plainBuf = await crypto.subtle.decrypt(
+        { name: "AES-GCM", iv: fromBase64(payload.iv) },
+        aesKey,
+        fromBase64(payload.data)
+      );
+      return {
+        filename: payload.filename || `${styleId}.md`,
+        content: new TextDecoder().decode(plainBuf),
+      };
+    }
+
+    function buildFallbackMd(s) {
+      const safeDesc = String(s.desc || "").replace(/\s+/g, " ").replace(/"/g, '\\"');
+      return [
+        "---",
+        `name: ${s.id}`,
+        `description: "${safeDesc}"`,
+        "---",
+        "",
+        `# ${s.title}`,
+        "",
+        `- **Skill:** ${s.skillLabel}`,
+        `- **Ratio:** ${s.ratio}`,
+        `- **Engine:** ${s.engine}`,
+        `- **เหมาะกับ:** ${s.bestFor}`,
+        "",
+        "## คำสั่งเรียกใช้งานด่วน",
+        "```text",
+        s.prompt,
+        "```",
+        "",
+        "## จุดเด่นและกติกาสำคัญ",
+        ...(s.features || []).map(f => `- ${f}`),
+        "",
+        "## สเปกเทคนิค",
+        ...(s.specs || []).map(sp => `- ${sp}`),
+        "",
+      ].join("\n");
+    }
+
+    function triggerMdDownload(filename, content) {
+      const blob = new Blob([content], { type: "text/markdown;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    function openPasswordModal(style) {
+      pendingStyle = style;
+      pwFileLabel.textContent = `📄 ${style.id}.md — ${style.title}`;
+      pwInput.value = "";
+      pwInput.type = "password";
+      pwInput.classList.remove("err");
+      pwToggle.textContent = "👁";
+      pwStatus.textContent = "";
+      pwStatus.classList.remove("ok");
+      pwSubmit.disabled = false;
+      pwSubmit.textContent = "ยืนยันและดาวน์โหลด";
+      pwBackdrop.classList.add("open");
+      setTimeout(() => pwInput.focus(), 30);
+    }
+
+    function closePasswordModal() {
+      pendingStyle = null;
+      pwBackdrop.classList.remove("open");
+    }
+
+    function shakePassword(msg) {
+      pwStatus.classList.remove("ok");
+      pwStatus.textContent = msg;
+      pwInput.classList.add("err");
+      pwForm.classList.remove("shake");
+      void pwForm.offsetWidth;
+      pwForm.classList.add("shake");
+      pwInput.focus();
+      pwInput.select();
+    }
+
+    document.getElementById("pw-close").addEventListener("click", closePasswordModal);
+    document.getElementById("pw-cancel").addEventListener("click", closePasswordModal);
+    pwBackdrop.addEventListener("click", (e) => { if (e.target === pwBackdrop) closePasswordModal(); });
+    pwToggle.addEventListener("click", () => {
+      const show = pwInput.type === "password";
+      pwInput.type = show ? "text" : "password";
+      pwToggle.textContent = show ? "🙈" : "👁";
+      pwInput.focus();
+    });
+    pwInput.addEventListener("input", () => {
+      pwInput.classList.remove("err");
+      if (!pwStatus.classList.contains("ok")) pwStatus.textContent = "";
+    });
+
+    pwForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!pendingStyle) return;
+      const pw = pwInput.value.trim();
+      if (!pw) { shakePassword("กรุณากรอกรหัสผ่าน"); return; }
+      pwSubmit.disabled = true;
+      pwSubmit.textContent = "กำลังตรวจสอบ...";
+      try {
+        let pkg;
+        try {
+          pkg = await decryptStylePackage(pendingStyle.id, pw);
+        } catch (err) {
+          if (err && err.message && err.message.includes("HTTP")) throw err;
+          shakePassword("รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง");
+          pwSubmit.disabled = false;
+          pwSubmit.textContent = "ยืนยันและดาวน์โหลด";
+          return;
+        }
+        if (pkg) {
+          triggerMdDownload(pkg.filename, pkg.content);
+        } else {
+          const ok = await verifyPassword(pw);
+          if (!ok) {
+            shakePassword("รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง");
+            pwSubmit.disabled = false;
+            pwSubmit.textContent = "ยืนยันและดาวน์โหลด";
+            return;
+          }
+          triggerMdDownload(`${pendingStyle.id}.md`, buildFallbackMd(pendingStyle));
+        }
+        pwStatus.classList.add("ok");
+        pwStatus.textContent = "✓ รหัสผ่านถูกต้อง — กำลังดาวน์โหลดไฟล์ .md";
+        showToast(`ดาวน์โหลด ${pendingStyle.id}.md เรียบร้อยแล้ว!`);
+        setTimeout(() => closePasswordModal(), 650);
+      } catch (err) {
+        shakePassword(err.message || "เกิดข้อผิดพลาดในการดาวน์โหลด");
+        pwSubmit.disabled = false;
+        pwSubmit.textContent = "ยืนยันและดาวน์โหลด";
+      }
+    });
+
+    function updateCounts() {
+      document.getElementById("stat-total").textContent = String(STYLES.length);
+      document.getElementById("cnt-all").textContent = String(STYLES.length);
+      document.querySelectorAll("[data-cnt]").forEach(el => {
+        const cat = el.dataset.cnt;
+        el.textContent = String(STYLES.filter(s => s.skill === cat).length);
+      });
+    }
+
+    fetch("downloads/manifest.json", { cache: "no-store" })
+      .then(r => r.ok ? r.json() : null)
+      .then(m => {
+        if (m && m.updatedAt) {
+          document.getElementById("sync-badge").textContent = `🔒 พร้อมโหลด .md ครบ ${m.count} สไตล์ • อัปเดต ${m.updatedAt}`;
+        }
+      })
+      .catch(() => {});
 
     document.getElementById("skill-tabs").addEventListener("click", (e) => {
       const btn = e.target.closest(".tab-btn");
@@ -2475,10 +2858,17 @@
     document.getElementById("modal-copy-btn").addEventListener("click", () => {
       if (currentModalStyle) copyText(currentModalStyle.prompt);
     });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+    document.getElementById("modal-download-btn").addEventListener("click", () => {
+      if (currentModalStyle) openPasswordModal(currentModalStyle);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (pwBackdrop.classList.contains("open")) closePasswordModal();
+        else closeModal();
+      }
+    });
 
-    document.getElementById("stat-total").textContent = String(STYLES.length);
-    document.getElementById("cnt-all").textContent = String(STYLES.length);
+    updateCounts();
     renderGrid();
   </script>
 </body>

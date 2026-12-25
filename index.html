@@ -1207,7 +1207,7 @@
       </div>
       <div class="stats-row">
         <div class="stat-box">
-          <div class="stat-num" id="stat-total">36</div>
+          <div class="stat-num" id="stat-total">23</div>
           <div class="stat-lbl">สไตล์ทั้งหมด</div>
         </div>
         <div class="stat-box">
@@ -1225,12 +1225,12 @@
   <nav class="controls">
     <div class="controls-inner">
       <div class="tabs" id="skill-tabs">
-        <button class="tab-btn active" data-skill="all">ทั้งหมด <span class="tab-count" id="cnt-all">36</span></button>
-        <button class="tab-btn" data-skill="tiktok-workflow">✂️ CapCut &amp; TikTok <span class="tab-count" data-cnt="tiktok-workflow">7</span></button>
-        <button class="tab-btn" data-skill="shopee100ai">🛍️ Shopee 60fps <span class="tab-count" data-cnt="shopee100ai">11</span></button>
+        <button class="tab-btn active" data-skill="all">ทั้งหมด <span class="tab-count" id="cnt-all">23</span></button>
+        <button class="tab-btn" data-skill="tiktok-workflow">✂️ CapCut &amp; TikTok <span class="tab-count" data-cnt="tiktok-workflow">4</span></button>
+        <button class="tab-btn" data-skill="shopee100ai">🛍️ Shopee 60fps <span class="tab-count" data-cnt="shopee100ai">2</span></button>
         <button class="tab-btn" data-skill="ai100dohype">⚡ ai100dohype <span class="tab-count" data-cnt="ai100dohype">1</span></button>
         <button class="tab-btn" data-skill="product-motion-styles">🎨 Product Motion <span class="tab-count" data-cnt="product-motion-styles">4</span></button>
-        <button class="tab-btn" data-skill="doc-3d">🎬 3D &amp; สารคดี <span class="tab-count" data-cnt="doc-3d">9</span></button>
+        <button class="tab-btn" data-skill="doc-3d">🎬 3D &amp; สารคดี <span class="tab-count" data-cnt="doc-3d">8</span></button>
         <button class="tab-btn" data-skill="auto-publish">🤖 AI ตัดอัตโนมัติ &amp; โพสต์ <span class="tab-count" data-cnt="auto-publish">4</span></button>
       </div>
       <div class="right-filters">
@@ -1246,7 +1246,7 @@
 
   <main class="main">
     <div class="section-banner" style="flex-wrap:wrap; gap:10px;">
-      <span id="result-label">แสดงทั้งหมด 36 สไตล์ — คลิกที่การ์ดเพื่อดูรายละเอียดเต็ม ก๊อปปี้คำสั่ง หรือกด 🔒 โหลด .md</span>
+      <span id="result-label">แสดงทั้งหมด 23 สไตล์ — คลิกที่การ์ดเพื่อดูรายละเอียดเต็ม ก๊อปปี้คำสั่ง หรือกด 🔒 โหลด .md</span>
       <span class="sync-badge" id="sync-badge">🔒 โหลดไฟล์ .md ได้ทุกสไตล์ (ต้องใส่รหัสผ่าน)</span>
     </div>
     <div class="grid" id="cards-grid"></div>
@@ -1393,38 +1393,6 @@
             <div class="pv-video-pill">▶ คลิปจริง 16:9 60fps (ไก่ล้านตัว Sildur v2)</div>
           </div>`
       },
-      // ==================== hybrid-25d-camera (2.5D Ink-Outline + 3D Spherical Orbital Camera) ====================
-      {
-        id: "hybrid-25d-camera",
-        skill: "doc-3d",
-        skillLabel: "hybrid-25d-camera",
-        skillClass: "skill-doc",
-        badge: "🆕 2.5D Ink + 3D Orbit",
-        hot: true,
-        title: "Hybrid 2.5D Ink-Outline — กล้อง 3D โคจร 25°–55° + ตัวละครเวกเตอร์ 2D",
-        ratio: "9:16",
-        ratios: ["9:16"],
-        engine: "Three.js 3D World + Y-Billboard 2D Characters • 60fps",
-        desc: "สไตล์เล่าเรื่อง/ความรู้แนวตั้ง 9:16 ที่ผสานโลก 3D เต็มใบ (ท้องฟ้าทรงกระบอก 360° + พร็อพมีพารัลแลกซ์จริง) กับตัวละครเวกเตอร์ 2D เส้นหมึกคมชัด (#231B2E) ที่หันหน้าเข้ากล้องแบบ Y-Billboard และทอดเงาลงพื้นจริง",
-        bestFor: "คลิปเล่าเรื่องประวัติศาสตร์ เกร็ดความรู้ หรือสตอรี่แอนิเมชันสั้นที่ต้องการมุมกล้องโคจร 3 มิติสุดลื่นแบบงานอนิเมชันมืออาชีพ",
-        colors: ["#231B2E", "#F59E0B", "#7C3AED", "#FFFFFF"],
-        features: [
-          "Spherical 3D Orbital Camera (25°–55°): โคจรรอบตัวละครพร้อมเปลี่ยนระยะรัศมี เกิดพารัลแลกซ์ฉากหลังแท้ (ไม่ใช้ Push-in แบนๆ)",
-          "Bright Unlit-Tinted Y-Billboard Characters: ตัวละคร 2D สว่างสดใสด้วย MeshBasicMaterial + customDepthMaterial ทอดเงา 3D จริงลงพื้น",
-          "Curved 360° Sky Cylinder: ท้องฟ้าทรงกระบอกโค้ง 360° กวาดกล้องกว้างแค่ไหนก็ไม่หลุดขอบฟ้า + ย้อมสีตัวละครตามบรรยากาศฉาก (Day/Sunset/Dark Hold)"
-        ],
-        specs: [
-          "9:16 (1080×1920) • 60fps • Three.js + HyperFrames • Canvas ตัวละคร 768×1024 เส้นหมึก 11px",
-          "ต้นแบบอ้างอิง: สไตล์ Pirate Eye-Patch Orbital Camera"
-        ],
-        prompt: "ใช้สกิล hybrid-25d-camera สร้างคลิปเล่าเรื่อง 2.5D Ink-Outline 9:16 60fps พร้อมมุมกล้อง 3D Spherical Orbital เรื่อง... ครับ",
-        previewHtml: `
-          <div class="p-bg pv-3d-exp" style="background:radial-gradient(circle at 50% 25%, #3b2d6b, #111322 72%);">
-            <div style="font-size:9px;color:#c4b5fd;font-weight:800;letter-spacing:0.06em;">ORBIT 25°–55°</div>
-            <div style="width:42px;height:52px;border-radius:14px;background:#fff;border:3px solid #231B2E;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 8px 18px rgba(0,0,0,0.45);animation:floatY 2.6s ease-in-out infinite;">🧭</div>
-            <div class="p-cap">2.5D <span class="hl">ORBITAL</span></div>
-          </div>`
-      },
       // ==================== minecraft-stickman (2.5D Mascot + Real Mojang 3D!) ====================
       {
         id: "minecraft-stickman",
@@ -1563,303 +1531,6 @@
             <div class="pv-video-pill">🔥 2 ปกตัวอย่างจริง 9:16</div>
           </div>`
       },
-      // ==================== shopee100ai (9 Modes) ====================
-      {
-        id: "shopee-mode-a",
-        skill: "shopee100ai",
-        skillLabel: "shopee100ai",
-        skillClass: "skill-shopee",
-        badge: "Mode A • 7-Scene",
-        hot: true,
-        title: "Mode A — Standard High-Converting Affiliate",
-        ratio: "9:16",
-        ratios: ["9:16"],
-        engine: "HyperFrames + GSAP • 60fps",
-        desc: "สไตล์ขายของ Shopee เต็มสูตร 7 ฉาก 14 โมชัน — เปิดด้วยหน้าต่าง Clean OS + ไฮไลต์เหลือง ตัดเข้าข่าว Vox กระดาษฉีก, การ์ดกระจก 3D, กราฟแท่ง, การ์ดพัดเขียว 3 ใบ และป้ายลดราคาตะกร้าส้ม",
-        bestFor: "คลิปป้ายยาสินค้า Shopee จากรูปภาพ + สเปก ที่อยากได้งานระดับโฆษณา 60fps ปิดการขายแรงๆ",
-        colors: ["#F5F2EB", "#F25C2A", "#FACC15", "#0F172A", "#1E8E4A"],
-        features: [
-          "Scene 1 Hook: Clean OS Frame + แถบไฮไลต์เหลืองปาดซ้ายไปขวา",
-          "Scene 2–3: การ์ดหนังสือพิมพ์ฉีก Vox + Stop-Motion + การ์ดกระจก 3D Tilt",
-          "Scene 4–5: คอลลาจ Seoul List + กรอบ Polaroid บนพื้น Navy + กราฟแท่งวิ่งตามตัวเลข",
-          "Scene 6–7: ตารางเขียว #1E8E4A การ์ดกางพัด 3 ใบ + ป้ายขีดฆ่าราคาเดิม & ปุ่มตะกร้าส้ม",
-          "ซับ Karaoke Word Highlight ทั่วทั้งคลิป + แฟลช Light Leak อุ่นๆ เปลี่ยนฉาก"
-        ],
-        specs: [
-          "1080×1920 (9:16) • 60fps • CRF 16",
-          "ฟอนต์ LINESeedSansTH_A_Bd • เสียง VO -14 LUFS + Retro Funk1095 (0.065)",
-          "Workflow: ส่งบทพากย์ ElevenLabs ให้ก่อน → รับ MP3 → ซิงก์เรนเดอร์จบในรอบเดียว"
-        ],
-        prompt: "ทำคลิปสไตล์ shopee100ai Mode A (Standard 7-Scene 14-Style) แนวตั้ง 9:16 จากรูปสินค้านี้ครับ ขอสคริปต์ ElevenLabs ก่อนเลย",
-        previewHtml: `
-          <div class="p-bg pv-mode-a">
-            <div class="pv-os-win">
-              <div class="pv-os-dots"><span style="background:#ef4444"></span><span style="background:#facc15"></span><span style="background:#22c55e"></span></div>
-              <div class="pv-hl-bar">ขายดีอันดับ 1!</div>
-            </div>
-            <div class="pv-green-cards">
-              <div class="pv-mini-card" style="transform:rotate(-5deg)">01</div>
-              <div class="pv-mini-card">02</div>
-              <div class="pv-mini-card" style="transform:rotate(5deg)">03</div>
-            </div>
-            <div class="p-cap">กด <span class="hl">ตะกร้าส้ม</span> เลย!</div>
-          </div>`
-      },
-      {
-        id: "shopee-mode-b",
-        skill: "shopee100ai",
-        skillLabel: "shopee100ai",
-        skillClass: "skill-shopee",
-        badge: "Mode B • Doc/Vox",
-        title: "Mode B — Mini-Documentary / Vox Science",
-        ratio: "9:16",
-        ratios: ["9:16"],
-        engine: "HyperFrames + GSAP • 60fps",
-        desc: "สารคดีสั้นสไตล์ Vox / NYT ความยาว 20–45 วิ แบ่งตอน CHAPTER 01..04 + FINAL VERDICT กล้องเคลื่อนช้าแบบ Slow Ken Burns ผสมภาพประกอบมาโครกับภาพสินค้าจริง",
-        bestFor: "สินค้าที่ต้องอธิบายกลไก วิทยาศาสตร์ ส่วนผสม หรือเล่าเรื่องให้น่าเชื่อถือแบบสารคดี",
-        colors: ["#141720", "#F5F2EB", "#FACC15", "#F25C2A"],
-        features: [
-          "โครงสร้าง CHAPTER 01..04 ปิดท้ายด้วย FINAL VERDICT",
-          "กล้องเคลื่อน Slow Ken Burns นุ่มนวล ดูพรีเมียม",
-          "ผสมภาพประกอบเชิงบรรณาธิการ/มาโครกับรูปสินค้าจริงของผู้ใช้",
-          "ซับ Karaoke Word Highlight อ่านชัดทุกคำ"
-        ],
-        specs: [
-          "1080×1920 (9:16) • 60fps • 20–45 วินาที",
-          "เสียง VO -14 LUFS + BGM + SFX เฉพาะจุดเปลี่ยนบท"
-        ],
-        prompt: "ทำคลิปสไตล์ shopee100ai Mode B (shopee100ai doc สารคดี Vox) แนวตั้ง 9:16 เรื่อง/สินค้านี้ครับ ส่งบท ElevenLabs มาก่อนเลย",
-        previewHtml: `
-          <div class="p-bg pv-mode-b">
-            <div class="pv-doc-photo"></div>
-            <div class="pv-doc-badge">CHAPTER 01</div>
-            <div class="pv-doc-paper"><strong>ทำไมถึงต่าง?</strong><br>เจาะลึกโครงสร้างจริง</div>
-            <div class="p-cap">สรุป <span class="hl">FINAL VERDICT</span></div>
-          </div>`
-      },
-      {
-        id: "shopee-mode-c",
-        skill: "shopee100ai",
-        skillLabel: "shopee100ai",
-        skillClass: "skill-shopee",
-        badge: "Mode C • Voxel 3D",
-        title: "Mode C — Voxel / Minecraft 3D Craft",
-        ratio: "9:16",
-        ratios: ["9:16"],
-        engine: "HyperFrames + AI Voxel • 60fps",
-        desc: "โลก 3D บล็อกสี่เหลี่ยมสไตล์ Minecraft Shader แสงอุ่น สนุก แปลกตา วางรูปสินค้าจริงซ้อนในฉากพร้อมแถบ Inventory HUD ด้านล่าง",
-        bestFor: "คอนเทนต์ป้ายยาที่อยากดึงความสนใจตั้งแต่ 1 วิแรกด้วยภาพโลก Voxel น่ารักๆ",
-        colors: ["#5BA4F5", "#59A137", "#7A5434", "#FACC15"],
-        features: [
-          "ฉาก 3D Voxel / Minecraft Shader แสงสวย",
-          "วางสินค้าจริงลอยเด่นกลางฉากพร้อมเงา",
-          "แถบ Minecraft Hotbar / Inventory HUD แสดงไอเทม",
-          "ซับ Karaoke สีเหลืองเด้งตามเสียงพากย์"
-        ],
-        specs: [
-          "1080×1920 (9:16) • 60fps • 20–40 วินาที",
-          "สร้างฉาก Voxel ด้วย AI image generator + ซ้อนแอนิเมชัน GSAP"
-        ],
-        prompt: "ทำคลิปสไตล์ shopee100ai Mode C (shopee100ai craft โลก Voxel/Minecraft) แนวตั้ง 9:16 ครับ",
-        previewHtml: `
-          <div class="p-bg pv-mode-c">
-            <div class="pv-voxel-block">3D CRAFT</div>
-            <div class="pv-mc-hud"><span></span><span></span><span></span><span></span><span></span></div>
-            <div class="p-cap">ไอเทม <span class="hl">สายคราฟต์</span></div>
-          </div>`
-      },
-      {
-        id: "shopee-mode-d",
-        skill: "shopee100ai",
-        skillLabel: "shopee100ai",
-        skillClass: "skill-shopee",
-        badge: "Mode D • Pixel 60fps",
-        title: "Mode D — Live 60fps Pixel-Art Cartoon",
-        ratio: "9:16",
-        ratios: ["9:16"],
-        engine: "HTML5 Canvas Procedural • 60fps",
-        desc: "การ์ตูน Pixel-Art วาดสดด้วยโค้ด 100% (`135×240` ขยายคม 8×) ตัวละครกะพริบตา/โบกมือ, ฉากเลื่อน, โชว์กลไกภายในสดๆ + Popup สินค้าจริง",
-        bestFor: "คลิปเล่าเรื่องหรือสาธิตกลไกสินค้าแบบเกมเรโทร 8-bit/16-bit ที่ลื่น 60fps",
-        colors: ["#1D2B53", "#FF004D", "#FFEC27", "#29ADFF"],
-        features: [
-          "Native 135×240 pixel art ขยาย 8× ด้วย image-rendering: pixelated",
-          "ตัวละคร pixel กะพริบตา/โบกมือ + ยานพาหนะ/กลไก cutaway ขยับสด",
-          "Inventory Popup แสดงสินค้าจริง + ซับ Karaoke"
-        ],
-        specs: [
-          "1080×1920 (9:16) • 60fps Deterministic Canvas + GSAP",
-          "ไม่พึ่ง AI gen ภาพเลย — เร็ว คม ควบคุมได้ทุกพิกเซล"
-        ],
-        prompt: "ทำคลิปสไตล์ shopee100ai Mode D (shopee100ai pixel การ์ตูน Pixel-Art 60fps) แนวตั้ง 9:16 ครับ",
-        previewHtml: `
-          <div class="p-bg pv-mode-d">
-            <canvas class="pv-pixel-canvas" data-pixel="1" width="60" height="106"></canvas>
-            <div class="p-cap">8-BIT <span class="hl">LIVE PIXEL</span></div>
-          </div>`
-      },
-      {
-        id: "shopee-mode-f",
-        skill: "shopee100ai",
-        skillLabel: "shopee100ai",
-        skillClass: "skill-shopee",
-        badge: "Mode F • Noir Story",
-        title: "Mode F — Noir Character What-If Story",
-        ratio: "9:16",
-        ratios: ["9:16"],
-        engine: "Canvas + GSAP Camera • 60fps",
-        desc: "เล่าเรื่อง \"จะเกิดอะไรขึ้นถ้า...\" โทนภาพยนตร์ Noir มืดเท่ ตัวละครเงาดำ + ดวงตาขาวแสดงอารมณ์ + แสง Rim Light จ่อหน้า บนฉากสถานที่จริงของไทย",
-        bestFor: "เรื่องเล่าลึกลับ, วิกฤต, สถานการณ์จำลองระทึกขวัญ หรือ What-If โทนดาร์กเท่",
-        colors: ["#05070B", "#1E293B", "#38BDF8", "#FFFFFF"],
-        features: [
-          "ตัวละครเงาดำ + ดวงตาขาวแสดงอารมณ์ (ตกใจ/กังวล/หรี่ตา)",
-          "แสง Rim Light จากจอมือถือหรือไฟถนนตัดขอบเงา",
-          "ฉากสถานที่จริงมีเอกลักษณ์ไทย (ไม่ใช้แผนที่แบน/ไดอะแกรม)"
-        ],
-        specs: [
-          "1080×1920 (9:16) • 60fps HTML5 Canvas",
-          "Virtual Camera แพน/ซูม + ซับ Karaoke"
-        ],
-        prompt: "ทำคลิปสไตล์ shopee100ai Mode F (Noir เงาดำตาขาว) แนวตั้ง 9:16 เรื่อง...",
-        previewHtml: `
-          <div class="p-bg pv-mode-f">
-            <div class="pv-noir-sil">
-              <div class="pv-noir-head"><div class="pv-noir-eyes"><span></span><span></span></div></div>
-              <div class="pv-noir-body"></div>
-            </div>
-            <div class="p-cap">จะเกิดอะไรขึ้น <span class="hl">ถ้า...</span></div>
-          </div>`
-      },
-      {
-        id: "shopee-mode-fp",
-        skill: "shopee100ai",
-        skillLabel: "shopee100ai",
-        skillClass: "skill-shopee",
-        badge: "Mode F+ • Cinematic",
-        title: "Mode F+ — Cinematic Light + Multi-Shot",
-        ratio: "9:16",
-        ratios: ["9:16"],
-        engine: "Canvas + Film Grammar • 60fps",
-        desc: "ต่อยอดจาก Mode F ให้แสงสดชื่นมีมิติ (Golden Hour / Sunbeams) ตัวละครสตรีตแวร์ไร้เส้นขอบการ์ตูนหนา แตกช็อตหนังครบ LS / MS / OTS ผ่าไหล่ / ECU",
-        bestFor: "เรื่องเล่าตลก/ดราม่า/ไลฟ์สไตล์ที่มีบทสนทนา สลับมุมกล้องเหมือนซีรีส์",
-        colors: ["#FF8C5A", "#F5B971", "#E05A47", "#0D9488", "#171C2B"],
-        features: [
-          "แสง Golden Hour / Twilight / ลำแสง Sunbeams + ฝุ่นแสงลอย",
-          "ตัวละครสตรีตแวร์ไร้เส้นขอบดำหนา ใส่แว่นดำหรือตาขาว",
-          "แตกมุมกล้องภาพยนตร์ครบ: LS, MS, OTS ผ่าไหล่, ECU, Shot-Reverse-Shot"
-        ],
-        specs: [
-          "1080×1920 (9:16) • 60fps",
-          "ส่งบท ElevenLabs ประหยัดเครดิต + Snapshot Contact Sheet ก่อนเรนเดอร์จริง"
-        ],
-        prompt: "ทำคลิปสไตล์ shopee100ai Mode F+ (Cinematic แสงสวย + แตกช็อตหนัง) แนวตั้ง 9:16 เรื่อง...",
-        previewHtml: `
-          <div class="p-bg pv-mode-fp">
-            <div class="pv-sunbeam"></div>
-            <div class="pv-fp-char">
-              <div class="pv-fp-head"><div class="pv-fp-glasses"></div></div>
-              <div class="pv-fp-jacket"></div>
-            </div>
-            <div class="p-cap">มุมกล้อง <span class="hl">OTS / ECU</span></div>
-          </div>`
-      },
-      {
-        id: "shopee-mode-g",
-        skill: "shopee100ai",
-        skillLabel: "shopee100ai",
-        skillClass: "skill-shopee",
-        badge: "Mode G • 16:9 Survival",
-        title: "Mode G — @TongRodStory 16:9 Survival",
-        ratio: "16:9",
-        ratios: ["16:9"],
-        engine: "HyperFrames 16:9 • 30fps",
-        desc: "เล่าเรื่องยาว YouTube แนวนอนแนว \"ชาตินี้ต้องรอด\" ตัวละคร Flat-Shaded อารมณ์กวนๆ ผสมหน้าต่าง Game UI (`✦ เลือกโหมด`, `LEVEL UP`) และข้อความกระแทกเอียง -4°",
-        bestFor: "คลิปยาว YouTube 16:9 แนวเอาชีวิตรอด / กฎเหล็ก / เกมจำลองสถานการณ์ (แบ่ง 5 พาร์ต × 2 นาที)",
-        colors: ["#1D3557", "#38BDF8", "#FACC15", "#EF4444"],
-        features: [
-          "ตัวละคร Flat-Shaded ผิวอุ่น แก้มชมพู สีหน้ากวนๆ แยกอาชีพชัด",
-          "Game-System UI Modals: ✦ เลือกโหมด, LEVEL UP, กฎเหล็ก/คำเตือน",
-          "ข้อความกระแทกเอียง -4° สีเหลือง/แดง + HUD วันที่และสถิติมุมซ้ายบน"
-        ],
-        specs: [
-          "1920×1080 (16:9) • 30fps • รองรับคลิปยาว 10 นาที (5 พาร์ต × 2 นาที)",
-          "มุมกล้อง POV / ECU / OTS ผ่าไหล่ + ซับ 36px ด้านล่าง"
-        ],
-        prompt: "ทำคลิปสไตล์ shopee100ai Mode G (16:9 แนวนอน สไตล์เอาชีวิตรอด/Game UI) เรื่อง...",
-        previewHtml: `
-          <div class="p-bg pv-mode-g">
-            <div class="pv-g-hud">DAY 01 • HP 100%</div>
-            <div class="pv-g-modal"><strong style="color:#facc15">✦ เลือกโหมด</strong><br>A) หนีออกป่า<br>B) ซ่อนในตึก</div>
-            <div class="pv-g-impact">LEVEL UP!</div>
-            <div class="p-cap">กฎเหล็ก <span class="hl">เอาชีวิตรอด</span></div>
-          </div>`
-      },
-      {
-        id: "shopee-mode-h",
-        skill: "shopee100ai",
-        skillLabel: "shopee100ai",
-        skillClass: "skill-shopee",
-        badge: "Mode H v2 • ใช้ล่าสุด!",
-        hot: true,
-        title: "Mode H v2 — Cinema 2.5D Multi-Shot Engine",
-        ratio: "9:16 / 16:9",
-        ratios: ["9:16", "16:9"],
-        engine: "engine_3d.js • 30fps",
-        desc: "ตัวล่าสุดที่ใช้ทำเรื่อง ภาคใต้ไปเหนือ / หวย 12 ล้าน / กู๋หมอบ / แบมแบม! ตัวละคร Cel-Shaded ผิวอุ่น ลิปซิงก์ตามเสียงจริงแบบธรรมชาติ + เบลอฉากหลัง f/1.8 + แฟลร์ Anamorphic",
-        bestFor: "คลิปเล่าเรื่อง What-If / ตลกไหลๆ / สารคดีชีวิต ทั้งแนวตั้ง 9:16 (Reels/TikTok) และแนวนอน 16:9 (YouTube)",
-        colors: ["#10203A", "#FFD6B0", "#0D9488", "#38BDF8", "#FACC15"],
-        features: [
-          "รองรับทั้ง 9:16 แนวตั้ง และ 16:9 แนวนอนในเอนจินเดียว",
-          "ตัวละคร Cel-Shaded ผิวอุ่น (สลับเป็น noir ได้) มีท่าทาง 9 ท่า + กะพริบตา/เหลือบตา",
-          "Natural Lip-Sync ตามเสียง RMS จริง (ขยับปากเฉพาะบทพูด ไม่ขยับตอนเสียงบรรยาย!)",
-          "ฉากหลังไทย 18+ แบบ + เบลอตื้น f/1.8 + OTS ผ่าไหล่ + Anamorphic Flare + โบเก้"
-        ],
-        specs: [
-          "1080×1920 (9:16) หรือ 1920×1080 (16:9) • 30fps • CRF 16",
-          "Normalize -14 LUFS แบบคงจังหวะหายใจธรรมชาติ (ไม่หั่นเสียงรัวเกินไป)",
-          "ซับ LINESeedTH ใหญ่คม ขอบดำหนา ไฮไลต์คำเหลือง"
-        ],
-        prompt: "ทำคลิปสไตล์ shopee100ai Mode H v2 (Cinema 2.5D ตัวล่าสุด) แนวตั้ง 9:16 เรื่อง... ขอสคริปต์ ElevenLabs ก่อนครับ",
-        previewHtml: `
-          <div class="p-bg pv-mode-h">
-            <div class="pv-h-flare"></div>
-            <div class="pv-h-char">
-              <div class="pv-h-head"><div class="pv-h-hair"></div></div>
-              <div class="pv-h-shirt"></div>
-            </div>
-            <div class="p-cap">ลิปซิงก์ <span class="hl">2.5D Cinema</span></div>
-          </div>`
-      },
-      {
-        id: "shopee-mode-i",
-        skill: "shopee100ai",
-        skillLabel: "shopee100ai",
-        skillClass: "skill-shopee",
-        badge: "Mode I • Three.js 3D",
-        title: "Mode I — Three.js 2.5D/3D Warm Thai Diorama",
-        ratio: "9:16",
-        ratios: ["9:16"],
-        engine: "Three.js r186 WebGL • 60fps",
-        desc: "ฉากไดโอรามา 3D ถนนไทยแดดบ่ายอุ่นๆ (แรงบันดาลใจ PromptKUB) วัสดุ PBR ครบทั้งโหลแก้วหักเหแสง, สายไฟ Line2, เงาใบไม้ลอดแดดขยับตามลม พร้อมกล้อง 3D จริง",
-        bestFor: "คลิป 3D บรรยากาศอบอุ่นสไตล์ไทยๆ (รถเข็นชาเย็น หน้าโรงเรียน ซอยบ้าน) หรือโชว์ฉาก 3D หมุนกล้องได้",
-        colors: ["#FFD39B", "#E66F3A", "#D9C5A0", "#4A7C59"],
-        features: [
-          "Three.js r186 วัสดุครบ: MeshPhysicalMaterial แก้วใส, Toon พุ่มไม้, GLSL แดดลอดใบไม้",
-          "กล้อง 3D จริง Parallax / Push-In / Close-Up / 3/4 Orbit",
-          "มีทั้งโหมด Interactive Dev Sandbox (หมุนดูสด) และ HyperFrames 9:16 60fps Render"
-        ],
-        specs: [
-          "1080×1920 (9:16) • 60fps • WebGLRenderer + GSAP",
-          "Trigger: shopee100ai diorama / Mode I / PromptKUB 3D"
-        ],
-        prompt: "ทำคลิปสไตล์ shopee100ai diorama (Mode I Three.js 3D บรรยากาศไทยแดดอุ่น) แนวตั้ง 9:16 เรื่อง...",
-        previewHtml: `
-          <div class="p-bg pv-mode-i">
-            <div class="pv-i-dapple"></div>
-            <div class="pv-i-cart">ชาเย็น 30.-</div>
-            <div class="p-cap">3D <span class="hl">Thai Diorama</span></div>
-          </div>`
-      },
-
       // ==================== tiktok-workflow (4 Modes) ====================
       {
         id: "tiktok-mode-a",
@@ -1872,8 +1543,8 @@
         ratio: "9:16",
         ratios: ["9:16"],
         engine: "CapCut Desktop (macOS) • 60fps",
-        desc: "เอาฟุตเทจดิบที่ถ่ายแยกช็อตมาดู contact sheet แล้วคัดตัดเรียงเรื่อง 24–26 วิ ใส่ House Look ครบ + Slow Zoom Curve + ลดสเกลข้อความกันล้นขอบ แล้วส่งบทให้คุณพากย์ก่อนซิงค์ซับ",
-        bestFor: "คลิปรีวิวสินค้า/แกะกล่องที่ถ่ายเป็น B-Roll หลายคลิป (เช่น น้ำพุแมว, ฟิลเตอร์ Blue Streak 1218)",
+        desc: "คัดและตัดเรียง B-Roll 24–26 วิ พร้อม House Look + Slow Zoom แล้วส่งบทให้พากย์ก่อนซิงค์ซับ",
+        bestFor: "คลิปรีวิว/แกะกล่องที่ถ่ายแยกหลายช็อต (เช่น น้ำพุแมว, ฟิลเตอร์)",
         colors: ["#273746", "#F0FF00", "#FFFFFF", "#1E8E4A"],
         features: [
           "คัดช็อตสวย เรียงเรื่อง Hook → Problem → Unbox → Feature → CTA (~24–26 วิ)",
@@ -1905,8 +1576,8 @@
         ratio: "9:16",
         ratios: ["9:16"],
         engine: "CapCut Desktop (macOS) • 60fps",
-        desc: "สำหรับคลิปพูดหน้ากล้องที่อัดยาวๆ มีพูดซ้ำ/เอาใหม่/เดดแอร์ — AI ฟังเสียงจริง ตัดเทคเสียออกหมดเหลือเทคที่ดีที่สุดเทคเดียวต่อช่วง คงเสียงพูดจริง ใส่ House Look + Slow Zoom + ซับจบในรอบเดียว",
-        bestFor: "คลิปรีวิวพูดหน้ากล้องที่ใช้เสียงพูดจริงในคลิปได้เลย (แบบ Project 1219 พัดลมคล้องคอ)",
+        desc: "ตัดเทคเสีย/พูดซ้ำ/เดดแอร์ออกเหลือ 1 เทค คงเสียงพูดจริงในคลิป ใส่ House Look + Slow Zoom + ซับจบในรอบเดียว",
+        bestFor: "คลิปพูดหน้ากล้องที่อัดยาวและใช้เสียงพูดจริงได้เลย",
         colors: ["#1C2833", "#86EFAC", "#F0FF00", "#FFFFFF"],
         features: [
           "ฟังเสียงจริง + silencedetect ตัดคำว่า \"เอาใหม่\" / พูดซ้ำ / ช่วงเงียบออกหมด",
@@ -1941,8 +1612,8 @@
         ratio: "9:16",
         ratios: ["9:16"],
         engine: "CapCut Desktop (macOS) • 60fps • Experimental",
-        desc: "เวอร์ชันทดลองที่กำลังพัฒนาต่อยอดจาก Mode B — ตัดเดดแอร์/ช่วงเงียบในคลิป (≥0.25s) ให้กระชับจริง ลดคำว่า \"นะครับ\" แบบพอดีไม่ตัดหมดจนอึดอัด ใส่ Smooth Bezier Curve Zoom (`FreeCurveInOut` 1.00x–1.17x) + Face/Product Tracking ตามคำพูด ใส่ Retouch หน้าอัตโนมัติ (Whitening 25 / Even 50) และตรวจทานมุมมองคนดูจริงก่อนส่ง",
-        bestFor: "คลิปพูดหน้ากล้องขายของที่ต้องการคัตกระชับไร้เดดแอร์ ซูมเคิร์ฟนุ่มแทร็กใบหน้า/สินค้า และเช็กจิตวิทยาคนซื้อก่อน Export (เวอร์ชันทดลองกำลังพัฒนา)",
+        desc: "ต่อยอด Mode B: ตัดเดดแอร์ ≥0.25s กระชับ ลด \"นะครับ\" พอดีๆ ซูมเคิร์ฟแทร็กหน้า/สินค้า + Auto Retouch",
+        bestFor: "คลิปพูดขายของที่อยากได้คัตกระชับ ซูมนุ่มแทร็กหน้า และตรวจมุมมองคนซื้อ",
         colors: ["#1C2833", "#F59E0B", "#F0FF00", "#FFFFFF"],
         features: [
           "🧪 เวอร์ชันทดลองกำลังพัฒนา (แยกจาก Mode B เดิม เพื่อเปรียบเทียบผลลัพธ์)",
@@ -1977,8 +1648,8 @@
         ratio: "9:16",
         ratios: ["9:16"],
         engine: "CapCut Desktop (macOS) • 60fps • Hook Overlay",
-        desc: "ต่อยอดจาก Mode B v2 — คัดช็อตเด็ดพิสูจน์สินค้าจากช่วงกลาง-ท้ายคลิปมาตัดยำเป็นไฮไลท์เปิดหัว 3–4 วินาทีแรกบน Overlay Video Track 1 (ปิดเสียง) ซิงก์ 1-to-1 กับเสียงพูดประโยคเปิดคลิปบน Track 0 พร้อมสลับข้อความ Hook สีเหลืองทีละจังหวะ + SFX ปั๊มทุกคัต (Finger patchon → click → Snap → Boom) และซูมเคิร์ฟ FreeCurveInOut ก่อนไหลเข้าเนื้อหารีวิวเต็ม",
-        bestFor: "คลิปรีวิวสินค้าที่มีช็อตโชว์ผลลัพธ์เด็ดๆ หลายมุม (เช่น แผ่นเย็นขึ้นไอ ไฟฉายสว่าง ลมเป่าเสื้อพอง) อยากหยุดนิ้วคนดูใน 3 วินาทีแรกโดยที่เสียงพูดยังไหลลื่นไม่สะดุด",
+        desc: "ต่อยอด Mode B v2: ดึงช็อตเด็ดมาตัดยำไฮไลท์เปิดหัว 3–4 วิบน Overlay Track 1 ซิงก์เสียงพูด + ข้อความเหลือง + SFX ปั๊มทุกคัต",
+        bestFor: "คลิปรีวิวที่มีช็อตโชว์ผลลัพธ์ชัด อยากหยุดนิ้วตั้งแต่ 3 วิแรก",
         colors: ["#1C2833", "#F0FF00", "#38BDF8", "#FFFFFF"],
         features: [
           "⚡ Rapid Highlight Hook Montage (0.00–3.6s): ดึง 3 ช็อตเด็ดจากกลาง-ท้ายคลิปมาสับตัดยำ (0.85–0.95s/ช็อต) บน Overlay Track 1 ซิงก์ตรงคำพูดสำคัญในประโยคเปิด",
@@ -2160,93 +1831,6 @@
               <div style="display:flex; justify-content:space-between; color:#64748b;"><span>Before</span><span>After</span></div>
             </div>
             <div class="p-cap" style="color:#111827; text-shadow:none;">Interactive UI</div>
-          </div>`
-      },
-      {
-        id: "kinetic-talking-head",
-        skill: "tiktok-workflow",
-        skillLabel: "kinetic-talking-head",
-        skillClass: "skill-capcut",
-        badge: "CapCut • High Energy",
-        title: "Kinetic Talking-Head (กรอบเหลือง + ซูมกระแทก)",
-        ratio: "9:16",
-        ratios: ["9:16"],
-        engine: "CapCut macOS • Project 1214-4",
-        desc: "ตัดพูดหน้ากล้องจังหวะเร็ว ตัดคำผิด/ช่องเงียบออกหมด สลับซูมกระแทก 1.0x / 1.22x คู่แถบเหลือง #FFE600 ตัวดำ และวางการ์ด PiP B-Roll ลอยทับคนพูด",
-        bestFor: "คลิปรีวิว/เล่าเรื่องหน้ากล้องพลังสูงที่อยากให้คนดูหยุดนิ้วตั้งแต่ 2 วิแรก",
-        colors: ["#FFE600", "#111111", "#FFFFFF", "#38BDF8"],
-        features: [
-          "จัมป์คัตกระชับ สลับซูม 1.0x ↔ 1.20x–1.22x ทุกจังหวะเน้น",
-          "คำเน้นกรอบเหลือง #FFE600 ตัวอักษรดำ + คำเอียงสีขาวเรืองแสง",
-          "ซ้อนการ์ด PiP B-Roll ประกอบคำพูดโดยไม่ตัดหน้าคนพูดทิ้ง"
-        ],
-        specs: [
-          "1080×1920 (9:16) • แก้ไขลง CapCut macOS โดยตรง",
-          "สไตล์เฉพาะตัว ไม่ปน LUT/Vignette ของ tiktok-workflow เว้นแต่สั่งเพิ่ม"
-        ],
-        prompt: "ตัดคลิปพูดหน้ากล้องใน CapCut โปรเจกต์นี้ด้วยสกิล kinetic-talking-head (ซูมสลับ 1.0x/1.22x + กรอบเหลือง + PiP B-roll) ครับ",
-        previewHtml: `
-          <div class="p-bg pv-kinetic">
-            <div class="pv-k-pip">PiP B-ROLL</div>
-            <div class="pv-k-box">โคตรคุ้ม!!</div>
-            <div class="p-cap">พูดกระชับ <span class="hl">1.22x</span></div>
-          </div>`
-      },
-      {
-        id: "capcut-edit-personal",
-        skill: "tiktok-workflow",
-        skillLabel: "capcut-edit",
-        skillClass: "skill-capcut",
-        badge: "CapCut • Personal Look",
-        title: "CapCut Edit — แต่งคลิปสไตล์ส่วนตัว",
-        ratio: "9:16",
-        ratios: ["9:16", "16:9"],
-        engine: "CapCut macOS • Verified Draft",
-        desc: "ตัดต่อ แต่งสี ใส่ฟิลเตอร์ รีทัชผิว และ Vignette ลงในแอป CapCut Desktop โดยตรงตามสไตล์ส่วนตัว พร้อมตรวจความถูกต้องของไฟล์ดราฟต์",
-        bestFor: "งานตัดเร็วๆ ใน CapCut ที่อยากคุมโทนฟิลเตอร์และรีทัชแบบเดิมทุกคลิป",
-        colors: ["#10B981", "#F59E0B", "#18181B", "#F8FAFC"],
-        features: [
-          "คัตจังหวะเนียน + ใส่ฟิลเตอร์และรีทัชผิวอัตโนมัติ",
-          "ใส่ Vignette คุมบรรยากาศ + ตรวจไฟล์ดราฟต์ไม่ให้พัง"
-        ],
-        specs: [
-          "รองรับทั้ง 9:16 และ 16:9 ใน CapCut macOS",
-          "ซิงก์ครบ 3 ไฟล์ไทม์ไลน์ + capcut-cli lint 0 error"
-        ],
-        prompt: "แต่งคลิปใน CapCut โปรเจกต์นี้ด้วยสกิล capcut-edit ใส่ฟิลเตอร์/รีทัชแบบเดิมให้หน่อยครับ",
-        previewHtml: `
-          <div class="p-bg pv-ghost">
-            <div style="font-size:10px;color:#6ee7b7;font-weight:800;">CAPCUT PERSONAL</div>
-            <div class="pv-wave"><span></span><span></span><span></span><span></span><span></span></div>
-            <div class="p-cap">โทนสี <span class="hl">รีทัชเนียน</span></div>
-          </div>`
-      },
-      {
-        id: "tiktok-team-7",
-        skill: "tiktok-workflow",
-        skillLabel: "tiktok-team",
-        skillClass: "skill-capcut",
-        badge: "7 Agents • Affiliate",
-        title: "TikTok Affiliate Team (ทีม 7 คน + จอตัดต่อ)",
-        ratio: "9:16",
-        ratios: ["9:16"],
-        engine: "7-Agent Pipeline + Live Monitor",
-        desc: "รันทีมตัดต่อ 7 คน (ซี มายด์ ชาร์ป ใบเตย ต้น พาฝัน ปุกกี้) ตั้งแต่ถอดเสียงทำ .srt, ตัดต่อ, ใส่ซับไทยสั้น 1–2 คำตรงเสียง, เขียนแคปชั่น พร้อมจอ Monitor สด",
-        bestFor: "งานคลิปพูดหน้ากล้องปักตะกร้าที่อยากได้ครบทั้งซับ .srt แคปชั่น และสถานะทีม",
-        colors: ["#F25C2A", "#FACC15", "#22C55E", "#38BDF8"],
-        features: [
-          "ถอด .srt อัตโนมัติ + ซับไทยสั้น 1–2 คำต่อบรรทัดซิงก์เสียงเป๊ะ",
-          "คิดแคปชั่นขายของ + แฮชแท็ก + รายงานสถานะผ่านจอตัดต่อสด"
-        ],
-        specs: [
-          "1080×1920 (9:16) • เหมาะกับคลิปพูดหน้ากล้อง Affiliate"
-        ],
-        prompt: "รันสกิล tiktok-team (ทีม 7 คน) กับคลิปพูดหน้ากล้องนี้เลยครับ ขอ .srt ซับ 1-2 คำ และแคปชั่นด้วย",
-        previewHtml: `
-          <div class="p-bg pv-pub">
-            <div style="font-size:10px;color:#facc15;font-weight:800;">7-AGENT TEAM</div>
-            <div class="pv-pub-row"><span class="pv-pub-pill">SRT</span><span class="pv-pub-pill">CUT</span><span class="pv-pub-pill">CAP</span></div>
-            <div class="p-cap">ซับ <span class="hl">1–2 คำ</span></div>
           </div>`
       },
       {

@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-25 23:44",
-  "count": 36,
+  "updatedAt": "2026-12-25 23:49",
+  "count": 23,
   "items": [
     {
       "id": "minecraft-vertical-1m-zombie",
@@ -16,14 +16,6 @@
       "bytes": 28457,
       "sources": [
         "minecraft-horizontal-16x9"
-      ]
-    },
-    {
-      "id": "hybrid-25d-camera",
-      "filename": "hybrid-25d-camera.md",
-      "bytes": 10096,
-      "sources": [
-        "hybrid-25d-camera"
       ]
     },
     {
@@ -59,81 +51,9 @@
       ]
     },
     {
-      "id": "shopee-mode-a",
-      "filename": "shopee-mode-a.md",
-      "bytes": 53695,
-      "sources": [
-        "shopee100ai"
-      ]
-    },
-    {
-      "id": "shopee-mode-b",
-      "filename": "shopee-mode-b.md",
-      "bytes": 53090,
-      "sources": [
-        "shopee100ai"
-      ]
-    },
-    {
-      "id": "shopee-mode-c",
-      "filename": "shopee-mode-c.md",
-      "bytes": 52828,
-      "sources": [
-        "shopee100ai"
-      ]
-    },
-    {
-      "id": "shopee-mode-d",
-      "filename": "shopee-mode-d.md",
-      "bytes": 52793,
-      "sources": [
-        "shopee100ai"
-      ]
-    },
-    {
-      "id": "shopee-mode-f",
-      "filename": "shopee-mode-f.md",
-      "bytes": 52876,
-      "sources": [
-        "shopee100ai"
-      ]
-    },
-    {
-      "id": "shopee-mode-fp",
-      "filename": "shopee-mode-fp.md",
-      "bytes": 52904,
-      "sources": [
-        "shopee100ai"
-      ]
-    },
-    {
-      "id": "shopee-mode-g",
-      "filename": "shopee-mode-g.md",
-      "bytes": 53050,
-      "sources": [
-        "shopee100ai"
-      ]
-    },
-    {
-      "id": "shopee-mode-h",
-      "filename": "shopee-mode-h.md",
-      "bytes": 53534,
-      "sources": [
-        "shopee100ai"
-      ]
-    },
-    {
-      "id": "shopee-mode-i",
-      "filename": "shopee-mode-i.md",
-      "bytes": 52943,
-      "sources": [
-        "shopee100ai"
-      ]
-    },
-    {
       "id": "tiktok-mode-a",
       "filename": "tiktok-mode-a.md",
-      "bytes": 23468,
+      "bytes": 23215,
       "sources": [
         "tiktok-workflow"
       ]
@@ -141,7 +61,7 @@
     {
       "id": "tiktok-mode-b",
       "filename": "tiktok-mode-b.md",
-      "bytes": 23656,
+      "bytes": 23353,
       "sources": [
         "tiktok-workflow"
       ]
@@ -157,7 +77,7 @@
     {
       "id": "tiktok-mode-b-v2-hookmix",
       "filename": "tiktok-mode-b-v2-hookmix.md",
-      "bytes": 25575,
+      "bytes": 24798,
       "sources": [
         "tiktok-workflow"
       ]
@@ -200,30 +120,6 @@
       "bytes": 8178,
       "sources": [
         "product-motion-styles"
-      ]
-    },
-    {
-      "id": "kinetic-talking-head",
-      "filename": "kinetic-talking-head.md",
-      "bytes": 4662,
-      "sources": [
-        "kinetic-talking-head"
-      ]
-    },
-    {
-      "id": "capcut-edit-personal",
-      "filename": "capcut-edit-personal.md",
-      "bytes": 6321,
-      "sources": [
-        "capcut-edit"
-      ]
-    },
-    {
-      "id": "tiktok-team-7",
-      "filename": "tiktok-team-7.md",
-      "bytes": 31511,
-      "sources": [
-        "tiktok-team"
       ]
     },
     {

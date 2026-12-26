@@ -1211,7 +1211,7 @@
       </div>
       <div class="stats-row">
         <div class="stat-box">
-          <div class="stat-num" id="stat-total">26</div>
+          <div class="stat-num" id="stat-total">27</div>
           <div class="stat-lbl">สไตล์ทั้งหมด</div>
         </div>
         <div class="stat-box">
@@ -1229,8 +1229,8 @@
   <nav class="controls">
     <div class="controls-inner">
       <div class="tabs" id="skill-tabs">
-        <button class="tab-btn active" data-skill="all">ทั้งหมด <span class="tab-count" id="cnt-all">26</span></button>
-        <button class="tab-btn" data-skill="tiktok-workflow">✂️ CapCut &amp; TikTok <span class="tab-count" data-cnt="tiktok-workflow">5</span></button>
+        <button class="tab-btn active" data-skill="all">ทั้งหมด <span class="tab-count" id="cnt-all">27</span></button>
+        <button class="tab-btn" data-skill="tiktok-workflow">✂️ CapCut &amp; TikTok <span class="tab-count" data-cnt="tiktok-workflow">6</span></button>
         <button class="tab-btn" data-skill="shopee100ai">🛍️ Shopee 60fps <span class="tab-count" data-cnt="shopee100ai">2</span></button>
         <button class="tab-btn" data-skill="ai100dohype">⚡ ai100dohype <span class="tab-count" data-cnt="ai100dohype">1</span></button>
         <button class="tab-btn" data-skill="product-motion-styles">🎨 Product Motion <span class="tab-count" data-cnt="product-motion-styles">4</span></button>
@@ -1250,7 +1250,7 @@
 
   <main class="main">
     <div class="section-banner" style="flex-wrap:wrap; gap:10px;">
-      <span id="result-label">แสดงทั้งหมด 26 สไตล์ — คลิกที่การ์ดเพื่อดูรายละเอียดเต็ม ก๊อปปี้คำสั่ง หรือกด 🔒 โหลด .md</span>
+      <span id="result-label">แสดงทั้งหมด 27 สไตล์ — คลิกที่การ์ดเพื่อดูรายละเอียดเต็ม ก๊อปปี้คำสั่ง หรือกด 🔒 โหลด .md</span>
       <span class="sync-badge" id="sync-badge">🔒 โหลดไฟล์ .md ได้ทุกสไตล์ (ต้องใส่รหัสผ่าน)</span>
     </div>
     <div class="grid" id="cards-grid"></div>
@@ -1764,6 +1764,43 @@
               <span style="height:12px"></span><span style="height:19px"></span><span style="height:14px"></span><span style="height:20px"></span><span style="height:13px"></span><span style="height:17px"></span>
             </div>
             <div class="p-cap pv-tt-sub">สเปก <span class="hl">Mode B v3</span></div>
+          </div>`
+      },
+      {
+        id: "tiktok-mode-b-v4",
+        skill: "tiktok-workflow",
+        skillLabel: "tiktok-workflow-mode-b-v4",
+        skillClass: "skill-tiktok",
+        badge: "🔥 Mode B v4 • Verbatim + LUT 78%",
+        hot: true,
+        title: "TikTok Workflow Mode B v4 — ซับตรงคำพูดทุกคำ + LUT 75–80% + ตัดเทคซ้ำ",
+        ratio: "9:16",
+        ratios: ["9:16"],
+        engine: "CapCut Desktop (macOS) • 60fps • v4",
+        desc: "อัปเกรด 5 จุดใหญ่: ซับตรงคำพูดทุกคำตาม word timestamps, สเปกขึ้นไม่เกิน 3 จุดเฉพาะตอนพูดเหตุผล, Pocket LUT 75–80%, ตัดเทคซ้ำทับกัน และ Viewer Audit 4 ข้อบังคับ",
+        bestFor: "คลิปพูดหน้ากล้องขายของที่ต้องการซับเป๊ะทุกคำ สีสวยคม LUT 78% ไม่มีเทคซ้ำลอด และผ่าน Viewer Audit 4 ข้อก่อนส่ง",
+        colors: ["#1C2833", "#38BDF8", "#F0FF00", "#10B981"],
+        features: [
+          "1. ซับไตเติล Verbatim ตรงคำพูดทุกคำ (ห้ามเรียบเรียง/ดัดแปลง) 2–3 คำ ซิงก์ตรง Whisper word timestamps + ฟังยืนยันจริง (Rising Blur-In 0.5s, ≤ 20 chars/s)",
+          "2. Key Spec Captions น้อยลงแต่คม: ไม่เกิน 3 ครั้งต่อคลิป 1 บรรทัดสั้น ขึ้นเฉพาะช่วงที่พูดเหตุผลรองรับและห้ามซ้ำคำกับซับ",
+          "3. อัปเกรด Pocket 3 LUT เป็น 75–80% (ค่าเริ่มต้น 78%, value ≈ 0.78) แทน 26–30% เดิม + คง House Look (Vignette 26, Green Orange 15, Auto Retouch 25/50, FreeCurveInOut 1.00–1.17x)",
+          "4. บังคับ Duplicate Take Check: ตรวจประโยคซ้ำเกิน ~60% ในระยะ 5 วิ เก็บเฉพาะเทคที่ครบและลื่นที่สุด ลบเทคซ้ำทั้งภาพและเสียง",
+          "5. บังคับ Viewer Audit 4 ข้อทำเองทุกครั้งโดยไม่ต้องสั่ง (ฟังเสียงทวน → แก้คัต/ซับ/สเปกจนผ่านทุกข้อ) + capcut-cli lint 0 errors · 0 warnings"
+        ],
+        specs: [
+          "CapCut 9.9.0 Native Draft (Pocket LUT 78% + Verbatim Word-Synced Subtitles + ≤3 Spec Captions + Duplicate Take Check + Viewer Audit 4 ข้อ)",
+          "Source .md: tiktok-workflow-mode-b-v4.md (พร้อมดาวน์โหลดไฟล์ .md เข้ารหัสครบทุกขั้นตอน)"
+        ],
+        prompt: "ทำ tiktok-workflow Mode B v4 (ซับตรงคำพูดทุกคำ + สเปกไม่เกิน 3 จุดตรงเหตุผล + Pocket LUT 78% + ตัดเทคซ้ำ + Viewer Audit 4 ข้อ) ให้โปรเจกต์ ... ครับ",
+        previewHtml: `
+          <div class="p-bg pv-tt-a">
+            <div class="pv-tt-footage"></div>
+            <div class="pv-tt-vig"></div>
+            <div class="pv-tt-hook"><div class="t1">🔥 Mode B v4</div><div class="t2">ซับเป๊ะทุกคำ • LUT 78% • ตัดเทคซ้ำ!</div></div>
+            <div class="pv-tt-wave">
+              <span style="height:14px"></span><span style="height:20px"></span><span style="height:16px"></span><span style="height:19px"></span><span style="height:15px"></span><span style="height:18px"></span>
+            </div>
+            <div class="p-cap pv-tt-sub">อัปเกรด <span class="hl">Mode B v4</span></div>
           </div>`
       },
       {

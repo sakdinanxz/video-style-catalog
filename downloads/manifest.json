@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-26 12:38",
-  "count": 25,
+  "updatedAt": "2026-12-26 12:43",
+  "count": 26,
   "items": [
     {
       "id": "minecraft-vertical-1m-zombie",
@@ -86,6 +86,14 @@
       "id": "tiktok-mode-b-v2",
       "filename": "tiktok-workflow-mode-b-v2.md",
       "bytes": 23889,
+      "sources": [
+        "dovyqwe"
+      ]
+    },
+    {
+      "id": "tiktok-mode-b-v3",
+      "filename": "tiktok-workflow-mode-b-v3.md",
+      "bytes": 24825,
       "sources": [
         "dovyqwe"
       ]

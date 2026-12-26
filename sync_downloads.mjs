@@ -51,6 +51,7 @@ const STYLE_TO_SKILLS = {
   "tiktok-mode-a": ["tiktok-workflow"],
   "tiktok-mode-b": ["tiktok-workflow"],
   "tiktok-mode-b-v2": ["__CUSTOM_MODE_B_V2__"],
+  "tiktok-mode-b-v3": ["__CUSTOM_MODE_B_V3__"],
   "tiktok-mode-b-v2-hookmix": ["tiktok-workflow"],
   "ai100dohype": ["ai100dohype"],
   "pm-style-1": ["product-motion-styles"],
@@ -84,6 +85,11 @@ function readPassword() {
 function findSkillMd(skillName) {
   if (skillName === "__CUSTOM_MODE_B_V2__") {
     const custom = "/Users/dovyqwe/tiktok-workflow-mode-b-v2.md";
+    if (fs.existsSync(custom)) return custom;
+    return findSkillMd("tiktok-workflow");
+  }
+  if (skillName === "__CUSTOM_MODE_B_V3__") {
+    const custom = "/Users/dovyqwe/tiktok-workflow-mode-b-v3.md";
     if (fs.existsSync(custom)) return custom;
     return findSkillMd("tiktok-workflow");
   }
@@ -130,9 +136,9 @@ function extractStylesFromHtml(html) {
 function buildPortableMarkdown(style) {
   const skillNames = resolveSkillNamesForStyle(style);
 
-  // Special case: our handcrafted standalone Mode B v2 .md
-  if (skillNames.length === 1 && skillNames[0] === "__CUSTOM_MODE_B_V2__") {
-    const p = findSkillMd("__CUSTOM_MODE_B_V2__");
+  // Special case: our handcrafted standalone Mode B v2 / v3 .md
+  if (skillNames.length === 1 && (skillNames[0] === "__CUSTOM_MODE_B_V2__" || skillNames[0] === "__CUSTOM_MODE_B_V3__")) {
+    const p = findSkillMd(skillNames[0]);
     return {
       markdown: fs.readFileSync(p, "utf8"),
       sources: [p],
@@ -261,7 +267,12 @@ function main() {
 
   for (const style of styles) {
     const { markdown, sources } = buildPortableMarkdown(style);
-    const filename = style.id === "tiktok-mode-b-v2" ? "tiktok-workflow-mode-b-v2.md" : `${style.id}.md`;
+    const filename =
+      style.id === "tiktok-mode-b-v2"
+        ? "tiktok-workflow-mode-b-v2.md"
+        : style.id === "tiktok-mode-b-v3"
+          ? "tiktok-workflow-mode-b-v3.md"
+          : `${style.id}.md`;
     const encName = `${style.id}.enc.json`;
     const encPath = path.join(DOWNLOADS_DIR, encName);
     keepFiles.add(encName);

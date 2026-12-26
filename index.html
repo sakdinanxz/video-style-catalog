@@ -1211,7 +1211,7 @@
       </div>
       <div class="stats-row">
         <div class="stat-box">
-          <div class="stat-num" id="stat-total">25</div>
+          <div class="stat-num" id="stat-total">26</div>
           <div class="stat-lbl">สไตล์ทั้งหมด</div>
         </div>
         <div class="stat-box">
@@ -1229,8 +1229,8 @@
   <nav class="controls">
     <div class="controls-inner">
       <div class="tabs" id="skill-tabs">
-        <button class="tab-btn active" data-skill="all">ทั้งหมด <span class="tab-count" id="cnt-all">25</span></button>
-        <button class="tab-btn" data-skill="tiktok-workflow">✂️ CapCut &amp; TikTok <span class="tab-count" data-cnt="tiktok-workflow">4</span></button>
+        <button class="tab-btn active" data-skill="all">ทั้งหมด <span class="tab-count" id="cnt-all">26</span></button>
+        <button class="tab-btn" data-skill="tiktok-workflow">✂️ CapCut &amp; TikTok <span class="tab-count" data-cnt="tiktok-workflow">5</span></button>
         <button class="tab-btn" data-skill="shopee100ai">🛍️ Shopee 60fps <span class="tab-count" data-cnt="shopee100ai">2</span></button>
         <button class="tab-btn" data-skill="ai100dohype">⚡ ai100dohype <span class="tab-count" data-cnt="ai100dohype">1</span></button>
         <button class="tab-btn" data-skill="product-motion-styles">🎨 Product Motion <span class="tab-count" data-cnt="product-motion-styles">4</span></button>
@@ -1250,7 +1250,7 @@
 
   <main class="main">
     <div class="section-banner" style="flex-wrap:wrap; gap:10px;">
-      <span id="result-label">แสดงทั้งหมด 25 สไตล์ — คลิกที่การ์ดเพื่อดูรายละเอียดเต็ม ก๊อปปี้คำสั่ง หรือกด 🔒 โหลด .md</span>
+      <span id="result-label">แสดงทั้งหมด 26 สไตล์ — คลิกที่การ์ดเพื่อดูรายละเอียดเต็ม ก๊อปปี้คำสั่ง หรือกด 🔒 โหลด .md</span>
       <span class="sync-badge" id="sync-badge">🔒 โหลดไฟล์ .md ได้ทุกสไตล์ (ต้องใส่รหัสผ่าน)</span>
     </div>
     <div class="grid" id="cards-grid"></div>
@@ -1728,6 +1728,42 @@
               <span style="height:10px"></span><span style="height:18px"></span><span style="height:14px"></span><span style="height:20px"></span><span style="height:12px"></span><span style="height:16px"></span>
             </div>
             <div class="p-cap pv-tt-sub">เวอร์ชันทดลอง <span class="hl">กำลังพัฒนา</span></div>
+          </div>`
+      },
+      {
+        id: "tiktok-mode-b-v3",
+        skill: "tiktok-workflow",
+        skillLabel: "tiktok-workflow-mode-b-v3",
+        skillClass: "skill-tiktok",
+        badge: "🆕 Mode B v3 • .md ฉบับปรับปรุง",
+        hot: true,
+        title: "TikTok Workflow Mode B v3 — ฉบับปรับปรุง (.md แยกใหม่)",
+        ratio: "9:16",
+        ratios: ["9:16"],
+        engine: "CapCut Desktop (macOS) • 60fps • v3",
+        desc: "การ์ดใหม่แยกจาก v2: ตัดเดดแอร์ ≥0.25s กระชับ ลด \"นะครับ\" บางส่วน ซูมเคิร์ฟแทร็กหน้า/สินค้า + Auto Retouch + ตรวจมุมมองคนดูจริง",
+        bestFor: "คลิปพูดหน้ากล้องขายของที่ต้องการสเปก Mode B ฉบับปรับปรุงล่าสุดพร้อมโหลด .md v3",
+        colors: ["#1C2833", "#10B981", "#F0FF00", "#FFFFFF"],
+        features: [
+          "🆕 แยกเป็นการ์ดใหม่คู่กับ Mode B v2 (ไม่แทนของเดิม) พร้อมไฟล์ .md ต้นฉบับ v3 ครบจบในไฟล์เดียว",
+          "ตัดเดดแอร์/ช่วงเงียบ ≥0.25s ให้กระชับ + ลดคำว่า \"นะครับ\" บางส่วน (~30–50%) คงจังหวะธรรมชาติไม่อึดอัด",
+          "ซูมเคิร์ฟ FreeCurveInOut (1.00x–1.17x) แทร็กใบหน้า/สินค้าพร้อม Safe Clamping กันขอบดำ 100%",
+          "Auto Native Retouch (Whitening 25 / Even 50) ทุกคัตบน Track 0 + รอบตรวจทานมุมมองคนดูจริง 3 ข้อ + capcut-cli lint 0 errors"
+        ],
+        specs: [
+          "CapCut 9.9.0 Native Draft (FreeCurveInOut + Native Retouch figure + House Look ครบชุด + capcut-cli lint 0 errors · 0 warnings)",
+          "Source .md: tiktok-workflow-mode-b-v3.md (พร้อมดาวน์โหลดไฟล์ .md เข้ารหัสครบทุกขั้นตอน)"
+        ],
+        prompt: "ทำ tiktok-workflow Mode B v3 (ตัดเดดแอร์ให้กระชับ + ลดนะครับบางส่วน + ซูมเคิร์ฟแทร็กใบหน้า + Auto Retouch + ตรวจมุมคนดูจริง) ให้โปรเจกต์ ... ครับ",
+        previewHtml: `
+          <div class="p-bg pv-tt-a">
+            <div class="pv-tt-footage"></div>
+            <div class="pv-tt-vig"></div>
+            <div class="pv-tt-hook"><div class="t1">🆕 Mode B v3</div><div class="t2">กระชับ • แทร็กหน้า • Auto Retouch!</div></div>
+            <div class="pv-tt-wave">
+              <span style="height:12px"></span><span style="height:19px"></span><span style="height:14px"></span><span style="height:20px"></span><span style="height:13px"></span><span style="height:17px"></span>
+            </div>
+            <div class="p-cap pv-tt-sub">สเปก <span class="hl">Mode B v3</span></div>
           </div>`
       },
       {

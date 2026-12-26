@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-26 12:31",
-  "count": 24,
+  "updatedAt": "2026-12-26 12:38",
+  "count": 25,
   "items": [
     {
       "id": "minecraft-vertical-1m-zombie",
@@ -8,6 +8,14 @@
       "bytes": 43298,
       "sources": [
         "minecraft-vertical-1m-zombie"
+      ]
+    },
+    {
+      "id": "minecraft-3d-viral-cover",
+      "filename": "minecraft-3d-viral-cover.md",
+      "bytes": 13700,
+      "sources": [
+        "minecraft-3d-viral-cover"
       ]
     },
     {

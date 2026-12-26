@@ -31,6 +31,7 @@ const SKILL_ROOTS = [
 // Explicit style-id -> skill folder(s) mapping (auto-fallback parses skillLabel for any future style!)
 const STYLE_TO_SKILLS = {
   "minecraft-vertical-1m-zombie": ["minecraft-vertical-1m-zombie"],
+  "minecraft-3d-viral-cover": ["minecraft-3d-viral-cover"],
   "minecraft-horizontal-16x9": ["minecraft-horizontal-16x9"],
   "minecraft-shader-clone-16x9": ["minecraft-shader-clone-16x9"],
   "hybrid-25d-camera": ["hybrid-25d-camera"],

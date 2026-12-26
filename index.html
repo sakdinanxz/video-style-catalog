@@ -1329,6 +1329,40 @@
 
   <script>
     const STYLES = [
+      // ==================== minecraft-3char-cinema-16x9 (16:9 55-Shot 3-Character Cinema — Diamond Debt 64 -> 2,000,000!) ====================
+      {
+        id: "minecraft-3char-cinema-16x9",
+        skill: "doc-3d",
+        skillLabel: "minecraft-3char-cinema-16x9",
+        skillClass: "skill-motion",
+        badge: "16:9 55-Shot 3 ตัวละคร • ใหม่ล่าสุด! 🎬",
+        hot: true,
+        title: "minecraft-3char-cinema-16x9 — หนังสั้น Minecraft 3 ตัวละคร แนวนอน 16:9 (55 ช็อต · 6 องก์)",
+        ratio: "16:9",
+        ratios: ["16:9"],
+        engine: "Three.js Sildur 4K + Depth-Buffer Bokeh + 3-Voice Sync + 55 Cinema Shots • 60fps",
+        desc: "แม่แบบหนังสั้น Minecraft 3D Shader แนวนอน 16:9 (1920×1080, 60fps) สไตล์ 3 ตัวละครคุยโต้ตอบกัน (สตีฟ / ไก่ดิ่ง / ลุงวิลลาเจอร์) ต้นแบบจากคลิป 'หนี้ 64 เพชร → 128 → 2,000,000 เพชร!!' (2 นาที 50 วิ · 55 ช็อต) — ครบทั้งการหั่นและร้อยเรียงเสียงพากย์ ElevenLabs 3 คาแรกเตอร์ลงบทสนทนาจริง, ภาษากล้องหนังครบ 12 รูปแบบ (ECU / OTS / Low-Angle / Dutch / Hero / Top-Down / POV / Tracking Jump ข้ามลาวาจริง / Worm's-eye / Bird's-eye), สีหน้า 3D อินเนอร์แรง (วิลลาเจอร์กวนตีนฟันขาว + สตีฟช็อกตาขาวเหงื่อตก), หีบเพชร 3D เปิดได้ + คฤหาสน์วิลลาเจอร์, ซับแยกสีผู้พูด และ Hard Silent Drop ตัดเพลงตรงมุกหักมุม!",
+        bestFor: "หนังสั้น / ซีรีส์เล่าเรื่อง Minecraft แนวนอน YouTube 16:9 ความยาว 2–3 นาที+ ที่มีตัวละครหลายตัวคุยโต้ตอบกัน ต้องการภาษากล้องระดับภาพยนตร์ 50–60 ช็อต อินเนอร์สีหน้าชัด และจังหวะตบมุกหักมุมแบบช่องใหญ่",
+        colors: ["#38BDF8", "#FACC15", "#EF4444", "#22C55E", "#F97316"],
+        features: [
+          "ระบบตัดเรียงเสียง 3 ตัวละครอัตโนมัติ (Audio-First): รับไฟล์ ElevenLabs ที่รวมเสียง 3 คาแรกเตอร์แยกกลุ่ม มาหั่นด้วย silencedetect + Whisper พร้อม 12ms micro-fade ร้อยเรียงเป็นบทสนทนาโต้ตอบ 55 ช็อตเป๊ะระดับมิลลิวินาที + BGM ตัดเงียบสนิท (Hard Silent Drop) ตรงฉากหักมุมและมุกปิดท้าย",
+          "ภาษากล้องหนัง 12 รูปแบบสลับทุกประโยค: ECU สะท้อนแสงนาฬิกา 00:00, Low-Angle, OTS ข้ามไหล่ไม่บังตัว, Dutch Angle, Hero Shot ชูพลั่วมองคฤหาสน์, Top-Down กระเป๋าว่าง/หีบเพชร, POV บ่อลาวา & วางบล็อก, Low-Angle Tracking กระโดดพาราโบลาข้ามบ่อลาวาจริง, Bird's-eye บ้านหายวับ และ Worm's-eye กดดัน",
+          "สีหน้า 3D อินเนอร์แรง & พร็อพเล่าเรื่องครบ: วิลลาเจอร์หน้ากวนตีน (คิ้วเลิกสูงข้าง-กดต่ำข้าง + ตาหรี่ + แสยะยิ้มฟันขาว + ท่ายกนิ้วชี้ & ตบม้วนสัญญา 2 ล้าน), สตีฟหน้าช็อกสุดขีด (ตาขาวเบิกกว้าง + ปากอ้า + หยดเหงื่อสีฟ้า), หีบเพชร 3D ฝาเปิดได้บรรจุเพชรเรืองแสง 24 ก้อน, ปากทางเข้าเหมือง และป้อมซอมบี้ 240 ตัวด้านนอกกำแพง",
+          "HUD แนวนอน 16:9 คลีนไร้การทับซ้อน: Hotbar 5 ช่อง + หัวใจมุมบนซ้าย, ป้ายเป้าหมายเพชรอัปเดตสดมุมบนขวา (0/64 → 18/64 → 70/64 → 128 → 2,000,000), การ์ดโฟกัสตัวเลขยักษ์ฝั่งขวาบน และซับ JUNGLE SMP 3D แยกสีป้ายชื่อผู้พูด (สตีฟ=ฟ้า / ไก่ดิ่ง=ทอง / ลุงวิลลาเจอร์=แดง)",
+          "ผ่าน 6-Point 16:9 QA Gate + Three.js Strict Boolean Guard + hyperframes check 0 errors · 0 warnings และตรวจไฟล์ MP4 ปลายทางด้วย ffprobe + 9-frame contact sheet"
+        ],
+        specs: [
+          "1920×1080 (16:9 Widescreen) • 60fps • 55 Cinema Shots • 170.33s • Three.js WebGL2 + HyperFrames + GSAP",
+          "Skill & Full Recipe .md: ~/.agents/skills/minecraft-3char-cinema-16x9/SKILL.md",
+          "คลิปต้นแบบจริง: /Users/dovyqwe/mc-diamond-debt-16x9/outputs/diamond_debt_16x9_60fps.mp4 (2m 50s 60fps 188.5 MB)"
+        ],
+        prompt: "ใช้สกิล minecraft-3char-cinema-16x9 (16:9 60fps หนังสั้น 3 ตัวละคร 55 ช็อต + ภาษากล้องหนัง 12 แบบ + สีหน้า 3D กวนตีน/ช็อกสุดขีด + หีบเพชร 3D + ตัดเรียงเสียง 3 ตัวละคร + Hard Silent Drop) ทำคลิปแนวนอนเรื่อง... โดยใช้บทและไฟล์เสียงนี้ครับ",
+        previewHtml: `
+          <div class="pv-video-wrap">
+            <video src="media/mc_diamond_debt_16x9_preview.mp4" poster="media/mc_diamond_debt_16x9_poster.jpg" autoplay loop muted playsinline preload="metadata"></video>
+            <div class="pv-video-pill">▶ คลิปจริง 16:9 60fps · 55 ช็อต (หนี้ 64 → 2 ล้าน!)</div>
+          </div>`
+      },
       // ==================== minecraft-vertical-1m-zombie (9:16 40-48 Shot V6 Director Polish + Bokeh DOF!) ====================
       {
         id: "minecraft-vertical-1m-zombie",

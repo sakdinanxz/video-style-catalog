@@ -588,6 +588,10 @@
       color: #fde68a;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       word-break: break-word;
+      white-space: pre-wrap;
+      max-height: 320px;
+      overflow-y: auto;
+      line-height: 1.55;
     }
 
     .toast {
@@ -1207,7 +1211,7 @@
       </div>
       <div class="stats-row">
         <div class="stat-box">
-          <div class="stat-num" id="stat-total">23</div>
+          <div class="stat-num" id="stat-total">24</div>
           <div class="stat-lbl">สไตล์ทั้งหมด</div>
         </div>
         <div class="stat-box">
@@ -1225,12 +1229,12 @@
   <nav class="controls">
     <div class="controls-inner">
       <div class="tabs" id="skill-tabs">
-        <button class="tab-btn active" data-skill="all">ทั้งหมด <span class="tab-count" id="cnt-all">23</span></button>
+        <button class="tab-btn active" data-skill="all">ทั้งหมด <span class="tab-count" id="cnt-all">24</span></button>
         <button class="tab-btn" data-skill="tiktok-workflow">✂️ CapCut &amp; TikTok <span class="tab-count" data-cnt="tiktok-workflow">4</span></button>
         <button class="tab-btn" data-skill="shopee100ai">🛍️ Shopee 60fps <span class="tab-count" data-cnt="shopee100ai">2</span></button>
         <button class="tab-btn" data-skill="ai100dohype">⚡ ai100dohype <span class="tab-count" data-cnt="ai100dohype">1</span></button>
         <button class="tab-btn" data-skill="product-motion-styles">🎨 Product Motion <span class="tab-count" data-cnt="product-motion-styles">4</span></button>
-        <button class="tab-btn" data-skill="doc-3d">🎬 3D &amp; สารคดี <span class="tab-count" data-cnt="doc-3d">8</span></button>
+        <button class="tab-btn" data-skill="doc-3d">🎬 3D &amp; สารคดี <span class="tab-count" data-cnt="doc-3d">9</span></button>
         <button class="tab-btn" data-skill="auto-publish">🤖 AI ตัดอัตโนมัติ &amp; โพสต์ <span class="tab-count" data-cnt="auto-publish">4</span></button>
       </div>
       <div class="right-filters">
@@ -1246,7 +1250,7 @@
 
   <main class="main">
     <div class="section-banner" style="flex-wrap:wrap; gap:10px;">
-      <span id="result-label">แสดงทั้งหมด 23 สไตล์ — คลิกที่การ์ดเพื่อดูรายละเอียดเต็ม ก๊อปปี้คำสั่ง หรือกด 🔒 โหลด .md</span>
+      <span id="result-label">แสดงทั้งหมด 24 สไตล์ — คลิกที่การ์ดเพื่อดูรายละเอียดเต็ม ก๊อปปี้คำสั่ง หรือกด 🔒 โหลด .md</span>
       <span class="sync-badge" id="sync-badge">🔒 โหลดไฟล์ .md ได้ทุกสไตล์ (ต้องใส่รหัสผ่าน)</span>
     </div>
     <div class="grid" id="cards-grid"></div>
@@ -1391,6 +1395,60 @@
           <div class="pv-video-wrap">
             <video src="media/mc_chicken_16x9_preview.mp4" poster="media/mc_chicken_16x9_poster.jpg" autoplay loop muted playsinline preload="metadata"></video>
             <div class="pv-video-pill">▶ คลิปจริง 16:9 60fps (ไก่ล้านตัว Sildur v2)</div>
+          </div>`
+      },
+      // ==================== minecraft-shader-clone-16x9 (Reference Clone Director Master Prompt — 8 Strict Steps!) ====================
+      {
+        id: "minecraft-shader-clone-16x9",
+        skill: "doc-3d",
+        skillLabel: "minecraft-shader-clone-16x9",
+        skillClass: "skill-motion",
+        badge: "16:9 Clone Director • Prompt 8 ขั้น 🎬",
+        hot: true,
+        title: "Minecraft Shader 16:9 — โคลน Storytelling & Transition 100% จากคลิปต้นฉบับ (Prompt ชุดเต็ม 8 ขั้น)",
+        ratio: "16:9",
+        ratios: ["16:9"],
+        engine: "Three.js / Remotion • Voxel Shader (Complementary / BSL) • 1920×1080",
+        desc: "Master Prompt ชุดเต็มสำหรับสั่งหัวหน้าทีม Motion Graphics / Shader ทำคลิปแนวนอน 16:9 ใหม่ทั้งเรื่องด้วย Minecraft-style Shader โดยล็อก \"ท่าทาง Storytelling การเคลื่อนกล้อง จังหวะการตัด และ Transition\" ให้เหมือนคลิปต้นฉบับ 100% ครบ 8 ขั้นตอนบังคับตั้งแต่ ffprobe/ffmpeg แตกเฟรมทุก 0.5 วิ → storyboard.md → .srt sync → Shader AO/Cascade Shadow → เทียบเฟรมแก้จนตรง!",
+        bestFor: "ใช้ก๊อปปี้ไปวางสั่ง AI เวลาอยากโคลนจังหวะการเล่าเรื่อง มุมกล้อง และ Transition จากคลิปอ้างอิง (เช่น 1225.mp4 หรือคลิปไวรัลอื่นๆ) มาทำฉากใหม่เป็น Minecraft Shader แนวนอน 16:9 แบบเป๊ะทุกช็อต",
+        colors: ["#38BDF8", "#4ADE80", "#FACC15", "#F97316", "#0F172A"],
+        features: [
+          "ขั้น 1–3 วิเคราะห์ก่อนเขียนโค้ด (ห้ามข้ามเด็ดขาด): ใช้ ffprobe ดึง duration/fps/resolution → แตกเฟรมทุก 0.5 วิ → เขียน storyboard.md ครบทุกช็อต + ถอดเสียง .srt ระบุจุด sync",
+          "ขั้น 4 เลือกเครื่องมือที่เรนเดอร์ Voxel/Shader ลื่นที่สุด (Remotion หรือ HTML/Canvas + Three.js) พร้อมอธิบายเหตุผลสั้นๆ",
+          "ขั้น 5 สร้างระบบ Minecraft Shader: บล็อก voxel ใช้ texture แบบ pixel (nearest-neighbor), Ambient Occlusion, Cascade Shadow, น้ำและท้องฟ้าแบบ Complementary / BSL style",
+          "ขั้น 6–7 Implement ทีละ shot ตาม storyboard ให้ transition ตรงทุกจุด → Render MP4 แล้วแตกเฟรมเทียบต้นฉบับทีละ shot แก้จนตรง",
+          "ขั้น 8 & กฎเหล็ก 3 ข้อ: ส่งไฟล์ final + รายงานเทียบทุก shot, ห้ามเดาถ้าไม่แน่ใจให้ถามก่อน, รายงานสั้นๆ 1–2 บรรทัดทุกครั้งที่จบหนึ่งขั้น"
+        ],
+        specs: [
+          "1920×1080 (16:9) • 30fps (ปรับตามต้นฉบับได้) • Voxel Nearest-Neighbor + AO + Cascade Shadow + Complementary/BSL Sky & Water",
+          "กดปุ่ม 'ก๊อปปี้' เพื่อคัดลอก Master Prompt ฉบับเต็มทุกตัวอักษรไปวางใช้งานได้ทันที (แก้พาธไฟล์ต้นฉบับตามต้องการ)",
+          "Skill & Portable .md: ~/.agents/skills/minecraft-shader-clone-16x9/SKILL.md"
+        ],
+        prompt: `คุณคือหัวหน้าทีม Motion Graphics / Shader ผมต้องการให้คุณทำคลิปวิดีโอแนวนอน (16:9) ตามไฟล์ /mnt/user-data/uploads/1225.mp4 ให้เหมือนต้นฉบับ 100% ในด้าน "ท่าทาง Storytelling" และ "Transition" ทุกจังหวะ
+
+เป้าหมาย:
+- ทำฉากใหม่ทั้งหมดด้วย Minecraft-style Shader (บล็อก, สกิน, แสง, เงา, น้ำ, หมอก ฯลฯ)
+- ฉากและวัตถุไม่จำเป็นต้องเหมือนต้นฉบับ แต่ "การเคลื่อนกล้อง จังหวะ การตัด และ transition" ต้องเหมือนทุกประการ
+- ความละเอียด 1920x1080, 16:9, 30fps (ปรับได้ถ้าต้นฉบับต่างออกไป)
+
+ขั้นตอนที่ต้องทำตามลำดับ:
+1. วิเคราะห์คลิปต้นฉบับ: ใช้ ffprobe ดึง duration, fps, resolution, แล้วใช้ ffmpeg แตกเฟรมทุก 0.5 วินาทีลงโฟลเดอร์ /home/claude/ref/ เพื่อดูการเคลื่อนกล้องและการตัดฉาก
+2. สร้าง Storyboard ไฟล์ storyboard.md โดยแยกทุกช่วงเวลาเป็น shot: เวลาเริ่ม-จบ, มุมกล้อง, การเคลื่อนไหว, transition ที่ใช้, และเสียงประกอบ
+3. ถ้ามีเสียงพูด ให้ถอดเสียงเป็น .srt และระบุจุดที่ภาพต้อง sync กับเสียง
+4. เลือกเครื่องมือ: ใช้ Remotion (React) หรือ HTML/Canvas + Three.js สำหรับ shader แบบ voxel/บล็อก ให้เลือกตัวที่ render ได้ราบรื่นที่สุด และอธิบายเหตุผลสั้นๆ
+5. สร้างระบบ Minecraft shader: บล็อก voxel ใช้ texture แบบ pixel (nearest-neighbor filter), มีแสง ambient occlusion, shadow แบบ cascade, น้ำและท้องฟ้าแบบ Minecraft Shaders (เช่น Complementary / BSL style)
+6. Implement ทีละ shot ตาม storyboard โดยทำ transition ให้ตรงกับต้นฉบับทุกจุด
+7. Render เป็น mp4 แล้วเทียบกับต้นฉบับทีละ shot ด้วยการแตกเฟรมเปรียบเทียบ จุดไหนจังหวะเพี้ยนให้แก้จนตรง
+8. ส่งไฟล์ final ที่ /mnt/user-data/outputs/ พร้อมรายงานสั้นๆ ว่า shot ไหนตรงแล้ว และ shot ไหนยังต่างจากต้นฉบับ
+
+กฎ:
+- ห้ามข้ามขั้นตอนที่ 1-2 ก่อนเขียนโค้ดเด็ดขาด
+- ถ้ามีจุดที่ไม่แน่ใจ ให้ถามผมก่อนเดา
+- ทุกครั้งที่ทำเสร็จหนึ่งขั้น ให้รายงานผมสั้นๆ 1-2 บรรทัด`,
+        previewHtml: `
+          <div class="pv-video-wrap">
+            <video src="media/mc_chicken_16x9_preview.mp4" poster="media/mc_chicken_16x9_poster.jpg" autoplay loop muted playsinline preload="metadata"></video>
+            <div class="pv-video-pill">▶ 16:9 Clone Prompt · 8 ขั้นตอน</div>
           </div>`
       },
       // ==================== minecraft-stickman (2.5D Mascot + Real Mojang 3D!) ====================

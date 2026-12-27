@@ -6,7 +6,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <title>Video Style Catalog — รวมทุกสไตล์ทำคลิปพร้อม Preview</title>
+  <title>Creative Hub — คลังสไตล์ &amp; เครื่องมือทำคลิป</title>
   <style>
     @font-face {
       font-family: 'LINESeedTH';
@@ -116,7 +116,7 @@
     /* Controls Bar */
     .controls {
       position: sticky;
-      top: 0;
+      top: 58px;
       z-index: 30;
       backdrop-filter: blur(18px);
       background: rgba(11, 13, 18, 0.82);
@@ -1196,39 +1196,368 @@
       border-color: rgba(56, 189, 248, 0.72);
     }
 
+    /* ==================== Unified App Shell & Home Hub ==================== */
+    body.frame-mode { overflow: hidden; }
+
+    .app-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      height: 58px;
+      background: rgba(10, 13, 20, 0.90);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+      gap: 14px;
+    }
+
+    .app-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 6px 8px;
+      border-radius: 10px;
+      transition: background 0.16s ease;
+      white-space: nowrap;
+    }
+    .app-brand:hover { background: rgba(255, 255, 255, 0.05); }
+    .app-brand-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #f25c2a, #facc15);
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      color: #0b0d12;
+      box-shadow: 0 4px 14px rgba(242, 92, 42, 0.35);
+    }
+
+    .app-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 999px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .app-nav::-webkit-scrollbar { display: none; }
+
+    .app-nav-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+    .app-nav-btn:hover { color: var(--text); background: rgba(255, 255, 255, 0.06); }
+    .app-nav-btn.active {
+      color: #fff;
+      background: linear-gradient(135deg, rgba(242, 92, 42, 0.92), rgba(249, 115, 22, 0.88));
+      border-color: rgba(255, 255, 255, 0.14);
+      box-shadow: 0 4px 16px rgba(242, 92, 42, 0.35);
+    }
+
+    .app-view { display: none; }
+    .app-view.active { display: block; }
+
+    /* Home Hub */
+    .home-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 44px 24px 72px;
+    }
+    .home-head {
+      margin-bottom: 32px;
+    }
+    .home-head h1 {
+      font-size: clamp(28px, 3.2vw, 38px);
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .home-head p {
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 400;
+    }
+
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+    @media (max-width: 980px) {
+      .hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
+      .hub-grid { grid-template-columns: 1fr; }
+      .app-topbar { padding: 0 12px; }
+      .app-brand span:last-child { display: none; }
+    }
+
+    .hub-card {
+      background: linear-gradient(180deg, rgba(24, 30, 44, 0.92), rgba(16, 20, 30, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+    }
+    .hub-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--hub-accent, var(--border-strong));
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.5), 0 0 0 1px var(--hub-accent-soft, transparent);
+    }
+
+    .hub-visual {
+      height: 196px;
+      position: relative;
+      overflow: hidden;
+      background: #0d111a;
+      border-bottom: 1px solid var(--border);
+    }
+    .hub-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .hub-card:hover .hub-visual img { transform: scale(1.04); }
+
+    .hub-visual-collage {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 6px;
+      padding: 10px;
+      height: 100%;
+      background: radial-gradient(circle at 20% 20%, rgba(242, 92, 42, 0.18), transparent 60%), #0d111a;
+    }
+    .hub-visual-collage img {
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .hub-visual-motion {
+      height: 100%;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 8px;
+      background:
+        radial-gradient(circle at 80% 15%, rgba(56, 189, 248, 0.22), transparent 55%),
+        radial-gradient(circle at 20% 85%, rgba(168, 85, 247, 0.20), transparent 55%),
+        #0b101c;
+    }
+    .hub-m-tile {
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      background: rgba(255, 255, 255, 0.04);
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-size: 10px;
+      color: #cbd5e1;
+      animation: hubFloat 4.5s ease-in-out infinite;
+    }
+    .hub-m-tile:nth-child(2) { animation-delay: 0.4s; background: rgba(56, 189, 248, 0.10); }
+    .hub-m-tile:nth-child(3) { animation-delay: 0.8s; background: rgba(250, 204, 21, 0.10); }
+    .hub-m-tile:nth-child(4) { animation-delay: 1.2s; background: rgba(168, 85, 247, 0.12); }
+    .hub-m-tile:nth-child(5) { animation-delay: 1.6s; background: rgba(34, 197, 94, 0.10); }
+    .hub-m-tile:nth-child(6) { animation-delay: 2.0s; background: rgba(242, 92, 42, 0.12); }
+    .hub-m-bar {
+      height: 5px;
+      border-radius: 99px;
+      background: currentColor;
+      opacity: 0.65;
+    }
+    @keyframes hubFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+
+    .hub-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(10, 13, 20, 0.82);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #f8fafc;
+    }
+
+    .hub-body {
+      padding: 20px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .hub-title {
+      font-size: 20px;
+      line-height: 1.25;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hub-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      font-weight: 400;
+      line-height: 1.5;
+    }
+    .hub-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+    .hub-chip {
+      font-size: 11.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .hub-chip:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .hub-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .hub-cta {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--hub-accent, #facc15);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .hub-card:hover .hub-cta { text-decoration: underline; }
+
+    /* Embedded Workspace Frames */
+    .app-frame-view {
+      width: 100%;
+      height: calc(100vh - 58px);
+      background: #080c14;
+      position: relative;
+    }
+    .app-frame {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+      background: #080c14;
+    }
+
   </style>
 </head>
 <body>
-  <header class="hero" style="padding: 20px 24px 12px;">
-    <div class="hero-top" style="margin-bottom: 0; align-items: center;">
-      <h1 style="font-size: clamp(22px, 2.4vw, 28px); margin-bottom: 0;">คลังสไตล์ทำคลิป</h1>
-    </div>
+  <header class="app-topbar">
+    <button class="app-brand" id="brand-home-btn" type="button" title="กลับหน้า Home">
+      <span class="app-brand-icon">⚡</span>
+      <span>Creative Hub</span>
+    </button>
+    <nav class="app-nav" id="app-nav" aria-label="Workspace navigation">
+      <button class="app-nav-btn active" data-view="home" type="button">🏠 Home</button>
+      <button class="app-nav-btn" data-view="catalog" type="button">🎬 Style Catalog</button>
+      <button class="app-nav-btn" data-view="cover-studio" type="button">🎨 Cover Studio</button>
+      <button class="app-nav-btn" data-view="motion-picker" type="button">✨ Motion Picker</button>
+    </nav>
   </header>
 
-  <nav class="controls">
-    <div class="controls-inner">
-      <div class="tabs" id="skill-tabs">
-        <button class="tab-btn active" data-skill="minecraft-sammy">⛏️ Minecraft Sammy <span class="tab-count" data-cnt="minecraft-sammy">7</span></button>
-        <button class="tab-btn" data-skill="tiktok-workflow">✂️ CapCut &amp; TikTok <span class="tab-count" data-cnt="tiktok-workflow">4</span></button>
+  <!-- VIEW: HOME HUB -->
+  <section class="app-view active" id="view-home">
+    <div class="home-wrap">
+      <div class="home-head">
+        <h1>Creative Hub</h1>
+        <p>เลือกเครื่องมือทำคลิป ปก และโมชัน — ครบจบในเว็บเดียว</p>
       </div>
-      <div class="right-filters">
-        <div class="ratio-pills" id="ratio-pills">
-          <button class="ratio-btn active" data-ratio="all">ทุกสัดส่วน</button>
-          <button class="ratio-btn" data-ratio="9:16">9:16 แนวตั้ง</button>
-          <button class="ratio-btn" data-ratio="16:9">16:9 แนวนอน</button>
-        </div>
-        <input class="search-box" id="search-input" type="search" placeholder="ค้นหาสไตล์ เช่น 3D, เสียงดิบ, การ์ตูน..." />
-      </div>
+      <div class="hub-grid" id="hub-grid"></div>
     </div>
-  </nav>
+  </section>
 
-  <main class="main">
-    <div class="section-banner" style="flex-wrap:wrap; gap:10px;">
-      <span id="result-label">แสดงทั้งหมด 27 สไตล์ — คลิกที่การ์ดเพื่อดูรายละเอียดเต็ม ก๊อปปี้คำสั่ง หรือกด 🔒 โหลด .md</span>
-      <span class="sync-badge" id="sync-badge">🔒 โหลดไฟล์ .md ได้ทุกสไตล์ (ต้องใส่รหัสผ่าน)</span>
-    </div>
-    <div class="grid" id="cards-grid"></div>
-  </main>
+  <!-- VIEW: STYLE CATALOG -->
+  <section class="app-view" id="view-catalog">
+    <nav class="controls">
+      <div class="controls-inner">
+        <div class="tabs" id="skill-tabs">
+          <button class="tab-btn active" data-skill="minecraft-sammy">⛏️ Minecraft Sammy <span class="tab-count" data-cnt="minecraft-sammy">7</span></button>
+          <button class="tab-btn" data-skill="tiktok-workflow">✂️ CapCut &amp; TikTok <span class="tab-count" data-cnt="tiktok-workflow">4</span></button>
+        </div>
+        <div class="right-filters">
+          <div class="ratio-pills" id="ratio-pills">
+            <button class="ratio-btn active" data-ratio="all">ทุกสัดส่วน</button>
+            <button class="ratio-btn" data-ratio="9:16">9:16 แนวตั้ง</button>
+            <button class="ratio-btn" data-ratio="16:9">16:9 แนวนอน</button>
+          </div>
+          <input class="search-box" id="search-input" type="search" placeholder="ค้นหาสไตล์ เช่น 3D, เสียงดิบ, การ์ตูน..." />
+        </div>
+      </div>
+    </nav>
+
+    <main class="main">
+      <div class="section-banner" style="flex-wrap:wrap; gap:10px;">
+        <span id="result-label">แสดง 7 สไตล์</span>
+        <span class="sync-badge" id="sync-badge">🔒 โหลดไฟล์ .md ได้ทุกสไตล์ (ต้องใส่รหัสผ่าน)</span>
+      </div>
+      <div class="grid" id="cards-grid"></div>
+    </main>
+  </section>
+
+  <!-- VIEW: MC VIRAL COVER STUDIO (Bundled Locally in cover-studio/) -->
+  <section class="app-view app-frame-view" id="view-cover-studio">
+    <iframe id="frame-cover-studio" class="app-frame" data-src="cover-studio/index.html" title="MC Viral Cover Studio"></iframe>
+  </section>
+
+  <!-- VIEW: MOTION PICKER (132+ Styles) -->
+  <section class="app-view app-frame-view" id="view-motion-picker">
+    <iframe id="frame-motion-picker" class="app-frame" data-src="https://sakdinanxz.github.io/motion-picker/" title="Motion Picker 132+ Styles"></iframe>
+  </section>
 
   <!-- Detail Modal -->
   <div class="modal-backdrop" id="modal-backdrop">
@@ -2161,8 +2490,155 @@
       }
     });
 
+    // ==================== HUB APPS CONFIG (แก้ไข/เพิ่มเครื่องมือใหม่ได้ตรงนี้เลย) ====================
+    const HUB_APPS = [
+      {
+        id: "catalog",
+        icon: "🎬",
+        title: "Style Catalog",
+        badge: "11 สไตล์ · .md พร้อมโหลด",
+        desc: "คลังสไตล์ทำคลิป Minecraft Sammy และ CapCut TikTok พร้อม Preview และก๊อปปี้คำสั่ง",
+        accent: "#f25c2a",
+        accentSoft: "rgba(242, 92, 42, 0.25)",
+        cta: "เปิด Style Catalog →",
+        chips: [
+          { label: "⛏️ Minecraft Sammy (7)", view: "catalog", skill: "minecraft-sammy" },
+          { label: "✂️ CapCut & TikTok (4)", view: "catalog", skill: "tiktok-workflow" }
+        ],
+        visualHtml: `
+          <div class="hub-visual-collage">
+            <img src="media/mc_diamond_debt_16x9_poster.jpg" alt="Minecraft 3-Char Cinema" loading="lazy" />
+            <img src="media/mc_viral_cover_green.jpg" alt="Minecraft Viral Cover" loading="lazy" />
+          </div>`
+      },
+      {
+        id: "cover-studio",
+        icon: "🎨",
+        title: "MC Viral Cover Studio",
+        badge: "15 Presets · Layer Editor",
+        desc: "สร้างปก Minecraft 16:9 ไวรัล ปรับเลเยอร์ ฟอนต์ LINE Seed สติกเกอร์ และ Export PNG ทันที",
+        accent: "#facc15",
+        accentSoft: "rgba(250, 204, 21, 0.25)",
+        cta: "เปิด Cover Studio →",
+        chips: [
+          { label: "16:9 High-CTR", view: "cover-studio" },
+          { label: "Layer Editor", view: "cover-studio" },
+          { label: "Export PNG", view: "cover-studio" }
+        ],
+        visualHtml: `<img src="cover-studio/presets/f_cape.png" alt="MC Viral Cover Studio Preview" loading="lazy" />`
+      },
+      {
+        id: "motion-picker",
+        icon: "✨",
+        title: "Motion Picker",
+        badge: "132+ Motion Styles",
+        desc: "เลือกสไตล์โมชันกราฟิก 132+ แบบ ดูตัวอย่างเคลื่อนไหวสดและก๊อปปี้คำสั่งใช้งานทันที",
+        accent: "#38bdf8",
+        accentSoft: "rgba(56, 189, 248, 0.25)",
+        cta: "เปิด Motion Picker →",
+        chips: [
+          { label: "132+ Styles", view: "motion-picker" },
+          { label: "Live Preview", view: "motion-picker" },
+          { label: "Copy Prompt", view: "motion-picker" }
+        ],
+        visualHtml: `
+          <div class="hub-visual-motion">
+            <div class="hub-m-tile" style="color:#facc15"><span>Bento UI</span><div class="hub-m-bar" style="width:72%"></div></div>
+            <div class="hub-m-tile" style="color:#38bdf8"><span>3D Globe</span><div class="hub-m-bar" style="width:86%"></div></div>
+            <div class="hub-m-tile" style="color:#4ade80"><span>Chart</span><div class="hub-m-bar" style="width:60%"></div></div>
+            <div class="hub-m-tile" style="color:#c084fc"><span>Vox Cut</span><div class="hub-m-bar" style="width:78%"></div></div>
+            <div class="hub-m-tile" style="color:#fb923c"><span>Kinetic</span><div class="hub-m-bar" style="width:68%"></div></div>
+            <div class="hub-m-tile" style="color:#f43f5e"><span>Cinema</span><div class="hub-m-bar" style="width:82%"></div></div>
+          </div>`
+      }
+    ];
+
+    const VALID_VIEWS = new Set(["home", "catalog", "cover-studio", "motion-picker"]);
+
+    function renderHomeHub() {
+      const hubGrid = document.getElementById("hub-grid");
+      if (!hubGrid) return;
+      hubGrid.innerHTML = HUB_APPS.map(app => `
+        <article class="hub-card" data-open-view="${app.id}" style="--hub-accent:${app.accent}; --hub-accent-soft:${app.accentSoft};">
+          <div class="hub-visual">
+            ${app.visualHtml}
+            <span class="hub-badge">${app.badge}</span>
+          </div>
+          <div class="hub-body">
+            <h2 class="hub-title"><span>${app.icon}</span><span>${app.title}</span></h2>
+            <p class="hub-desc">${app.desc}</p>
+            <div class="hub-chips">
+              ${(app.chips || []).map(c => `<button type="button" class="hub-chip" data-chip-view="${c.view}" ${c.skill ? `data-chip-skill="${c.skill}"` : ""}>${c.label}</button>`).join("")}
+            </div>
+            <div class="hub-footer">
+              <span class="hub-cta">${app.cta}</span>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      hubGrid.querySelectorAll(".hub-card").forEach(card => {
+        card.addEventListener("click", (e) => {
+          const chip = e.target.closest(".hub-chip");
+          if (chip) {
+            e.stopPropagation();
+            switchView(chip.dataset.chipView, { skill: chip.dataset.chipSkill });
+            return;
+          }
+          switchView(card.dataset.openView);
+        });
+      });
+    }
+
+    function switchView(viewId, opts = {}) {
+      const target = VALID_VIEWS.has(viewId) ? viewId : "home";
+      document.querySelectorAll(".app-view").forEach(v => v.classList.remove("active"));
+      const viewEl = document.getElementById(`view-${target}`);
+      if (viewEl) viewEl.classList.add("active");
+
+      document.querySelectorAll(".app-nav-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.view === target);
+      });
+
+      const isFrame = target === "cover-studio" || target === "motion-picker";
+      document.body.classList.toggle("frame-mode", isFrame);
+
+      if (isFrame) {
+        const frame = document.getElementById(`frame-${target}`);
+        if (frame && !frame.getAttribute("src")) {
+          frame.setAttribute("src", frame.dataset.src);
+        }
+      }
+
+      if (target === "catalog" && opts.skill) {
+        activeSkill = opts.skill;
+        document.querySelectorAll("#skill-tabs .tab-btn").forEach(b => {
+          b.classList.toggle("active", b.dataset.skill === activeSkill);
+        });
+        renderGrid();
+      }
+
+      if (location.hash !== `#${target}`) {
+        history.replaceState(null, "", `#${target}`);
+      }
+      if (!isFrame) window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    document.getElementById("brand-home-btn").addEventListener("click", () => switchView("home"));
+    document.getElementById("app-nav").addEventListener("click", (e) => {
+      const btn = e.target.closest(".app-nav-btn");
+      if (btn) switchView(btn.dataset.view);
+    });
+    window.addEventListener("hashchange", () => {
+      const h = location.hash.replace(/^#/, "");
+      if (VALID_VIEWS.has(h)) switchView(h);
+    });
+
     updateCounts();
     renderGrid();
+    renderHomeHub();
+    const initialHash = location.hash.replace(/^#/, "");
+    switchView(VALID_VIEWS.has(initialHash) ? initialHash : "home");
   </script>
 </body>
 </html>

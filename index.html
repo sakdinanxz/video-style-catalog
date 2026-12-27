@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -1305,13 +1306,10 @@
 
     .hub-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 22px;
     }
-    @media (max-width: 980px) {
-      .hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 680px) {
+    @media (max-width: 740px) {
       .hub-grid { grid-template-columns: 1fr; }
       .app-topbar { padding: 0 12px; }
       .app-brand span:last-child { display: none; }
@@ -1401,6 +1399,51 @@
     @keyframes hubFloat {
       0%, 100% { transform: translateY(0); }
       50% { transform: translateY(-3px); }
+    }
+
+    .hub-visual-capcut {
+      height: 100%;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(37, 244, 238, 0.22), transparent 55%),
+        radial-gradient(circle at 85% 80%, rgba(254, 44, 85, 0.22), transparent 55%),
+        #0b0e16;
+    }
+    .hub-cc-phone {
+      width: 78px;
+      height: 138px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      background: linear-gradient(160deg, #273746, #1c2833 55%, #3a2e25);
+      padding: 10px 6px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+      flex-shrink: 0;
+    }
+    .hub-cc-phone b { font-size: 9px; color: #f0ff00; line-height: 1.2; }
+    .hub-cc-phone span { font-size: 8px; color: #fff; opacity: 0.9; }
+    .hub-cc-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-width: 210px;
+    }
+    .hub-cc-pill {
+      font-size: 11px;
+      padding: 5px 10px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      color: #e2e8f0;
+      white-space: nowrap;
     }
 
     .hub-badge {
@@ -1504,7 +1547,8 @@
     </button>
     <nav class="app-nav" id="app-nav" aria-label="Workspace navigation">
       <button class="app-nav-btn active" data-view="home" type="button">🏠 Home</button>
-      <button class="app-nav-btn" data-view="catalog" type="button">🎬 Style Catalog</button>
+      <button class="app-nav-btn" data-view="catalog" type="button">⛏️ Minecraft Sammy</button>
+      <button class="app-nav-btn" data-view="capcut" type="button">✂️ CapCut &amp; TikTok</button>
       <button class="app-nav-btn" data-view="cover-studio" type="button">🎨 Cover Studio</button>
       <button class="app-nav-btn" data-view="motion-picker" type="button">✨ Motion Picker</button>
     </nav>
@@ -1521,13 +1565,12 @@
     </div>
   </section>
 
-  <!-- VIEW: STYLE CATALOG -->
+  <!-- VIEW: MINECRAFT SAMMY CATALOG -->
   <section class="app-view" id="view-catalog">
     <nav class="controls">
       <div class="controls-inner">
         <div class="tabs" id="skill-tabs">
           <button class="tab-btn active" data-skill="minecraft-sammy">⛏️ Minecraft Sammy <span class="tab-count" data-cnt="minecraft-sammy">7</span></button>
-          <button class="tab-btn" data-skill="tiktok-workflow">✂️ CapCut &amp; TikTok <span class="tab-count" data-cnt="tiktok-workflow">4</span></button>
         </div>
         <div class="right-filters">
           <div class="ratio-pills" id="ratio-pills">
@@ -1535,7 +1578,7 @@
             <button class="ratio-btn" data-ratio="9:16">9:16 แนวตั้ง</button>
             <button class="ratio-btn" data-ratio="16:9">16:9 แนวนอน</button>
           </div>
-          <input class="search-box" id="search-input" type="search" placeholder="ค้นหาสไตล์ เช่น 3D, เสียงดิบ, การ์ตูน..." />
+          <input class="search-box" id="search-input" type="search" placeholder="ค้นหาสไตล์ เช่น 3D, ปก, สติ๊กแมน..." />
         </div>
       </div>
     </nav>
@@ -1547,6 +1590,11 @@
       </div>
       <div class="grid" id="cards-grid"></div>
     </main>
+  </section>
+
+  <!-- VIEW: CAPCUT & TIKTOK STUDIO (Standalone App in capcut-studio/) -->
+  <section class="app-view app-frame-view" id="view-capcut">
+    <iframe id="frame-capcut" class="app-frame" data-src="capcut-studio/index.html" title="CapCut &amp; TikTok Studio"></iframe>
   </section>
 
   <!-- VIEW: MC VIRAL COVER STUDIO (Bundled Locally in cover-studio/) -->
@@ -2494,21 +2542,49 @@
     const HUB_APPS = [
       {
         id: "catalog",
-        icon: "🎬",
-        title: "Style Catalog",
-        badge: "11 สไตล์ · .md พร้อมโหลด",
-        desc: "คลังสไตล์ทำคลิป Minecraft Sammy และ CapCut TikTok พร้อม Preview และก๊อปปี้คำสั่ง",
+        icon: "⛏️",
+        title: "Minecraft Sammy",
+        badge: "7 สไตล์ · 9:16 & 16:9",
+        desc: "คลังสไตล์ทำคลิปและปก Minecraft 3D Shader แนวนอน 16:9 และแนวตั้ง 9:16 พร้อม Preview + โหลด .md",
         accent: "#f25c2a",
         accentSoft: "rgba(242, 92, 42, 0.25)",
-        cta: "เปิด Style Catalog →",
+        cta: "เปิด Minecraft Sammy →",
         chips: [
-          { label: "⛏️ Minecraft Sammy (7)", view: "catalog", skill: "minecraft-sammy" },
-          { label: "✂️ CapCut & TikTok (4)", view: "catalog", skill: "tiktok-workflow" }
+          { label: "16:9 Cinema", view: "catalog", skill: "minecraft-sammy" },
+          { label: "9:16 Survival", view: "catalog", skill: "minecraft-sammy" },
+          { label: "Stickman & Covers", view: "catalog", skill: "minecraft-sammy" }
         ],
         visualHtml: `
           <div class="hub-visual-collage">
             <img src="media/mc_diamond_debt_16x9_poster.jpg" alt="Minecraft 3-Char Cinema" loading="lazy" />
             <img src="media/mc_viral_cover_green.jpg" alt="Minecraft Viral Cover" loading="lazy" />
+          </div>`
+      },
+      {
+        id: "capcut",
+        icon: "✂️",
+        title: "CapCut & TikTok Studio",
+        badge: "4 โหมด · House Look + Prompt",
+        desc: "เว็บตัดต่อ TikTok 9:16 แยกเฉพาะ — กรอกชื่อโปรเจกต์แล้วก๊อปปี้คำสั่งได้ทันที พร้อมสเปก House Look และโหลด .md",
+        accent: "#25f4ee",
+        accentSoft: "rgba(37, 244, 238, 0.25)",
+        cta: "เปิด CapCut & TikTok →",
+        chips: [
+          { label: "Mode A B-Roll", view: "capcut" },
+          { label: "Mode B v4 LUT 78%", view: "capcut" },
+          { label: "Hook Montage", view: "capcut" }
+        ],
+        visualHtml: `
+          <div class="hub-visual-capcut">
+            <div class="hub-cc-phone">
+              <b>🔥 Mode B v4</b>
+              <span>LUT 78% · ซับเป๊ะ</span>
+            </div>
+            <div class="hub-cc-stack">
+              <div class="hub-cc-pill">🎬 Mode A · B-Roll + บทพากย์</div>
+              <div class="hub-cc-pill">🎙️ Mode B · เสียงดิบ 1 เทค</div>
+              <div class="hub-cc-pill">⚡ Hook Montage · ตัดยำ 3 วิ</div>
+            </div>
           </div>`
       },
       {
@@ -2533,8 +2609,8 @@
         title: "Motion Picker",
         badge: "132+ Motion Styles",
         desc: "เลือกสไตล์โมชันกราฟิก 132+ แบบ ดูตัวอย่างเคลื่อนไหวสดและก๊อปปี้คำสั่งใช้งานทันที",
-        accent: "#38bdf8",
-        accentSoft: "rgba(56, 189, 248, 0.25)",
+        accent: "#a855f7",
+        accentSoft: "rgba(168, 85, 247, 0.25)",
         cta: "เปิด Motion Picker →",
         chips: [
           { label: "132+ Styles", view: "motion-picker" },
@@ -2553,7 +2629,7 @@
       }
     ];
 
-    const VALID_VIEWS = new Set(["home", "catalog", "cover-studio", "motion-picker"]);
+    const VALID_VIEWS = new Set(["home", "catalog", "capcut", "cover-studio", "motion-picker"]);
 
     function renderHomeHub() {
       const hubGrid = document.getElementById("hub-grid");
@@ -2600,7 +2676,7 @@
         b.classList.toggle("active", b.dataset.view === target);
       });
 
-      const isFrame = target === "cover-studio" || target === "motion-picker";
+      const isFrame = target === "capcut" || target === "cover-studio" || target === "motion-picker";
       document.body.classList.toggle("frame-mode", isFrame);
 
       if (isFrame) {

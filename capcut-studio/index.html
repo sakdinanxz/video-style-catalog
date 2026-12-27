@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <title>CapCut &amp; TikTok Studio — Workflow Hub</title>
+  <style>
+    @font-face {
+      font-family: 'LINESeedTH';
+      src: url('../fonts/LINESeedSansTH_A_Bd.otf') format('opentype');
+      font-weight: 700;
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #080a0f;
+      --panel: #10141e;
+      --card: #141926;
+      --card-hover: #192030;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --cyan: #25f4ee;
+      --rose: #fe2c55;
+      --yellow: #f0ff00;
+      --green: #22c55e;
+      --font: 'LINESeedTH', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font);
+      background:
+        radial-gradient(760px 420px at 8% -5%, rgba(37, 244, 238, 0.12), transparent 60%),
+        radial-gradient(700px 420px at 92% 0%, rgba(254, 44, 85, 0.12), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+
+    /* Top Studio Header + Quick Project Input */
+    .studio-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .studio-title-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .studio-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--cyan), var(--rose));
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      box-shadow: 0 8px 24px rgba(254, 44, 85, 0.28);
+      flex-shrink: 0;
+    }
+    .studio-title-group h1 {
+      font-size: clamp(22px, 2.5vw, 28px);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .studio-title-group p {
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 400;
+    }
+
+    /* Project Quick-Fill Bar */
+    .project-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--panel);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 6px 8px 6px 14px;
+      min-width: 280px;
+      flex: 0 1 400px;
+    }
+    .project-bar label {
+      font-size: 12px;
+      color: var(--cyan);
+      white-space: nowrap;
+    }
+    .project-bar input {
+      flex: 1;
+      min-width: 120px;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+    }
+    .project-bar input::placeholder { color: #64748b; }
+    .project-clear {
+      border: none;
+      background: rgba(255,255,255,0.06);
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .project-clear:hover { color: #fff; background: rgba(255,255,255,0.12); }
+
+    /* House Look Quick Specs Strip */
+    .spec-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border-radius: 16px;
+      background: rgba(16, 20, 30, 0.85);
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    .spec-strip-label {
+      font-size: 12px;
+      color: var(--yellow);
+      margin-right: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .spec-pill {
+      font-size: 11.5px;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 400;
+    }
+    .spec-pill strong { color: #fff; font-weight: 700; }
+
+    /* 2x2 Workflow Grid */
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    @media (max-width: 860px) {
+      .mode-grid { grid-template-columns: 1fr; }
+    }
+
+    .mode-card {
+      background: linear-gradient(180deg, rgba(22, 28, 42, 0.94), rgba(15, 19, 30, 0.98));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 168px 1fr;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+    @media (max-width: 540px) {
+      .mode-card { grid-template-columns: 1fr; }
+    }
+    .mode-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--mode-color, var(--border-strong));
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.48);
+    }
+
+    /* Phone Preview Column */
+    .phone-col {
+      background: radial-gradient(circle at 50% 30%, rgba(37, 244, 238, 0.12), transparent 65%), #0b0e16;
+      padding: 16px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid var(--border);
+    }
+    @media (max-width: 540px) {
+      .phone-col { border-right: none; border-bottom: 1px solid var(--border); padding: 18px; }
+    }
+
+    .phone-frame {
+      width: 126px;
+      height: 224px;
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      background: linear-gradient(160deg, #273746 0%, #1c2833 52%, #3a2e25 100%);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 8px 14px;
+      text-align: center;
+    }
+    .phone-vig {
+      position: absolute;
+      inset: 0;
+      box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.65);
+      pointer-events: none;
+    }
+    .phone-hook {
+      position: relative;
+      z-index: 2;
+      margin-top: 6px;
+    }
+    .phone-hook .t1 {
+      font-size: 13px;
+      color: #fff;
+      text-shadow: 1px 2px 4px rgba(0,0,0,0.8);
+      line-height: 1.15;
+    }
+    .phone-hook .t2 {
+      font-size: 10px;
+      color: var(--yellow);
+      text-shadow: 1px 2px 4px rgba(0,0,0,0.8);
+      margin-top: 2px;
+    }
+    .phone-mid {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+    .phone-wave {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      height: 26px;
+    }
+    .phone-wave span {
+      width: 4px;
+      border-radius: 99px;
+      background: var(--mode-color, var(--cyan));
+      animation: wavePulse 1.4s ease-in-out infinite;
+    }
+    .phone-wave span:nth-child(2) { animation-delay: 0.15s; }
+    .phone-wave span:nth-child(3) { animation-delay: 0.3s; }
+    .phone-wave span:nth-child(4) { animation-delay: 0.45s; }
+    .phone-wave span:nth-child(5) { animation-delay: 0.6s; }
+    @keyframes wavePulse {
+      0%, 100% { transform: scaleY(0.55); opacity: 0.7; }
+      50% { transform: scaleY(1.15); opacity: 1; }
+    }
+    .phone-cuts {
+      display: flex;
+      gap: 4px;
+      justify-content: center;
+    }
+    .phone-cut {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid rgba(240, 255, 0, 0.45);
+      border-radius: 6px;
+      padding: 4px 5px;
+      font-size: 8px;
+      color: #fff;
+    }
+    .phone-cut b { display: block; color: var(--yellow); font-size: 8.5px; }
+    .phone-sub {
+      position: relative;
+      z-index: 2;
+      font-size: 10px;
+      color: #fff;
+      text-shadow: 1px 2px 4px rgba(0,0,0,0.9);
+      margin-bottom: 12px;
+    }
+    .phone-sub span { color: var(--yellow); }
+
+    /* Content Column */
+    .mode-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .mode-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .mode-badge {
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--mode-color, var(--border-strong));
+      color: var(--mode-color, #fff);
+    }
+    .mode-tag {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .mode-title {
+      font-size: 18px;
+      line-height: 1.25;
+      color: #fff;
+    }
+    .mode-desc {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 400;
+    }
+    .mode-points {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 2px;
+    }
+    .mode-points li {
+      font-size: 12px;
+      color: #cbd5e1;
+      font-weight: 400;
+      padding-left: 14px;
+      position: relative;
+    }
+    .mode-points li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--mode-color, var(--cyan));
+      font-weight: 700;
+    }
+
+    .mode-actions {
+      margin-top: auto;
+      padding-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .btn {
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { background: rgba(255, 255, 255, 0.11); }
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      border-color: rgba(56, 189, 248, 0.4);
+      color: #fff;
+    }
+    .btn-primary:hover { filter: brightness(1.1); }
+    .btn-dl {
+      border-color: rgba(250, 204, 21, 0.35);
+      color: #fde047;
+      background: rgba(250, 204, 21, 0.08);
+    }
+    .btn-dl:hover { background: rgba(250, 204, 21, 0.16); }
+
+    /* Modals */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 6, 10, 0.78);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 90;
+    }
+    .backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 660px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #121724;
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 28px 72px rgba(0,0,0,0.65);
+    }
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .modal-close {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.06);
+      color: var(--muted);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .modal-close:hover { color: #fff; background: rgba(255,255,255,0.14); }
+    .modal-sec { margin-top: 16px; }
+    .modal-sec h4 { font-size: 12.5px; color: var(--cyan); margin-bottom: 8px; }
+    .modal-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .modal-list li { font-size: 13px; color: #e2e8f0; font-weight: 400; padding-left: 14px; position: relative; }
+    .modal-list li::before { content: "→"; position: absolute; left: 0; color: var(--cyan); }
+    .prompt-box {
+      background: #090c14;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: #f8fafc;
+      white-space: pre-wrap;
+      line-height: 1.55;
+      font-weight: 400;
+    }
+
+    /* Password Modal */
+    .pw-card {
+      width: 100%;
+      max-width: 420px;
+      background: #121724;
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 22px;
+    }
+    .pw-input-row { display: flex; gap: 8px; margin-top: 12px; }
+    .pw-input-row input {
+      flex: 1;
+      background: #090c14;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    .pw-input-row input:focus { border-color: var(--cyan); }
+    .pw-status { font-size: 12px; margin-top: 8px; min-height: 18px; color: #f87171; }
+    .pw-status.ok { color: var(--green); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      border: 1px solid rgba(37, 244, 238, 0.45);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 120;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.5);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="studio-top">
+      <div class="studio-title-group">
+        <div class="studio-logo">✂️</div>
+        <div>
+          <h1>CapCut &amp; TikTok Studio</h1>
+          <p>4 โหมดตัดต่อ TikTok (9:16 60fps) • กรอกชื่อโปรเจกต์แล้วกดก๊อปปี้คำสั่งได้เลย</p>
+        </div>
+      </div>
+      <div class="project-bar">
+        <label for="proj-input">โปรเจกต์:</label>
+        <input id="proj-input" type="text" placeholder="เช่น 45_Waist_Fan (ไม่ใส่ก็ได้)" />
+        <button class="project-clear" id="proj-clear" type="button">ล้าง</button>
+      </div>
+    </header>
+
+    <section class="spec-strip" aria-label="House Look Quick Specs">
+      <span class="spec-strip-label">🎛️ House Look:</span>
+      <span class="spec-pill">Font <strong>LINESeedTH</strong></span>
+      <span class="spec-pill">LUT <strong>Pocket 78%</strong></span>
+      <span class="spec-pill">Vignette <strong>26</strong> · Green Orange <strong>15</strong></span>
+      <span class="spec-pill">Retouch <strong>25 / 50</strong></span>
+      <span class="spec-pill">Zoom <strong>FreeCurve 1.00–1.17x</strong></span>
+      <span class="spec-pill">BGM <strong>Retro Funk1095 (0.018)</strong></span>
+      <span class="spec-pill">Safe-Zone <strong>≤ 860px</strong></span>
+    </section>
+
+    <main class="mode-grid" id="mode-grid"></main>
+  </div>
+
+  <!-- Detail Modal -->
+  <div class="backdrop" id="detail-backdrop">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <div>
+          <span class="mode-badge" id="m-badge"></span>
+          <h2 id="m-title" style="font-size:20px; margin-top:8px;"></h2>
+        </div>
+        <button class="modal-close" id="m-close" type="button">✕</button>
+      </div>
+      <p id="m-desc" style="font-size:13.5px; color:var(--muted); font-weight:400;"></p>
+      <div class="modal-sec">
+        <h4>จุดเด่น &amp; ขั้นตอน</h4>
+        <ul class="modal-list" id="m-features"></ul>
+      </div>
+      <div class="modal-sec">
+        <h4>คำสั่งพร้อมใช้งาน (Prompt)</h4>
+        <div class="prompt-box" id="m-prompt"></div>
+      </div>
+      <div class="mode-actions" style="margin-top:18px;">
+        <button class="btn btn-primary" id="m-copy" type="button">📋 ก๊อปปี้คำสั่ง</button>
+        <button class="btn btn-dl" id="m-dl" type="button">🔒 โหลด .md</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Password Modal -->
+  <div class="backdrop" id="pw-backdrop">
+    <form class="pw-card" id="pw-form">
+      <div class="modal-head" style="margin-bottom:6px;">
+        <h3 style="font-size:17px;">🔒 ใส่รหัสผ่านเพื่อดาวน์โหลด .md</h3>
+        <button class="modal-close" id="pw-close" type="button">✕</button>
+      </div>
+      <p id="pw-label" style="font-size:12.5px; color:var(--muted);"></p>
+      <div class="pw-input-row">
+        <input id="pw-input" type="password" placeholder="รหัสผ่าน..." autocomplete="current-password" />
+        <button class="btn btn-primary" id="pw-submit" type="submit">ดาวน์โหลด</button>
+      </div>
+      <div class="pw-status" id="pw-status"></div>
+    </form>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ==================== CAPCUT & TIKTOK MODES (แก้ไข/เพิ่มโหมดได้ตรงนี้เลย) ====================
+    const MODES = [
+      {
+        id: "tiktok-mode-a",
+        badge: "Mode A • B-Roll + บทพากย์",
+        tag: "9:16 • 24–26 วิ",
+        color: "#f25c2a",
+        title: "Mode A — ตัด B-Roll + ส่งบทพากย์ก่อน",
+        desc: "คัดช็อต B-Roll 24–26 วิ ใส่ House Look + Slow Zoom แล้วส่งบทพากย์ให้ก่อนซิงค์ซับ",
+        points: [
+          "เรียงเรื่อง Hook → Problem → Unbox → Feature → CTA",
+          "ปิดเสียงคลิปหลัก + Slow Zoom Curve 1.00–1.17x",
+          "อัดเสียงเสร็จค่อยซิงค์ภาพ 1-to-1 + ซับ Rising Blur-In"
+        ],
+        features: [
+          "วิเคราะห์ contact sheet คัดช็อตสวย เรียงเรื่อง 5 ช่วงรวม ~24–26 วินาที",
+          "ใส่ House Look ครบ: LUT Pocket 78%, Vignette 26, Green Orange 15, Retouch 25/50",
+          "ส่งตารางบทพากย์ภาษาพูดให้คุณอัดก่อน แล้วซิงค์ซับ Rising Blur-In ใน Step 5",
+          "ตรวจ Viewer Audit 4 ข้อ + capcut-cli lint 0 errors · 0 warnings"
+        ],
+        promptTemplate: "ทำ tiktok-workflow Mode A (ตัด B-Roll + ส่งบทพากย์ก่อน) ให้โปรเจกต์ {PROJECT} ครับ",
+        phone: {
+          t1: "พัดลมน้ำแข็ง!",
+          t2: "ประคบเย็นได้จริง!",
+          mid: "wave",
+          sub: "เย็นเจี๊ยบ <span>ภายใน 3 วิ</span>"
+        }
+      },
+      {
+        id: "tiktok-mode-b",
+        badge: "Mode B • เสียงดิบ 1 เทค",
+        tag: "9:16 • Talking-Head",
+        color: "#22c55e",
+        title: "Mode B — ใช้เสียงดิบในคลิป ตัดเหลือ 1 เทค",
+        desc: "ตัดเทคเสีย พูดซ้ำ และเดดแอร์ออก คงเสียงพูดจริง ใส่ House Look + ซับจบในรอบเดียว",
+        points: [
+          "ฟังเสียงจริง + silencedetect ตัดเทคเสีย/คำว่า 'เอาใหม่'",
+          "คงเสียงพูดจริง (volume 1.0) ไม่ต้องอัดพากย์ใหม่",
+          "ซับตรงคำพูด + Key Spec ≤ 3 จุด + Viewer Audit 4 ข้อ"
+        ],
+        features: [
+          "เลือกเทคดีที่สุดต่อประเด็น ตัดเดดแอร์ ≥ 0.25s และ Duplicate Take Check",
+          "ลดคำว่า 'นะครับ' แบบพอดี (~30–50%) คงจังหวะธรรมชาติ",
+          "ใส่ House Look ครบ + Slow Zoom Curve + Auto Scale กันล้นขอบ",
+          "ตรวจ Viewer Audit 4 ข้อ + capcut-cli lint 0 errors · 0 warnings"
+        ],
+        promptTemplate: "ทำ tiktok-workflow Mode B (ใช้เสียงดิบในคลิป ตัดเทคเสียเหลือ 1 เทค + ใส่ซับเลย) ให้โปรเจกต์ {PROJECT} ครับ",
+        phone: {
+          t1: "พัดลมคล้องคอ!",
+          t2: "5 ระดับ หนีบเอวได้!",
+          mid: "wave",
+          sub: "เสียงพูดจริง <span>1 เทคเนียนๆ</span>"
+        }
+      },
+      {
+        id: "tiktok-mode-b-v4",
+        badge: "🔥 Mode B v4 • Verbatim + LUT 78%",
+        tag: "9:16 • แนะนำ",
+        color: "#25f4ee",
+        title: "Mode B v4 — ซับเป๊ะทุกคำ + LUT 78% + ตัดเทคซ้ำ",
+        desc: "อัปเกรด 5 จุดใหญ่: ซับ Verbatim ตรงทุกคำ, สเปก ≤ 3 จุดตรงเหตุผล, LUT 78%, ตัดเทคซ้ำ, Audit 4 ข้อ",
+        points: [
+          "ซับตรงคำพูดทุกคำตาม Whisper word timestamps + ฟังยืนยัน",
+          "Key Spec ไม่เกิน 3 จุด ขึ้นเฉพาะตอนพูดเหตุผลรองรับ",
+          "Pocket LUT 78% + Duplicate Take Check + Viewer Audit 4 ข้อ"
+        ],
+        features: [
+          "ซับไตเติล Verbatim ตรงคำพูดทุกคำ (ห้ามเรียบเรียง/ดัดแปลง) 2–3 คำ ซิงก์ระดับคำ",
+          "Key Spec Captions น้อยลงแต่คม: ≤ 3 ครั้ง/คลิป ห้ามซ้ำคำกับซับ",
+          "อัปเกรด Pocket 3 LUT เป็น 75–80% (ค่าเริ่มต้น 78%) + House Look ครบชุด",
+          "บังคับ Duplicate Take Check ลบเทคซ้ำทั้งภาพและเสียง + Viewer Audit 4 ข้อทุกครั้ง"
+        ],
+        promptTemplate: "ทำ tiktok-workflow Mode B v4 (ซับตรงคำพูดทุกคำ + สเปกไม่เกิน 3 จุดตรงเหตุผล + Pocket LUT 78% + ตัดเทคซ้ำ + Viewer Audit 4 ข้อ) ให้โปรเจกต์ {PROJECT} ครับ",
+        phone: {
+          t1: "🔥 Mode B v4",
+          t2: "ซับเป๊ะ • LUT 78% • ไร้เทคซ้ำ",
+          mid: "wave",
+          sub: "อัปเกรด <span>Mode B v4</span>"
+        }
+      },
+      {
+        id: "tiktok-mode-b-v2-hookmix",
+        badge: "⚡ Hook Montage • ตัดยำ 3 วิแรก",
+        tag: "9:16 • Overlay Track 1",
+        color: "#facc15",
+        title: "Mode B + Hook Montage — ตัดยำไฮไลท์เปิดคลิป",
+        desc: "ดึง 3 ช็อตเด็ดมาตัดยำเปิดหัว 3–4 วิบน Overlay Track 1 ซิงก์เสียงพูด + ข้อความเหลือง + SFX ทุกคัต",
+        points: [
+          "สับ 3 ช็อตเด็ด 0.85–0.95s/ช็อตบน Overlay Track 1 (ปิดเสียง)",
+          "สลับ Hook เหลืองทีละจังหวะ + SFX ปั๊มทุกจุดตัด",
+          "สร้างเป็นโปรเจกต์แยก *_HookMix เทียบกับเวอร์ชันปกติได้"
+        ],
+        features: [
+          "Rapid Highlight Hook Montage (0.00–3.6s) ซิงก์ตรงคำพูดสำคัญในประโยคเปิด",
+          "SFX ครบทุกจุดตัด (patchon → click → snap → boom) + ข้อความเหลือง Safe-Zone 100%",
+          "ได้สเปก Mode B ครบ: ตัดเดดแอร์ ≥ 0.25s + LUT 78% + FreeCurveInOut + Auto Retouch",
+          "ตรวจ Viewer Audit 4 ข้อ + capcut-cli lint 0 errors · 0 warnings"
+        ],
+        promptTemplate: "ทำ tiktok-workflow Mode B v2 + Hook Montage (ตัดยำไฮไลท์ช็อตเด็ด 3–4 วิแรกบน Overlay Track 1 ซิงก์ตรงเสียงพูดเปิดคลิป + สลับข้อความ Hook เหลืองทีละจังหวะ + SFX ปั๊มทุกคัต) ให้โปรเจกต์ {PROJECT} ครับ",
+        phone: {
+          t1: "⚡ Hook Montage",
+          t2: "ตัดยำไฮไลท์ 3.5 วิแรก!",
+          mid: "cuts",
+          sub: "เสียงลื่น <span>ภาพสับหยุดนิ้ว</span>"
+        }
+      }
+    ];
+
+    const projInput = document.getElementById("proj-input");
+    const grid = document.getElementById("mode-grid");
+    const toastEl = document.getElementById("toast");
+    const detailBackdrop = document.getElementById("detail-backdrop");
+    const pwBackdrop = document.getElementById("pw-backdrop");
+    const encCache = new Map();
+    let activeMode = null;
+    let pendingDlMode = null;
+
+    function getPrompt(mode) {
+      const name = projInput.value.trim() || "...";
+      return mode.promptTemplate.replace("{PROJECT}", name);
+    }
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(window.__t);
+      window.__t = setTimeout(() => toastEl.classList.remove("show"), 2200);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("ก๊อปปี้คำสั่งเรียบร้อย!"));
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        document.execCommand("copy"); ta.remove();
+        showToast("ก๊อปปี้คำสั่งเรียบร้อย!");
+      }
+    }
+
+    function renderModes() {
+      grid.innerHTML = MODES.map(m => `
+        <article class="mode-card" data-id="${m.id}" style="--mode-color:${m.color}">
+          <div class="phone-col">
+            <div class="phone-frame">
+              <div class="phone-vig"></div>
+              <div class="phone-hook">
+                <div class="t1">${m.phone.t1}</div>
+                <div class="t2">${m.phone.t2}</div>
+              </div>
+              <div class="phone-mid">
+                ${m.phone.mid === "cuts" ? `
+                  <div class="phone-cuts">
+                    <div class="phone-cut"><b>0.0s</b>ช็อต 1</div>
+                    <div class="phone-cut"><b>1.0s</b>ช็อต 2</div>
+                    <div class="phone-cut"><b>1.9s</b>ช็อต 3</div>
+                  </div>
+                ` : `
+                  <div class="phone-wave">
+                    <span style="height:10px"></span>
+                    <span style="height:20px"></span>
+                    <span style="height:14px"></span>
+                    <span style="height:22px"></span>
+                    <span style="height:12px"></span>
+                  </div>
+                `}
+              </div>
+              <div class="phone-sub">${m.phone.sub}</div>
+            </div>
+          </div>
+          <div class="mode-body">
+            <div class="mode-top-row">
+              <span class="mode-badge">${m.badge}</span>
+              <span class="mode-tag">${m.tag}</span>
+            </div>
+            <h2 class="mode-title">${m.title}</h2>
+            <p class="mode-desc">${m.desc}</p>
+            <ul class="mode-points">
+              ${m.points.map(p => `<li>${p}</li>`).join("")}
+            </ul>
+            <div class="mode-actions">
+              <button class="btn btn-primary" data-act="copy" type="button">📋 ก๊อปปี้คำสั่ง</button>
+              <button class="btn btn-dl" data-act="dl" type="button">🔒 .md</button>
+              <button class="btn" data-act="detail" type="button">รายละเอียด</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      grid.querySelectorAll(".mode-card").forEach(card => {
+        const mode = MODES.find(x => x.id === card.dataset.id);
+        card.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-act]");
+          if (btn) {
+            e.stopPropagation();
+            if (btn.dataset.act === "copy") copyText(getPrompt(mode));
+            else if (btn.dataset.act === "dl") openPw(mode);
+            else openDetail(mode);
+            return;
+          }
+          openDetail(mode);
+        });
+      });
+    }
+
+    function openDetail(mode) {
+      activeMode = mode;
+      const badge = document.getElementById("m-badge");
+      badge.textContent = mode.badge;
+      badge.style.setProperty("--mode-color", mode.color);
+      document.getElementById("m-title").textContent = mode.title;
+      document.getElementById("m-desc").textContent = mode.desc;
+      document.getElementById("m-features").innerHTML = mode.features.map(f => `<li>${f}</li>`).join("");
+      document.getElementById("m-prompt").textContent = getPrompt(mode);
+      detailBackdrop.classList.add("open");
+    }
+
+    function openPw(mode) {
+      pendingDlMode = mode;
+      document.getElementById("pw-label").textContent = `📄 ${mode.id}.md — ${mode.title}`;
+      document.getElementById("pw-input").value = "";
+      const st = document.getElementById("pw-status");
+      st.textContent = "";
+      st.classList.remove("ok");
+      pwBackdrop.classList.add("open");
+      setTimeout(() => document.getElementById("pw-input").focus(), 40);
+    }
+
+    function fromB64(b64) {
+      const bin = atob(b64);
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+
+    async function decryptDownload(id, password) {
+      let payload = encCache.get(id);
+      if (!payload) {
+        const res = await fetch(`../downloads/${encodeURIComponent(id)}.enc.json`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`ไม่พบไฟล์เข้ารหัส (HTTP ${res.status})`);
+        payload = await res.json();
+        encCache.set(id, payload);
+      }
+      const km = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveKey"]);
+      const key = await crypto.subtle.deriveKey(
+        { name: "PBKDF2", salt: fromB64(payload.salt), iterations: payload.iterations, hash: "SHA-256" },
+        km, { name: "AES-GCM", length: 256 }, false, ["decrypt"]
+      );
+      const buf = await crypto.subtle.decrypt({ name: "AES-GCM", iv: fromB64(payload.iv) }, key, fromB64(payload.data));
+      return { filename: payload.filename || `${id}.md`, content: new TextDecoder().decode(buf) };
+    }
+
+    document.getElementById("pw-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!pendingDlMode) return;
+      const pw = document.getElementById("pw-input").value.trim();
+      const st = document.getElementById("pw-status");
+      if (!pw) { st.textContent = "กรุณากรอกรหัสผ่าน"; return; }
+      try {
+        const res = await decryptDownload(pendingDlMode.id, pw);
+        const blob = new Blob([res.content], { type: "text/markdown;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = res.filename;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1200);
+        st.classList.add("ok");
+        st.textContent = "✓ ดาวน์โหลดเรียบร้อย!";
+        showToast(`ดาวน์โหลด ${res.filename} แล้ว!`);
+        setTimeout(() => pwBackdrop.classList.remove("open"), 550);
+      } catch {
+        st.classList.remove("ok");
+        st.textContent = "รหัสผ่านไม่ถูกต้อง";
+      }
+    });
+
+    document.getElementById("m-close").addEventListener("click", () => detailBackdrop.classList.remove("open"));
+    document.getElementById("pw-close").addEventListener("click", () => pwBackdrop.classList.remove("open"));
+    detailBackdrop.addEventListener("click", (e) => { if (e.target === detailBackdrop) detailBackdrop.classList.remove("open"); });
+    pwBackdrop.addEventListener("click", (e) => { if (e.target === pwBackdrop) pwBackdrop.classList.remove("open"); });
+    document.getElementById("m-copy").addEventListener("click", () => activeMode && copyText(getPrompt(activeMode)));
+    document.getElementById("m-dl").addEventListener("click", () => activeMode && openPw(activeMode));
+    document.getElementById("proj-clear").addEventListener("click", () => { projInput.value = ""; projInput.focus(); });
+    projInput.addEventListener("input", () => {
+      if (activeMode && detailBackdrop.classList.contains("open")) {
+        document.getElementById("m-prompt").textContent = getPrompt(activeMode);
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        pwBackdrop.classList.remove("open");
+        detailBackdrop.classList.remove("open");
+      }
+    });
+
+    renderModes();
+  </script>
+</body>
+</html>

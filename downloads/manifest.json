@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-28 01:31",
-  "count": 11,
+  "updatedAt": "2026-12-28 02:25",
+  "count": 12,
   "items": [
     {
       "id": "minecraft-3char-cinema-16x9",
       "filename": "minecraft-3char-cinema-16x9.md",
-      "bytes": 17628,
+      "bytes": 16070,
       "sources": [
         "minecraft-3char-cinema-16x9"
       ]
@@ -13,7 +13,7 @@
     {
       "id": "minecraft-vertical-1m-zombie",
       "filename": "minecraft-vertical-1m-zombie.md",
-      "bytes": 43298,
+      "bytes": 41542,
       "sources": [
         "minecraft-vertical-1m-zombie"
       ]
@@ -21,7 +21,7 @@
     {
       "id": "minecraft-3d-viral-cover",
       "filename": "minecraft-3d-viral-cover.md",
-      "bytes": 13700,
+      "bytes": 12514,
       "sources": [
         "minecraft-3d-viral-cover"
       ]
@@ -29,7 +29,7 @@
     {
       "id": "minecraft-horizontal-16x9",
       "filename": "minecraft-horizontal-16x9.md",
-      "bytes": 28457,
+      "bytes": 27103,
       "sources": [
         "minecraft-horizontal-16x9"
       ]
@@ -37,7 +37,7 @@
     {
       "id": "minecraft-shader-clone-16x9",
       "filename": "minecraft-shader-clone-16x9.md",
-      "bytes": 15907,
+      "bytes": 14876,
       "sources": [
         "minecraft-shader-clone-16x9"
       ]
@@ -45,7 +45,7 @@
     {
       "id": "minecraft-stickman",
       "filename": "minecraft-stickman.md",
-      "bytes": 12163,
+      "bytes": 11363,
       "sources": [
         "minecraft-stickman"
       ]
@@ -53,7 +53,7 @@
     {
       "id": "minecraft-stickman-cover",
       "filename": "minecraft-stickman-cover.md",
-      "bytes": 8588,
+      "bytes": 7726,
       "sources": [
         "minecraft-stickman-cover"
       ]
@@ -78,6 +78,14 @@
       "id": "tiktok-mode-b-v4",
       "filename": "tiktok-workflow-mode-b-v4.md",
       "bytes": 15479,
+      "sources": [
+        "dovyqwe"
+      ]
+    },
+    {
+      "id": "tiktok-mode-b-v5",
+      "filename": "tiktok-workflow-mode-b-v5.md",
+      "bytes": 16994,
       "sources": [
         "dovyqwe"
       ]

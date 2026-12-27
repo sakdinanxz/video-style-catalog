@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-27 00:14",
-  "count": 28,
+  "updatedAt": "2026-12-28 01:15",
+  "count": 26,
   "items": [
     {
       "id": "minecraft-3char-cinema-16x9",
@@ -88,22 +88,6 @@
       "bytes": 23353,
       "sources": [
         "tiktok-workflow"
-      ]
-    },
-    {
-      "id": "tiktok-mode-b-v2",
-      "filename": "tiktok-workflow-mode-b-v2.md",
-      "bytes": 23889,
-      "sources": [
-        "dovyqwe"
-      ]
-    },
-    {
-      "id": "tiktok-mode-b-v3",
-      "filename": "tiktok-workflow-mode-b-v3.md",
-      "bytes": 24825,
-      "sources": [
-        "dovyqwe"
       ]
     },
     {

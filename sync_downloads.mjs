@@ -38,8 +38,6 @@ const STYLE_TO_SKILLS = {
   "hybrid-25d-camera": ["hybrid-25d-camera"],
   "minecraft-stickman": ["minecraft-stickman"],
   "minecraft-stickman-cover": ["minecraft-stickman-cover"],
-  "shopee-minecraftv1": ["shopee100ai"],
-  "shopee-minecraftv1-cover": ["shopee100ai"],
   "shopee-mode-a": ["shopee100ai"],
   "shopee-mode-b": ["shopee100ai"],
   "shopee-mode-c": ["shopee100ai"],

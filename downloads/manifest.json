@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-28 01:15",
-  "count": 26,
+  "updatedAt": "2026-12-28 01:25",
+  "count": 24,
   "items": [
     {
       "id": "minecraft-3char-cinema-16x9",
@@ -56,22 +56,6 @@
       "bytes": 8588,
       "sources": [
         "minecraft-stickman-cover"
-      ]
-    },
-    {
-      "id": "shopee-minecraftv1",
-      "filename": "shopee-minecraftv1.md",
-      "bytes": 54024,
-      "sources": [
-        "shopee100ai"
-      ]
-    },
-    {
-      "id": "shopee-minecraftv1-cover",
-      "filename": "shopee-minecraftv1-cover.md",
-      "bytes": 54703,
-      "sources": [
-        "shopee100ai"
       ]
     },
     {

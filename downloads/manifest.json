@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-28 01:25",
-  "count": 24,
+  "updatedAt": "2026-12-28 01:31",
+  "count": 11,
   "items": [
     {
       "id": "minecraft-3char-cinema-16x9",
@@ -88,116 +88,6 @@
       "bytes": 24798,
       "sources": [
         "tiktok-workflow"
-      ]
-    },
-    {
-      "id": "ai100dohype",
-      "filename": "ai100dohype.md",
-      "bytes": 11205,
-      "sources": [
-        "ai100dohype"
-      ]
-    },
-    {
-      "id": "pm-style-1",
-      "filename": "pm-style-1.md",
-      "bytes": 8262,
-      "sources": [
-        "product-motion-styles"
-      ]
-    },
-    {
-      "id": "pm-style-2",
-      "filename": "pm-style-2.md",
-      "bytes": 8168,
-      "sources": [
-        "product-motion-styles"
-      ]
-    },
-    {
-      "id": "pm-style-3",
-      "filename": "pm-style-3.md",
-      "bytes": 8184,
-      "sources": [
-        "product-motion-styles"
-      ]
-    },
-    {
-      "id": "pm-style-4",
-      "filename": "pm-style-4.md",
-      "bytes": 8178,
-      "sources": [
-        "product-motion-styles"
-      ]
-    },
-    {
-      "id": "explainer-132-styles",
-      "filename": "explainer-132-styles.md",
-      "bytes": 10381,
-      "sources": [
-        "doorless-explainer-video"
-      ]
-    },
-    {
-      "id": "vox-photo-collage",
-      "filename": "vox-photo-collage.md",
-      "bytes": 8964,
-      "sources": [
-        "vox"
-      ]
-    },
-    {
-      "id": "procedural-animate",
-      "filename": "procedural-animate.md",
-      "bytes": 19893,
-      "sources": [
-        "animate"
-      ]
-    },
-    {
-      "id": "infographic-chart-motion",
-      "filename": "infographic-chart-motion.md",
-      "bytes": 26053,
-      "sources": [
-        "animated-infographic",
-        "chart-animation"
-      ]
-    },
-    {
-      "id": "ghost-editor-auto",
-      "filename": "ghost-editor-auto.md",
-      "bytes": 49204,
-      "sources": [
-        "ghost-editor"
-      ]
-    },
-    {
-      "id": "short-youtube-broll-clips",
-      "filename": "short-youtube-broll-clips.md",
-      "bytes": 53752,
-      "sources": [
-        "editing",
-        "short-editing",
-        "youtube-editing",
-        "broll",
-        "clips"
-      ]
-    },
-    {
-      "id": "short-translate-dub",
-      "filename": "short-translate-dub.md",
-      "bytes": 8273,
-      "sources": [
-        "short-translate"
-      ]
-    },
-    {
-      "id": "publish-zernio",
-      "filename": "publish-zernio.md",
-      "bytes": 16622,
-      "sources": [
-        "publish",
-        "zernio-publish"
       ]
     }
   ]

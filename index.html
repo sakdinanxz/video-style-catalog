@@ -1127,7 +1127,7 @@
   <div class="shell">
     <!-- LEFT SIDEBAR -->
     <aside class="sidebar" id="sidebar">
-      <div class="brand-row" id="brand-home-btn" title="กลับหน้า Quick Launch">
+      <div class="brand-row" id="brand-home-btn" title="กลับหน้า Minecraft 3D">
         <div class="brand-mark">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
         </div>
@@ -1140,12 +1140,7 @@
       <div>
         <div class="nav-section-label">Workspace</div>
         <nav class="nav-list" id="sidebar-nav">
-          <button class="nav-item active" data-view="home" type="button">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-            <span>Quick Launch</span>
-            <span class="nav-pill" id="cnt-all">12</span>
-          </button>
-          <button class="nav-item" data-view="catalog" type="button">
+          <button class="nav-item active" data-view="catalog" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
             <span>Minecraft 3D</span>
             <span class="nav-pill" data-cnt="minecraft-sammy">7</span>
@@ -1218,17 +1213,15 @@
             <main class="deck-center">
               <div class="deck-head">
                 <div>
-                  <h1 id="deck-title">Quick Launch — Style Presets</h1>
-                  <p id="deck-sub">คลิกการ์ดเพื่อปรับคำสั่งฝั่งขวา หรือกด Copy Prompt ไปวางใน agy CLI ได้ทันที</p>
+                  <h1 id="deck-title">Minecraft 3D Studio</h1>
+                  <p id="deck-sub">คลังสไตล์ทำคลิป &amp; ปก Minecraft 3D Shader (9:16 และ 16:9)</p>
                 </div>
-                <span id="result-label" style="font-size:12px; color:var(--muted); font-family:var(--mono);">12 styles</span>
+                <span id="result-label" style="font-size:12px; color:var(--muted); font-family:var(--mono);">7 styles</span>
               </div>
 
               <div class="filter-bar">
                 <div class="filter-tabs" id="skill-tabs">
-                  <button class="ftab active" data-skill="all" type="button">ทั้งหมด <span class="ftab-cnt" id="ftab-all">12</span></button>
-                  <button class="ftab" data-skill="minecraft-sammy" type="button">⛏️ Minecraft 3D <span class="ftab-cnt" data-cnt="minecraft-sammy">7</span></button>
-                  <button class="ftab" data-skill="tiktok-workflow" type="button">✂️ CapCut &amp; TikTok <span class="ftab-cnt" data-cnt="tiktok-workflow">5</span></button>
+                  <button class="ftab active" data-skill="minecraft-sammy" type="button">⛏️ Minecraft 3D <span class="ftab-cnt" data-cnt="minecraft-sammy">7</span></button>
                   <button class="ftab" data-skill="starred" type="button">★ ปักดาว <span class="ftab-cnt" id="ftab-starred">0</span></button>
                 </div>
 
@@ -1852,8 +1845,8 @@
     ];
 
     // ==================== STATE ====================
-    let activeView = "home";
-    let activeSkill = "all";
+    let activeView = "catalog";
+    let activeSkill = "minecraft-sammy";
     let activeRatio = "all";
     let searchQuery = "";
     let selectedId = STYLES[0].id;
@@ -1993,8 +1986,8 @@
     function renderGrid() {
       const q = searchQuery.trim().toLowerCase();
       const filtered = STYLES.filter(s => {
+        if (s.skill !== "minecraft-sammy") return false;
         if (activeSkill === "starred" && !starredIds.has(s.id)) return false;
-        if (activeSkill !== "all" && activeSkill !== "starred" && s.skill !== activeSkill) return false;
         if (activeRatio !== "all" && !s.ratios.includes(activeRatio)) return false;
         if (q) {
           const hay = (s.title + " " + s.desc + " " + s.bestFor + " " + s.badge + " " + s.skillLabel + " " + s.features.join(" ")).toLowerCase();
@@ -2003,7 +1996,8 @@
         return true;
       });
 
-      resultLabel.textContent = `${filtered.length} / ${STYLES.length} styles`;
+      const mcTotal = STYLES.filter(s => s.skill === "minecraft-sammy").length;
+      resultLabel.textContent = `${filtered.length} / ${mcTotal} styles`;
 
       if (!filtered.length) {
         gridEl.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:64px 20px; color:var(--muted); font-size:14px;">ไม่พบสไตล์ที่ตรงกับเงื่อนไข — ลองล้างคำค้นหาหรือเปลี่ยนตัวกรองครับ</div>`;
@@ -2054,10 +2048,9 @@
     }
 
     function updateCounts() {
-      document.getElementById("cnt-all").textContent = String(STYLES.length);
       document.getElementById("cnt-vault").textContent = String(STYLES.length);
-      document.getElementById("ftab-all").textContent = String(STYLES.length);
-      document.getElementById("ftab-starred").textContent = String(starredIds.size);
+      const mcStarred = STYLES.filter(s => s.skill === "minecraft-sammy" && starredIds.has(s.id)).length;
+      document.getElementById("ftab-starred").textContent = String(mcStarred);
       document.querySelectorAll("[data-cnt]").forEach(el => {
         el.textContent = String(STYLES.filter(s => s.skill === el.dataset.cnt).length);
       });
@@ -2257,7 +2250,7 @@
     });
 
     // ==================== NAVIGATION & VIEW SWITCHING ====================
-    const VALID_VIEWS = new Set(["home", "catalog", "capcut", "cover-studio", "motion-picker", "vault"]);
+    const VALID_VIEWS = new Set(["catalog", "capcut", "cover-studio", "motion-picker", "vault"]);
 
     function closeMobilePanels() {
       document.getElementById("sidebar").classList.remove("open");
@@ -2274,7 +2267,7 @@
     }
 
     function switchView(viewId) {
-      const target = VALID_VIEWS.has(viewId) ? viewId : "home";
+      const target = VALID_VIEWS.has(viewId) ? viewId : "catalog";
       activeView = target;
       closeMobilePanels();
 
@@ -2283,17 +2276,9 @@
         b.classList.toggle("active", b.dataset.view === target);
       });
 
-      if (target === "home" || target === "catalog") {
+      if (target === "catalog") {
         document.getElementById("view-deck").classList.add("active");
-        if (target === "catalog") {
-          document.getElementById("deck-title").textContent = "Minecraft 3D Studio";
-          document.getElementById("deck-sub").textContent = "คลังสไตล์ทำคลิป & ปก Minecraft 3D Shader (9:16 และ 16:9)";
-          setActiveSkillTab("minecraft-sammy");
-        } else {
-          document.getElementById("deck-title").textContent = "Quick Launch — Style Presets";
-          document.getElementById("deck-sub").textContent = "คลิกการ์ดเพื่อปรับคำสั่งฝั่งขวา หรือกด Copy Prompt ไปวางใน agy CLI ได้ทันที";
-          setActiveSkillTab("all");
-        }
+        setActiveSkillTab(activeSkill === "starred" ? "starred" : "minecraft-sammy");
       } else if (target === "vault") {
         document.getElementById("view-vault").classList.add("active");
       } else {
@@ -2311,7 +2296,7 @@
     }
 
     // ==================== EVENT WIRING ====================
-    document.getElementById("brand-home-btn").addEventListener("click", () => switchView("home"));
+    document.getElementById("brand-home-btn").addEventListener("click", () => switchView("catalog"));
     document.getElementById("sidebar").addEventListener("click", (e) => {
       const btn = e.target.closest("button.nav-item[data-view]");
       if (btn) switchView(btn.dataset.view);
@@ -2378,7 +2363,7 @@
 
     searchInput.addEventListener("input", (e) => {
       searchQuery = e.target.value;
-      if (activeView !== "home" && activeView !== "catalog") switchView("home");
+      if (activeView !== "catalog") switchView("catalog");
       renderGrid();
     });
 
@@ -2438,7 +2423,7 @@
     document.addEventListener("keydown", (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        if (activeView !== "home" && activeView !== "catalog") switchView("home");
+        if (activeView !== "catalog") switchView("catalog");
         searchInput.focus();
         searchInput.select();
       } else if (e.key === "Escape") {
@@ -2466,7 +2451,7 @@
     renderVault();
     renderPromptBuilder();
     const initialHash = location.hash.replace(/^#/, "");
-    switchView(VALID_VIEWS.has(initialHash) ? initialHash : "home");
+    switchView(VALID_VIEWS.has(initialHash) ? initialHash : "catalog");
   </script>
 </body>
 </html>

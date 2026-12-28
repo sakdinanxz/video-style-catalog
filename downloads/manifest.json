@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-28 02:25",
+  "updatedAt": "2026-12-28 11:37",
   "count": 12,
   "items": [
     {
       "id": "minecraft-3char-cinema-16x9",
       "filename": "minecraft-3char-cinema-16x9.md",
-      "bytes": 16070,
+      "bytes": 16074,
       "sources": [
         "minecraft-3char-cinema-16x9"
       ]
@@ -13,7 +13,7 @@
     {
       "id": "minecraft-vertical-1m-zombie",
       "filename": "minecraft-vertical-1m-zombie.md",
-      "bytes": 41542,
+      "bytes": 41614,
       "sources": [
         "minecraft-vertical-1m-zombie"
       ]
@@ -21,7 +21,7 @@
     {
       "id": "minecraft-3d-viral-cover",
       "filename": "minecraft-3d-viral-cover.md",
-      "bytes": 12514,
+      "bytes": 12549,
       "sources": [
         "minecraft-3d-viral-cover"
       ]
@@ -29,7 +29,7 @@
     {
       "id": "minecraft-horizontal-16x9",
       "filename": "minecraft-horizontal-16x9.md",
-      "bytes": 27103,
+      "bytes": 27151,
       "sources": [
         "minecraft-horizontal-16x9"
       ]
@@ -45,7 +45,7 @@
     {
       "id": "minecraft-stickman",
       "filename": "minecraft-stickman.md",
-      "bytes": 11363,
+      "bytes": 11514,
       "sources": [
         "minecraft-stickman"
       ]
@@ -79,7 +79,7 @@
       "filename": "tiktok-workflow-mode-b-v4.md",
       "bytes": 15479,
       "sources": [
-        "dovyqwe"
+        "tiktok-workflow-mode-b-v4"
       ]
     },
     {
@@ -87,7 +87,7 @@
       "filename": "tiktok-workflow-mode-b-v5.md",
       "bytes": 16994,
       "sources": [
-        "dovyqwe"
+        "tiktok-workflow-mode-b-v5"
       ]
     },
     {

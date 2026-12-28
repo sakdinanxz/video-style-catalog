@@ -83,12 +83,12 @@ function readPassword() {
 
 function findSkillMd(skillName) {
   if (skillName === "__CUSTOM_MODE_B_V4__") {
-    const custom = "/Users/dovyqwe/tiktok-workflow-mode-b-v4.md";
+    const custom = "/Users/dovyqwe/.agents/skills/tiktok-workflow-mode-b-v4/SKILL.md";
     if (fs.existsSync(custom)) return custom;
     return findSkillMd("tiktok-workflow");
   }
   if (skillName === "__CUSTOM_MODE_B_V5__") {
-    const custom = "/Users/dovyqwe/tiktok-workflow-mode-b-v5.md";
+    const custom = "/Users/dovyqwe/.agents/skills/tiktok-workflow-mode-b-v5/SKILL.md";
     if (fs.existsSync(custom)) return custom;
     return findSkillMd("tiktok-workflow");
   }

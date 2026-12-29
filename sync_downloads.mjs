@@ -51,6 +51,7 @@ const STYLE_TO_SKILLS = {
   "tiktok-mode-b": ["tiktok-workflow"],
   "tiktok-mode-b-v4": ["__CUSTOM_MODE_B_V4__"],
   "tiktok-mode-b-v5": ["__CUSTOM_MODE_B_V5__"],
+  "tiktok-mode-b-v6": ["__CUSTOM_MODE_B_V6__"],
   "tiktok-mode-b-v2-hookmix": ["tiktok-workflow"],
   "ai100dohype": ["ai100dohype"],
   "pm-style-1": ["product-motion-styles"],
@@ -89,6 +90,11 @@ function findSkillMd(skillName) {
   }
   if (skillName === "__CUSTOM_MODE_B_V5__") {
     const custom = "/Users/dovyqwe/.agents/skills/tiktok-workflow-mode-b-v5/SKILL.md";
+    if (fs.existsSync(custom)) return custom;
+    return findSkillMd("tiktok-workflow");
+  }
+  if (skillName === "__CUSTOM_MODE_B_V6__") {
+    const custom = "/Users/dovyqwe/.agents/skills/tiktok-workflow-mode-b-v6/SKILL.md";
     if (fs.existsSync(custom)) return custom;
     return findSkillMd("tiktok-workflow");
   }
@@ -135,10 +141,12 @@ function extractStylesFromHtml(html) {
 function buildPortableMarkdown(style) {
   const skillNames = resolveSkillNamesForStyle(style);
 
-  // Special case: our handcrafted standalone Mode B v4 / v5 .md
+  // Special case: our handcrafted standalone Mode B v4 / v5 / v6 .md
   if (
     skillNames.length === 1 &&
-    (skillNames[0] === "__CUSTOM_MODE_B_V4__" || skillNames[0] === "__CUSTOM_MODE_B_V5__")
+    (skillNames[0] === "__CUSTOM_MODE_B_V4__" ||
+      skillNames[0] === "__CUSTOM_MODE_B_V5__" ||
+      skillNames[0] === "__CUSTOM_MODE_B_V6__")
   ) {
     const p = findSkillMd(skillNames[0]);
     return {
@@ -274,7 +282,9 @@ function main() {
         ? "tiktok-workflow-mode-b-v4.md"
         : style.id === "tiktok-mode-b-v5"
           ? "tiktok-workflow-mode-b-v5.md"
-          : `${style.id}.md`;
+          : style.id === "tiktok-mode-b-v6"
+            ? "tiktok-workflow-mode-b-v6.md"
+            : `${style.id}.md`;
     const encName = `${style.id}.enc.json`;
     const encPath = path.join(DOWNLOADS_DIR, encName);
     keepFiles.add(encName);

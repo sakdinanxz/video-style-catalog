@@ -1803,6 +1803,45 @@
           </div>`
       },
       {
+        id: "clay-visual-explainer",
+        skill: "tiktok-workflow",
+        skillLabel: "clay-visual-explainer",
+        skillClass: "skill-tiktok",
+        badge: "🏺 Clay Explainer • 3D หลังหัว + Split-Screen 60fps",
+        hot: true,
+        title: "Clay Visual-Metaphor Explainer — คลิปเล่าเรื่อง Talking-Head + 3D/ตารางหลังหัว + ไดโอรามา Split-Screen 60fps",
+        ratio: "9:16",
+        ratios: ["9:16"],
+        engine: "HyperFrames + GSAP + Apple Vision Cutout • 60fps",
+        desc: "สไตล์คลิปพูดหน้ากล้องเล่าเรื่อง/แชร์ความรู้โทนอบอุ่น (ครีมอุ่น + สลีท + ดินปั้นส้มอิฐ): เจาะตัวคนพูดด้วย Apple Vision ซ้อนตัวอักษร 3D และพื้นหลังลายตารางไว้ด้านหลังหัวจริง สลับ Split-Screen ไดโอรามาภาพเปรียบเปรย 60fps (ฟิล์มสตริป, กราฟเทียบความสมูท, กรรไกรตัดเดดแอร์, มาสคอตดินปั้น) พร้อมซับไทยเน้นสี Keyword และ SFX ครบชุด",
+        bestFor: "คลิปแชร์ความรู้ รีวิวเครื่องมือ เล่าเบื้องหลัง หรือ Storytelling Talking-Head ความยาว 45–120 วินาที ที่อยากดึงคนดูให้ดูเพลินจนจบด้วยภาพเปรียบเปรยและมิติหน้า-หลังตัว",
+        colors: ["#F4EDE4", "#1D3347", "#E56B3C", "#F0FF00"],
+        features: [
+          "🧠 Apple Vision Behind-Head Depth (เจาะตัวคนพูดพื้นใส VP9 Alpha): ซ้อนตัวอักษร 3D Extruded ขนาดใหญ่และพื้นหลังลายตาราง Vintage Drafting Grid ไว้ด้านหลังหัวและลำตัวคนพูดจริงแบบเรียลไทม์",
+          "🏺 Visual Metaphor Split-Screen (จอบน 44% ไดโอรามา 60fps): แปลงคำพูดเป็นภาพเปรียบเปรยที่มีชีวิต (แถบฟิล์มเฟรมจริง + แว่นขยาย, กราฟเทียบกระตุก vs สมูท, รางไทม์ไลน์กรรไกรฉับตัดช่วงเงียบ, ตรายางปั๊มสรุป)",
+          "✨ Live Visual Cues ตรงคำพูดเป๊ะๆ: รองรับคิวภาพสดตามที่คนพูดเอ่ยถึง (การ์ดลอยเหนือหัว, พื้นหลังลายตารางหลังตัว, เปลี่ยนสไตล์ซับสด, มาสคอตดินปั้นโผล่โต้ตอบ)",
+          "🎨 Warm Editorial Craft Palette: คุมโทนครีมอุ่น (#F4EDE4) + น้ำเงินสลีท (#1D3347) + ดินปั้นส้มอิฐ (#E56B3C) + จุดเน้นเหลือง (#F0FF00) อ่านง่าย สบายตา ไม่แข็งแบบกราฟิก AI ทั่วไป",
+          "🔊 Broadcast Audio + ซับเน้น Keyword: ถอดเสียง Whisper ระดับคำ ซับไทยคำสั้นเน้นสีส้มอิฐเฉพาะคำสำคัญ + มาสเตอร์เสียงพูดคู่ BGM Groovy เบาๆ และ Micro-SFX (Pop / Whoosh / Snip / Stamp / Chime)"
+        ],
+        specs: [
+          "HyperFrames 1080×1920 60fps H.264 + AAC 48kHz (-15 ถึง -16 LUFS) + macOS Apple Vision Person Segmentation",
+          "3-Mode Layout Rotation: Talking-Head + Behind-Head 3D / Split-Screen Top Diorama (44%) / Live Interactive Cues",
+          "Source .md: clay-visual-explainer.md (สกิลครบชุดพร้อมนำไปพัฒนาต่อและสั่งงานข้ามเครื่องได้ทันที)"
+        ],
+        prompt: "ตัดต่อคลิปพูดหน้ากล้องแนวตั้ง 9:16 (1080×1920, 60fps) สไตล์ clay-visual-explainer (Visual Metaphor + Behind-Head Depth + Split-Screen Diorama): 1) ถอดเสียงคำพูดด้วย Whisper ระดับคำเพื่อซิงก์ภาพเปรียบเปรย ซับ และ SFX ให้ตรงจังหวะพูดทุกประโยค 2) ใช้ macOS Apple Vision Person Segmentation ตัดเจาะตัวคนพูดเป็นพื้นใส (VP9 Alpha .webm) ช่วงไฮไลต์เพื่อซ้อนตัวอักษร 3D และพื้นหลังลายตารางไว้ด้านหลังหัวและลำตัวจริง 3) ใช้โทนสี Warm Editorial Craft (ครีมอุ่น #F4EDE4 + น้ำเงินสลีท #1D3347 + ดินปั้นส้มอิฐ #E56B3C + จุดเน้นเหลือง #F0FF00) สลับ 3 มุมภาพ (Talking-Head + ของลอยหน้า-หลังตัว + มาสคอตดินปั้น / Split-Screen จอบน 44% ไดโอรามาแอนิเมชัน 60fps สื่อความหมายตามคำพูด / Live Visual Cues ตรงคำพูด) 4) ใส่ซับไทยคำสั้น LINE Seed Sans TH Bold เน้นสีส้มอิฐ (#FF7A45) เฉพาะ Keyword ทุกบรรทัด 5) มิกซ์เสียงพูดคมชัดคู่ BGM แนว Groovy เบาๆ + Micro-SFX รับทุกจังหวะ พร้อมตรวจ Snapshot ทุกซีนแล้วเรนเดอร์ MP4 1080×1920 60fps ให้ไฟล์คลิป ... ครับ",
+        previewHtml: `
+          <div class="p-bg pv-tt-a" style="background:linear-gradient(180deg, #1d3347 0%, #1d3347 46%, #f4ede4 46%, #e8dccb 100%);">
+            <div style="position:absolute;top:11%;left:50%;transform:translateX(-50%);font-size:16px;font-weight:900;color:#e56b3c;text-shadow:0 2px 0 #8d3313;letter-spacing:-0.02em;white-space:nowrap;">4 SKILLS · 3D</div>
+            <div style="position:absolute;top:27%;left:50%;transform:translateX(-50%);display:flex;gap:5px;">
+              <div style="padding:3px 7px;border-radius:7px;background:#f4ede4;color:#1d3347;font-size:8px;font-weight:800;box-shadow:0 2px 0 #d5c5af;">Watch</div>
+              <div style="padding:3px 7px;border-radius:7px;background:#e56b3c;color:#fff;font-size:8px;font-weight:800;box-shadow:0 2px 0 #a8421d;">Grid</div>
+              <div style="padding:3px 7px;border-radius:7px;background:#f0ff00;color:#1d3347;font-size:8px;font-weight:800;box-shadow:0 2px 0 #b8c200;">GSAP</div>
+            </div>
+            <div style="position:absolute;top:56%;left:50%;transform:translateX(-50%);width:82%;height:20%;border-radius:10px;background:rgba(29,51,71,0.12);border:1.5px dashed rgba(29,51,71,0.35);display:flex;align-items:center;justify-content:center;color:#1d3347;font-size:9px;font-weight:800;">Split-Screen Diorama</div>
+            <div class="p-cap pv-tt-sub">Clay <span class="hl" style="color:#ff7a45">Explainer</span></div>
+          </div>`
+      },
+      {
         id: "tiktok-mode-b-v6",
         skill: "tiktok-workflow",
         skillLabel: "tiktok-workflow-mode-b-v6",

@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-30 00:45",
-  "count": 13,
+  "updatedAt": "2026-12-30 14:09",
+  "count": 14,
   "items": [
     {
       "id": "minecraft-3char-cinema-16x9",
@@ -80,6 +80,14 @@
       "bytes": 15479,
       "sources": [
         "tiktok-workflow-mode-b-v4"
+      ]
+    },
+    {
+      "id": "clay-visual-explainer",
+      "filename": "clay-visual-explainer.md",
+      "bytes": 18907,
+      "sources": [
+        "clay-visual-explainer"
       ]
     },
     {

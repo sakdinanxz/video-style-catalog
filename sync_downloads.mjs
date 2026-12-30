@@ -52,6 +52,7 @@ const STYLE_TO_SKILLS = {
   "tiktok-mode-b-v4": ["__CUSTOM_MODE_B_V4__"],
   "tiktok-mode-b-v5": ["__CUSTOM_MODE_B_V5__"],
   "tiktok-mode-b-v6": ["__CUSTOM_MODE_B_V6__"],
+  "clay-visual-explainer": ["clay-visual-explainer"],
   "tiktok-mode-b-v2-hookmix": ["tiktok-workflow"],
   "ai100dohype": ["ai100dohype"],
   "pm-style-1": ["product-motion-styles"],

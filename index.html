@@ -1401,6 +1401,40 @@
 
   <script>
     const STYLES = [
+      // ==================== ig-edit (NEW! 9:16 Minimal AE Virtual Camera + Full-Canvas Motion Inserts + Funk BGM 60fps) ====================
+      {
+        id: "ig-edit",
+        skill: "ai-motion",
+        skillLabel: "ig-edit",
+        skillClass: "skill-motion",
+        badge: "9:16 AE Camera Minimal 60fps • ใหม่ล่าสุด! ✨",
+        hot: true,
+        title: "ig-edit — มินิมอลกล้อง AE ซูมเข้า-ออก + Full-Canvas Inserts 60fps",
+        ratio: "9:16",
+        ratios: ["9:16"],
+        engine: "HyperFrames + GSAP AE Camera + RVM Matting • 60fps",
+        desc: "สไตล์มินิมอลคลีน ๆ แบบ After Effects มี Virtual Camera ซูมเข้า-ออกโฟกัสโมชั่นด้านบน สลับ Full-Canvas Inserts (Light Grid / Blueprint / Crimson) + เพลง Funk Groove + SFX มินิมอล 15 เสียง",
+        bestFor: "คลิป IG Reels / TikTok สายสอน AI, เทค, เล่าเรื่อง ที่เน้นอ่านง่าย ลื่นไหล ดูแพง ไร้เอฟเฟกต์รกตา",
+        colors: ["#0084FF", "#163F7A", "#632225", "#F6F7F9", "#111827"],
+        features: [
+          "After Effects Virtual Master Camera (#ae-cam): ซูมเข้าไปโฟกัสโมชั่นด้านบนชัด ๆ (1.24–1.28x) แล้วดึงกล้องกลับลงมาหาหน้าคนพูดอย่างสมูท พร้อมแพนไล่ตามไอคอนและจุดโฟกัสทีละตัว",
+          "สลับ 3 มุมภาพตลอดคลิป (ไม่แช่จอแบ่งนิ่ง ๆ): Bento หัวทะลุกรอบ 3D + Full-Canvas Motion Inserts ใหญ่เต็มจอ (Light Studio Grid / Deep Blueprint #163F7A / Deep Crimson #632225) + Fullscreen Speaker Punch-In คลีน ๆ ไร้แสงเรืองแสงรกตา",
+          "Adaptive 4-Zone Rising Blur-Fade In Subtitles (LINESeedTH): วางซับในช่องว่างสีขาวเหนือหน้าผากช่วง Bento/Zoom-Up และด้านล่างโปร่ง ๆ ช่วง Full-Canvas ไม่มีวันทับหน้าหรือชนลายเสื้อ",
+          "Audio Mix ครบเครื่องไม่เงียบ: เพลงพื้นหลัง Funk Groove (EQ หลบย่านเสียงพูด 2.2kHz, volume 0.30) ผสมชุดเสียง SFX มินิมอล 15 เสียงซิงก์ตรงทุกคัตและทุกคลิกเมาส์",
+          "พร้อมใช้งานทันทีผ่านสกิล ~/.agents/skills/ig-edit/SKILL.md (รวม BGM และ SFX มินิมอลครบชุดในโฟลเดอร์สกิล)"
+        ],
+        specs: [
+          "1080×1920 (9:16 Vertical) • 60fps • H.264 CRF 16 • AAC 48kHz -14 LUFS + Funk BGM",
+          "Color Palette CI: #0084FF (Apple Blue) · #163F7A (Blueprint) · #632225 (Crimson) · #F6F7F9 (Light Grid) · #111827 (Ink)",
+          "Skill Path: ~/.agents/skills/ig-edit/SKILL.md"
+        ],
+        prompt: "ใช้สกิล ig-edit ตัดคลิป \"<พาธไฟล์วิดีโอ.mp4>\" สไตล์มินิมอล 9:16 60fps กล้อง AE ซูมเข้า-ออกโฟกัสโมชั่นด้านบน สลับ Full-Canvas Motion Inserts + เพลงพื้นหลัง Funk Groove + SFX มินิมอล + ซับเบลอเฟดไม่ทับหน้าครับ",
+        previewHtml: `
+          <div class="pv-video-wrap" oncontextmenu="return false">
+            <video src="media/ig_edit_9x16_preview.mp4" poster="media/ig_edit_9x16_poster.jpg" autoplay loop muted playsinline preload="metadata" controlsList="nodownload" disablePictureInPicture></video>
+            <div class="pv-video-pill">▶ คลิปจริง 9:16 60fps · ig-edit (AE Camera + Funk BGM)</div>
+          </div>`
+      },
       // ==================== ai-bento-popout-60fps (NEW! 9:16 AI Talking-Head Bento Pop-Out + Dark Swiss-Tech Hook) ====================
       {
         id: "ai-bento-popout-60fps",

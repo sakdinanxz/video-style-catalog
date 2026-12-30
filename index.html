@@ -1213,15 +1213,17 @@
             <main class="deck-center">
               <div class="deck-head">
                 <div>
-                  <h1 id="deck-title">Minecraft 3D Studio</h1>
-                  <p id="deck-sub">คลังสไตล์ทำคลิป &amp; ปก Minecraft 3D Shader (9:16 และ 16:9)</p>
+                  <h1 id="deck-title">Video Style Catalog</h1>
+                  <p id="deck-sub">คลังสไตล์ตัดต่อ AI 60fps (Bento Pop-Out) &amp; Minecraft 3D Shader (9:16 และ 16:9)</p>
                 </div>
-                <span id="result-label" style="font-size:12px; color:var(--muted); font-family:var(--mono);">7 styles</span>
+                <span id="result-label" style="font-size:12px; color:var(--muted); font-family:var(--mono);">8 styles</span>
               </div>
 
               <div class="filter-bar">
                 <div class="filter-tabs" id="skill-tabs">
-                  <button class="ftab active" data-skill="minecraft-sammy" type="button">⛏️ Minecraft 3D <span class="ftab-cnt" data-cnt="minecraft-sammy">7</span></button>
+                  <button class="ftab active" data-skill="all" type="button">✨ ทั้งหมด <span class="ftab-cnt" id="ftab-all">8</span></button>
+                  <button class="ftab" data-skill="ai-motion" type="button">⚡ AI Bento Pop-Out <span class="ftab-cnt" data-cnt="ai-motion">1</span></button>
+                  <button class="ftab" data-skill="minecraft-sammy" type="button">⛏️ Minecraft 3D <span class="ftab-cnt" data-cnt="minecraft-sammy">7</span></button>
                   <button class="ftab" data-skill="starred" type="button">★ ปักดาว <span class="ftab-cnt" id="ftab-starred">0</span></button>
                 </div>
 
@@ -1399,6 +1401,40 @@
 
   <script>
     const STYLES = [
+      // ==================== ai-bento-popout-60fps (NEW! 9:16 AI Talking-Head Bento Pop-Out + Dark Swiss-Tech Hook) ====================
+      {
+        id: "ai-bento-popout-60fps",
+        skill: "ai-motion",
+        skillLabel: "4-core-skills (watch + hyperframes + gsap + ffmpeg)",
+        skillClass: "skill-motion",
+        badge: "9:16 Bento Pop-Out 60fps • แนวใหม่ล่าสุด! ⚡",
+        hot: true,
+        title: "AI Talking-Head Bento Pop-Out 60fps (Dark Swiss-Tech Hook)",
+        ratio: "9:16",
+        ratios: ["9:16"],
+        engine: "HyperFrames + GSAP + RVM AI Matting • 60fps",
+        desc: "แนวตัดคลิป AI 60fps พื้นหลังสีขาวลายตาราง + กรอบคนพูดขอบมน + AI ไดคัตหัวทะลุกรอบ 3D + การ์ด Bento UI ซิงก์คำพูด + ซับเบลอเฟดลอยขึ้น 1–2 คำ",
+        bestFor: "คลิป Talking-Head สอน AI / เทค / เล่าเรื่องที่ต้องการภาพคมระดับ Studio",
+        colors: ["#0084FF", "#0066E6", "#38BDF8", "#F7F8FA", "#111318"],
+        features: [
+          "3D Top-Overflow Subject Pop-Out (RobustVideoMatting ONNX): ซ้อน 2 เลเยอร์ให้ศีรษะและเส้นผมของคนพูดล้นทะลุขอบบนของกรอบสี่เหลี่ยมขอบมนออกมาลอยบนพื้นหลังลายตาราง 56px (#F7F8FA) แบบไร้ขอบดำ/ไร้กระพริบ",
+          "Original Dark Swiss-Tech Command Deck Hook (0–3 วิแรก): การ์ดดำแมตต์ (#111318) + บล็อกตัวเลข 4 SKILLS สี Apple Blue (#0084FF) + แถบ Terminal Install 100% + ไฟ LED 4 สกิลวิ่งติดทีละช่อง ไม่ซ้ำใคร",
+          "Interactive Bento UI Cards ซิงก์ตรงคำพูดจริง: การ์ด 4 ใบคลี่พัด, Rank Card #1–#4, แสงเลเซอร์สแกนเฟรม, 3 การ์ดลอยเหนือหัวจริงตรงคำพูด, ไฮไลต์พื้นหลังตาราง, เส้นโค้ง GSAP Spring Ease, ไทม์ไลน์ FFmpeg ตัด Dead Air, Flowchart 2×2 เต็มจอ และ Dark-Blur Mock DM CTA",
+          "ซับไตเติลทีละ 1–2 คำ แบบ Rising Blur-Fade In (LINESeedTH): ลอยขึ้นจากเบลอ (blur 11px → 0px) พร้อมไฮไลต์คำสำคัญสีฟ้าสว่าง (#5CC8FF) และกลับสีอัตโนมัติในฉากพื้นขาวเต็มจอ",
+          "ทำได้ครบจบด้วย 4 สกิลพื้นฐาน (watch + hyperframes + gsap-timeline + ffmpeg-skill) รองรับการตัดพยางค์พูดผิดระดับ 10ms ด้วย FFmpeg acrossfade และปรับเสียง -14 LUFS"
+        ],
+        specs: [
+          "1080×1920 (9:16 Vertical) • 60fps • H.264 CRF 16 • AAC 48kHz -14 LUFS",
+          "Color Palette CI: #0084FF (Apple Blue) · #0066E6 (Deep Blue) · #38BDF8 (Sky Glow) · #F7F8FA (White Grid) · #111318 (Command Ink)",
+          "Stack: watch + hyperframes + gsap-timeline + ffmpeg-skill + RobustVideoMatting ONNX"
+        ],
+        prompt: "ทำคลิปแนวตั้ง 9:16 60fps แนว AI Talking-Head Bento Pop-Out (พื้นหลังสีขาวลายตาราง #F7F8FA + กรอบคนพูดขอบมน + AI Matting หัวทะลุกรอบ 3D + ช่วงเปิด Dark Swiss-Tech Command Deck ธีมสีฟ้า #0084FF + การ์ด Bento UI ซิงก์คำพูด + ซับเบลอเฟดลอยขึ้นทีละ 1–2 คำ) ด้วย 4 สกิลพื้นฐาน (watch, hyperframes, gsap-timeline, ffmpeg-skill) จากคลิป... ครับ",
+        previewHtml: `
+          <div class="pv-video-wrap" oncontextmenu="return false">
+            <video src="media/bento_popout_9x16_preview.mp4" poster="media/bento_popout_9x16_poster.jpg" autoplay loop muted playsinline preload="metadata" controlsList="nodownload" disablePictureInPicture></video>
+            <div class="pv-video-pill">▶ คลิปจริง 9:16 60fps · Bento Pop-Out + 4 AI Skills</div>
+          </div>`
+      },
       // ==================== minecraft-3char-cinema-16x9 (16:9 55-Shot 3-Character Cinema — Diamond Debt 64 -> 2,000,000!) ====================
       {
         id: "minecraft-3char-cinema-16x9",
@@ -1885,7 +1921,7 @@
 
     // ==================== STATE ====================
     let activeView = "catalog";
-    let activeSkill = "minecraft-sammy";
+    let activeSkill = "all";
     let activeRatio = "all";
     let searchQuery = "";
     let selectedId = STYLES[0].id;
@@ -2024,8 +2060,11 @@
 
     function renderGrid() {
       const q = searchQuery.trim().toLowerCase();
+      const catalogSkills = ["ai-motion", "minecraft-sammy"];
       const filtered = STYLES.filter(s => {
-        if (s.skill !== "minecraft-sammy") return false;
+        if (!catalogSkills.includes(s.skill)) return false;
+        if (activeSkill === "ai-motion" && s.skill !== "ai-motion") return false;
+        if (activeSkill === "minecraft-sammy" && s.skill !== "minecraft-sammy") return false;
         if (activeSkill === "starred" && !starredIds.has(s.id)) return false;
         if (activeRatio !== "all" && !s.ratios.includes(activeRatio)) return false;
         if (q) {
@@ -2035,8 +2074,8 @@
         return true;
       });
 
-      const mcTotal = STYLES.filter(s => s.skill === "minecraft-sammy").length;
-      resultLabel.textContent = `${filtered.length} / ${mcTotal} styles`;
+      const catTotal = STYLES.filter(s => catalogSkills.includes(s.skill)).length;
+      resultLabel.textContent = `${filtered.length} / ${catTotal} styles`;
 
       if (!filtered.length) {
         gridEl.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:64px 20px; color:var(--muted); font-size:14px;">ไม่พบสไตล์ที่ตรงกับเงื่อนไข — ลองล้างคำค้นหาหรือเปลี่ยนตัวกรองครับ</div>`;
@@ -2047,7 +2086,7 @@
         const isStar = starredIds.has(s.id);
         const isSel = s.id === selectedId;
         const shortRatio = s.engine.includes("60fps") ? `${s.ratio} · 60fps` : s.ratio;
-        const catTag = s.skill === "tiktok-workflow" ? "CapCut" : "Minecraft 3D";
+        const catTag = s.skill === "ai-motion" ? "AI Bento 60fps" : (s.skill === "tiktok-workflow" ? "CapCut" : "Minecraft 3D");
         return `
         <article class="card ${isSel ? 'selected' : ''}" data-id="${s.id}">
           <div class="card-thumb">
@@ -2088,8 +2127,11 @@
 
     function updateCounts() {
       document.getElementById("cnt-vault").textContent = String(STYLES.length);
-      const mcStarred = STYLES.filter(s => s.skill === "minecraft-sammy" && starredIds.has(s.id)).length;
-      document.getElementById("ftab-starred").textContent = String(mcStarred);
+      const catalogItems = STYLES.filter(s => s.skill === "minecraft-sammy" || s.skill === "ai-motion");
+      const allEl = document.getElementById("ftab-all");
+      if (allEl) allEl.textContent = String(catalogItems.length);
+      const catStarred = catalogItems.filter(s => starredIds.has(s.id)).length;
+      document.getElementById("ftab-starred").textContent = String(catStarred);
       document.querySelectorAll("[data-cnt]").forEach(el => {
         el.textContent = String(STYLES.filter(s => s.skill === el.dataset.cnt).length);
       });
@@ -2110,7 +2152,7 @@
         if (pill) pill.remove();
       }
       document.getElementById("modal-swatches").innerHTML = s.colors.map(c =>
-        `<span class="swatch" style="background:${c}" title="${c}"></span>`
+        `<span class="swatch" style="background:${c};cursor:pointer;" title="คลิกเพื่อก๊อปสี ${c}" onclick="copyText('${c}')"></span>`
       ).join("");
       document.getElementById("modal-meta").innerHTML = `
         <span class="tag ${s.skillClass}">${s.skillLabel}</span>

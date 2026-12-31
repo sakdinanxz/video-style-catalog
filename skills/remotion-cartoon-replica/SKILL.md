@@ -1,0 +1,147 @@
+---
+name: remotion-cartoon-replica
+description: Strict frame-accurate 9:16 60fps 2D & 2.5D cartoon story video replication system combining rea-video + watch (1-second 60fps frame-by-frame motion cadence & pixel measurement), Nano Banana (image-generator) painterly Thai clean-plate backgrounds, 3-plane optical Depth-of-Field (blurred BG & foreground bokeh with razor-sharp close-up details), multi-axis 2.5D camera choreography (forward/lateral/diagonal/orbital/crane-tilt + directional motion blur), diegetic Foreground Occlusion Wipe transitions (20–24f blurred crate/pillar/tree sweep with synced clipPath), environment color-bounce & directional cast shadows, authentic 12fps hand-drawn SVG Ink Boil characters with expressive pupil-tracking eyes, purposeful snap gestures, 2-joint running gait & Y-sorted herd scatter + billowing dust VFX, LINE Seed Thai subtitles, and mandatory npx remotion still Visual Diff loops in Remotion (React). Works identically on macOS (MacBook) and Windows without retuning.
+---
+
+# `remotion-cartoon-replica` v2.0 — Strict 2D/2.5D Cartoon Cinema Replication System (Remotion + Nano Banana + 12fps Ink Boil + DOF + Foreground Wipes)
+
+ระบบแกะและผลิตคลิปการ์ตูนเล่าเรื่อง 2D / 2.5D (9:16 · 60fps) ให้ได้คุณภาพระดับสตูดิโอทั้ง **องค์ประกอบภาพ ความชัดลึก (Depth-of-Field) โคลสอัพรายละเอียดคมชัด แสงสีกระทบและเงาตกทอด การมูฟกล้องหลายแกนพร้อม Motion Blur การตัดฉากแบบมีวัตถุบังหน้ากล้อง (Foreground Wipe) การแสดงสีหน้า-ดวงตา ท่าวิ่ง ฝูงสัตว์กระจายตัว ฝุ่นฟุ้ง และจังหวะขยับเฟรมต่อเฟรม** โดยล็อก Tech Stack เป็น **Remotion (React + TypeScript)** 100% พร้อมสเปกและเทมเพลตที่ใช้ได้ทันทีทั้ง **macOS (MacBook)** และ **Windows** ไม่ต้องจูนใหม่
+
+---
+
+## 1. กฎเหล็กการวิเคราะห์ต้นฉบับ (Strict Analysis Rules — ห้ามเดา!)
+
+1. **แกะโครงสร้าง & เวลาคัตด้วย `rea-video` + `watch`:**
+   - รัน `watch.py --engine local --detail balanced --no-whisper --resolution 540 --max-frames 40` เพื่อดูภาพรวมทุกฉากและดึงคีย์เฟรมเปลี่ยนฉากสำคัญ
+   - รัน `rea-video decompose "<source.mp4>" -o "<out_dir>" --lang en` เพื่อได้ไทม์ไลน์ช็อตระดับมิลลิวินาที (`video/rhythm.md`), แยกสเต็มเสียง (`stems/`), และบรรจุภัณฑ์ (`video/packaging.md`)
+2. **บังคับแกะเฟรมต่อเฟรมในกรอบ 1 วินาทีจริง (`rea-video tiles --every 0.05` หรือ `0.08`):**
+   - ก่อนเขียนแอนิเมชันตัวละครหรือทรานซิชัน **ห้ามเดาจังหวะเอง!** ต้องสกัดแถบเฟรม 1 วินาทีเพื่อวัดค่าจริง 5 อย่าง:
+     - **Animation Cadence:** เดินเฟรมกี่ fps (24fps stepped camera `Math.floor(frame/2)*2`, 12fps hand-drawn Ink Boil `Math.floor(frame/5)`)
+     - **Pose Hold vs Gesture:** ตัวละครยืนค้างนิ่งแล้วเปลี่ยนสีหน้า/ดวงตา/ท่าแขนใน `3–6 เฟรม` (`0.05–0.10 วิ`) หรือเดิน/วิ่งต่อเนื่อง
+     - **Depth Layers & DOF:** ระยะใดชัดคม (Hero Plane `blur(0px)`), ฉากหลังเบลอกี่ px (`4–9px`), วัตถุหน้ากล้องเบลอกี่ px (`4–12px`)
+     - **Camera Path & Motion Blur:** กล้องพุ่งเข้า/แพนข้าง/เฉียง/วน/ยกมุมสูงกี่องศา และช่วง Whip-Pan ใช้ Directional Blur แกน X (`stdDeviation="22 0"`) หรือ Radial Dive Bloom กี่เฟรม
+     - **Transition Type & Frame Count:** คัตปกติ / Cross-Dissolve (`16–18f`) / Whip-Pan (`14–27f`) / **Foreground Occlusion Wipe (`20–24f` วัตถุเบลอพาดผ่านหน้าเลนส์พร้อม `clipPath` ซ่อนรอยตัด)**
+3. **ถอดสเปกเป็นตัวเลขลง `spec.json` เสมอ:**
+   - **Timing:** เวลาเริ่ม-จบ ทศนิยม 2 ตำแหน่ง + เลขเฟรมที่ 60fps (`startFrame`, `endFrame`)
+   - **Layout & Depth:** พิกัด X/Y (`%`), สเกล (`px`), ระนาบความลึก (`bgParallax`, `fgParallax`, `bgBlurPx`, `fgBlurPx`)
+   - **Visuals & Lighting:** รหัสสี Hex ธีมหลัก, สีแสงกระทบ (Color Bounce / Rim Light), มุมและความยาวเงาตกทอด (`castShadowSkew`, `castShadowColor`), ความหนาเส้นหมึก (`#1A1817`, `7–8px`)
+   - **Motion & VFX:** ค่าเริ่ม → ค่าจบ + ระยะเวลา + Easing + พารามิเตอร์ฝุ่น/ฝูงสัตว์/ทิศทาง Wipe
+
+---
+
+## 2. สถาปัตยกรรม 5 เลเยอร์ระดับสตูดิโอ (Hybrid 2.5D Studio Pipeline)
+
+> **Tech Stack Lock:** ใช้ **Remotion (React + TypeScript)** เท่านั้น ห้ามใช้ `moviepy`, `opencv` หรือ `ffmpeg` วาดข้อความ/กราฟิก/แอนิเมชัน (ใช้ `ffmpeg`/`ffprobe` เฉพาะดึงข้อมูล วิเคราะห์เฟรม และทำพรีวิว)
+
+### Layer 1 — Multi-Plane Painterly Clean Plates & Crisp Close-Up Details (`image-generator` / Nano Banana)
+- เจนฉากหลังภาพวาด 2D/2.5D แบบ **Clean Plates (ไร้ตัวละคร ไร้ซับ ไร้พร็อพที่ขยับ)** โดยอ้างอิงธีมสีและแสงจากต้นฉบับตรงๆ
+- **กฎความชัดและรายละเอียดตามธีม (Close-Up Detail & Theme Fidelity):**
+  - แยกเลเยอร์ **Far Background** (ท้องฟ้า เมฆ ภูเขา อัฒจันทร์ ตึกไกล — ใส่ `bgBlurPx: 4–9px` ให้มิติลึก) ออกจาก **Hero Midground / Ground Plane** (พื้นดินแตกระแหง ป้ายไม้ ลวดลายไม้ ปลอกกระสุน ลู่วิ่ง — ต้อง **คมชัดละเอียดเห็นพื้นผิว** เหมาะกับธีมและโทนสีฉาก!)
+  - เมื่อเข้าช็อต **Close-Up รายละเอียด** (เช่น ป้ายปี 1932, ขนนกอีมู, หน้าปัด/โลโก้รถแข่ง, กองปลอกกระสุน, ดวงตาตัวละคร) รายละเอียดต้องคมกริบ (`blur: 0px`) ในขณะที่ฉากหลังและวัตถุใกล้เลนส์เบลอนุ่มแบบเลนส์กล้องจริง (Tilt-Shift / Shallow DOF)
+  - แปลป้ายในฉากเป็นภาษาไทยสะอาดตาในจังหวะเจนภาพเลย (หรือแยกเป็น SVG/React ป้ายที่มีพื้นผิวไม้/โลหะคมชัด) และปรับขนาดเป็น `1080×1920` ลง `public/bg/*.jpg`
+
+### Layer 2 — Expressive Characters, Eyes, Running Gait, Herd & Volumetric Dust (`Characters.tsx` + `CinematicFX.tsx`)
+- **กฎระยะกล้องแนวตั้ง 9:16:** Medium Shot ตัวละครต้องแน่นเฟรม (`scale: 1.9x–2.65x`), ศีรษะอยู่ที่ `Y = 45%–52%`, เท้าแตะพื้น `Y = 82%–88%`
+- **เส้นหมึก & 12fps Hand-Drawn Ink Boil (`filter="url(#inkBoil)"`):**
+  - ❌ **ห้ามใส่การโยกหัว/โยกตัวด้วย sine wave ตลอดเวลา** (ตุ๊กตาล้มลุก)
+  - ✅ **Pose Hold + Snap Gestures (`3–6 เฟรม`)** + `feTurbulence` 12fps Ink Boil (`scale="2.1"`, `seed` เปลี่ยนทุก 5 เฟรมที่ 60fps)
+- **สีหน้าและดวงตาที่เล่าเรื่องได้ (`ExpressiveEyes` ใน `CinematicFX.tsx`):**
+  - **Pupil Tracking:** ลูกตาดำเหลือบมองเป้าหมาย/คู่แข่ง/ป้ายก่อนหันหัว
+  - **Eyelid & Brow Acting:** เปลือกตาหรี่ครึ่งตาแบบหงุดหงิด/เจ้าเล่ห์ (`eyelidCut: 0.45`), ตาเบิกโพลงตกใจสุดขีด (`wideShock`), คิ้วขมวดเอียงตามอารมณ์ + เส้นเลือดปูดหน้าผาก / หยดเหงื่อ / กะพริบตาธรรมชาติทุก ~3 วิ
+- **ท่าทางวิ่งแบบ 2 ข้อต่อ (`computeRunningGait` ใน `CinematicFX.tsx`):**
+  - สำหรับคนหรือสัตว์วิ่ง (เช่น นกอีมูวิ่งแซงรถ, ตัวละครวิ่งหนี): ใช้ขา 2 ท่อน (เข่า + ข้อเท้าแบบ Scissor Stride) + ลำตัวโน้มไปข้างหน้า (`+10°–15°`) + คอ/ศีรษะขยับสวนจังหวะก้าว (Counter-Phase Bob) + ขนหาง/แขนแกว่งตามความเร็ว + ใส่ Directional Motion Blur เบาๆ ที่ขา/ล้อช่วงสปีดสูง
+- **ฝูงสัตว์/ฝูงชนวิ่งกระจายตัว (`HerdScatterController` ใน `CinematicFX.tsx`):**
+  - วาดอินสแตนซ์ 15–30 ตัวพร้อม **เรียงลำดับทับซ้อนตามแกน Y (`Y-Depth Painter's Sort`)** เพื่อให้ตัวหน้าบังตัวหลังสมจริง
+  - สุ่ม `phaseOffset` ของแต่ละตัวไม่ให้ก้าวขาพร้อมกันแบบหุ่นยนต์, คำนวณมุมวิ่งกระจาย (`theta`), กลับด้าน `scaleX(-1)` ตามทิศทางวิ่ง, และปล่อย **ฝุ่นใต้ฝีเท้า** ทุกจังหวะเท้าแตะพื้น
+- **ฝุ่นฟุ้งมีมิติ (`VolumetricDustSystem` ใน `CinematicFX.tsx`):**
+  - ก้อนฝุ่นหลายชั้นสีเข้ากับพื้นดิน (`#E7CFA5` → `#C9A474`) ใช้ขอบเมฆออร์แกนิก ขยายตัว (`scale 0.4 → 1.9`) ลอยขึ้นและพัดตามลมแล้วจางหายใน `18–35 เฟรม` วางซ้อนทั้งหลังและหน้าขา/ล้อรถ (`mode="radialBurst"` สำหรับฝูงแตกกระจาย และ `mode="trail"` สำหรับรถ/สัตว์วิ่งไล่ล่า)
+
+### Layer 3 — Lighting, Color Bounce & Directional Cast Shadows (`CameraStage.tsx` + `CinematicFX.tsx`)
+- ❌ **ห้ามวางตัวละครสีขาวแบนๆ เหมือนสติกเกอร์แปะทับฉากหลัง!**
+- ✅ **บังคับใส่ 3 องค์ประกอบแสงเงาทุกช็อต:**
+  1. **Environment Color Bounce & Rim Light:** ผิวหน้าและเสื้อผ้าตัวละครต้องสะท้อนโทนแสงฉากจริง เช่น ฉากอาทิตย์ตกสีชมพูม่วง (`sunsetMagenta`) มีแสงอมชมพู/แดงตกกระทบขอบหน้า, ฉากออฟฟิศไซเบอร์ (`cyberNeon`) มีแสงริมฟ้าอมเขียวจากลูกโลกโฮโลแกรม + อุ่นจากกระจก, ฉากกลางแจ้งทะเลทราย (`outbackWarm`) มีแสงแดดอุ่นจัดด้านบนและเงาอุ่นด้านล่าง
+  2. **Directional Ground Cast Shadow (`DirectionalCastShadow`):** เงาตกทอดเอียงตามทิศทางดวงอาทิตย์/สปอตไลต์ (`skewX(-28deg..-38deg) scaleY(0.32..0.42)`, สีเงาตามโทนฉากเช่น `#300C12` ช่วงเย็น หรือ `#1A1410` ช่วงกลางวัน + `blur(4px)`)
+  3. **Tight Contact AO Shadow:** เงาเข้มชิดใต้ฝ่าเท้า/ล้อรถ (`opacity: 0.35–0.50`) ให้ตัวละครเหยียบพื้นดินจริงไม่ลอย
+
+### Layer 4 — Multi-Axis 2.5D Camera, Motion Blur & Foreground Occlusion Wipes (`CameraStage.tsx` + `CinematicFX.tsx`)
+ใช้สเต็ปเฟรม 24fps (`Math.floor(frame / 2) * 2`) ควบคู่ CSS 3D `perspective(1200px)` และเลเยอร์ Parallax 3 ระดับ (`bgParallax: 0.4`, `hero: 1.0`, `fgParallax: 1.85`):
+
+1. **5 ท่ามูฟกล้องหลัก (ไม่แช่นิ่งและไม่สั่นหลอกแบบ handheld!):**
+   - **Forward Dolly / Speed Dive-In:** ไหลเข้าตรงๆ (`scale 1.0 → 1.22`) หรือเร่งพุ่งทะลุวัตถุพร้อม `diveBloom` แสงขาวจ้า `6–8 เฟรม` ตัดเข้าอีกโลก
+   - **Lateral & Diagonal Tracking Pan:** เลื่อนกล้องขนานข้างหรือเฉียงไล่ตามรถ/ตัวละครวิ่ง โดยให้ฉากหลังเลื่อนช้า (`0.4x`) และกอหญ้า/ต้นไม้หน้ากล้องเลื่อนเร็ว (`1.9x`)
+   - **Orbital / Sweeping Arc (วนไปวนมา):** เคลื่อนเป็นเส้นโค้ง `panX + panY + scale + subtle rotateY (-6°..+6°)` ให้ความรู้สึกกล้องบินวนรอบตัวละครและพร็อพ 3 มิติ
+   - **Crane-Up / Bird's-Eye Pitch:** ยกกล้องขึ้นสูงพร้อมก้มมุม (`rotateX(0° → 18°)`) เปิดมุมมองกว้างเห็นฝูงสัตว์กระจายตัวบนพื้น
+   - **Directional Whip-Pan + True Directional Motion Blur:** สไลด์เร็วใน `14–26 เฟรม` พร้อม **SVG Directional Blur (`feGaussianBlur stdDeviation="24 0"`)** เบลอเฉพาะแกนทิศทางการเคลื่อน (คมกว่า circular blur มาก!)
+2. **Signature Transition — Foreground Occlusion Wipe (`ForegroundWipeTransition`):**
+   - จบช็อตด้วย **วัตถุในฉากขนาดใหญ่และเบลอพาดผ่านหน้าเลนส์** (เช่น กองลังไม้, กองกระสอบทราย/ปลอกกระสุน, ลำต้นไม้, เสาตึก) ภายใน **`20–24 เฟรม` (`0.33–0.40 วิ`)**
+   - ใช้วิธี **`clipPath` ซิงก์ติดขอบหลังวัตถุที่กำลังพาดผ่าน**: ด้านหนึ่งของวัตถุเผยฉากใหม่ทันทีในขณะที่อีกด้านยังเป็นฉากเก่า พร้อม `blur(8–14px)` + directional smear `stdDeviation="14 2"` ทำให้เปลี่ยนฉากเนียน 100% แบบหนังใหญ่!
+
+### Layer 5 — Thai Subtitles & Audio (`AnimatedSubtitle.tsx`)
+- โหลดฟอนต์ไทย `public/fonts/LINESeedSansTH_A_Bd.otf` ผ่าน `new FontFace(...)` + `staticFile(...)` + `delayRender/continueRender`
+- สเปกซับมาตรฐาน: ตำแหน่ง `top: "69.5%"` (`Y = 70.7%`, `X = 50%`), `fontSize: 54`, `color: "#FFFFFF"`, `WebkitTextStroke: "13px #141414"`, `paintOrder: "stroke fill"`, `textShadow: "0px 4px 10px rgba(0, 0, 0, 0.72)"` (สระ/วรรณยุกต์ไทยไม่แตก)
+- แอนิเมชันเข้า: `spring({ damping: 18, stiffness: 260, mass: 0.6 })` scale `0.92 → 1.0`, opacity `0 → 1` ใน `0.12s`
+- วาง `<Audio src={staticFile("audio/master_mix.mp3")} />` ซิงก์กับ `src/data/captions.json` (เสียงพูด + BGM + Whoosh ทุก Foreground Wipe/Whip-Pan + Footstep/Dust/Engine SFX)
+
+---
+
+## 3. โครงสร้างเทมเพลตพร้อมใช้ในชุดสกิล (`templates/`)
+
+ใน `video-style-catalog/skills/remotion-cartoon-replica/templates/` มีไฟล์พร้อมก๊อปลง `src/components/` ทันที:
+- **`CameraStage.tsx`** — กล้อง 2.5D 3 เลเยอร์ (DOF `bgBlurPx`/`fgBlurPx`, Parallax, 3D `rotateX`/`rotateY`, Directional Motion Blur `feGaussianBlur stdDeviation="x y"`, Dive Bloom, และ 9 Lighting/Color-Bounce Presets)
+- **`CinematicFX.tsx`** — ครบชุด `ForegroundWipeTransition` (synced `clipPath` + ลังไม้/กระสอบ/ต้นไม้/เสา), `DirectionalCastShadow`, `VolumetricDustSystem`, `computeRunningGait`, `HerdScatterController`, และ `ExpressiveEyes`
+- **`Characters.tsx`** & **`Props.tsx`** — ตัวละครลายเส้น 12fps Ink Boil + Pose Hold & Snap Gestures
+- **`AnimatedSubtitle.tsx`** — ซับไทย `LINESeedSansTH_A_Bd` ไม่ตัดสระ
+- **`remotion.config.ts`** — ตรวจ Chrome อัตโนมัติทั้ง macOS & Windows
+
+---
+
+## 4. ตั้งค่าข้ามระบบ macOS (MacBook) & Windows (Zero-Friction Setup)
+
+```ts
+import fs from "node:fs";
+import { Config } from "@remotion/cli/config";
+
+Config.setVideoImageFormat("jpeg");
+Config.setOverwriteOutput(true);
+
+const chromeCandidates = [
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", // macOS
+  "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",  // Windows 64-bit
+  "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe",
+];
+const foundChrome = chromeCandidates.find((p) => fs.existsSync(p));
+if (foundChrome) {
+  Config.setBrowserExecutable(foundChrome);
+}
+```
+
+- **Windows PowerShell:** เรียก `npm.cmd` และ `npx.cmd` แทน `npm`/`npx`
+- **macOS (MacBook):** เรียก `npm` และ `npx` ได้ตามปกติ, ใช้ `--concurrency=8` หรือ `10` บน Apple Silicon
+
+---
+
+## 5. ขั้นตอนบังคับทำทุกครั้ง (Mandatory Workflow)
+
+1. **แกะสเปก & แกะ 1 วินาทีเฟรมต่อเฟรม:** รัน `watch` + `rea-video decompose` + `rea-video tiles --every 0.05` (ทั้งช็อตแอ็กติ้งและช็อต Wipe/Whip Transition) → สร้าง `spec.json`
+2. **สร้าง Clean Plates แยกความลึก:** สั่ง `image-generator` (Nano Banana) เจนฉากหลังภาพวาด + พื้นผิวโคลสอัพคมชัดเหมาะกับธีมสี → รีไซส์ `1080×1920` ลง `public/bg/`
+3. **ประกอบฉาก Remotion 2.5D:** ใช้ `CameraStage` (DOF + Multi-Axis Camera + Directional Motion Blur + Color Bounce) + `CinematicFX` (`ForegroundWipeTransition`, `DirectionalCastShadow`, `VolumetricDustSystem`, `HerdScatterController`, `ExpressiveEyes`) + `Characters` (12fps Ink Boil) + `AnimatedSubtitle`
+4. **ตรวจ Visual Diff 2 มิติ (Layout/Lighting + 1s Motion/Wipe):**
+   - เรนเดอร์ `npx remotion still` 6–8 จุดหลัก (รวมช็อต Close-Up, ช็อตกลาง Wipe Transition, ช็อตฝูงสัตว์/ฝุ่น) → เทียบกับต้นฉบับ (`compare_orig_vs_remotion.jpg`)
+   - เรนเดอร์เรียงเฟรม 1 วินาที (ทุก `0.08–0.12s`) ตรวจจังหวะการวิ่ง ฝุ่นฟุ้ง การขยับดวงตา/สีหน้า และรอยตัด `clipPath` หลังวัตถุบังหน้ากล้อง
+5. **แก้จนเป๊ะ → เรนเดอร์มาสเตอร์ 60fps:**
+   ```bash
+   npx remotion render MainComposition "<output_path.mp4>" --codec=h264 --crf=18 --concurrency=10
+   ```
+   ตรวจไฟล์ปลายทางด้วย `ffprobe` (`1080×1920`, `60fps`, `AAC`, เฟรมครบ)
+
+---
+
+## 6. คำสั่งเรียกใช้งานด่วน (Copy-Paste Prompt สำหรับ MacBook & Windows)
+
+```text
+ใช้สกิล remotion-cartoon-replica (v2.0 Cinema-Depth) แกะ/สร้างคลิปการ์ตูน 2.5D 9:16 60fps จาก "<พาธไฟล์ต้นฉบับ.mp4>" (พร้อมเสียง/ซับไทยใน "<พาธโฟลเดอร์ assets>") แบบเข้มงวด:
+1. วิเคราะห์ด้วย watch + rea-video decompose + rea-video tiles ทุก 0.05–0.08 วิ เพื่อจับจังหวะกล้อง ความเบลอฉากหลัง-หน้ากล้อง (DOF) และเฟรม Wipe Transition แล้วสร้าง spec.json
+2. ใช้ image-generator (Nano Banana) เจนฉากหลัง Clean Plate แยกเลเยอร์คมชัดตามธีมสีและแสงของเรื่อง พร้อมป้ายภาษาไทย
+3. สร้างโปรเจกต์ Remotion (React) ด้วย CameraStage (3-Plane DOF ฉากหลังเบลอ + โคลสอัพคมชัด + กล้องมูฟหน้า/ข้าง/เฉียง/วน/ยกมุมสูง + Directional Motion Blur + แสงกระทบสีฉากและเงาตกทอด) + ForegroundWipeTransition (วัตถุเบลอพาดบังหน้ากล้องแล้วเปลี่ยนฉากเนียนใน 20–24 เฟรม) + 12fps Ink Boil + ExpressiveEyes + ท่าวิ่ง 2 ข้อต่อ/ฝูงสัตว์วิ่งกระจายตัว + ฝุ่นฟุ้งมีมิติ + ซับ LINESeedTH
+4. ตรวจ Visual Diff ทั้งช็อตโคลสอัพ ช็อตกลาง Wipe และเรียงเฟรม 1 วินาทีด้วย npx remotion still แก้จนเป๊ะก่อนเรนเดอร์ 1080×1920 60fps ลงโฟลเดอร์ renders ครับ
+```

@@ -14,8 +14,9 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import vm from "node:vm";
+import { fileURLToPath } from "node:url";
 
-const ROOT = path.dirname(new URL(import.meta.url).pathname);
+const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const INDEX_HTML = path.join(ROOT, "index.html");
 const DOWNLOADS_DIR = path.join(ROOT, "downloads");
 const KEY_FILE = path.join(ROOT, ".download-key");
@@ -39,6 +40,7 @@ const STYLE_TO_SKILLS = {
   "minecraft-horizontal-16x9": ["minecraft-horizontal-16x9"],
   "minecraft-shader-clone-16x9": ["minecraft-shader-clone-16x9"],
   "minecraft-remotion-bsl-replica-16x9": ["minecraft-remotion-bsl-replica-16x9"],
+  "minecraft-hybrid-story-16x9": ["minecraft-hybrid-story-16x9"],
   "hybrid-25d-camera": ["hybrid-25d-camera"],
   "minecraft-stickman": ["minecraft-stickman"],
   "minecraft-stickman-cover": ["minecraft-stickman-cover"],
@@ -105,6 +107,10 @@ function findSkillMd(skillName) {
   }
   if (skillName === "minecraft-remotion-bsl-replica-16x9") {
     const inRepo = path.join(ROOT, "kits", "minecraft-remotion-bsl-replica", "SKILL.md");
+    if (fs.existsSync(inRepo)) return inRepo;
+  }
+  if (skillName === "minecraft-hybrid-story-16x9") {
+    const inRepo = path.join(ROOT, "kits", "minecraft-hybrid-story", "SKILL.md");
     if (fs.existsSync(inRepo)) return inRepo;
   }
   for (const root of SKILL_ROOTS) {

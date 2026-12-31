@@ -3,7 +3,7 @@ name: remotion-cartoon-replica
 description: Strict frame-accurate 9:16 60fps 2D & 2.5D cartoon story video replication system combining rea-video + watch (1-second 60fps frame-by-frame motion cadence & pixel measurement), Nano Banana (image-generator) painterly Thai clean-plate backgrounds, 3-plane optical Depth-of-Field (blurred BG & foreground bokeh with razor-sharp close-up details), multi-axis 2.5D camera choreography (forward/lateral/diagonal/orbital/crane-tilt + directional motion blur), diegetic Foreground Occlusion Wipe transitions (20–24f blurred crate/pillar/tree sweep with synced clipPath), environment color-bounce & directional cast shadows, authentic 12fps hand-drawn SVG Ink Boil characters with expressive pupil-tracking eyes, purposeful snap gestures, 2-joint running gait & Y-sorted herd scatter + billowing dust VFX, LINE Seed Thai subtitles, and mandatory npx remotion still Visual Diff loops in Remotion (React). Works identically on macOS (MacBook) and Windows without retuning.
 ---
 
-# `remotion-cartoon-replica` v2.0 — Strict 2D/2.5D Cartoon Cinema Replication System (Remotion + Nano Banana + 12fps Ink Boil + DOF + Foreground Wipes)
+# `remotion-cartoon-replica` v2.2 — Strict 2D/2.5D Cartoon Cinema Replication System (Production Bible + Remotion + Nano Banana + 12fps Ink Boil + Smooth 2.5D Camera + DOF + Foreground Wipes)
 
 ระบบแกะและผลิตคลิปการ์ตูนเล่าเรื่อง 2D / 2.5D (9:16 · 60fps) ให้ได้คุณภาพระดับสตูดิโอทั้ง **องค์ประกอบภาพ ความชัดลึก (Depth-of-Field) โคลสอัพรายละเอียดคมชัด แสงสีกระทบและเงาตกทอด การมูฟกล้องหลายแกนพร้อม Motion Blur การตัดฉากแบบมีวัตถุบังหน้ากล้อง (Foreground Wipe) การแสดงสีหน้า-ดวงตา ท่าวิ่ง ฝูงสัตว์กระจายตัว ฝุ่นฟุ้ง และจังหวะขยับเฟรมต่อเฟรม** โดยล็อก Tech Stack เป็น **Remotion (React + TypeScript)** 100% พร้อมสเปกและเทมเพลตที่ใช้ได้ทันทีทั้ง **macOS (MacBook)** และ **Windows** ไม่ต้องจูนใหม่
 
@@ -66,14 +66,16 @@ description: Strict frame-accurate 9:16 60fps 2D & 2.5D cartoon story video repl
 ### Layer 4 — Multi-Axis 2.5D Dynamic Camera Choreography (`evaluateCameraPath`), Motion Blur & Foreground Occlusion Wipes (`CameraStage.tsx` + `CinematicFX.tsx`)
 ใช้สเต็ปเฟรม 24fps (`Math.floor(frame / 2) * 2`) ควบคู่ CSS 3D `perspective(1200px)`, เลเยอร์ Parallax 3 ระดับ (`bgParallax: 0.48`, `hero: 1.0`, `fgParallax: 1.85`), **Auto-Overscan กันขอบดำ 100%**, และฟังก์ชัน **`evaluateCameraPath(frame, keyframes)`**:
 
-1. **กฎการมูฟกล้องแบบมีชีวิตต่อเนื่อง (Dynamic Wide ↔ Medium ↔ Close-Up & Edge-Peek Loop — ห้ามซูมเข้า 1.0→1.18x แล้วแช่นิ่ง!):**
-   - ในช็อตเล่าเรื่องความยาว 2.5–6 วินาที กล้องต้อง **เคลื่อนเข้า-ออกและแพนรับส่งตัวละครต่อเนื่องตลอดช็อต** ไม่หยุดนิ่ง:
-     - **Wide Shot (`scale: 1.00–1.06`, `focusX: 540`)** →
-     - **Push Medium-Left (`scale: 1.48–1.58`, `focusX: 435–465`, `rotateYDeg: -3.2`)** โฟกัสตัวละครซ้ายโดยให้ **ตัวละครฝั่งขวาโผล่ขอบเฟรมนิดนึง (Edge-Peek)** →
-     - **Tight Face Close-Up (`scale: 1.72–1.85`, `focusX: 415–430`, `focusY: 900–940`)** เจาะสีหน้า/ดวงตา →
-     - **Glide Right (`scale: 1.65–1.74`, `focusX: 655–675`, `rotateYDeg: +3.6`)** แพนรับตัวละครขวาโดยให้ **ตัวละครฝั่งซ้ายโผล่ขอบเฟรม** →
-     - **Pullback Wide (`scale: 1.04–1.10`, `focusX: 540`)** ดึงกลับกว้างเห็นทั้งสองคน แล้ววนกลับเข้าจังหวะถัดไปอย่างลื่นไหล!
-   - ใช้ `evaluateCameraPath(frame, keyframes)` เพื่อคำนวณ `scale`, `panX`, `panY`, `rotateYDeg`, `rotateXDeg`, การลอยโค้ง orbital อ่อนๆ (`orbitAmpX/Y`), และ **Velocity-Driven Directional Motion Blur (`autoBlurX/Y`)** อัตโนมัติเมื่อกล้องสวิงข้ามฝั่งเร็ว
+1. **กฎการมูฟกล้องแบบนุ่มนวลมีชีวิต (Smooth Wide ↔ Medium ↔ Close-Up & Edge-Peek — ห้ามมูฟไว/ถี่จนเวียนหัว!):**
+   - ในช็อตเล่าเรื่องความยาว 3–6 วินาที ใช้เพียง **2–3 จังหวะนุ่มๆ** (แต่ละจังหวะไหลช้าๆ นาน **`1.5–2.6 วินาที` (`90–155 เฟรม`)** ด้วย `Easing.inOut(Easing.sin)` และปิดการส่ายเลข 8 `orbitAmpX=0, orbitAmpY=0`):
+     - **Wide Shot (`scale: 1.00–1.05`, `focusX: 540`)** →
+     - **Gentle Medium-Left (`scale: 1.28–1.38`, `focusX: 460–485`, `rotateYDeg: -1.8`)** โฟกัสตัวละครซ้ายโดยให้ **ตัวละครฝั่งขวาโผล่ขอบเฟรมสวยๆ ไม่หั่นหัว (Edge-Peek)** →
+     - **Smooth Glide Right (`scale: 1.28–1.38`, `focusX: 600–625`, `rotateYDeg: +1.8`)** แพนรับตัวละครขวาโดยให้ **ตัวละครฝั่งซ้ายโผล่ขอบเฟรม** →
+     - **Calm Pullback Wide (`scale: 1.04–1.08`, `focusX: 540`)** ดึงกลับกว้างเห็นทั้งสองคน
+     - **Close-Up Face (`scale: 1.44–1.56`)** ใช้เฉพาะจังหวะอารมณ์สำคัญ (เช่น สีหน้าหม่นลง, โคลสอัพกระเป๋า, พี่ยามซับตาในศาล, ผู้พิพากษาทุบค้อน)
+   - **กฎกันบัคช็อตแบ่งครึ่ง (`localFrame` — CRITICAL!):** ทุกช็อตที่มีการสลับครึ่งแรก/ครึ่งหลังภายในคอมโพเนนต์เดียว (`if (!isPart2) ... else ...`) **ต้องส่ง `localFrame={subFrame}`** เข้า `<CameraStage>` เสมอ ไม่อย่างนั้น `whipOut` จะอ่านเฟรมรวมแล้วเหวี่ยงฉากหลุดจอตั้งแต่เฟรมแรกของครึ่งหลัง!
+   - **กฎกันป้ายซ้อนเวลา Parallax:** ห้ามวางสติกเกอร์/ป้ายบนฉากหลัง (เช่น ป้ายประตูอัตโนมัติ) เป็น SVG ลอยบน Hero Plane (`1.0x`) ทับรูปฉากหลัง (`0.45x`) เพราะจะเลื่อนหลุดจากกัน ให้เพนต์/เจนลงบนรูป Clean Plate + `public/bg_blur/` โดยตรง!
+   - **กฎกัน Fade ดำแวบ & เสียงเหลื่อม:** เมื่อใช้ `ForegroundWipeTransition` (`22f`) หรือ `fadeInFrames` (`16–18f`) ให้คงเวลาเริ่มช็อตใหม่ที่ `shot.from` เป๊ะ (0ms drift) แล้วขยายความยาวช็อตเก่าซ้อนใต้ด้านล่างแทน!
 2. **ท่ากล้องพิเศษอื่น ๆ:**
    - **Forward Speed Dive-In + White Bloom (`diveBloom`):** เร่งพุ่งทะลุประตู/วัตถุพร้อมแสงขาวจ้า `6–8 เฟรม`
    - **Crane-Up / Crane-Down Tilt (`rotateXDeg`):** ก้มมุมสูงลงพื้นเปิดมุมมองกว้าง (เช่น โต๊ะโรงอาหาร / ฝูงสัตว์กระจายตัว)
@@ -131,16 +133,18 @@ if (foundChrome) {
 ## 5. ขั้นตอนบังคับทำทุกครั้ง (Mandatory Workflow)
 
 1. **แกะสเปก & แกะ 1 วินาทีเฟรมต่อเฟรม:** รัน `watch` + `rea-video decompose` + `rea-video tiles --every 0.05` (ทั้งช็อตแอ็กติ้งและช็อต Wipe/Whip Transition) → สร้าง `spec.json`
-2. **สร้าง Clean Plates แยกความลึก:** สั่ง `image-generator` (Nano Banana) เจนฉากหลังภาพวาด + พื้นผิวโคลสอัพคมชัดเหมาะกับธีมสี → รีไซส์ `1080×1920` ลง `public/bg/`
-3. **ประกอบฉาก Remotion 2.5D:** ใช้ `CameraStage` (DOF + Multi-Axis Camera + Directional Motion Blur + Color Bounce) + `CinematicFX` (`ForegroundWipeTransition`, `DirectionalCastShadow`, `VolumetricDustSystem`, `HerdScatterController`, `ExpressiveEyes`) + `Characters` (12fps Ink Boil) + `AnimatedSubtitle`
-4. **ตรวจ Visual Diff 2 มิติ (Layout/Lighting + 1s Motion/Wipe):**
-   - เรนเดอร์ `npx remotion still` 6–8 จุดหลัก (รวมช็อต Close-Up, ช็อตกลาง Wipe Transition, ช็อตฝูงสัตว์/ฝุ่น) → เทียบกับต้นฉบับ (`compare_orig_vs_remotion.jpg`)
-   - เรนเดอร์เรียงเฟรม 1 วินาที (ทุก `0.08–0.12s`) ตรวจจังหวะการวิ่ง ฝุ่นฟุ้ง การขยับดวงตา/สีหน้า และรอยตัด `clipPath` หลังวัตถุบังหน้ากล้อง
-5. **แก้จนเป๊ะ → เรนเดอร์มาสเตอร์ 60fps:**
+2. **สร้าง Production Bible (Character Turnaround + Expression Range + Action Poses + Storyboard Sheet) ก่อนลงมือทำ:**
+   - สั่ง `image-generator` (Nano Banana) สร้างแผ่น **Character & Storyboard Production Bible** เก็บไว้ใน `production_bible/` (6-View Turnaround: Front / 3/4 Front / Left / Right / Back / 3/4 Back + 9–10 Expression Range + 6 Action Poses + Color Palette + 10-Panel Storyboard) เพื่อล็อกดีไซน์ตัวละครและสีหน้าให้คงที่ทุกฉากและนำไปต่อยอดได้ตลอด
+3. **สร้าง Clean Plates แยกความลึก + พรีเบลอ:** สั่ง `image-generator` เจนฉากหลังภาพวาดป้ายภาษาไทย (ฝังป้ายประตู/ป้ายร้านลงรูปตรงๆ ไม่ให้ลอยหลุด Parallax) → รีไซส์ `1080×1920` ลง `public/bg/` และพรีเบลอลง `public/bg_blur/` ด้วย PIL
+4. **ประกอบฉาก Remotion 2.5D:** ใช้ `CameraStage` (`evaluateCameraPath` แบบนุ่มนวล 2–3 จังหวะ/ช็อต, `localFrame` กันบัคช็อตแบ่งครึ่ง, 3-Plane DOF, Color Bounce) + `CinematicFX` (`ForegroundWipeTransition`, `DirectionalCastShadow` radialGradient, `VolumetricDustSystem`, `HerdScatterController`, `ExpressiveEyes`) + `Characters` (12fps Ink Boil) + `AnimatedSubtitle`
+5. **ตรวจ Visual Diff 2 มิติ (Layout/Lighting + Full Audit):**
+   - เรนเดอร์ `npx remotion still` จุดหลัก (รวมช็อต Close-Up, ช็อตครึ่งหลังที่ใช้ `localFrame`, ช็อตกลาง Wipe Transition) → ตรวจความคมชัดและกันขอบดำ
+   - หลังเรนเดอร์ตรวจ Contact Sheet ตลอดทั้งคลิป (ทุก 1.5 วิ) เพื่อยืนยันว่าไม่มีช็อตใดหลุดเฟรมหรือบัค
+6. **เรนเดอร์มาสเตอร์ 60fps (`--gl=angle`):**
    ```bash
-   npx remotion render MainComposition "<output_path.mp4>" --codec=h264 --crf=18 --concurrency=10
+   npx remotion render MainComposition "<output_path.mp4>" --codec=h264 --crf=18 --gl=angle --concurrency=10
    ```
-   ตรวจไฟล์ปลายทางด้วย `ffprobe` (`1080×1920`, `60fps`, `AAC`, เฟรมครบ)
+   ตรวจไฟล์ปลายทางด้วย `ffprobe` (`1080×1920`, `60fps`, `AAC`, เฟรมครบ) — **และให้ผู้ใช้ตรวจดูก่อนเสมอ อย่าเพิ่ง push ขึ้น Catalog จนกว่าผู้ใช้จะสั่ง!**
 
 ---
 

@@ -1367,28 +1367,28 @@
         skill: "ai-motion",
         skillLabel: "remotion-cartoon-replica",
         skillClass: "skill-motion",
-        badge: "9:16 Remotion 2.5D v2.1",
+        badge: "9:16 Remotion 2.5D v2.2",
         hot: true,
-        title: "การ์ตูน 2.5D แกะเฟรมต่อเฟรม (v2.1)",
+        title: "การ์ตูน 2.5D แกะเฟรมต่อเฟรม + Production Bible (v2.2)",
         ratio: "9:16",
         ratios: ["9:16"],
-        engine: "Remotion + Nano Banana + Dynamic Camera & 2.5D DOF · 60fps",
-        desc: "แกะและทำคลิปการ์ตูนเล่าเรื่อง 9:16 ที่กล้องมูฟเข้า-ออกตัวละครต่อเนื่อง (Wide ↔ Medium ↔ Close-Up + อีกฝั่งโผล่ขอบเฟรม) พร้อมแยก 3 ระนาบชัดลึก วัตถุหน้ากล้องพาดตัดฉาก และลายเส้น 12fps Ink Boil",
-        bestFor: "คลิปเล่าเรื่องการ์ตูน 2D/2.5D แนวประวัติศาสตร์ เทค หรือดราม่าสั้น 9:16 ที่อยากให้กล้องมูฟมีชีวิต ภาพมีมิติ และใช้ต่อได้ทั้ง MacBook กับ Windows",
+        engine: "Remotion + Nano Banana + Production Bible & Smooth 2.5D Camera · 60fps",
+        desc: "แกะและทำคลิปการ์ตูนเล่าเรื่อง 9:16 พร้อมแผ่น Production Bible ตัวละครและ Storyboard ก่อนลงมือทำ กล้องมูฟนุ่มนวลแบบ Wide ↔ Medium ซ้าย/ขวา (อีกฝั่งโผล่ขอบเฟรม) ↔ Close-Up แยก 3 ระนาบชัดลึก วัตถุหน้ากล้องพาดตัดฉาก และลายเส้น 12fps Ink Boil",
+        bestFor: "คลิปเล่าเรื่องการ์ตูน 2D/2.5D แนวประวัติศาสตร์ เทค หรือดราม่าสั้น 9:16 ที่อยากให้ดีไซน์ตัวละครคงที่ กล้องมูฟนุ่มเป็นธรรมชาติ และใช้ต่อได้ทั้ง MacBook กับ Windows",
         colors: ["#009B8D", "#FFD426", "#E86896", "#E63B28", "#1A1817"],
         features: [
-          "กล้องมูฟต่อเนื่องด้วย evaluateCameraPath: สลับ Wide (1.0x) → Medium ซ้าย (ฝั่งขวาโผล่ขอบเฟรม) → Close-Up หน้า (1.75x) → แพนรับฝั่งขวา (ฝั่งซ้ายโผล่ขอบ) → ดึงกลับ Wide วนต่อเนื่องตลอดช็อต พร้อม Auto-Overscan กันขอบดำและ Velocity Directional Motion Blur",
-          "แกะสเปกลง spec.json ด้วย watch, rea-video decompose และ rea-video tiles ทุก 0.05–0.08 วิ วัดระยะเบลอ จังหวะตัดฉาก และการขยับจริงก่อนลงมือทำ",
-          "แยก 3 ระนาบความชัดแบบเรนเดอร์ไว: พรีเบลอฉากหลัง (public/bg_blur/) ลดเวลาเรนเดอร์ ~10 เท่า คู่กับตัวละครคมชัดและวัตถุหน้าเลนส์เบลอ (fgBlurPx 5–12px) + ตัดฉากด้วยวัตถุเบลอพาดผ่านหน้ากล้องใน 20–24 เฟรม",
+          "สร้างแผ่น Production Bible ก่อนลงมือทำ: เจน Character Turnaround 6 มุม, Expression Range 9–10 สีหน้า, Action Poses 6 ท่า, Color Palette และ Storyboard 10 ช่องเก็บไว้ใน production_bible/",
+          "กล้องมูฟนุ่มนวลด้วย evaluateCameraPath (Easing.inOut(sin)): ใช้ 2–3 จังหวะพอดีต่อช็อต สลับ Wide (1.0x) ↔ Medium ซ้าย/ขวา (1.28–1.38x อีกฝั่งโผล่ขอบเฟรมไม่หั่นหัว) ↔ Close-Up เฉพาะจุดอารมณ์ พร้อม Auto-Overscan กันขอบดำและ localFrame กันบัคช็อตแบ่งครึ่ง",
+          "แยก 3 ระนาบความชัดแบบเรนเดอร์ไว: พรีเบลอฉากหลัง (public/bg_blur/) ลดเวลาเรนเดอร์ ~10 เท่า ฝังป้ายลงฉากหลังไม่หลุด Parallax คู่กับวัตถุหน้าเลนส์เบลอ (fgBlurPx 5–12px) และตัดฉากด้วยวัตถุเบลอพาดบังเลนส์ใน 22 เฟรม",
           "มีแสงสะท้อนสีฉาก เงาตกทอดเอียงตามทิศแสง (radialGradient 0ms) ลายเส้น 12fps SVG Ink Boil ดวงตาเหลือบมอง ท่าวิ่ง 2 ข้อต่อ ฝูงสัตว์วิ่งกระจายเรียงตามระยะลึก และฝุ่นฟุ้ง",
-          "มีไฟล์เทมเพลตพร้อมใช้ใน skills/remotion-cartoon-replica/templates/ (CameraStage.tsx, CinematicFX.tsx, Characters.tsx, Props.tsx, AnimatedSubtitle.tsx, remotion.config.ts)"
+          "มีไฟล์เทมเพลตและตัวอย่าง Production Bible ครบชุดใน skills/remotion-cartoon-replica/ ใช้ได้ทันทีทั้ง MacBook และ Windows"
         ],
         specs: [
           "1080×1920 (9:16) · 60fps · H.264 CRF 18 · AAC 48kHz · Remotion React + TypeScript",
-          "Dynamic Wide↔Medium↔Close-Up Edge-Peek Path · 3-Plane DOF · Directional Motion Blur · 20–24f Foreground Wipe · 12fps Ink Boil",
+          "Production Bible · Smooth Wide↔Medium↔Close-Up Edge-Peek · 3-Plane DOF · 22f Foreground Wipe · 12fps Ink Boil · Volumetric Dust",
           "Skill: ~/.agents/skills/remotion-cartoon-replica/SKILL.md (สำเนาใน repo: skills/remotion-cartoon-replica/)"
         ],
-        prompt: "ใช้สกิล remotion-cartoon-replica (v2.1 Dynamic Cinema) แกะ/สร้างคลิปการ์ตูน 2.5D 9:16 60fps จาก \"<พาธไฟล์ต้นฉบับ.mp4>\" (พร้อมเสียง/ซับไทยใน \"<พาธโฟลเดอร์ assets>\") แบบเข้มงวด: 1) วิเคราะห์ด้วย watch + rea-video decompose + rea-video tiles ทุก 0.05–0.08 วิ แล้วสร้าง spec.json 2) ใช้ image-generator (Nano Banana) เจนฉากหลัง Clean Plate ป้ายภาษาไทย + พรีเบลอลง public/bg_blur/ 3) สร้างโปรเจกต์ Remotion ด้วย CameraStage + evaluateCameraPath ให้กล้องมูฟเข้า-ออกตัวละครต่อเนื่อง Wide ↔ Medium ↔ Close-Up หน้า ↔ แพนซ้าย/ขวาให้ตัวละครอีกฝั่งโผล่ขอบเฟรมวนไปวนมา พร้อม 3-Plane DOF + Directional Motion Blur + ForegroundWipeTransition (20–24f) + แสงสีกระทบ/เงาตกทอด + 12fps Ink Boil + ExpressiveEyes + ท่าวิ่ง/ฝูงสัตว์/ฝุ่นฟุ้ง + ซับ LINESeedTH 4) ตรวจ Visual Diff แถบเฟรมกล้อง 6 จังหวะและช็อต Wipe ด้วย npx remotion still ก่อนเรนเดอร์ 1080×1920 60fps ลงโฟลเดอร์ renders ครับ",
+        prompt: "ใช้สกิล remotion-cartoon-replica (v2.2 Production Bible & Smooth Cinema) แกะ/สร้างคลิปการ์ตูน 2.5D 9:16 60fps จาก \"<พาธไฟล์ต้นฉบับ.mp4>\" (พร้อมเสียง/ซับไทยใน \"<พาธโฟลเดอร์ assets>\") แบบเข้มงวด: 1) วิเคราะห์ด้วย watch + rea-video decompose + rea-video tiles ทุก 0.05–0.08 วิ แล้วสร้าง spec.json 2) สร้างแผ่น Production Bible (Character Turnaround 6 มุม + Expression Range + Action Poses + Storyboard 10 ช่อง) ด้วย image-generator เก็บไว้ใน production_bible/ ก่อนลงมือทำ 3) เจนฉากหลัง Clean Plate ป้ายภาษาไทย (ฝังป้ายลงรูปตรงๆ ไม่ให้หลุด Parallax) + พรีเบลอลง public/bg_blur/ 4) สร้างโปรเจกต์ Remotion ด้วย CameraStage + evaluateCameraPath แบบนุ่มนวล 2–3 จังหวะ/ช็อต (Wide ↔ Medium ซ้าย/ขวา อีกฝั่งโผล่ขอบเฟรม ↔ Close-Up เฉพาะจุดอารมณ์ ส่ง localFrame ทุกช็อตแบ่งครึ่ง) + 3-Plane DOF + ForegroundWipeTransition (22f) + แสงสีกระทบ/เงาตกทอด + 12fps Ink Boil + ฝุ่นฟุ้ง + ซับ LINESeedTH 5) ตรวจ Visual Diff และ Contact Sheet ทั้งคลิปให้ไร้บัคก่อนส่งให้ดู (ยังไม่ต้อง push ขึ้น Catalog จนกว่าจะสั่ง) ครับ",
         previewHtml: `
           <div class="pv-video-wrap" oncontextmenu="return false">
             <video src="media/remotion_cartoon_replica_9x16_preview.mp4" poster="media/remotion_cartoon_replica_9x16_poster.jpg" autoplay loop muted playsinline preload="metadata" controlsList="nodownload" disablePictureInPicture></video>

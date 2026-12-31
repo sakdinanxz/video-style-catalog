@@ -56,9 +56,9 @@ export function evaluateCameraPath(
   }
 ): EvaluatedCamera {
   const stepped = options?.stepped24fps ?? true;
-  const orbitAmpX = options?.orbitAmpX ?? 16;
-  const orbitAmpY = options?.orbitAmpY ?? 10;
-  const velocityBlurGain = options?.velocityBlurGain ?? 0.24;
+  const orbitAmpX = options?.orbitAmpX ?? 0;
+  const orbitAmpY = options?.orbitAmpY ?? 0;
+  const velocityBlurGain = options?.velocityBlurGain ?? 0.22;
 
   const sampleAt = (rawF: number) => {
     if (keyframes.length === 0) {
@@ -100,7 +100,7 @@ export function evaluateCameraPath(
     const b = keyframes[idx + 1];
     const span = Math.max(1, b.frame - a.frame);
     const localT = (rawF - a.frame) / span;
-    const eased = Easing.inOut(Easing.cubic)(Math.max(0, Math.min(1, localT)));
+    const eased = Easing.inOut(Easing.sin)(Math.max(0, Math.min(1, localT)));
 
     const scale = a.scale + (b.scale - a.scale) * eased;
     const fxA = a.focusX ?? 540;
@@ -128,11 +128,11 @@ export function evaluateCameraPath(
   const cur = sampleAt(sf);
   const prev = sampleAt(Math.max(0, sf - 2));
 
-  // Velocity in px per frame -> subtle directional motion blur ONLY on fast sweeps
+  // Velocity in px per frame -> subtle directional motion blur ONLY on genuinely fast sweeps (>18px/f)
   const vx = Math.abs(cur.panX - prev.panX) / 2;
   const vy = Math.abs(cur.panY - prev.panY) / 2;
-  const autoBlurX = vx > 9 ? Math.min(14, (vx - 9) * velocityBlurGain) : 0;
-  const autoBlurY = vy > 9 ? Math.min(10, (vy - 9) * velocityBlurGain) : 0;
+  const autoBlurX = vx > 18 ? Math.min(12, (vx - 18) * velocityBlurGain) : 0;
+  const autoBlurY = vy > 18 ? Math.min(9, (vy - 18) * velocityBlurGain) : 0;
 
   return {
     ...cur,
@@ -188,6 +188,8 @@ export interface CameraStageProps {
   diveBloom?: number;
   /** Sequence duration in frames (for whipOut calculation) */
   durationInFrames?: number;
+  /** Optional sub-shot local frame override (prevents split-scene whipIn/whipOut bugs!) */
+  localFrame?: number;
   /** Soft cross-dissolve fade-in duration */
   fadeInFrames?: number;
   /** Step camera cadence to authentic 24fps (default true) */
@@ -302,11 +304,13 @@ export const CameraStage: React.FC<CameraStageProps> = ({
   whipOut = "none",
   diveBloom = 0,
   durationInFrames = 300,
+  localFrame,
   fadeInFrames = 0,
   stepped24fps = true,
   children,
 }) => {
-  const frame = useCurrentFrame();
+  const seqFrame = useCurrentFrame();
+  const frame = localFrame ?? seqFrame;
 
   const stepFrame = stepped24fps ? Math.floor(frame / 2) * 2 : frame;
   const boilSeed = (Math.floor(frame / 5) % 24) + 1;

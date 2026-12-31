@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <title>Creative Hub — Pro Studio Command Deck</title>
+  <title>Video Style Catalog</title>
   <style>
     @font-face {
       font-family: 'LINESeedTH';
@@ -17,30 +17,30 @@
     }
 
     :root {
-      --bg: #0A0B0F;
-      --bg-sidebar: #0D0F15;
-      --bg-elev: #12141C;
-      --bg-card: #151822;
-      --bg-card-hover: #1A1E2B;
-      --bg-input: #0D0F16;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.16);
-      --text: #F8FAFC;
+      --bg: #0C0D10;
+      --bg-sidebar: #101217;
+      --bg-elev: #151820;
+      --bg-card: #14171F;
+      --bg-card-hover: #191D27;
+      --bg-input: #0E1016;
+      --border: rgba(255, 255, 255, 0.07);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text: #F1F5F9;
       --text-soft: #CBD5E1;
-      --muted: #8B95A9;
-      --accent: #FF5C35;
-      --accent-hover: #FF6E4A;
-      --accent-soft: rgba(255, 92, 53, 0.14);
-      --accent-glow: rgba(255, 92, 53, 0.35);
+      --muted: #8A94A6;
+      --accent: #E85D38;
+      --accent-hover: #F26B46;
+      --accent-soft: rgba(232, 93, 56, 0.12);
+      --accent-glow: rgba(232, 93, 56, 0.2);
       --green: #22C55E;
-      --green-soft: rgba(34, 197, 94, 0.14);
-      --yellow: #FACC15;
+      --green-soft: rgba(34, 197, 94, 0.12);
+      --yellow: #EAB308;
       --cyan: #38BDF8;
       --purple: #A855F7;
-      --sidebar-w: 232px;
-      --drawer-w: 326px;
-      --topbar-h: 62px;
-      --radius: 14px;
+      --sidebar-w: 220px;
+      --drawer-w: 320px;
+      --topbar-h: 58px;
+      --radius: 12px;
       --font: 'LINESeedTH', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
       --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     }
@@ -85,33 +85,22 @@
       cursor: pointer;
     }
     .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #FF5C35 0%, #FF8A3D 100%);
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--accent);
       display: grid;
       place-items: center;
-      box-shadow: 0 6px 18px rgba(255, 92, 53, 0.32);
       flex-shrink: 0;
     }
-    .brand-mark svg { width: 18px; height: 18px; color: #fff; }
+    .brand-mark svg { width: 17px; height: 17px; color: #fff; }
     .brand-info { min-width: 0; }
-    .brand-name { font-size: 15px; font-weight: 700; color: var(--text); line-height: 1.2; }
+    .brand-name { font-size: 14.5px; font-weight: 700; color: var(--text); line-height: 1.2; }
     .brand-live {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
       font-size: 11px;
       color: var(--muted);
       margin-top: 2px;
       font-weight: 500;
-    }
-    .live-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 8px var(--green);
     }
 
     .nav-section-label {
@@ -180,13 +169,10 @@
     }
 
     .sync-chip {
-      margin-top: 8px;
-      padding: 8px 10px;
-      border-radius: 10px;
-      background: rgba(34, 197, 94, 0.06);
-      border: 1px solid rgba(34, 197, 94, 0.16);
+      margin-top: 6px;
+      padding: 6px 10px;
       font-size: 11px;
-      color: #86EFAC;
+      color: var(--muted);
       line-height: 1.4;
       font-weight: 500;
     }
@@ -199,10 +185,7 @@
       height: 100vh;
       height: 100dvh;
       overflow: hidden;
-      background:
-        radial-gradient(820px 380px at 18% -12%, rgba(255, 92, 53, 0.08), transparent 62%),
-        radial-gradient(640px 340px at 82% -8%, rgba(56, 189, 248, 0.06), transparent 60%),
-        var(--bg);
+      background: var(--bg);
     }
 
     /* ==================== TOP COMMAND BAR ==================== */
@@ -318,11 +301,11 @@
     .topic-input::placeholder { color: #525E73; }
 
     .btn-primary-cta {
-      height: 38px;
-      padding: 0 15px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: linear-gradient(135deg, #FF5C35 0%, #F97316 100%);
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      background: var(--accent);
       color: #fff;
       font-family: inherit;
       font-size: 13px;
@@ -333,15 +316,12 @@
       gap: 7px;
       cursor: pointer;
       white-space: nowrap;
-      box-shadow: 0 6px 18px rgba(255, 92, 53, 0.30);
-      transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease;
+      transition: background 0.14s ease;
     }
     .btn-primary-cta:hover {
-      filter: brightness(1.07);
-      transform: translateY(-1px);
-      box-shadow: 0 8px 22px rgba(255, 92, 53, 0.42);
+      background: var(--accent-hover);
     }
-    .btn-primary-cta:active { transform: translateY(0); }
+    .btn-primary-cta:active { opacity: 0.92; }
 
     .drawer-toggle-btn {
       display: none;
@@ -478,8 +458,8 @@
     /* ==================== STYLE CARDS GRID ==================== */
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(262px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
     }
 
     .card {
@@ -490,24 +470,22 @@
       display: flex;
       flex-direction: column;
       cursor: pointer;
-      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+      transition: border-color 0.15s ease, background 0.15s ease;
       position: relative;
     }
     .card:hover {
       background: var(--bg-card-hover);
       border-color: var(--border-strong);
-      transform: translateY(-2px);
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.36);
     }
     .card.selected {
-      border-color: rgba(255, 92, 53, 0.78);
-      box-shadow: 0 0 0 1px rgba(255, 92, 53, 0.35), 0 14px 36px rgba(255, 92, 53, 0.12);
+      border-color: rgba(232, 93, 56, 0.72);
+      box-shadow: 0 0 0 1px rgba(232, 93, 56, 0.25);
     }
 
     .card-thumb {
       position: relative;
       aspect-ratio: 16 / 9;
-      background: #080A10;
+      background: #080A0F;
       overflow: hidden;
       border-bottom: 1px solid var(--border);
       display: flex;
@@ -525,9 +503,8 @@
     .stage.vertical {
       width: 96px;
       height: calc(100% - 14px);
-      border-radius: 9px;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.6);
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
     }
     .stage.horizontal {
       width: 100%;
@@ -536,45 +513,37 @@
 
     .thumb-badges {
       position: absolute;
-      top: 9px;
-      left: 9px;
-      right: 9px;
+      top: 8px;
+      right: 8px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
       z-index: 6;
       pointer-events: none;
-    }
-    .thumb-pill {
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: rgba(10, 11, 15, 0.78);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: #E2E8F0;
     }
     .star-btn {
       pointer-events: auto;
       width: 28px;
       height: 28px;
       border-radius: 7px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(10, 11, 15, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(12, 13, 16, 0.72);
       backdrop-filter: blur(6px);
       color: #64748B;
       display: grid;
       place-items: center;
       cursor: pointer;
-      font-size: 13px;
-      transition: all 0.14s ease;
+      opacity: 0;
+      transition: opacity 0.14s ease, color 0.14s ease, border-color 0.14s ease;
     }
-    .star-btn:hover { color: var(--yellow); border-color: rgba(250, 204, 21, 0.45); }
-    .star-btn.starred { color: var(--yellow); background: rgba(250, 204, 21, 0.15); border-color: rgba(250, 204, 21, 0.5); }
+    .card:hover .star-btn,
+    .star-btn.starred,
+    .star-btn:focus-visible { opacity: 1; }
+    .star-btn svg { width: 14px; height: 14px; }
+    .star-btn:hover { color: var(--yellow); border-color: rgba(234, 179, 8, 0.45); }
+    .star-btn.starred { color: var(--yellow); background: rgba(234, 179, 8, 0.14); border-color: rgba(234, 179, 8, 0.45); }
 
     .card-body {
-      padding: 13px 14px 14px;
+      padding: 15px 16px 16px;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -585,12 +554,12 @@
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
     }
     .card-title {
       font-size: 14.5px;
       font-weight: 700;
-      line-height: 1.3;
+      line-height: 1.35;
       color: var(--text);
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -601,7 +570,7 @@
       font-family: var(--mono);
       font-size: 10.5px;
       color: var(--muted);
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--border);
       padding: 2px 7px;
       border-radius: 6px;
@@ -610,11 +579,12 @@
     }
 
     .card-sub {
-      font-size: 12px;
+      font-size: 12.5px;
       color: var(--muted);
       font-weight: 400;
+      line-height: 1.45;
       display: -webkit-box;
-      -webkit-line-clamp: 1;
+      -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
@@ -1029,11 +999,7 @@
     /* ==================== PREVIEW MEDIA STYLES ==================== */
     .pv-video-wrap { position: relative; width: 100%; height: 100%; background: #070B14; overflow: hidden; }
     .pv-video-wrap video { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .pv-video-pill {
-      position: absolute; bottom: 8px; right: 8px;
-      background: rgba(7, 11, 20, 0.80); border: 1px solid rgba(250, 204, 21, 0.65);
-      color: #FACC15; font-size: 10px; padding: 2px 8px; border-radius: 999px; pointer-events: none;
-    }
+    .pv-video-pill { display: none; }
     .pv-cover-showcase {
       position: relative; width: 100%; height: 100%;
       background: radial-gradient(circle at 50% 45%, #132241 0%, #070B14 100%);
@@ -1127,13 +1093,13 @@
   <div class="shell">
     <!-- LEFT SIDEBAR -->
     <aside class="sidebar" id="sidebar">
-      <div class="brand-row" id="brand-home-btn" title="กลับหน้า Minecraft 3D">
+      <div class="brand-row" id="brand-home-btn" title="กลับหน้าหลัก">
         <div class="brand-mark">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
         </div>
         <div class="brand-info">
-          <div class="brand-name">Creative Hub</div>
-          <div class="brand-live"><span class="live-dot"></span> Command Deck · Live</div>
+          <div class="brand-name">Video Catalog</div>
+          <div class="brand-live">คลังสไตล์วิดีโอ</div>
         </div>
       </div>
 
@@ -1174,7 +1140,7 @@
           <span>Skills Manual</span>
           <span class="nav-pill">231</span>
         </a>
-        <div class="sync-chip" id="sync-badge">🔒 พร้อมโหลด .md ครบ 12 สไตล์</div>
+        <div class="sync-chip" id="sync-badge">ไฟล์ .md พร้อมโหลด</div>
       </div>
     </aside>
 
@@ -1188,43 +1154,39 @@
 
         <div class="search-wrap">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input class="cmd-search" id="search-input" type="search" placeholder="ค้นหาสไตล์, โหมด, สกิล..." />
-          <span class="kbd-hint">⌘K</span>
+          <input class="cmd-search" id="search-input" type="search" placeholder="ค้นหาสไตล์ โหมด หรือสกิล..." />
+          <span class="kbd-hint">Ctrl K</span>
         </div>
 
         <div class="topbar-right">
-          <div class="topic-group" title="พิมพ์ชื่อคลิปหรือโปรเจกต์เพื่อใส่ลงใน Prompt อัตโนมัติ">
-            <span class="topic-label">โปรเจกต์:</span>
-            <input class="topic-input" id="top-topic-input" type="text" placeholder="เช่น 100 วัน Hardcore" />
-          </div>
-          <button class="drawer-toggle-btn" id="drawer-toggle-btn" type="button">Prompt</button>
+          <button class="drawer-toggle-btn" id="drawer-toggle-btn" type="button">คำสั่ง</button>
           <button class="btn-primary-cta" id="top-copy-btn" type="button">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-            <span>Copy for agy CLI</span>
+            <span>ก๊อปปี้คำสั่ง</span>
           </button>
         </div>
       </header>
 
       <!-- WORKSPACE CONTENT -->
       <div class="workspace-area">
-        <!-- VIEW: QUICK LAUNCH / CATALOG COMMAND DECK -->
+        <!-- VIEW: CATALOG -->
         <section class="app-view active" id="view-deck">
           <div class="deck-layout">
             <main class="deck-center">
               <div class="deck-head">
                 <div>
-                  <h1 id="deck-title">Video Style Catalog</h1>
-                  <p id="deck-sub">คลังสไตล์ตัดต่อ AI 60fps (Bento Pop-Out) &amp; Minecraft 3D Shader (9:16 และ 16:9)</p>
+                  <h1 id="deck-title">คลังสไตล์วิดีโอ</h1>
+                  <p id="deck-sub">รวมแม่แบบตัดต่อ AI และ Minecraft 3D ทั้งแนวตั้ง 9:16 และแนวนอน 16:9</p>
                 </div>
-                <span id="result-label" style="font-size:12px; color:var(--muted); font-family:var(--mono);">8 styles</span>
+                <span id="result-label" style="font-size:12px; color:var(--muted); font-family:var(--mono);">12 สไตล์</span>
               </div>
 
               <div class="filter-bar">
                 <div class="filter-tabs" id="skill-tabs">
-                  <button class="ftab active" data-skill="all" type="button">✨ ทั้งหมด <span class="ftab-cnt" id="ftab-all">8</span></button>
-                  <button class="ftab" data-skill="ai-motion" type="button">⚡ AI Bento Pop-Out <span class="ftab-cnt" data-cnt="ai-motion">1</span></button>
-                  <button class="ftab" data-skill="minecraft-sammy" type="button">⛏️ Minecraft 3D <span class="ftab-cnt" data-cnt="minecraft-sammy">7</span></button>
-                  <button class="ftab" data-skill="starred" type="button">★ ปักดาว <span class="ftab-cnt" id="ftab-starred">0</span></button>
+                  <button class="ftab active" data-skill="all" type="button">ทั้งหมด <span class="ftab-cnt" id="ftab-all">0</span></button>
+                  <button class="ftab" data-skill="ai-motion" type="button">AI Motion <span class="ftab-cnt" data-cnt="ai-motion">0</span></button>
+                  <button class="ftab" data-skill="minecraft-sammy" type="button">Minecraft 3D <span class="ftab-cnt" data-cnt="minecraft-sammy">0</span></button>
+                  <button class="ftab" data-skill="starred" type="button">ปักดาว <span class="ftab-cnt" id="ftab-starred">0</span></button>
                 </div>
 
                 <div class="ratio-pills" id="ratio-pills">
@@ -1237,14 +1199,13 @@
               <div class="cards-grid" id="cards-grid"></div>
             </main>
 
-            <!-- RIGHT DOCKED LIVE PROMPT BUILDER -->
+            <!-- RIGHT DOCKED PROMPT BUILDER -->
             <aside class="prompt-drawer" id="prompt-drawer">
               <div class="drawer-head">
                 <div class="drawer-head-left">
-                  <h2>Live Prompt Builder</h2>
-                  <p>พร้อมวางใน agy CLI ทันที</p>
+                  <h2>เตรียมคำสั่ง</h2>
+                  <p>ใส่หัวข้อแล้วก๊อปไปวางใน agy CLI</p>
                 </div>
-                <span class="ready-pill">Ready</span>
               </div>
 
               <div class="drawer-body">
@@ -1253,30 +1214,29 @@
                     <div class="selected-banner-title" id="pb-title">-</div>
                     <div class="selected-banner-skill" id="pb-skill">-</div>
                   </div>
-                  <button class="cbtn" id="pb-detail-btn" type="button" title="ดูรายละเอียดและตัวอย่างเต็ม">รายละเอียด</button>
+                  <button class="cbtn" id="pb-detail-btn" type="button" title="ดูรายละเอียด">รายละเอียด</button>
                 </div>
 
                 <div>
                   <label class="field-label" for="pb-topic">
-                    <span>หัวข้อคลิป / ชื่อโปรเจกต์</span>
-                    <span style="color:#64748B;">แทนที่ ... อัตโนมัติ</span>
+                    <span>หัวข้อคลิปหรือชื่อโปรเจกต์</span>
                   </label>
                   <input class="drawer-input" id="pb-topic" type="text" placeholder="เช่น 100 วัน Hardcore หรือ 45_Waist_Fan" />
                 </div>
 
                 <div>
-                  <div class="field-label"><span>ตัวเลือกเสริม (คลิกเพื่อเพิ่มในคำสั่ง)</span></div>
+                  <div class="field-label"><span>เงื่อนไขเพิ่มเติม</span></div>
                   <div class="chips-wrap" id="pb-chips"></div>
                 </div>
 
                 <div>
-                  <label class="field-label" for="pb-notes"><span>โน้ตเพิ่มเติม (ไม่บังคับ)</span></label>
-                  <input class="drawer-input" id="pb-notes" type="text" placeholder="เช่น ความยาว 45 วิ, เน้นฮุกเปิดคลิปแรงๆ" />
+                  <label class="field-label" for="pb-notes"><span>โน้ตเสริม</span></label>
+                  <input class="drawer-input" id="pb-notes" type="text" placeholder="เช่น ความยาว 45 วิ หรือเน้นเปิดคลิปไว" />
                 </div>
 
                 <div>
                   <div class="field-label">
-                    <span>คำสั่งพร้อมใช้ (Live Preview)</span>
+                    <span>คำสั่ง</span>
                     <button type="button" id="pb-reset-btn" style="background:none;border:none;color:#64748B;font-family:inherit;font-size:11px;cursor:pointer;">รีเซ็ต</button>
                   </div>
                   <textarea class="prompt-code" id="pb-prompt" spellcheck="false"></textarea>
@@ -1284,17 +1244,17 @@
 
                 <div class="spec-rows">
                   <div class="spec-row"><span>อัตราส่วน</span><span id="pb-ratio">-</span></div>
-                  <div class="spec-row"><span>Engine</span><span id="pb-engine">-</span></div>
+                  <div class="spec-row"><span>เครื่องมือ</span><span id="pb-engine">-</span></div>
                 </div>
               </div>
 
               <div class="drawer-footer">
                 <button class="btn-primary-cta" id="pb-copy-btn" type="button">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                  <span>Copy Prompt to Clipboard</span>
+                  <span>ก๊อปปี้คำสั่ง</span>
                 </button>
                 <div class="drawer-footer-row">
-                  <button class="cbtn md-btn" id="pb-dl-btn" type="button">🔒 โหลด .md</button>
+                  <button class="cbtn md-btn" id="pb-dl-btn" type="button">โหลด .md</button>
                   <button class="cbtn" id="pb-open-studio-btn" type="button">เปิดสตูดิโอ</button>
                 </div>
               </div>
@@ -1320,8 +1280,8 @@
         <!-- VIEW: SKILLS .MD VAULT -->
         <section class="app-view" id="view-vault">
           <div class="vault-wrap">
-            <h1 style="font-size:22px; margin-bottom:4px;">🔒 Skills .md Vault — ไฟล์สกิลพกพาข้ามเครื่อง</h1>
-            <p style="font-size:13.5px; color:var(--muted);">ไฟล์สกิลฉบับเต็มเข้ารหัส AES-256-GCM ครบทั้ง 12 สไตล์ — โหลดไปวางที่ <code style="font-family:var(--mono); color:#FFD2C6;">~/.agents/skills/&lt;name&gt;/SKILL.md</code> บนเครื่องไหนก็ได้ทันที</p>
+            <h1 style="font-size:21px; margin-bottom:4px;">ไฟล์สกิล .md</h1>
+            <p style="font-size:13.5px; color:var(--muted);">ไฟล์สกิลเข้ารหัส AES-256-GCM สำหรับโหลดไปวางที่ <code style="font-family:var(--mono); color:#FFD2C6;">~/.agents/skills/&lt;name&gt;/SKILL.md</code> บนเครื่องอื่น</p>
             <div class="vault-grid" id="vault-grid"></div>
           </div>
         </section>
@@ -1340,7 +1300,7 @@
         <div class="modal-header">
           <div>
             <div class="tag-row" id="modal-meta"></div>
-            <h2 id="modal-title" style="font-size:20px; line-height:1.3;"></h2>
+            <h2 id="modal-title" style="font-size:19px; line-height:1.35;"></h2>
           </div>
           <button class="close-btn" id="modal-close" aria-label="ปิด">&times;</button>
         </div>
@@ -1352,24 +1312,24 @@
         </div>
 
         <div class="detail-block">
-          <h4>องค์ประกอบ &amp; กติกาสำคัญ</h4>
+          <h4>รายละเอียดงาน</h4>
           <ul class="detail-list" id="modal-features"></ul>
         </div>
 
         <div class="detail-block">
-          <h4>สเปกเทคนิค</h4>
+          <h4>สเปกไฟล์</h4>
           <ul class="detail-list" id="modal-specs"></ul>
         </div>
 
         <div>
-          <div style="font-size:12px; color:var(--muted); margin-bottom:6px;">คำสั่งพร้อมก๊อปปี้:</div>
+          <div style="font-size:12px; color:var(--muted); margin-bottom:6px;">คำสั่งใช้งาน</div>
           <div class="prompt-box" id="modal-prompt"></div>
         </div>
 
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
-          <button class="btn-primary-cta" id="modal-copy-btn" type="button">Copy Prompt for agy CLI</button>
-          <button class="cbtn md-btn" id="modal-download-btn" type="button" style="height:38px; padding:0 14px;">🔒 โหลดไฟล์ .md</button>
-          <button class="cbtn" id="modal-close-btn" type="button" style="height:38px; padding:0 14px;">ปิด</button>
+          <button class="btn-primary-cta" id="modal-copy-btn" type="button">ก๊อปปี้คำสั่ง</button>
+          <button class="cbtn md-btn" id="modal-download-btn" type="button" style="height:36px; padding:0 14px;">โหลด .md</button>
+          <button class="cbtn" id="modal-close-btn" type="button" style="height:36px; padding:0 14px;">ปิด</button>
         </div>
       </div>
     </div>
@@ -1380,19 +1340,19 @@
     <form class="pw-modal" id="pw-form" autocomplete="off">
       <div class="modal-header">
         <div>
-          <h3 style="font-size:17px;">🔒 ยืนยันรหัสผ่านเพื่อดาวน์โหลด .md</h3>
+          <h3 style="font-size:16.5px;">ยืนยันรหัสผ่านก่อนดาวน์โหลด .md</h3>
           <p id="pw-file-label" style="font-size:12px; color:var(--muted); margin-top:4px;"></p>
         </div>
         <button class="close-btn" id="pw-close" type="button" aria-label="ปิด">&times;</button>
       </div>
       <div class="pw-input-row">
-        <input class="pw-input" id="pw-input" type="password" placeholder="กรอกรหัสผ่าน..." autocomplete="current-password" />
-        <button class="cbtn" id="pw-toggle" type="button" style="height:40px; width:42px;">👁</button>
+        <input class="pw-input" id="pw-input" type="password" placeholder="กรอกรหัสผ่าน" autocomplete="current-password" />
+        <button class="cbtn" id="pw-toggle" type="button" style="height:40px; padding:0 12px;">แสดง</button>
       </div>
       <div class="pw-status" id="pw-status"></div>
       <div style="display:flex; gap:8px; justify-content:flex-end;">
-        <button class="cbtn" id="pw-cancel" type="button" style="height:38px; padding:0 14px;">ยกเลิก</button>
-        <button class="btn-primary-cta" id="pw-submit" type="submit">ยืนยันและดาวน์โหลด</button>
+        <button class="cbtn" id="pw-cancel" type="button" style="height:36px; padding:0 14px;">ยกเลิก</button>
+        <button class="btn-primary-cta" id="pw-submit" type="submit">ดาวน์โหลด</button>
       </div>
     </form>
   </div>
@@ -1401,271 +1361,131 @@
 
   <script>
     const STYLES = [
-      // ==================== remotion-cartoon-replica (v2.0 Cinema-Depth! Strict Remotion + Nano Banana + 12fps Ink Boil + 3-Plane DOF + Foreground Wipes 60fps) ====================
+      // ==================== remotion-cartoon-replica ====================
       {
         id: "remotion-cartoon-replica",
         skill: "ai-motion",
         skillLabel: "remotion-cartoon-replica",
         skillClass: "skill-motion",
-        badge: "9:16 Strict Remotion 2.5D Cinema v2.0 • ใหม่ล่าสุด! ✨",
+        badge: "9:16 Remotion 2.5D v2.0",
         hot: true,
-        title: "remotion-cartoon-replica v2.0 — แกะคลิปการ์ตูน 2D/2.5D เป๊ะเฟรมต่อเฟรม (DOF + กล้องหลายแกน + Wipe บังเลนส์ + 12fps Ink Boil)",
+        title: "การ์ตูน 2.5D แกะเฟรมต่อเฟรม (v2.0)",
         ratio: "9:16",
         ratios: ["9:16"],
-        engine: "Remotion (React) + Nano Banana Clean Plates + 2.5D DOF & Foreground Wipes • 60fps",
-        desc: "ระบบแกะและผลิตคลิปการ์ตูนเล่าเรื่อง 2D/2.5D ระดับสตูดิโอ ครบทั้งความชัดลึกฉากหลัง-หน้ากล้องเบลอ (3-Plane DOF) + โคลสอัพรายละเอียดคมชัดตามธีมสี + กล้องมูฟหน้า/ข้าง/เฉียง/วน/ยกมุมสูงพร้อม Directional Motion Blur + ตัดฉากแบบวัตถุเบลอพาดบังหน้ากล้อง (Foreground Wipe 20–24f) + แสงสีกระทบ/เงาตกทอด + ลายเส้น 12fps Ink Boil + สีหน้าดวงตา ท่าวิ่ง ฝูงสัตว์วิ่งกระจายและฝุ่นฟุ้ง",
-        bestFor: "คลิปเล่าเรื่องการ์ตูน 2D/2.5D, ประวัติศาสตร์, เทค/ธุรกิจ, ดราม่าสั้น 9:16 ที่ต้องการงานภาพมีมิติลึก กล้องมูฟมันส์ ทรานซิชันเนียนระดับสตูดิโอ ใช้ได้ทันทีทั้ง MacBook และ Windows",
+        engine: "Remotion + Nano Banana + 2.5D DOF · 60fps",
+        desc: "แกะและทำคลิปการ์ตูนเล่าเรื่อง 9:16 แบบแยก 3 ระนาบชัดลึก มีฉากหลังเบลอ วัตถุหน้ากล้องพาดตัดฉาก และลายเส้น 12fps Ink Boil",
+        bestFor: "คลิปเล่าเรื่องการ์ตูน 2D/2.5D แนวประวัติศาสตร์ เทค หรือดราม่าสั้น 9:16 ที่อยากให้ภาพมีมิติและใช้ต่อได้ทั้ง MacBook กับ Windows",
         colors: ["#009B8D", "#FFD426", "#E86896", "#E63B28", "#1A1817"],
         features: [
-          "Strict 1s Frame-by-Frame Replication: แกะสเปกตัวเลขลง spec.json ด้วย watch + rea-video decompose + rea-video tiles ทุก 0.05–0.08 วิ วัดระยะ DOF เฟรม Wipe และจังหวะแอ็กติ้งจริงห้ามเดา",
-          "3-Plane Optical DOF & Crisp Close-Up Details: แยกฉากหลังเบลอ (bgBlurPx 4–9px), ระนาบหลักคมกริบเห็นพื้นผิวตามธีมสี (ป้าย ขนนก ดินแตก ปลอกกระสุน), และวัตถุหน้าเลนส์โบเก้ (fgBlurPx 5–12px)",
-          "Multi-Axis 2.5D Camera + Directional Motion Blur + Foreground Wipe: กล้องมูฟพุ่งเข้า/แพนข้าง/เฉียง/วนโค้ง/ยกมุมสูงพร้อม Parallax 3 ระดับ + Directional Motion Blur แกนทิศทาง + ตัดฉากด้วย ForegroundWipeTransition (ลังไม้/กระสอบ/ต้นไม้เบลอพาดบังเลนส์ซิงก์ clipPath ใน 20–24 เฟรม)",
-          "Color Bounce Lighting, Directional Cast Shadows & Acting: แสงสีฉากสะท้อนขอบหน้า/ตัวละคร + เงาตกทอดเอียงตามแสง + 12fps SVG Ink Boil + ดวงตาเหลือบมอง/สีหน้า (ExpressiveEyes) + ท่าวิ่ง 2 ข้อต่อ/ฝูงสัตว์เรียง Y-Depth วิ่งกระจายตัว + ฝุ่นฟุ้งมีมิติ (VolumetricDustSystem)",
-          "Portable MacBook + Windows Studio Kit: แถมโค้ดเทมเพลตครบชุดใน skills/remotion-cartoon-replica/templates/ (CameraStage.tsx, CinematicFX.tsx, Characters.tsx, Props.tsx, AnimatedSubtitle.tsx, remotion.config.ts)"
+          "แกะสเปกลง spec.json ด้วย watch, rea-video decompose และ rea-video tiles ทุก 0.05–0.08 วิ วัดระยะเบลอ จังหวะตัดฉาก และการขยับจริงก่อนลงมือทำ",
+          "แยก 3 ระนาบความชัด: ฉากหลังเบลอ (bgBlurPx 4–9px), ตัวละครและรายละเอียดหลักคมชัด, และวัตถุหน้าเลนส์เบลอ (fgBlurPx 5–12px)",
+          "กล้อง 2.5D เคลื่อนได้ทั้งพุ่งเข้า แพนข้าง เฉียง วน และยกมุมสูง พร้อม Parallax 3 ชั้น, Directional Motion Blur และตัดฉากด้วยวัตถุเบลอพาดผ่านหน้ากล้องใน 20–24 เฟรม",
+          "มีแสงสะท้อนสีฉาก เงาตกทอดเอียงตามทิศแสง ลายเส้น 12fps SVG Ink Boil ดวงตาเหลือบมอง ท่าวิ่ง 2 ข้อต่อ ฝูงสัตว์วิ่งกระจายเรียงตามระยะลึก และฝุ่นฟุ้ง",
+          "มีไฟล์เทมเพลตพร้อมใช้ใน skills/remotion-cartoon-replica/templates/ (CameraStage.tsx, CinematicFX.tsx, Characters.tsx, Props.tsx, AnimatedSubtitle.tsx, remotion.config.ts)"
         ],
         specs: [
-          "1080×1920 (9:16 Vertical) • 60fps • H.264 CRF 18 • AAC 48kHz • Remotion React + TypeScript",
-          "Cinema v2.0 Spec: 3-Plane DOF & Parallax · Directional Motion Blur · 20–24f Foreground Occlusion Wipe · 12fps Ink Boil · 24fps Stepped Camera · Running Gait & Volumetric Dust",
-          "Skill Path (Portable): ~/.agents/skills/remotion-cartoon-replica/SKILL.md (สำเนาพร้อมเทมเพลตใน repo: skills/remotion-cartoon-replica/)"
+          "1080×1920 (9:16) · 60fps · H.264 CRF 18 · AAC 48kHz · Remotion React + TypeScript",
+          "3-Plane DOF · Directional Motion Blur · 20–24f Foreground Wipe · 12fps Ink Boil · 24fps Stepped Camera",
+          "Skill: ~/.agents/skills/remotion-cartoon-replica/SKILL.md (สำเนาใน repo: skills/remotion-cartoon-replica/)"
         ],
         prompt: "ใช้สกิล remotion-cartoon-replica (v2.0 Cinema-Depth) แกะ/สร้างคลิปการ์ตูน 2.5D 9:16 60fps จาก \"<พาธไฟล์ต้นฉบับ.mp4>\" (พร้อมเสียง/ซับไทยใน \"<พาธโฟลเดอร์ assets>\") แบบเข้มงวด: 1) วิเคราะห์ด้วย watch + rea-video decompose + rea-video tiles ทุก 0.05–0.08 วิ เพื่อจับจังหวะกล้อง ความเบลอฉากหลัง-หน้ากล้อง (DOF) และเฟรม Wipe Transition แล้วสร้าง spec.json 2) ใช้ image-generator (Nano Banana) เจนฉากหลัง Clean Plate แยกเลเยอร์คมชัดตามธีมสีและแสงของเรื่อง พร้อมป้ายภาษาไทย 3) สร้างโปรเจกต์ Remotion (React) ด้วย CameraStage (3-Plane DOF ฉากหลังเบลอ + โคลสอัพคมชัด + กล้องมูฟหน้า/ข้าง/เฉียง/วน/ยกมุมสูง + Directional Motion Blur + แสงกระทบสีฉากและเงาตกทอด) + ForegroundWipeTransition (วัตถุเบลอพาดบังหน้ากล้องแล้วเปลี่ยนฉากเนียนใน 20–24 เฟรม) + 12fps Ink Boil + ExpressiveEyes + ท่าวิ่ง 2 ข้อต่อ/ฝูงสัตว์วิ่งกระจายตัว + ฝุ่นฟุ้งมีมิติ + ซับ LINESeedTH 4) ตรวจ Visual Diff ทั้งช็อตโคลสอัพ ช็อตกลาง Wipe และเรียงเฟรม 1 วินาทีด้วย npx remotion still แก้จนเป๊ะก่อนเรนเดอร์ 1080×1920 60fps ลงโฟลเดอร์ renders ครับ",
         previewHtml: `
           <div class="pv-video-wrap" oncontextmenu="return false">
             <video src="media/remotion_cartoon_replica_9x16_preview.mp4" poster="media/remotion_cartoon_replica_9x16_poster.jpg" autoplay loop muted playsinline preload="metadata" controlsList="nodownload" disablePictureInPicture></video>
-            <div class="pv-video-pill">▶ คลิปจริง 9:16 60fps · remotion-cartoon-replica v2.0 (2.5D DOF + Wipe + 12fps Ink Boil)</div>
           </div>`
       },
-      // ==================== ig-edit (NEW! 9:16 Minimal AE Virtual Camera + Full-Canvas Motion Inserts + Funk BGM 60fps) ====================
+      // ==================== ig-edit ====================
       {
         id: "ig-edit",
         skill: "ai-motion",
         skillLabel: "ig-edit",
         skillClass: "skill-motion",
-        badge: "9:16 AE Camera Minimal 60fps • ใหม่ล่าสุด! ✨",
+        badge: "9:16 AE Camera Minimal",
         hot: true,
-        title: "ig-edit — มินิมอลกล้อง AE ซูมเข้า-ออก + Full-Canvas Inserts 60fps",
+        title: "ig-edit กล้องซูมมินิมอล 60fps",
         ratio: "9:16",
         ratios: ["9:16"],
-        engine: "HyperFrames + GSAP AE Camera + RVM Matting • 60fps",
-        desc: "สไตล์มินิมอลคลีน ๆ แบบ After Effects มี Virtual Camera ซูมเข้า-ออกโฟกัสโมชั่นด้านบน สลับ Full-Canvas Inserts (Light Grid / Blueprint / Crimson) + เพลง Funk Groove + SFX มินิมอล 15 เสียง",
-        bestFor: "คลิป IG Reels / TikTok สายสอน AI, เทค, เล่าเรื่อง ที่เน้นอ่านง่าย ลื่นไหล ดูแพง ไร้เอฟเฟกต์รกตา",
+        engine: "HyperFrames + GSAP + RVM Matting · 60fps",
+        desc: "งานตัดต่อพูดหน้ากล้องแนวเรียบ ใช้กล้องเสมือนซูมเข้า-ออกสลับภาพแทรกเต็มจอ มีเพลง Funk Groove กับซาวด์เอฟเฟกต์เบาๆ 15 เสียง",
+        bestFor: "คลิป IG Reels หรือ TikTok สายสอน AI เทค หรือเล่าเรื่องที่เน้นอ่านง่ายและไม่ใส่เอฟเฟกต์เยอะ",
         colors: ["#0084FF", "#163F7A", "#632225", "#F6F7F9", "#111827"],
         features: [
-          "After Effects Virtual Master Camera (#ae-cam): ซูมเข้าไปโฟกัสโมชั่นด้านบนชัด ๆ (1.24–1.28x) แล้วดึงกล้องกลับลงมาหาหน้าคนพูดอย่างสมูท พร้อมแพนไล่ตามไอคอนและจุดโฟกัสทีละตัว",
-          "สลับ 3 มุมภาพตลอดคลิป (ไม่แช่จอแบ่งนิ่ง ๆ): Bento หัวทะลุกรอบ 3D + Full-Canvas Motion Inserts ใหญ่เต็มจอ (Light Studio Grid / Deep Blueprint #163F7A / Deep Crimson #632225) + Fullscreen Speaker Punch-In คลีน ๆ ไร้แสงเรืองแสงรกตา",
-          "Adaptive 4-Zone Rising Blur-Fade In Subtitles (LINESeedTH): วางซับในช่องว่างสีขาวเหนือหน้าผากช่วง Bento/Zoom-Up และด้านล่างโปร่ง ๆ ช่วง Full-Canvas ไม่มีวันทับหน้าหรือชนลายเสื้อ",
-          "Audio Mix ครบเครื่องไม่เงียบ: เพลงพื้นหลัง Funk Groove (EQ หลบย่านเสียงพูด 2.2kHz, volume 0.30) ผสมชุดเสียง SFX มินิมอล 15 เสียงซิงก์ตรงทุกคัตและทุกคลิกเมาส์",
-          "พร้อมใช้งานทันทีผ่านสกิล ~/.agents/skills/ig-edit/SKILL.md (รวม BGM และ SFX มินิมอลครบชุดในโฟลเดอร์สกิล)"
+          "กล้องเสมือน (#ae-cam) ซูมเข้า 1.24–1.28x ไปที่กราฟิกด้านบนแล้วดึงกลับมาหน้าคนพูด พร้อมแพนตามจุดที่พูดถึงทีละจุด",
+          "สลับ 3 มุมภาพตลอดคลิป: กรอบคนพูดแบบหัวล้นขอบบน, ภาพแทรกเต็มจอ (พื้นตารางขาว, น้ำเงิน #163F7A, แดงเข้ม #632225), และมุมคนพูดเต็มจอ",
+          "ซับ LINESeedTH แบบเลื่อนขึ้นจากเบลอ วางหลบหน้าคนพูดและเสื้อผ้าอัตโนมัติตาม 4 โซนภาพ",
+          "เพลงพื้นหลัง Funk Groove ที่คัดย่านเสียงพูด 2.2kHz (volume 0.30) คู่กับ SFX 15 เสียงที่ตรงจังหวะคัตและคลิก",
+          "ใช้งานผ่าน ~/.agents/skills/ig-edit/SKILL.md โดยมีไฟล์เพลงและ SFX เก็บไว้ในโฟลเดอร์สกิล"
         ],
         specs: [
-          "1080×1920 (9:16 Vertical) • 60fps • H.264 CRF 16 • AAC 48kHz -14 LUFS + Funk BGM",
-          "Color Palette CI: #0084FF (Apple Blue) · #163F7A (Blueprint) · #632225 (Crimson) · #F6F7F9 (Light Grid) · #111827 (Ink)",
-          "Skill Path: ~/.agents/skills/ig-edit/SKILL.md"
+          "1080×1920 (9:16) · 60fps · H.264 CRF 16 · AAC 48kHz -14 LUFS",
+          "โทนสี: #0084FF, #163F7A, #632225, #F6F7F9, #111827",
+          "Skill: ~/.agents/skills/ig-edit/SKILL.md"
         ],
         prompt: "ใช้สกิล ig-edit ตัดคลิป \"<พาธไฟล์วิดีโอ.mp4>\" สไตล์มินิมอล 9:16 60fps กล้อง AE ซูมเข้า-ออกโฟกัสโมชั่นด้านบน สลับ Full-Canvas Motion Inserts + เพลงพื้นหลัง Funk Groove + SFX มินิมอล + ซับเบลอเฟดไม่ทับหน้าครับ",
         previewHtml: `
           <div class="pv-video-wrap" oncontextmenu="return false">
             <video src="media/ig_edit_9x16_preview.mp4" poster="media/ig_edit_9x16_poster.jpg" autoplay loop muted playsinline preload="metadata" controlsList="nodownload" disablePictureInPicture></video>
-            <div class="pv-video-pill">▶ คลิปจริง 9:16 60fps · ig-edit (AE Camera + Funk BGM)</div>
           </div>`
       },
-      // ==================== ai-bento-popout-60fps (NEW! 9:16 AI Talking-Head Bento Pop-Out + Dark Swiss-Tech Hook) ====================
+      // ==================== ai-bento-popout-60fps ====================
       {
         id: "ai-bento-popout-60fps",
         skill: "ai-motion",
         skillLabel: "4-core-skills (watch + hyperframes + gsap + ffmpeg)",
         skillClass: "skill-motion",
-        badge: "9:16 Bento Pop-Out 60fps • แนวใหม่ล่าสุด! ⚡",
+        badge: "9:16 Bento Pop-Out",
         hot: true,
-        title: "AI Talking-Head Bento Pop-Out 60fps (Dark Swiss-Tech Hook)",
+        title: "Talking-Head Bento หัวทะลุกรอบ 60fps",
         ratio: "9:16",
         ratios: ["9:16"],
-        engine: "HyperFrames + GSAP + RVM AI Matting • 60fps",
-        desc: "แนวตัดคลิป AI 60fps พื้นหลังสีขาวลายตาราง + กรอบคนพูดขอบมน + AI ไดคัตหัวทะลุกรอบ 3D + การ์ด Bento UI ซิงก์คำพูด + ซับเบลอเฟดลอยขึ้น 1–2 คำ",
-        bestFor: "คลิป Talking-Head สอน AI / เทค / เล่าเรื่องที่ต้องการภาพคมระดับ Studio",
+        engine: "HyperFrames + GSAP + RVM AI Matting · 60fps",
+        desc: "วางคนพูดในกรอบขอบมนบนพื้นขาวลายตาราง เจาะพื้นหลังให้หัวล้นขอบกรอบออกมา มีการ์ด Bento UI และซับทีละ 1–2 คำตรงจังหวะพูด",
+        bestFor: "คลิปพูดหน้ากล้องสอนใช้ AI หรือแชร์ความรู้ที่อยากได้ภาพสะอาดและมีกราฟิกประกอบคำพูด",
         colors: ["#0084FF", "#0066E6", "#38BDF8", "#F7F8FA", "#111318"],
         features: [
-          "3D Top-Overflow Subject Pop-Out (RobustVideoMatting ONNX): ซ้อน 2 เลเยอร์ให้ศีรษะและเส้นผมของคนพูดล้นทะลุขอบบนของกรอบสี่เหลี่ยมขอบมนออกมาลอยบนพื้นหลังลายตาราง 56px (#F7F8FA) แบบไร้ขอบดำ/ไร้กระพริบ",
-          "Original Dark Swiss-Tech Command Deck Hook (0–3 วิแรก): การ์ดดำแมตต์ (#111318) + บล็อกตัวเลข 4 SKILLS สี Apple Blue (#0084FF) + แถบ Terminal Install 100% + ไฟ LED 4 สกิลวิ่งติดทีละช่อง ไม่ซ้ำใคร",
-          "Interactive Bento UI Cards ซิงก์ตรงคำพูดจริง: การ์ด 4 ใบคลี่พัด, Rank Card #1–#4, แสงเลเซอร์สแกนเฟรม, 3 การ์ดลอยเหนือหัวจริงตรงคำพูด, ไฮไลต์พื้นหลังตาราง, เส้นโค้ง GSAP Spring Ease, ไทม์ไลน์ FFmpeg ตัด Dead Air, Flowchart 2×2 เต็มจอ และ Dark-Blur Mock DM CTA",
-          "ซับไตเติลทีละ 1–2 คำ แบบ Rising Blur-Fade In (LINESeedTH): ลอยขึ้นจากเบลอ (blur 11px → 0px) พร้อมไฮไลต์คำสำคัญสีฟ้าสว่าง (#5CC8FF) และกลับสีอัตโนมัติในฉากพื้นขาวเต็มจอ",
-          "ทำได้ครบจบด้วย 4 สกิลพื้นฐาน (watch + hyperframes + gsap-timeline + ffmpeg-skill) รองรับการตัดพยางค์พูดผิดระดับ 10ms ด้วย FFmpeg acrossfade และปรับเสียง -14 LUFS"
+          "ใช้ RobustVideoMatting ONNX ซ้อน 2 เลเยอร์ให้หัวและผมของคนพูดล้นขอบบนกรอบออกมาบนพื้นตาราง 56px (#F7F8FA) โดยไม่มีขอบดำ",
+          "เปิดคลิป 0–3 วิแรกด้วยการ์ดดำ (#111318) โชว์ตัวเลข 4 SKILLS สีน้ำเงิน (#0084FF) แถบโหลด Terminal และไฟสถานะวิ่งทีละสกิล",
+          "การ์ด Bento UI ขึ้นตรงคำพูด เช่น การ์ด 4 ใบคลี่พัด, การ์ดอันดับ #1–#4, การ์ดลอยเหนือหัว, เส้นโค้ง GSAP, ไทม์ไลน์ FFmpeg และผัง 2×2",
+          "ซับ LINESeedTH ทีละ 1–2 คำ ค่อยๆ ชัดจากเบลอ 11px เป็น 0px เน้นคำสำคัญสีฟ้า (#5CC8FF) และสลับสีตัวอักษรเมื่อเจอฉากพื้นขาว",
+          "ใช้ 4 สกิลพื้นฐาน (watch, hyperframes, gsap-timeline, ffmpeg-skill) ตัดพยางค์พูดผิดได้ละเอียด 10ms ด้วย FFmpeg acrossfade และตั้งความดัง -14 LUFS"
         ],
         specs: [
-          "1080×1920 (9:16 Vertical) • 60fps • H.264 CRF 16 • AAC 48kHz -14 LUFS",
-          "Color Palette CI: #0084FF (Apple Blue) · #0066E6 (Deep Blue) · #38BDF8 (Sky Glow) · #F7F8FA (White Grid) · #111318 (Command Ink)",
+          "1080×1920 (9:16) · 60fps · H.264 CRF 16 · AAC 48kHz -14 LUFS",
+          "โทนสี: #0084FF, #0066E6, #38BDF8, #F7F8FA, #111318",
           "Stack: watch + hyperframes + gsap-timeline + ffmpeg-skill + RobustVideoMatting ONNX"
         ],
         prompt: "ทำคลิปแนวตั้ง 9:16 60fps แนว AI Talking-Head Bento Pop-Out (พื้นหลังสีขาวลายตาราง #F7F8FA + กรอบคนพูดขอบมน + AI Matting หัวทะลุกรอบ 3D + ช่วงเปิด Dark Swiss-Tech Command Deck ธีมสีฟ้า #0084FF + การ์ด Bento UI ซิงก์คำพูด + ซับเบลอเฟดลอยขึ้นทีละ 1–2 คำ) ด้วย 4 สกิลพื้นฐาน (watch, hyperframes, gsap-timeline, ffmpeg-skill) จากคลิป... ครับ",
         previewHtml: `
           <div class="pv-video-wrap" oncontextmenu="return false">
             <video src="media/bento_popout_9x16_preview.mp4" poster="media/bento_popout_9x16_poster.jpg" autoplay loop muted playsinline preload="metadata" controlsList="nodownload" disablePictureInPicture></video>
-            <div class="pv-video-pill">▶ คลิปจริง 9:16 60fps · Bento Pop-Out + 4 AI Skills</div>
           </div>`
       },
-      // ==================== minecraft-3char-cinema-16x9 (16:9 55-Shot 3-Character Cinema — Diamond Debt 64 -> 2,000,000!) ====================
-      {
-        id: "minecraft-3char-cinema-16x9",
-        skill: "minecraft-sammy",
-        skillLabel: "minecraft-3char-cinema-16x9",
-        skillClass: "skill-motion",
-        badge: "16:9 55-Shot 3 ตัวละคร • ใหม่ล่าสุด! 🎬",
-        hot: true,
-        title: "หนังสั้น Minecraft 3 ตัวละคร 16:9",
-        ratio: "16:9",
-        ratios: ["16:9"],
-        engine: "Three.js Sildur 4K + 55 Shots • 60fps",
-        desc: "หนังสั้นแนวนอน 55 ช็อต 3 ตัวละครคุยโต้ตอบ (สตีฟ / ไก่ดิ่ง / ลุงวิลลาเจอร์) + ภาษากล้องหนัง 12 แบบ",
-        bestFor: "หนังสั้น YouTube 16:9 ความยาว 2–3 นาที+",
-        colors: ["#38BDF8", "#FACC15", "#EF4444", "#22C55E", "#F97316"],
-        features: [
-          "ระบบตัดเรียงเสียง 3 ตัวละครอัตโนมัติ (Audio-First): รับไฟล์ ElevenLabs ที่รวมเสียง 3 คาแรกเตอร์แยกกลุ่ม มาหั่นด้วย silencedetect + Whisper พร้อม 12ms micro-fade ร้อยเรียงเป็นบทสนทนาโต้ตอบ 55 ช็อตเป๊ะระดับมิลลิวินาที + BGM ตัดเงียบสนิท (Hard Silent Drop) ตรงฉากหักมุมและมุกปิดท้าย",
-          "ภาษากล้องหนัง 12 รูปแบบสลับทุกประโยค: ECU สะท้อนแสงนาฬิกา 00:00, Low-Angle, OTS ข้ามไหล่ไม่บังตัว, Dutch Angle, Hero Shot ชูพลั่วมองคฤหาสน์, Top-Down กระเป๋าว่าง/หีบเพชร, POV บ่อลาวา & วางบล็อก, Low-Angle Tracking กระโดดพาราโบลาข้ามบ่อลาวาจริง, Bird's-eye บ้านหายวับ และ Worm's-eye กดดัน",
-          "สีหน้า 3D อินเนอร์แรง & พร็อพเล่าเรื่องครบ: วิลลาเจอร์หน้ากวนตีน (คิ้วเลิกสูงข้าง-กดต่ำข้าง + ตาหรี่ + แสยะยิ้มฟันขาว + ท่ายกนิ้วชี้ & ตบม้วนสัญญา 2 ล้าน), สตีฟหน้าช็อกสุดขีด (ตาขาวเบิกกว้าง + ปากอ้า + หยดเหงื่อสีฟ้า), หีบเพชร 3D ฝาเปิดได้บรรจุเพชรเรืองแสง 24 ก้อน, ปากทางเข้าเหมือง และป้อมซอมบี้ 240 ตัวด้านนอกกำแพง",
-          "HUD แนวนอน 16:9 คลีนไร้การทับซ้อน: Hotbar 5 ช่อง + หัวใจมุมบนซ้าย, ป้ายเป้าหมายเพชรอัปเดตสดมุมบนขวา (0/64 → 18/64 → 70/64 → 128 → 2,000,000), การ์ดโฟกัสตัวเลขยักษ์ฝั่งขวาบน และซับ JUNGLE SMP 3D แยกสีป้ายชื่อผู้พูด (สตีฟ=ฟ้า / ไก่ดิ่ง=ทอง / ลุงวิลลาเจอร์=แดง)",
-          "ผ่าน 6-Point 16:9 QA Gate + Three.js Strict Boolean Guard + hyperframes check 0 errors · 0 warnings และตรวจไฟล์ MP4 ปลายทางด้วย ffprobe + 9-frame contact sheet"
-        ],
-        specs: [
-          "1920×1080 (16:9 Widescreen) • 60fps • 55 Cinema Shots • 170.33s • Three.js WebGL2 + HyperFrames + GSAP",
-          "Skill & Full Recipe .md: ~/.agents/skills/minecraft-3char-cinema-16x9/SKILL.md",
-          "ต้นแบบอ้างอิง: ~/.agents/video-templates/mc-diamond-debt-16x9/ (2m 50s 60fps 55 ช็อต)"
-        ],
-        prompt: "ใช้สกิล minecraft-3char-cinema-16x9 (16:9 60fps หนังสั้น 3 ตัวละคร 55 ช็อต + ภาษากล้องหนัง 12 แบบ + สีหน้า 3D กวนตีน/ช็อกสุดขีด + หีบเพชร 3D + ตัดเรียงเสียง 3 ตัวละคร + Hard Silent Drop) ทำคลิปแนวนอนเรื่อง... โดยใช้บทและไฟล์เสียงนี้ครับ",
-        previewHtml: `
-          <div class="pv-video-wrap">
-            <video src="media/mc_diamond_debt_16x9_preview.mp4" poster="media/mc_diamond_debt_16x9_poster.jpg" autoplay loop muted playsinline preload="metadata"></video>
-            <div class="pv-video-pill">▶ คลิปจริง 16:9 60fps · 55 ช็อต (หนี้ 64 → 2 ล้าน!)</div>
-          </div>`
-      },
-      // ==================== minecraft-vertical-1m-zombie (9:16 40-48 Shot V6 Director Polish + Bokeh DOF!) ====================
-      {
-        id: "minecraft-vertical-1m-zombie",
-        skill: "minecraft-sammy",
-        skillLabel: "minecraft-vertical-1m-zombie",
-        skillClass: "skill-shopee",
-        badge: "9:16 48-Shot V6 Polish + Bokeh • อัปเดตใหม่! 🔥",
-        hot: true,
-        title: "เอาชีวิตรอด Minecraft แนวตั้ง 9:16 (V6)",
-        ratio: "9:16",
-        ratios: ["9:16"],
-        engine: "Three.js Sildur 4K + Bokeh • 60fps",
-        desc: "40–48 ช็อตจังหวะไว + กระโดดฟิสิกส์แท้ + คราฟต์/เตาเผาจริง + มุม Ghost ผ่าตัดอุโมงค์ + Bokeh 4K",
-        bestFor: "คลิปชาเลนจ์/เอาชีวิตรอด 9:16 (60–180 วิ)",
-        colors: ["#FACC15", "#22C55E", "#EF4444", "#38BDF8", "#F97316"],
-        features: [
-          "ตารางวิเคราะห์บั๊ก & มาตรฐานเก็บงาน V6 ครบ 20 จุด + 18-Point Director QA Matrix ในไฟล์ .md: ซิงค์เสียง Whisper ระดับพยางค์ 0.05 วิ (บังคับหั่น slice 20 วิท้ายตรวจ Drift), ฟิสิกส์กระโดด Minecraft จริง 0.60 วิ (1.25 บล็อก ไม่สโลว์), ยืนนิ่งใช้ freeze / เกือบตายใช้ edge_relief ห้ามกระโดดผิดอารมณ์",
-          "โชว์กระบวนการเล่นเกมจริงไม่ตัดข้าม: รอยแตกดำ 10 สเตจบนบล็อกที่ขุด + เศษแร่เหล็ก/Raw Iron ล้วน 100% + Object Insert ไอเทมเด้งกลางจอมีรัศมีแสงและแสงเงาปาดเฉียงลอยเข้าช่อง Hotbar Slot + UI เตาเผา (ใส่แร่→ไฟไหม้→แท่งเหล็ก) + UI โต๊ะคราฟต์ 3×3 สูตรจริง",
-          "เล่าเรื่องผ่านมุมกล้อง 40–48 ช็อตไว & Transition ล้ำสมัย: มุม Ghost/Spectator ผ่าตัดขวางชั้นหิน→หินทราย→ทรายพร้อมท้องฟ้าเปลี่ยนกลางวัน→กลางคืน(ดาว+พระจันทร์)→เช้า, Jump-Cut Speed-Ramp 4 มุมวิ่งวนถือบล็อก 3D สร้างป้อมจริง, Wide Shot วิ่งหนีระยะจริง, Close-Up Bokeh หน้างงๆ ของม็อบ และ Hyper-Fast Zoom-Out 46m เผยโลก Minecraft!",
-          "กราฟิก HUD & แสงเงา 4K: Sildur's Vibrant Extreme-VL + 4K Shadows + 16-Tap Circular Bokeh DOF + ไฟไหม้ fire_0.png 20fps + แผนที่ Tactical Map คลีนสุดๆ แค่ 2 ป้าย (จุดอยู่→เป้าหมาย) เส้นแดงขอบขาวตัดพื้นทรายชัด 100% + ซีนหลังระเบิดเห็นรูพังควันคลุ้งชัดเจน",
-          "ระบบเสียง 5 แทร็ก: พากย์ ElevenLabs (-14 LUFS) + เสียงม็อบ/แกะ/ครีเปอร์/เอนเดอร์แมน/ประตู Mojang แท้ + Action SFX + BGM ตัดเงียบสนิทตรงมุกหักมุม + Viral Meme SFX (hyperframes check 0 errors)"
-        ],
-        specs: [
-          "1080×1920 (9:16) • 60fps • 40–48 Rapid Shots • Three.js WebGL2 + HyperFrames + GSAP",
-          "Skill & V6 Polish .md: ~/.agents/skills/minecraft-vertical-1m-zombie/SKILL.md (ครบทั้งตารางวิเคราะห์ 20 จุด + 18-Point QA)",
-          "คลิปต้นแบบจริง: zombie_1m_7days_9x16_60fps_v5.mp4 + touch_green_die_9x16_60fps_v2.mp4 (ผ่าน Director V6 Polish ครบทุกข้อ)"
-        ],
-        prompt: "ใช้แม่แบบ minecraft-vertical-1m-zombie V6 Director Polish (9:16 60fps 40–48 ช็อตไว + กระโดด Minecraft จริง 0.60 วิ + รอยแตก 10 สเตจ + Object Insert เด้งเข้า Slot + UI เตาเผา/โต๊ะคราฟต์ 3×3 + มุม Ghost ผ่าตัดขวางข้ามวันคืน + Jump-Cut สร้างป้อม 4 มุม + แผนที่ 2 จุดคมชัด + 4K Bokeh + 18-Point QA) ทำเรื่อง... ส่งบทพากย์ ElevenLabs แบบประหยัดพื้นที่มาให้ตรวจก่อนครับ",
-        previewHtml: `
-          <div class="pv-video-wrap">
-            <video src="media/mc_zombie_1m_9x16_preview.mp4" poster="media/mc_zombie_1m_9x16_poster.jpg" autoplay loop muted playsinline preload="metadata"></video>
-            <div class="pv-video-pill">▶ คลิปจริง V5 · 32 ช็อต + Bokeh</div>
-          </div>`
-      },
-      // ==================== minecraft-3d-viral-cover (3D High-CTR Viral Cover w/ Red Danger Circle & Curved Arrow!) ====================
-      {
-        id: "minecraft-3d-viral-cover",
-        skill: "minecraft-sammy",
-        skillLabel: "minecraft-3d-viral-cover",
-        skillClass: "skill-shopee",
-        badge: "3D Viral Cover • น่ากดสุดๆ! 🔥",
-        hot: true,
-        title: "ปก 3D Minecraft 9:16 สายไวรัล",
-        ratio: "9:16",
-        ratios: ["9:16"],
-        engine: "Three.js Sildur 4K + 3D Font • 1080×1920",
-        desc: "ฉาก 3D ไร้ HUD + พาดหัว 3D สองสี + วงแดงเรืองแสง + ลูกศรโค้งชี้จุดพีก + สติกเกอร์พิกเซล",
-        bestFor: "ปก TikTok / Shorts / Reels เน้นยอดคลิก",
-        colors: ["#22C55E", "#EF4444", "#FACC15", "#D946EF", "#0F172A"],
-        features: [
-          "เรนเดอร์ฉาก 3D จริงจาก Three.js Sildur 4K Shadows + Depth-Buffer Bokeh (0.42–0.72) ไม่มี HUD หรือซับเดิมจากในคลิปมารกภาพ จัดคอมโพสตัวละคร+ม็อบ+วัตถุชี้ชะตาเต็มตา",
-          "พาดหัว JUNGLE SMP Chiseled 3D สองสีตัดกันแรง (เช่น เขียวนีออน + แดงเดือด หรือ ทอง + เขียว) คู่ป้ายแคปซูลเรืองแสงบน-ล่างและ Speed-Rays 36 แฉก",
-          "ตัวดูดสายตา High-CTR: วงกลมอันตรายเรืองแสงสีแดงขอบขาว (`drawDangerCircle`) + ลูกศรโค้งขอบขาวหนา (`drawCurvedViralArrow`) ชี้ตรงจุดตายหรือจุดหักมุมพร้อมคำสั้นกระแทกตา (เช่น 'แตะ = ตาย!!', 'เอามาจากไหน?!')",
-          "สติกเกอร์ไอเทม/บล็อก/หัวใจพิกเซล Mojang แท้ (Nearest-Neighbor ขอบขาว 10px + เงาฟุ้ง) เด้งมุมล่างซ้าย-ขวา พร้อมป้าย Hook สีเหลืองทองล่างสุด",
-          "ผลิตพร้อมกัน 3 ปก 3 มุม (สายกติกา 0.3 วิ / สายหักมุม / สายลุ้นระทึก) + ชุดชื่อคลิป Shorts 3 แนว + แคปชั่น + คอมเมนต์ปักหมุดปั่นยอดเมนต์"
-        ],
-        specs: [
-          "1080×1920 PNG (9:16) • Three.js WebGL2 + HyperFrames Snapshot (เรนเดอร์ 3 ปกพร้อมกันใน ~10 วิ)",
-          "Skill & Full Recipe .md: ~/.agents/skills/minecraft-3d-viral-cover/SKILL.md",
-          "ต้นแบบอ้างอิง: ~/.agents/video-templates/mc-touch-green-die/covers/index.html (ปกเหยียบสีเขียว + ปก Enderman อุ้มหญ้า)"
-        ],
-        prompt: "ใช้สกิล minecraft-3d-viral-cover ทำปก 3D แนวตั้ง 9:16 สไตล์ไวรัล High-CTR (เรนเดอร์ 3D สดไร้ HUD + พาดหัว JUNGLE SMP 3D สองสี + วงแดงเรืองแสง + ลูกศรโค้งขอบขาวชี้จุดพีค + สติกเกอร์พิกเซลขอบขาว + ป้าย Hook ล่าง) 3 แบบ พร้อมชื่อคลิป แคปชั่น และคอมเมนต์ปักหมุดให้คลิปนี้ครับ",
-        previewHtml: `
-          <div class="pv-cover-showcase">
-            <img src="media/mc_viral_cover_green.jpg" alt="ปก 3D ไวรัล เหยียบสีเขียว ผมตายทันที!!" loading="lazy" />
-            <img class="alt" src="media/mc_viral_cover_enderman.jpg" alt="ปก 3D ไวรัล Enderman อุ้มหญ้ามาให้!!" loading="lazy" />
-            <div class="pv-video-pill">🔥 ปก 3D ไวรัล High-CTR (9:16)</div>
-          </div>`
-      },
-      // ==================== minecraft-horizontal-16x9 (16:9 Million Chicken Chase — Complete Ultimate Edition!) ====================
-      {
-        id: "minecraft-horizontal-16x9",
-        skill: "minecraft-sammy",
-        skillLabel: "minecraft-horizontal-16x9",
-        skillClass: "skill-motion",
-        badge: "16:9 ไก่ล้านตัว • ฉบับสมบูรณ์ที่สุด! 🏆",
-        hot: true,
-        title: "แนวนอนไก่ล้านตัว 16:9 (Sildur v2.03)",
-        ratio: "16:9",
-        ratios: ["16:9"],
-        engine: "Three.js Sildur v2.03 + 3,000+ Mobs • 60fps",
-        desc: "มาตรฐาน YouTube 16:9 60fps · 29 ช็อต + Sildur v2.03 + ฝูงม็อบ 3,000+ ตัว + storyboard.md",
-        bestFor: "คลิปเล่าเรื่อง YouTube 16:9 (80–120 วิ+)",
-        colors: ["#FACC15", "#4ADE80", "#38BDF8", "#D946EF", "#F97316"],
-        features: [
-          "ขั้นตอนบังคับแบบ Strict Pipeline: วิเคราะห์ต้นฉบับ (ffprobe + แตกเฟรม 0.5s + Whisper) → เขียน storyboard.md ครบ 29 ช็อตก่อนเขียนโค้ด → 6-Point Visual QA → check 0 errors → เรนเดอร์ 60fps",
-          "Sildur's Vibrant v2.03 Extreme-VL WebGL2 (2-Pass HDR): ท้องฟ้า Rayleigh/Mie + เมฆ 3D fBM + คลื่นน้ำ 3 ชั้นละเอียด + 7-Tap Bloom + Godrays + Uncharted2Tonemap สีสมดุลไม่จมดำไม่นีออน",
-          "ตัวละครประจำช่อง streetwear_king (ทรงผมสั้นแมนคลีนไร้ปอยยาวข้างหู + หูฟังไทเทเนียม + ฝ่ามือสีพีชธรรมชาติ + ผ้าคลุม Minecon 2015 หน้าโกเล็ม + สต็อกหมวก 3D มงกุฎพระราชา/หมวกคริสต์มาส)",
-          "โครงสร้าง 29 ช็อตครบเครื่อง: Crane Pull-Back, Back-of-Hero Cape Orbit, Golden Flashback 07:00 จานไข่เจียว, FPV ยิงเห็นแสงปากกระบอก+ควันตาย, Timelapse 00:01→00:10, Tactical Map แม่น้ำ, Counter วิ่งสด 986,045 ตัว & Nether Portal Swirl",
-          "ระบบฟอนต์ JUNGLE SMP Chiseled 3D (LINESeedSansTH Heavy + MonaDisplay Black) ซับพูด 1–3 คำ + Chapter Card (#1 #2 #3) + ตรวจคุณภาพ 6 จุดก่อนเรนเดอร์จริงทุกครั้ง"
-        ],
-        specs: [
-          "1920×1080 (16:9 Widescreen) • 60fps • 29 Blockbuster Shots • Three.js WebGL2 + HyperFrames + GSAP",
-          "Skill & Complete .md: ~/.agents/skills/minecraft-horizontal-16x9/SKILL.md (คู่มือฉบับสมบูรณ์ที่สุดพร้อมโหลด .md)",
-          "คลิปต้นแบบจริง: final_1225_sildurs_v2.mp4 (84.20s 60fps Sildur's Vibrant v2.03)"
-        ],
-        prompt: "ใช้สกิล minecraft-horizontal-16x9 (16:9 60fps Sildur's Vibrant v2.03 + 29 ช็อตมาตรฐานไก่ล้านตัว + storyboard.md + 6-Point QA) ทำคลิปแนวนอนเรื่อง... วิเคราะห์และวาง storyboard.md ให้ผมตรวจก่อนเขียนโค้ดครับ",
-        previewHtml: `
-          <div class="pv-video-wrap">
-            <video src="media/mc_chicken_16x9_preview.mp4" poster="media/mc_chicken_16x9_poster.jpg" autoplay loop muted playsinline preload="metadata"></video>
-            <div class="pv-video-pill">▶ คลิปจริง 16:9 60fps (ไก่ล้านตัว Sildur v2)</div>
-          </div>`
-      },
-      // ==================== minecraft-hybrid-story-16x9 (NEW! <50s Hybrid Storytelling: BSL World + White Paper Slide + 3x3 Crafting + Wither Smoke Tooltip + @lumibon HDR 3D Cut-In!) ====================
+      // ==================== minecraft-hybrid-story-16x9 ====================
       {
         id: "minecraft-hybrid-story-16x9",
         skill: "minecraft-sammy",
         skillLabel: "minecraft-hybrid-story-16x9",
         skillClass: "skill-motion",
-        badge: "16:9 Hybrid Story <50s • ใหม่ล่าสุด! ✨",
+        badge: "16:9 Hybrid Story <50s",
         hot: true,
-        title: "Minecraft Hybrid Story (<50s: Crafting 3×3 + Tooltip บอสควันขาว + @lumibon HDR 3D)",
+        title: "เล่าเรื่องสั้น Minecraft (<50 วิ + Crafting + @lumibon)",
         ratio: "16:9",
         ratios: ["16:9"],
-        engine: "Remotion 4 + @remotion/three + Pixel SVG UI • 60fps",
-        desc: "สไตล์เล่าเรื่องสั้นไม่เกิน 50 วิ ผสมฉากเกม/3D BSL -> สไลด์กระดาษขาวเข้าหน้า Crafting 3×3 (สูตรแท้) -> Tooltip บอส Wither โดนฟันล้มระเบิดควันขาวดรอปไอเทม (หัวข้ออังกฤษ + คำอธิบายไทย) -> คัตอิน 3D แสงฟุ้งสไตล์ @lumibon พร้อม Starter Kit ใช้บน MacBook ได้ทันที",
-        bestFor: "คลิปเล่าเรื่อง/อธิบายไอเทม/มินิสตอรี่ Minecraft สั้นกระชับ (<50 วิ) ที่สลับระหว่างฉาก 3D สวยๆ กับ UI โมชั่นคลีนๆ บนกระดาษขาว (มีชุดโค้ดครบพร้อมใช้ใน kits/minecraft-hybrid-story/)",
+        engine: "Remotion 4 + @remotion/three + Pixel SVG UI · 60fps",
+        desc: "คลิปสั้นไม่เกิน 50 วิ สลับฉาก 3D BSL กับกระดาษขาวเข้าหน้า Crafting 3×3, Tooltip บอส Wither ระเบิดควันขาวดรอปไอเทม และคัตอิน 3D แสงฟุ้ง",
+        bestFor: "คลิปอธิบายไอเทมหรือเล่าเรื่องสั้น Minecraft 16:9 ที่ผสมฉาก 3D กับกราฟิก UI บนกระดาษขาว มีชุดโค้ดพร้อมใช้ต่อบน MacBook",
         colors: ["#5CECE6", "#5000FF", "#FFB573", "#F6F5F0", "#100010"],
         features: [
-          "5-Beat Short-Form Blueprint (<50s, 60fps): 1) ฉากโลก 3D BSL หรือคลิปเกมจริง 2) สไลด์กระดาษขาวมินิมอล (#F6F5F0) เข้าหน้า Crafting 3×3 3) เคอร์เซอร์ชี้เปิด Tooltip บอสตายควันขาว 4) คัตอิน 3D แสงฟุ้ง @lumibon ปลุกพลังแสง Beacon 5) การ์ดปิดท้ายคลีนๆ",
-          "Authentic 3×3 Crafting Grid UI (CraftingGridUI.tsx): บล็อกและไอเทม SVG พิกเซลคมกริบ 16×16 (shapeRendering='crispEdges') วางตรงพิกัดสูตรจริง (เช่น Beacon: Glass ×5, Obsidian ×3, Nether Star ตรงกลาง) เด้งเข้าช่องทีละชิ้นพร้อมลูกศรโหลด",
-          "Animated Boss-Death Tooltip ภาษาอังกฤษ+ไทย (BossDeathTooltip.tsx): กล่องขอบม่วงคู่สไตล์เกมแท้ (#100010 / #5000FF) หัวข้อชื่อไอเทมอังกฤษ + คำอธิบายไทยฟอนต์ LINESeedSansTH พร้อม Mini-Stage บอส Wither โดนดาบเพชรฟันคริ กระพริบแดง ล้มเอียง 90° ระเบิดควันขาว 16 ก้อนแล้วดรอป Nether Star + XP Orbs",
-          "High-HDR 3D Character Cut-In สไตล์ @lumibon (LumibonCutIn3D.tsx): ท้องฟ้า Sunset Violet → Peach Gold + ลำแสง Godrays + เม็ดโบเก้ทอง/ฟ้า + Calibrated UnrealBloomPass (threshold 1.04) ปลุกลำแสง Beacon พุ่งทะลุฟ้าโดยไม่ล้างสีตัวละคร",
-          "แก้สูตร/มอนสเตอร์/บททั้งหมดได้ในไฟล์เดียว (storySpec.ts) + มีสคริปต์สร้างเสียง SFX ซิงก์ทุกคัต (generate_sfx.mjs) + remotion.config.ts แยก macOS/Windows อัตโนมัติใน kits/minecraft-hybrid-story/"
+          "โครง 5 จังหวะในคลิปเดียว (<50 วิ, 60fps): ฉาก 3D BSL หรือคลิปเกมจริง, สไลด์กระดาษขาว (#F6F5F0) เข้าหน้า Crafting 3×3, เคอร์เซอร์เปิด Tooltip บอส, คัตอิน 3D แสงฟุ้ง, และการ์ดปิดท้าย",
+          "หน้า Crafting 3×3 (CraftingGridUI.tsx) วาดไอเทม SVG พิกเซล 16×16 คมชัด วางตรงสูตรเกมจริง เช่น Beacon (Glass 5, Obsidian 3, Nether Star ตรงกลาง) เด้งเข้าช่องทีละชิ้น",
+          "กล่อง Tooltip ขอบม่วง (#100010 / #5000FF) ใช้ชื่อไอเทมภาษาอังกฤษคู่คำอธิบายภาษาไทยฟอนต์ LINESeedSansTH พร้อมฉากย่อบอส Wither โดนฟัน ล้มเอียง 90° ระเบิดควันขาว 16 ก้อนแล้วดรอป Nether Star กับ XP Orbs",
+          "คัตอิน 3D สไตล์ @lumibon (LumibonCutIn3D.tsx) ใช้ท้องฟ้า Sunset Violet ไล่สีส้มพีช มี Godrays โบเก้ทอง-ฟ้า และตั้ง UnrealBloomPass threshold 1.04 เพื่อไม่ให้แสงกลบสีตัวละคร",
+          "แก้สูตรคราฟต์ มอนสเตอร์ และข้อความทั้งหมดได้ใน storySpec.ts มีสคริปต์สร้างเสียง SFX (generate_sfx.mjs) และ remotion.config.ts แยก macOS กับ Windows ให้แล้ว"
         ],
         specs: [
-          "1280×720 / 1920×1080 (16:9) • 60fps • H.264 CRF 18 • Remotion 4 + @remotion/three + Three.js 0.169 + LINESeedSansTH",
-          "Starter Kit ใน Repo: kits/minecraft-hybrid-story/ (remotion-src/ + SKILL.md + generate_sfx.mjs + QA Stills)",
-          "Visual QA Mandatory: ตรวจ npx tsc --noEmit + เรนเดอร์ npx remotion still ครบ 4–6 จุดสำคัญ (Crafting 3×3, บอสระเบิดควันขาว, 3D HDR Bloom) ก่อนเรนเดอร์จริง"
+          "1280×720 / 1920×1080 (16:9) · 60fps · H.264 CRF 18 · Remotion 4 + @remotion/three + Three.js 0.169",
+          "Starter Kit: kits/minecraft-hybrid-story/ (remotion-src/, SKILL.md, generate_sfx.mjs, qa-stills/)",
+          "ตรวจ npx tsc --noEmit และเรนเดอร์ภาพนิ่ง QA 4–6 จุดด้วย npx remotion still ก่อนเรนเดอร์ไฟล์จริง"
         ],
         prompt: `ใช้สกิล minecraft-hybrid-story-16x9 สร้างคลิปเล่าเรื่องสั้น Minecraft ไม่เกิน 50 วินาที (16:9 60fps Remotion + @remotion/three) จาก Starter Kit kits/minecraft-hybrid-story/remotion-src/:
 1. Beat 1 (World / Gameplay): เปิดด้วยฉาก 3D BSL Shader หรือคลิปเกมเพลย์จริง (<OffthreadVideo />) พาเข้าหาจุดเริ่มเรื่อง
@@ -1676,35 +1496,34 @@
         previewHtml: `
           <div class="pv-video-wrap" oncontextmenu="return false">
             <video src="media/mc_hybrid_story_preview.mp4" poster="media/mc_hybrid_story_poster.jpg" autoplay loop muted playsinline preload="metadata" controlsList="nodownload" disablePictureInPicture></video>
-            <div class="pv-video-pill">▶ คลิปจริง 16:9 60fps · Hybrid Story (Crafting + บอสควันขาว + @lumibon HDR)</div>
           </div>`
       },
-      // ==================== minecraft-remotion-bsl-replica-16x9 (NEW! Strict Remotion 3D BSL Ultra-Shader + Articulated Bendable Rigs + 60fps Visual Diff!) ====================
+      // ==================== minecraft-remotion-bsl-replica-16x9 ====================
       {
         id: "minecraft-remotion-bsl-replica-16x9",
         skill: "minecraft-sammy",
         skillLabel: "minecraft-remotion-bsl-replica-16x9",
         skillClass: "skill-motion",
-        badge: "16:9 Remotion BSL 60fps • ใหม่ล่าสุด! ✨",
+        badge: "16:9 Remotion BSL",
         hot: true,
-        title: "Remotion 3D Minecraft BSL Replica (Articulated Rigs + Visual Diff 60fps)",
+        title: "โคลนคลิป Minecraft 3D BSL (Remotion)",
         ratio: "16:9",
         ratios: ["16:9"],
-        engine: "Remotion 4 + @remotion/three + Three.js BSL Shader • 60fps",
-        desc: "เอนจินโคลนคลิป Minecraft 3D ด้วย Remotion + Three.js BSL Ultra-Shader ที่จูนค่าพร้อมใช้ต่อบน MacBook/Windows ทันที: ตัวละครงอเข่า/ศอก/คอได้จริง + PBR Bump & Edge AO + HDR UnrealBloom + หญ้า Alpha-Cutout + ฝุ่นเท้า + กฎ Visual Diff เข้มงวด",
-        bestFor: "แกะคลิป 3D Minecraft แนวนอน 16:9 60fps แบบวัดตัวเลขจริงลง spec.json และเทียบเฟรม Visual Diff ก่อนเรนเดอร์ (มี Starter Kit พร้อมโค้ดจูนแล้วใน kits/minecraft-remotion-bsl-replica/)",
+        engine: "Remotion 4 + @remotion/three + BSL Shader · 60fps",
+        desc: "ชุดแกะคลิป Minecraft 3D ด้วย Remotion และ Three.js จูนค่าแสง BSL, ตัวละครงอข้อต่อได้จริง และมีขั้นตอนเทียบภาพ Visual Diff ก่อนเรนเดอร์",
+        bestFor: "งานแกะคลิป Minecraft 3D แนวนอน 16:9 ที่ต้องวัดตำแหน่งกล้อง สเกล และเวลาลง spec.json แล้วทำซ้ำให้ใกล้ต้นฉบับที่สุด",
         colors: ["#5578B5", "#01E5F5", "#FFA033", "#72B64F", "#4B285C"],
         features: [
-          "Strict Replication Workflow: แกะคลิปด้วย watch / rea-video + แตกเฟรมทุก 0.50s ช่วง Hook -> บันทึกค่าตัวเลขจริงลง spec.json (Timing 2 ตำแหน่ง, Layout %/px, Hex จริง, Camera/Actor Motion) ห้ามเดาลอยๆ",
-          "Articulated Bendable 3D Rigs (ArticulatedRigs.tsx): ไก่ขา 2 ท่อนงอเข่าวิ่ง + เอนลำตัว + หมุนคอ/ก้มจิกเมล็ดพืช, ซอมบี้จิ๋วงอศอก/ปรับองศาจับดาบอิสระ + คิ้วนูน 3 มิติ + ตาขาวเรืองแสงในเงาดำ, Steve & Adult Zombie ครบสัดส่วน",
-          "BSL Ultra-Shader Stack จูนล็อกแล้ว (UltraShaderPipeline.tsx): EffectComposer + UnrealBloomPass (threshold 1.02) + OutputPass, เงา 2048px PCFSoftShadowMap, ACESFilmicToneMapping, PBR bumpMap + baked Edge AO, น้ำสะท้อนแสง MeshPhysicalMaterial, ตะเกียงกรงเหล็ก HDR, หิ่งห้อย Bokeh & Godrays",
-          "Authentic Minecraft Foliage & VFX (MinecraftVFX.tsx): หญ้าสูงและดอกป๊อปปี้/เดซี่/ทานตะวันแบบ Alpha-Cutout Pixel แท้ (alphaTest 0.45) + ฝุ่นฟุ้งหลังเท้า DustPuffTrail ตอนวิ่งและเบรก",
-          "พร้อมเปิดทำต่อบน MacBook ทันที: โค้ด Remotion ครบทุกไฟล์ + remotion.config.ts แยก macOS/Windows อัตโนมัติ + SKILL.md เก็บไว้ใน kits/minecraft-remotion-bsl-replica/"
+          "แตกเฟรมต้นฉบับทุก 0.50 วิช่วง 0–12 วิแรกด้วย watch หรือ rea-video แล้วจดเวลา พิกัด % ขนาด px สี Hex และระยะกล้องลง spec.json",
+          "ตัวละครงอข้อต่อได้ (ArticulatedRigs.tsx): ไก่งอเข่าวิ่งและก้มจิกเมล็ด, ซอมบี้จิ๋วงอศอกและปรับองศาจับดาบพร้อมคิ้วนูน 3 มิติ, Steve และ Adult Zombie",
+          "ชุดแสง BSL จูนไว้ใน UltraShaderPipeline.tsx: EffectComposer + UnrealBloomPass (threshold 1.02), เงา PCFSoftShadowMap 2048px, PBR bumpMap + Edge AO และน้ำ MeshPhysicalMaterial",
+          "หญ้าสูงและดอกไม้แบบ Alpha-Cutout (alphaTest 0.45) กับฝุ่นหลังเท้า DustPuffTrail ตอนวิ่งและเบรก",
+          "เก็บซอร์สโค้ด Remotion และ remotion.config.ts แยก macOS/Windows ไว้ครบใน kits/minecraft-remotion-bsl-replica/"
         ],
         specs: [
-          "1280×720 / 1920×1080 (16:9) • 60fps • H.264 CRF 18 • Remotion 4 + @remotion/three + Three.js 0.169",
-          "Starter Kit ใน Repo: kits/minecraft-remotion-bsl-replica/ (remotion-src/ + SKILL.md + spec.json + visual_diff)",
-          "Visual Diff Mandatory: รัน npx remotion still อย่างน้อย 5–8 จุดเทียบเฟรมต้นฉบับและแก้จนตรงก่อนเรนเดอร์จริง"
+          "1280×720 / 1920×1080 (16:9) · 60fps · H.264 CRF 18 · Remotion 4 + @remotion/three + Three.js 0.169",
+          "Starter Kit: kits/minecraft-remotion-bsl-replica/ (remotion-src/, SKILL.md, spec.json, visual_diff)",
+          "เรนเดอร์ภาพนิ่งด้วย npx remotion still อย่างน้อย 5–8 จุดเทียบกับต้นฉบับก่อนเรนเดอร์ MP4"
         ],
         prompt: `<ลิงก์หรือพาธคลิปต้นฉบับ> # กฎการแกะคลิปและสร้างซ้ำด้วยชุด minecraft-remotion-bsl-replica-16x9 (Strict Video Replication Rules)
 
@@ -1724,35 +1543,167 @@
         previewHtml: `
           <div class="pv-video-wrap" oncontextmenu="return false">
             <video src="media/mc_remotion_bsl_hook_preview.mp4" poster="media/mc_remotion_bsl_hook_poster.jpg" autoplay loop muted playsinline preload="metadata" controlsList="nodownload" disablePictureInPicture></video>
-            <div class="pv-video-pill">▶ คลิปจริง 16:9 60fps · Remotion BSL Replica (Articulated Rigs)</div>
           </div>`
       },
-      // ==================== minecraft-shader-clone-16x9 (Reference Clone Director Master Prompt — 8 Strict Steps!) ====================
+      // ==================== minecraft-3char-cinema-16x9 ====================
+      {
+        id: "minecraft-3char-cinema-16x9",
+        skill: "minecraft-sammy",
+        skillLabel: "minecraft-3char-cinema-16x9",
+        skillClass: "skill-motion",
+        badge: "16:9 55 ช็อต 3 ตัวละคร",
+        hot: true,
+        title: "หนังสั้น Minecraft 3 ตัวละคร 16:9",
+        ratio: "16:9",
+        ratios: ["16:9"],
+        engine: "Three.js Sildur 4K + 55 Shots · 60fps",
+        desc: "หนังสั้นแนวนอน 55 ช็อต สำหรับตัวละคร 3 ตัวคุยโต้ตอบกัน (สตีฟ ไก่ดิ่ง และลุงวิลลาเจอร์) สลับมุมกล้อง 12 แบบตามจังหวะเสียง",
+        bestFor: "คลิปหนังสั้น YouTube 16:9 ความยาว 2–3 นาทีขึ้นไปที่มีบทสนทนาหลายตัวละคร",
+        colors: ["#38BDF8", "#FACC15", "#EF4444", "#22C55E", "#F97316"],
+        features: [
+          "หั่นไฟล์เสียง ElevenLabs ที่รวม 3 ตัวละครด้วย silencedetect และ Whisper ใส่ 12ms micro-fade เรียงเป็น 55 ช็อต และตัด BGM เงียบตรงจังหวะหักมุม",
+          "สลับมุมกล้อง 12 แบบตามประโยค เช่น ECU, Low-Angle, OTS ข้ามไหล่, Dutch Angle, Top-Down, POV บ่อลาวา, Bird's-eye และ Worm's-eye",
+          "ทำสีหน้าและพร็อพ 3D เฉพาะตัว เช่น วิลลาเจอร์ยักคิ้วแสยะยิ้มตบม้วนสัญญา, สตีฟตาเบิกปากอ้า, หีบเพชรเปิดฝาได้ 24 ก้อน และป้อมซอมบี้ 240 ตัว",
+          "HUD แนวนอนจัดหลบพื้นที่: Hotbar 5 ช่องกับหัวใจมุมซ้ายบน, ตัวนับเพชรมุมขวาบน (0/64 ถึง 2,000,000) และซับแยกสีตามคนพูด (สตีฟ=ฟ้า, ไก่ดิ่ง=ทอง, ลุงวิลลาเจอร์=แดง)",
+          "ตรวจ 6-Point 16:9 QA Gate, hyperframes check 0 errors และตรวจไฟล์ MP4 ด้วย ffprobe กับ contact sheet 9 เฟรม"
+        ],
+        specs: [
+          "1920×1080 (16:9) · 60fps · 55 Shots · 170.33s · Three.js WebGL2 + HyperFrames + GSAP",
+          "Skill: ~/.agents/skills/minecraft-3char-cinema-16x9/SKILL.md",
+          "ต้นแบบอ้างอิง: ~/.agents/video-templates/mc-diamond-debt-16x9/"
+        ],
+        prompt: "ใช้สกิล minecraft-3char-cinema-16x9 (16:9 60fps หนังสั้น 3 ตัวละคร 55 ช็อต + ภาษากล้องหนัง 12 แบบ + สีหน้า 3D กวนตีน/ช็อกสุดขีด + หีบเพชร 3D + ตัดเรียงเสียง 3 ตัวละคร + Hard Silent Drop) ทำคลิปแนวนอนเรื่อง... โดยใช้บทและไฟล์เสียงนี้ครับ",
+        previewHtml: `
+          <div class="pv-video-wrap">
+            <video src="media/mc_diamond_debt_16x9_preview.mp4" poster="media/mc_diamond_debt_16x9_poster.jpg" autoplay loop muted playsinline preload="metadata"></video>
+          </div>`
+      },
+      // ==================== minecraft-vertical-1m-zombie ====================
+      {
+        id: "minecraft-vertical-1m-zombie",
+        skill: "minecraft-sammy",
+        skillLabel: "minecraft-vertical-1m-zombie",
+        skillClass: "skill-shopee",
+        badge: "9:16 V6 48 ช็อต",
+        hot: true,
+        title: "เอาชีวิตรอด Minecraft 9:16 (V6)",
+        ratio: "9:16",
+        ratios: ["9:16"],
+        engine: "Three.js Sildur 4K + Bokeh · 60fps",
+        desc: "คลิปเอาชีวิตรอดแนวตั้ง 40–48 ช็อต ตัดจังหวะไว ใส่ฟิสิกส์กระโดด 0.60 วิ หน้าจอเตาเผากับโต๊ะคราฟต์จริง มุมผ่าตัดอุโมงค์ และ Bokeh 4K",
+        bestFor: "คลิปชาเลนจ์หรือเอาชีวิตรอดแนวตั้ง 9:16 ความยาว 60–180 วินาที",
+        colors: ["#FACC15", "#22C55E", "#EF4444", "#38BDF8", "#F97316"],
+        features: [
+          "ซิงก์เสียง Whisper ระดับพยางค์ 0.05 วิ (หั่น 20 วิท้ายเช็ก Drift), ฟิสิกส์กระโดด 0.60 วิ (1.25 บล็อก) และมีเช็กลิสต์ QA 18 ข้อในไฟล์ .md",
+          "โชว์ขั้นตอนเล่นจริง: รอยแตกบล็อก 10 สเตจ, แร่ Raw Iron, ไอเทมเด้งเข้าช่อง Hotbar, UI เตาเผา และโต๊ะคราฟต์ 3×3",
+          "สลับ 40–48 ช็อตไว มีมุม Ghost ผ่าตัดชั้นดินข้ามวันคืน, Jump-Cut 4 มุมตอนสร้างป้อม, มุมกว้างตอนวิ่งหนี และซูมออก 46m เผยแมป",
+          "ใช้ Sildur's Vibrant Extreme-VL, เงา 4K, Circular Bokeh DOF 16-Tap, ไฟ 20fps และแผนที่ 2 ป้ายเส้นแดงขอบขาว",
+          "มิกซ์เสียง 5 แทร็ก: พากย์ ElevenLabs (-14 LUFS), เสียงม็อบกับประตู Mojang, Action SFX, BGM ที่ตัดเงียบตรงมุก และ Meme SFX"
+        ],
+        specs: [
+          "1080×1920 (9:16) · 60fps · 40–48 Shots · Three.js WebGL2 + HyperFrames + GSAP",
+          "Skill: ~/.agents/skills/minecraft-vertical-1m-zombie/SKILL.md",
+          "ต้นแบบอ้างอิง: zombie_1m_7days_9x16_60fps_v5.mp4, touch_green_die_9x16_60fps_v2.mp4"
+        ],
+        prompt: "ใช้แม่แบบ minecraft-vertical-1m-zombie V6 Director Polish (9:16 60fps 40–48 ช็อตไว + กระโดด Minecraft จริง 0.60 วิ + รอยแตก 10 สเตจ + Object Insert เด้งเข้า Slot + UI เตาเผา/โต๊ะคราฟต์ 3×3 + มุม Ghost ผ่าตัดขวางข้ามวันคืน + Jump-Cut สร้างป้อม 4 มุม + แผนที่ 2 จุดคมชัด + 4K Bokeh + 18-Point QA) ทำเรื่อง... ส่งบทพากย์ ElevenLabs แบบประหยัดพื้นที่มาให้ตรวจก่อนครับ",
+        previewHtml: `
+          <div class="pv-video-wrap">
+            <video src="media/mc_zombie_1m_9x16_preview.mp4" poster="media/mc_zombie_1m_9x16_poster.jpg" autoplay loop muted playsinline preload="metadata"></video>
+          </div>`
+      },
+      // ==================== minecraft-3d-viral-cover ====================
+      {
+        id: "minecraft-3d-viral-cover",
+        skill: "minecraft-sammy",
+        skillLabel: "minecraft-3d-viral-cover",
+        skillClass: "skill-shopee",
+        badge: "9:16 ปก 3D",
+        hot: true,
+        title: "ปก 3D Minecraft 9:16",
+        ratio: "9:16",
+        ratios: ["9:16"],
+        engine: "Three.js Sildur 4K + 3D Font · 1080×1920",
+        desc: "เรนเดอร์ฉาก 3D แบบไม่ติด HUD ใส่พาดหัวสองสี วงแดง ลูกศรโค้งชี้จุดเด่น และสติกเกอร์ไอเทมพิกเซลขอบขาว",
+        bestFor: "ทำปก TikTok, YouTube Shorts และ Reels ที่เน้นให้คนเข้าใจกติกาคลิปในแวบเดียว",
+        colors: ["#22C55E", "#EF4444", "#FACC15", "#D946EF", "#0F172A"],
+        features: [
+          "เรนเดอร์ฉาก 3D สดด้วย Three.js Sildur 4K Shadows กับ Depth-Buffer Bokeh (0.42–0.72) โดยตัด HUD และซับเดิมออกทั้งหมด",
+          "พาดหัว JUNGLE SMP 3D สองสีตัดกัน คู่ป้ายแคปซูลบน-ล่าง และเส้นรัศมี 36 แฉก",
+          "ใส่วงกลมสีแดงขอบขาว (drawDangerCircle) กับลูกศรโค้ง (drawCurvedViralArrow) ชี้จุดสำคัญพร้อมคำสั้น",
+          "ติดสติกเกอร์ไอเทมหรือหัวใจพิกเซล Mojang (ขอบขาว 10px) มุมล่าง และแถบข้อความสีเหลืองด้านล่าง",
+          "ออกทีเดียว 3 แบบ (สายกติกา สายหักมุม สายลุ้น) พร้อมชื่อคลิป 3 แนว แคปชั่น และคอมเมนต์ปักหมุด"
+        ],
+        specs: [
+          "1080×1920 PNG (9:16) · Three.js WebGL2 + HyperFrames Snapshot (3 ปกใน ~10 วิ)",
+          "Skill: ~/.agents/skills/minecraft-3d-viral-cover/SKILL.md",
+          "ต้นแบบอ้างอิง: ~/.agents/video-templates/mc-touch-green-die/covers/index.html"
+        ],
+        prompt: "ใช้สกิล minecraft-3d-viral-cover ทำปก 3D แนวตั้ง 9:16 สไตล์ไวรัล High-CTR (เรนเดอร์ 3D สดไร้ HUD + พาดหัว JUNGLE SMP 3D สองสี + วงแดงเรืองแสง + ลูกศรโค้งขอบขาวชี้จุดพีค + สติกเกอร์พิกเซลขอบขาว + ป้าย Hook ล่าง) 3 แบบ พร้อมชื่อคลิป แคปชั่น และคอมเมนต์ปักหมุดให้คลิปนี้ครับ",
+        previewHtml: `
+          <div class="pv-cover-showcase">
+            <img src="media/mc_viral_cover_green.jpg" alt="ปก 3D เหยียบสีเขียว" loading="lazy" />
+            <img class="alt" src="media/mc_viral_cover_enderman.jpg" alt="ปก 3D Enderman" loading="lazy" />
+          </div>`
+      },
+      // ==================== minecraft-horizontal-16x9 ====================
+      {
+        id: "minecraft-horizontal-16x9",
+        skill: "minecraft-sammy",
+        skillLabel: "minecraft-horizontal-16x9",
+        skillClass: "skill-motion",
+        badge: "16:9 Sildur v2.03",
+        hot: true,
+        title: "แนวนอนไก่ล้านตัว 16:9 (Sildur v2.03)",
+        ratio: "16:9",
+        ratios: ["16:9"],
+        engine: "Three.js Sildur v2.03 + 3,000+ Mobs · 60fps",
+        desc: "คลิปเล่าเรื่องแนวนอน 29 ช็อต ใช้แสง Sildur v2.03 รองรับฝูงม็อบ 3,000+ ตัว และวาง storyboard.md ก่อนเริ่มเขียนโค้ด",
+        bestFor: "คลิปเล่าเรื่อง YouTube 16:9 ความยาว 80–120 วินาทีขึ้นไป",
+        colors: ["#FACC15", "#4ADE80", "#38BDF8", "#D946EF", "#F97316"],
+        features: [
+          "ไล่ขั้นตอนตามลำดับ: วิเคราะห์ไฟล์ต้นฉบับ (ffprobe, แตกเฟรม 0.5s, Whisper) -> เขียน storyboard.md 29 ช็อต -> ตรวจ 6-Point QA -> เรนเดอร์ 60fps",
+          "ใช้ Sildur's Vibrant v2.03 Extreme-VL (2-Pass HDR): ท้องฟ้า Rayleigh/Mie, เมฆ 3D fBM, คลื่นน้ำ 3 ชั้น, 7-Tap Bloom, Godrays และ Uncharted2Tonemap",
+          "ตัวละคร streetwear_king ผมสั้น หูฟังไทเทเนียม ผ้าคลุม Minecon 2015 หน้าโกเล็ม และเลือกสวมมงกุฎหรือหมวกคริสต์มาสได้",
+          "โครง 29 ช็อตมี Crane Pull-Back, Cape Orbit, Flashback 07:00, FPV, Timelapse 00:01–00:10, แผนที่แม่น้ำ, ตัวนับวิ่งสด 986,045 ตัว และ Nether Portal",
+          "ซับ JUNGLE SMP 3D (LINESeedSansTH + MonaDisplay) ทีละ 1–3 คำ กับ Chapter Card #1–#3"
+        ],
+        specs: [
+          "1920×1080 (16:9) · 60fps · 29 Shots · Three.js WebGL2 + HyperFrames + GSAP",
+          "Skill: ~/.agents/skills/minecraft-horizontal-16x9/SKILL.md",
+          "ต้นแบบอ้างอิง: final_1225_sildurs_v2.mp4 (84.20s 60fps)"
+        ],
+        prompt: "ใช้สกิล minecraft-horizontal-16x9 (16:9 60fps Sildur's Vibrant v2.03 + 29 ช็อตมาตรฐานไก่ล้านตัว + storyboard.md + 6-Point QA) ทำคลิปแนวนอนเรื่อง... วิเคราะห์และวาง storyboard.md ให้ผมตรวจก่อนเขียนโค้ดครับ",
+        previewHtml: `
+          <div class="pv-video-wrap">
+            <video src="media/mc_chicken_16x9_preview.mp4" poster="media/mc_chicken_16x9_poster.jpg" autoplay loop muted playsinline preload="metadata"></video>
+          </div>`
+      },
+      // ==================== minecraft-shader-clone-16x9 ====================
       {
         id: "minecraft-shader-clone-16x9",
         skill: "minecraft-sammy",
         skillLabel: "minecraft-shader-clone-16x9",
         skillClass: "skill-motion",
-        badge: "16:9 Clone Director • Prompt 8 ขั้น 🎬",
+        badge: "16:9 Clone Prompt 8 ขั้น",
         hot: true,
         title: "โคลน Storytelling 16:9 (Prompt 8 ขั้น)",
         ratio: "16:9",
         ratios: ["16:9"],
-        engine: "Three.js / Remotion • Voxel Shader",
-        desc: "Master Prompt โคลนมุมกล้อง จังหวะตัด และ Transition จากคลิปต้นฉบับ 100% เป็น Minecraft Shader",
-        bestFor: "โคลนจังหวะคลิปไวรัลมาทำฉาก Minecraft ใหม่",
+        engine: "Three.js / Remotion · Voxel Shader",
+        desc: "คำสั่ง 8 ขั้นสำหรับแกะมุมกล้อง จังหวะตัด และทรานซิชันจากคลิปต้นฉบับ มาสร้างฉากใหม่ในสไตล์ Minecraft Shader",
+        bestFor: "งานเอาโครงและจังหวะของคลิปต้นฉบับมาสร้างเป็นฉาก Minecraft ใหม่",
         colors: ["#38BDF8", "#4ADE80", "#FACC15", "#F97316", "#0F172A"],
         features: [
-          "ขั้น 1–3 วิเคราะห์ก่อนเขียนโค้ด (ห้ามข้ามเด็ดขาด): ใช้ ffprobe ดึง duration/fps/resolution → แตกเฟรมทุก 0.5 วิ → เขียน storyboard.md ครบทุกช็อต + ถอดเสียง .srt ระบุจุด sync",
-          "ขั้น 4 เลือกเครื่องมือที่เรนเดอร์ Voxel/Shader ลื่นที่สุด (Remotion หรือ HTML/Canvas + Three.js) พร้อมอธิบายเหตุผลสั้นๆ",
-          "ขั้น 5 สร้างระบบ Minecraft Shader: บล็อก voxel ใช้ texture แบบ pixel (nearest-neighbor), Ambient Occlusion, Cascade Shadow, น้ำและท้องฟ้าแบบ Complementary / BSL style",
-          "ขั้น 6–7 Implement ทีละ shot ตาม storyboard ให้ transition ตรงทุกจุด → Render MP4 แล้วแตกเฟรมเทียบต้นฉบับทีละ shot แก้จนตรง",
-          "ขั้น 8 & กฎเหล็ก 3 ข้อ: ส่งไฟล์ final + รายงานเทียบทุก shot, ห้ามเดาถ้าไม่แน่ใจให้ถามก่อน, รายงานสั้นๆ 1–2 บรรทัดทุกครั้งที่จบหนึ่งขั้น"
+          "ขั้น 1–3 วิเคราะห์ก่อนเขียนโค้ด: ดึง duration/fps/resolution ด้วย ffprobe แตกเฟรมทุก 0.5 วิ เขียน storyboard.md ทุกช็อต และถอด .srt เพื่อระบุจุดซิงก์เสียง",
+          "ขั้น 4 เลือกใช้ Remotion หรือ HTML/Canvas + Three.js พร้อมระบุเหตุผล",
+          "ขั้น 5 ตั้งค่า Minecraft Shader: เท็กซ์เจอร์พิกเซลแบบ nearest-neighbor, Ambient Occlusion, Cascade Shadow และน้ำกับท้องฟ้าสไตล์ Complementary / BSL",
+          "ขั้น 6–7 ทำทีละช็อตตาม storyboard ให้จุดตัดตรงต้นฉบับ แล้วเรนเดอร์ MP4 แตกเฟรมเทียบทีละช็อตจนตรง",
+          "ขั้น 8 ส่งไฟล์ปลายทางพร้อมสรุปว่าช็อตไหนตรงหรือต่างตรงไหน ถ้าไม่แน่ใจให้ถามก่อนเดา"
         ],
         specs: [
-          "1920×1080 (16:9) • 30fps (ปรับตามต้นฉบับได้) • Voxel Nearest-Neighbor + AO + Cascade Shadow + Complementary/BSL Sky & Water",
-          "กดปุ่ม 'ก๊อปปี้' เพื่อคัดลอก Master Prompt ฉบับเต็มทุกตัวอักษรไปวางใช้งานได้ทันที (แก้พาธไฟล์ต้นฉบับตามต้องการ)",
-          "Skill & Portable .md: ~/.agents/skills/minecraft-shader-clone-16x9/SKILL.md"
+          "1920×1080 (16:9) · 30fps (ปรับตามต้นฉบับได้) · Nearest-Neighbor + AO + Cascade Shadow",
+          "ก๊อปปี้คำสั่งแล้วเปลี่ยนพาธไฟล์ต้นฉบับตามเครื่องที่ใช้",
+          "Skill: ~/.agents/skills/minecraft-shader-clone-16x9/SKILL.md"
         ],
         prompt: `คุณคือหัวหน้าทีม Motion Graphics / Shader ผมต้องการให้คุณทำคลิปวิดีโอแนวนอน (16:9) ตามไฟล์ /mnt/user-data/uploads/1225.mp4 ให้เหมือนต้นฉบับ 100% ในด้าน "ท่าทาง Storytelling" และ "Transition" ทุกจังหวะ
 
@@ -1778,101 +1729,98 @@
         previewHtml: `
           <div class="pv-video-wrap">
             <video src="media/mc_chicken_16x9_preview.mp4" poster="media/mc_chicken_16x9_poster.jpg" autoplay loop muted playsinline preload="metadata"></video>
-            <div class="pv-video-pill">▶ 16:9 Clone Prompt · 8 ขั้นตอน</div>
           </div>`
       },
-      // ==================== minecraft-stickman (2.5D Mascot + Real Mojang 3D!) ====================
+      // ==================== minecraft-stickman ====================
       {
         id: "minecraft-stickman",
         skill: "minecraft-sammy",
         skillLabel: "minecraft-stickman",
         skillClass: "skill-shopee",
-        badge: "minecraft-stickman • ใหม่ล่าสุด! 🔥",
+        badge: "9:16 สติ๊กแมน 2.5D",
         hot: true,
-        title: "สติ๊กแมน 2.5D ในโลก Minecraft แท้",
+        title: "สติ๊กแมน 2.5D ในโลก Minecraft",
         ratio: "9:16",
         ratios: ["9:16"],
-        engine: "Three.js Voxel + Style 3 Rig • 60fps",
-        desc: "ตัวละครสติ๊กแมนผ้าพันคอส้มในโลก Minecraft 3D + เท็กซ์เจอร์ & เสียงเกม Mojang แท้ + Top-Safe HUD",
-        bestFor: "คลิปสติ๊กแมน 9:16 ตลกหักมุม / Hardcore",
+        engine: "Three.js Voxel + Style 3 Rig · 60fps",
+        desc: "ตัวละครสติ๊กแมนผ้าพันคอส้มในโลก Minecraft 3D ใช้เท็กซ์เจอร์และเสียงเกม Mojang แท้ พร้อม HUD โซนบนหลบปุ่ม Shorts",
+        bestFor: "คลิปสติ๊กแมนแนวตั้ง 9:16 แนวตลกหักมุมหรือชาเลนจ์ Hardcore",
         colors: ["#FCFBF7", "#FF8A2B", "#4ADE80", "#EF4444", "#38BDF8"],
         features: [
-          "ตัวละคร Style 3 เฉพาะช่อง: หัว 3/4 cel-shade + แขนขา Line Animation ปลายเรียว + ผ้าพันคอส้มปลิวตามท่า + ขอบสติกเกอร์ขาวตัดฉากมืด + รองรับถือโล่ Mojang แท้ / รองเท้าสไลม์ / รองเท้าทอง",
-          "โลก Minecraft 3D แท้ด้วย Culled Voxel Mesher + Per-Vertex AO (หรือโหมดโลกกลม Cursed Spheres) พร้อมม็อบ 3D (Creeper, Skeleton, Zombie, Piglin, Ghast) และระบบแตกบล็อกฟิสิกส์ 3,000 ชิ้น",
-          "สลับมุมมอง 3rd-Person ↔ First-Person POV (ต่อยต้นไม้ขึ้นรอยร้าว, วางน้ำ MLG, เปิดหน้าต่าง Crafting Table 2×2 และ 3×3 แท้)",
-          "YouTube Shorts Top-Safe HUD: ย้าย Hotbar + หลอดเลือดไว้โซนปลอดภัยด้านบน (top 186px / 294px) ไม่โดนแคปชั่นล่างหรือปุ่มขวาบัง + ซับ Kanit Black ขาวขอบดำ 1–2 คำ (top 1280px)",
-          "Workflow ส่งบท ElevenLabs (Zie) ให้เจนก่อน → ตัดเดดแอร์ -14 LUFS + Whisper ซิงก์เป๊ะ + ใส่เสียงเกมแท้จากคลัง Mojang (0% เสียง AI) แล้วเรนเดอร์ 60fps รอบเดียวจบ"
+          "ตัวละคร Style 3 หัว 3/4 แขนขาลายเส้นปลายเรียว ผ้าพันคอส้ม ขอบขาวตัดฉากมืด ถือโล่หรือใส่รองเท้าสไลม์และรองเท้าทองได้",
+          "โลก Minecraft 3D ด้วย Culled Voxel Mesher กับ Per-Vertex AO (หรือโหมดโลกทรงกลม) มีม็อบ 3D และเศษบล็อกแตก 3,000 ชิ้น",
+          "สลับมุมมองบุคคลที่ 3 กับมุมมองบุคคลที่ 1 ตอนต่อยไม้ วางน้ำ MLG และเปิดโต๊ะคราฟต์ 2×2 กับ 3×3",
+          "ย้าย Hotbar กับหลอดเลือดขึ้นโซนบน (top 186px / 294px) ไม่ชนแคปชั่นล่างของ YouTube Shorts คู่ซับ Kanit Black ทีละ 1–2 คำ (top 1280px)",
+          "ส่งบทให้เจนเสียง ElevenLabs (Zie) ก่อน แล้วตัดเดดแอร์ -14 LUFS, ซิงก์ Whisper, ใส่เสียง OGG จากคลัง Mojang และเรนเดอร์ 60fps"
         ],
         specs: [
-          "1080×1920 (9:16) • 60fps • Three.js + HyperFrames + GSAP",
-          "Skill: ~/.agents/skills/minecraft-stickman/ • Asset Lib: ~/.agents/video-templates/minecraft-asset-library/ (4,010 textures + 5,138 OGG)",
-          "ตอนตัวอย่างจริง: นรก 60 วิ · Hardcore 3 หัวใจ · รองเท้ากระโดดสูง Lv.100 · โลก Minecraft ทรงกลม"
+          "1080×1920 (9:16) · 60fps · Three.js + HyperFrames + GSAP",
+          "Skill: ~/.agents/skills/minecraft-stickman/ · คลังไฟล์: 4,010 textures + 5,138 OGG",
+          "ตอนตัวอย่าง: นรก 60 วิ, Hardcore 3 หัวใจ, รองเท้ากระโดดสูง Lv.100, โลกทรงกลม"
         ],
         prompt: "ใช้สกิล minecraft-stickman ทำคลิป Minecraft 2.5D สติ๊กแมน 9:16 60fps (Style 3 + Top-Safe Shorts HUD + เสียงเกมแท้) เรื่อง... ส่งบทพากย์ ElevenLabs มาให้เจนก่อนเลยครับ",
         previewHtml: `
           <div class="pv-video-wrap">
             <video src="media/mc_stickman_hardcore_preview.mp4" poster="media/mc_stickman_poster.jpg" autoplay loop muted playsinline preload="metadata"></video>
-            <div class="pv-video-pill">▶ คลิปจริง 60fps (Hardcore 3 หัวใจ)</div>
           </div>`
       },
-      // ==================== minecraft-stickman-cover (Style C Minimal Editorial!) ====================
+      // ==================== minecraft-stickman-cover ====================
       {
         id: "minecraft-stickman-cover",
         skill: "minecraft-sammy",
         skillLabel: "minecraft-stickman-cover",
         skillClass: "skill-shopee",
-        badge: "Style C Cover • ใหม่ล่าสุด! 🔥",
+        badge: "9:16 ปกสไตล์ C",
         hot: true,
-        title: "ปก 9:16 สไตล์ C คลีนโมเดิร์น",
+        title: "ปก 9:16 สไตล์ C (LINE Seed ขาว)",
         ratio: "9:16",
         ratios: ["9:16"],
-        engine: "Python Pillow + 3D Hero Frame • 1080×1920",
-        desc: "พาดหัว LINE Seed ขาวคลีนไร้ขอบดำ + ป้ายแคปซูลเรืองแสง + สติกเกอร์ไอเทมแท้ + ชุดแคปชั่น",
-        bestFor: "ปกซีรีส์ Minecraft Stickman คุมโทนช่อง",
+        engine: "Python Pillow + 3D Hero Frame · 1080×1920",
+        desc: "พาดหัว LINE Seed สีขาวใช้เงานุ่มแทนเส้นขอบดำ คู่ป้ายแคปซูลตามธีมตอน สติกเกอร์ไอเทมพิกเซล และชุดชื่อคลิปกับแคปชั่น",
+        bestFor: "ทำปกซีรีส์ Minecraft Stickman ให้โทนภาพหน้าช่องไปทางเดียวกัน",
         colors: ["#FFFFFF", "#BEF264", "#38BDF8", "#EF4444", "#FACC15"],
         features: [
-          "ฟอนต์พาดหัวสไตล์ C: LINE Seed Sans TH Bold (บรรทัดนำ 72–78px) + Heavy (คำหลัก 124–146px) สีขาวล้วนใช้เงานุ่มลึก — ไร้เส้นขอบดำหนาๆ ทำให้สระไทยคมสะอาด 100%",
-          "ป้ายแคปซูลเรืองแสง Bai Jamjuree Bold ปรับสีตามธีมตอน (Lime: LEVEL 100 · Red: HARDCORE MODE · Orange: NETHER SURVIVAL · Cyan: CURSED ROUND WORLD)",
-          "ฉากหลังดึงจากเฟรม 3D จริงของคลิป + ลบ HUD/ซับเดิมสะอาด + เส้นรัศมีสปีดไลน์ + ขอบมืด Vignette ดันตัวละครให้เด้งชัด",
-          "ป๊อปเอาต์สติกเกอร์ไอเทมพิกเซล Minecraft แท้ (Nearest-Neighbor ขอบขาว 10–12px) หรือลูกบอลบล็อก 3D + ป้ายเหลืองกระตุ้นคลิกด้านล่าง",
-          "แถมชุด Copy ครบพร้อมลง: ชื่อคลิป Shorts 3 แนว + แคปชั่นพร้อมแฮชแท็ก + คอมเมนต์ปักหมุดปั่นยอดคอมเมนต์"
+          "พาดหัว LINE Seed Sans TH Bold (72–78px) คู่ Heavy (124–146px) สีขาวพร้อมเงานุ่ม ไม่ใส่ขอบดำหนาเพื่อให้สระไทยอ่านชัด",
+          "ป้ายแคปซูลฟอนต์ Bai Jamjuree Bold เปลี่ยนสีตามธีมตอน (Lime, Red, Orange, Cyan)",
+          "ดึงเฟรม 3D จริงจากคลิปมาลบ HUD และซับเดิม เพิ่มเส้นสปีดไลน์กับ Vignette ขอบมืดให้ตัวละครเด่นขึ้น",
+          "วางสติกเกอร์ไอเทมพิกเซล Mojang (ขอบขาว 10–12px) หรือลูกบอลบล็อก 3D คู่แถบข้อความสีเหลืองด้านล่าง",
+          "ออกชื่อคลิป Shorts 3 แนว แคปชั่นพร้อมแฮชแท็ก และคอมเมนต์ปักหมุดให้ในรอบเดียว"
         ],
         specs: [
-          "1080×1920 PNG (9:16) • Reusable CLI: ~/.agents/skills/minecraft-stickman-cover/make_cover_style_c.py",
-          "Trigger Aliases: minecraft-stickman-cover / ปกสไตล์ C / ทำปกและแคปชั่นมายคราฟ",
-          "คุมโทนครบ 4 ตอน: นรก · Hardcore 3 หัวใจ · รองเท้ากระโดดสูง LV.100 · โลกกลม"
+          "1080×1920 PNG (9:16) · CLI: ~/.agents/skills/minecraft-stickman-cover/make_cover_style_c.py",
+          "เรียกใช้งานด้วย: minecraft-stickman-cover / ปกสไตล์ C / ทำปกและแคปชั่นมายคราฟ",
+          "ตัวอย่างชุดตอน: นรก, Hardcore 3 หัวใจ, รองเท้ากระโดดสูง LV.100, โลกทรงกลม"
         ],
         prompt: "ใช้สกิล minecraft-stickman-cover ทำปก 9:16 สไตล์ C (LINE Seed ขาวคลีนไร้ขอบดำ + ป้ายเรืองแสง + สติกเกอร์ไอเทมแท้) พร้อมชื่อคลิปและแคปชั่นให้คลิปนี้ครับ",
         previewHtml: `
           <div class="pv-cover-showcase">
             <img src="media/mc_stickman_cover_round.jpg" alt="ปกสไตล์ C โลก Minecraft ทรงกลม" loading="lazy" />
             <img class="alt" src="media/mc_stickman_cover_jump.jpg" alt="ปกสไตล์ C รองเท้ากระโดดสูง LV.100" loading="lazy" />
-            <div class="pv-video-pill">🔥 2 ปกจริงสไตล์ C (9:16)</div>
           </div>`
       },
-      // ==================== tiktok-workflow (4 Modes) ====================
+      // ==================== tiktok-workflow (CapCut Modes) ====================
       {
         id: "tiktok-mode-a",
         skill: "tiktok-workflow",
         skillLabel: "tiktok-workflow",
         skillClass: "skill-tiktok",
-        badge: "Mode A • B-Roll + บท",
+        badge: "Mode A · B-Roll",
         hot: true,
-        title: "TikTok Workflow Mode A — ตัด B-Roll + ส่งบทพากย์ก่อน",
+        title: "TikTok Mode A (ตัด B-Roll + ส่งบทพากย์)",
         ratio: "9:16",
         ratios: ["9:16"],
-        engine: "CapCut Desktop (macOS) • 60fps",
-        desc: "คัดและตัดเรียง B-Roll 24–26 วิ พร้อม House Look + Slow Zoom แล้วส่งบทให้พากย์ก่อนซิงค์ซับ",
-        bestFor: "คลิปรีวิว/แกะกล่องที่ถ่ายแยกหลายช็อต (เช่น น้ำพุแมว, ฟิลเตอร์)",
+        engine: "CapCut Desktop (macOS) · 60fps",
+        desc: "คัดและเรียงช็อต B-Roll 24–26 วิ ใส่สี House Look กับ Slow Zoom แล้วส่งบทให้พากย์ก่อนซิงก์ซับ",
+        bestFor: "คลิปรีวิวหรือแกะกล่องที่ถ่ายแยกหลายช็อต ไม่มีเสียงพูดหน้ากล้อง",
         colors: ["#273746", "#F0FF00", "#FFFFFF", "#1E8E4A"],
         features: [
-          "คัดช็อตสวย เรียงเรื่อง Hook → Problem → Unbox → Feature → CTA (~24–26 วิ)",
-          "House Look: Whitening 25, Even 50, Vignette 26, Green Orange 15, D-Log M LUT + HSL",
-          "อัปเดตใหม่: Slow Zoom In/Out นุ่มๆ แบบ Curve + ลดสเกลข้อความบนอัตโนมัติกันล้น Safe Zone",
-          "Step 5: พอคุณอัดเสียงพากย์เสร็จ ซิงค์ภาพ 1-to-1 + ใส่ซับ Rising Blur-In ตรงเสียงเป๊ะ"
+          "คัดและเรียงช็อตตามโครง Hook -> Problem -> Unbox -> Feature -> CTA ความยาวราว 24–26 วิ",
+          "ใส่ House Look: Whitening 25, Even 50, Vignette 26, Green Orange 15, D-Log M LUT และ HSL",
+          "ใส่ Slow Zoom เข้า-ออกแบบ Curve และย่อขนาดข้อความด้านบนไม่ให้ล้น Safe Zone",
+          "หลังอัดเสียงพากย์เสร็จ นำมาซิงก์ภาพ 1-ต่อ-1 และใส่ซับ Rising Blur-In ให้ตรงเสียง"
         ],
         specs: [
-          "CapCut 9.9.0 Native Draft (ซิงค์ครบ 3 ไฟล์ + capcut-cli lint 0 errors)",
+          "CapCut 9.9.0 Native Draft (ซิงก์ 3 ไฟล์ + capcut-cli lint 0 errors)",
           "Retro Funk1095 (0.018) + SFX (Finger, Snap, Boom, Click, Pipipi)"
         ],
         prompt: "ทำ tiktok-workflow Mode A (ตัด B-Roll + ส่งบทพากย์ก่อน) ให้โปรเจกต์ ... ครับ",
@@ -1880,7 +1828,7 @@
           <div class="p-bg pv-tt-a">
             <div class="pv-tt-footage"></div>
             <div class="pv-tt-vig"></div>
-            <div class="pv-tt-hook"><div class="t1">แกะน้ำพุแมว!</div><div class="t2">น้องกินน้ำเก่งขึ้น!</div></div>
+            <div class="pv-tt-hook"><div class="t1">แกะน้ำพุแมว</div><div class="t2">น้องกินน้ำเก่งขึ้น</div></div>
             <div class="p-cap pv-tt-sub">ซับ <span class="hl">Rising Blur-In</span></div>
           </div>`
       },
@@ -1889,35 +1837,35 @@
         skill: "tiktok-workflow",
         skillLabel: "tiktok-workflow",
         skillClass: "skill-tiktok",
-        badge: "Mode B • เสียงดิบ (1219)",
+        badge: "Mode B · เสียงดิบ",
         hot: true,
-        title: "TikTok Workflow Mode B — ใช้เสียงดิบในคลิป ตัดเหลือ 1 เทค",
+        title: "TikTok Mode B (ใช้เสียงดิบ เหลือ 1 เทค)",
         ratio: "9:16",
         ratios: ["9:16"],
-        engine: "CapCut Desktop (macOS) • 60fps",
-        desc: "ตัดเทคเสีย/พูดซ้ำ/เดดแอร์ออกเหลือ 1 เทค คงเสียงพูดจริงในคลิป ใส่ House Look + Slow Zoom + ซับจบในรอบเดียว",
-        bestFor: "คลิปพูดหน้ากล้องที่อัดยาวและใช้เสียงพูดจริงได้เลย",
+        engine: "CapCut Desktop (macOS) · 60fps",
+        desc: "ตัดเทคเสีย พูดซ้ำ และช่วงเงียบออกให้เหลือ 1 เทค คงเสียงพูดจริงในคลิป ใส่สี Slow Zoom และซับจบในรอบเดียว",
+        bestFor: "คลิปพูดหน้ากล้องที่อัดยาวและใช้เสียงจริงจากคลิปได้เลย",
         colors: ["#1C2833", "#86EFAC", "#F0FF00", "#FFFFFF"],
         features: [
-          "ฟังเสียงจริง + silencedetect ตัดคำว่า \"เอาใหม่\" / พูดซ้ำ / ช่วงเงียบออกหมด",
-          "คงเสียงพูดจริงของคุณ (volume: 1.0) ไม่ต้องไปอัดพากย์ทับใหม่",
-          "ใส่ House Look ครบ + Slow Zoom Curve สลับคัต + Auto Scale ข้อความกันล้นขอบ",
-          "ใส่ Hook + Key Points + ซับ Rising Blur-In ตรงเสียงพูดจริง พร้อม Export ทันที"
+          "ฟังเสียงจริงคู่ silencedetect เพื่อตัดคำว่า เอาใหม่ ช่วงพูดซ้ำ และเดดแอร์ออก",
+          "คงเสียงพูดจริงในคลิปที่ volume 1.0 ไม่ต้องอัดพากย์ใหม่",
+          "ใส่ House Look, Slow Zoom Curve สลับคัต และปรับสเกลข้อความไม่ให้ล้นขอบ",
+          "ใส่ Hook, Key Points และซับ Rising Blur-In ให้ตรงเสียงพูดจริงพร้อม Export"
         ],
         specs: [
           "CapCut 9.9.0 Native Draft (capcut-cli lint 0 errors · 0 warnings)",
-          "Retro Funk1095 (0.018) + SFX ตรงจังหวะคัตสำคัญ"
+          "Retro Funk1095 (0.018) + SFX ตามจังหวะคัต"
         ],
         prompt: "ทำ tiktok-workflow Mode B (ใช้เสียงดิบในคลิป ตัดเทคเสียเหลือ 1 เทค + ใส่ซับเลย) ให้โปรเจกต์ ... ครับ",
         previewHtml: `
           <div class="p-bg pv-tt-a">
             <div class="pv-tt-footage"></div>
             <div class="pv-tt-vig"></div>
-            <div class="pv-tt-hook"><div class="t1">พัดลมคล้องคอ!</div><div class="t2">5 ระดับ หนีบเอวได้!</div></div>
+            <div class="pv-tt-hook"><div class="t1">พัดลมคล้องคอ</div><div class="t2">5 ระดับ หนีบเอวได้</div></div>
             <div class="pv-tt-wave">
               <span style="height:8px"></span><span style="height:16px"></span><span style="height:12px"></span><span style="height:18px"></span><span style="height:10px"></span><span style="height:14px"></span>
             </div>
-            <div class="p-cap pv-tt-sub">เสียงพูดจริง <span class="hl">1 เทคเนียนๆ</span></div>
+            <div class="p-cap pv-tt-sub">เสียงพูดจริง <span class="hl">1 เทค</span></div>
           </div>`
       },
       {
@@ -1925,36 +1873,36 @@
         skill: "tiktok-workflow",
         skillLabel: "tiktok-workflow-mode-b-v4",
         skillClass: "skill-tiktok",
-        badge: "🔥 Mode B v4 • Verbatim + LUT 78%",
+        badge: "Mode B v4 · LUT 78%",
         hot: true,
-        title: "TikTok Workflow Mode B v4 — ซับตรงคำพูดทุกคำ + LUT 75–80% + ตัดเทคซ้ำ",
+        title: "TikTok Mode B v4 (ซับตรงทุกคำ + LUT 78%)",
         ratio: "9:16",
         ratios: ["9:16"],
-        engine: "CapCut Desktop (macOS) • 60fps • v4",
-        desc: "อัปเกรด 5 จุดใหญ่: ซับตรงคำพูดทุกคำตาม word timestamps, สเปกขึ้นไม่เกิน 3 จุดเฉพาะตอนพูดเหตุผล, Pocket LUT 75–80%, ตัดเทคซ้ำทับกัน และ Viewer Audit 4 ข้อบังคับ",
-        bestFor: "คลิปพูดหน้ากล้องขายของที่ต้องการซับเป๊ะทุกคำ สีสวยคม LUT 78% ไม่มีเทคซ้ำลอด และผ่าน Viewer Audit 4 ข้อก่อนส่ง",
+        engine: "CapCut Desktop (macOS) · 60fps · v4",
+        desc: "ซับตรงคำพูดทุกคำตาม word timestamps, ขึ้นสเปกไม่เกิน 3 จุดเฉพาะตอนมีเหตุผล, Pocket LUT 75–80%, ตัดเทคซ้ำ และตรวจ Viewer Audit 4 ข้อ",
+        bestFor: "คลิปพูดหน้ากล้องขายของที่ต้องการซับตรงคำ สี LUT 78% และคัดเทคซ้ำออกเกลี้ยง",
         colors: ["#1C2833", "#38BDF8", "#F0FF00", "#10B981"],
         features: [
-          "1. ซับไตเติล Verbatim ตรงคำพูดทุกคำ (ห้ามเรียบเรียง/ดัดแปลง) 2–3 คำ ซิงก์ตรง Whisper word timestamps + ฟังยืนยันจริง (Rising Blur-In 0.5s, ≤ 20 chars/s)",
-          "2. Key Spec Captions น้อยลงแต่คม: ไม่เกิน 3 ครั้งต่อคลิป 1 บรรทัดสั้น ขึ้นเฉพาะช่วงที่พูดเหตุผลรองรับและห้ามซ้ำคำกับซับ",
-          "3. อัปเกรด Pocket 3 LUT เป็น 75–80% (ค่าเริ่มต้น 78%, value ≈ 0.78) แทน 26–30% เดิม + คง House Look (Vignette 26, Green Orange 15, Auto Retouch 25/50, FreeCurveInOut 1.00–1.17x)",
-          "4. บังคับ Duplicate Take Check: ตรวจประโยคซ้ำเกิน ~60% ในระยะ 5 วิ เก็บเฉพาะเทคที่ครบและลื่นที่สุด ลบเทคซ้ำทั้งภาพและเสียง",
-          "5. บังคับ Viewer Audit 4 ข้อทำเองทุกครั้งโดยไม่ต้องสั่ง (ฟังเสียงทวน → แก้คัต/ซับ/สเปกจนผ่านทุกข้อ) + capcut-cli lint 0 errors · 0 warnings"
+          "ซับ Verbatim ตรงคำพูดทุกคำ ทีละ 2–3 คำ ซิงก์ตาม Whisper word timestamps และฟังตรวจซ้ำ (Rising Blur-In 0.5s, ไม่เกิน 20 ตัวอักษร/วิ)",
+          "ขึ้น Key Spec ไม่เกิน 3 ครั้งต่อคลิป ความยาว 1 บรรทัด เฉพาะช่วงที่พูดเหตุผลรองรับและไม่ซ้ำคำกับซับ",
+          "ปรับ Pocket 3 LUT เป็น 75–80% (ค่าตั้งต้น 78%) คง House Look (Vignette 26, Green Orange 15, Retouch 25/50, FreeCurveInOut 1.00–1.17x)",
+          "เช็ก Duplicate Take หากพูดซ้ำเกิน ~60% ในช่วง 5 วิ ให้เก็บเฉพาะเทคที่ลื่นและครบที่สุด ลบเทคซ้ำทั้งภาพและเสียง",
+          "ตรวจ Viewer Audit 4 ข้อทุกครั้งก่อนส่ง พร้อม capcut-cli lint 0 errors · 0 warnings"
         ],
         specs: [
-          "CapCut 9.9.0 Native Draft (Pocket LUT 78% + Verbatim Word-Synced Subtitles + ≤3 Spec Captions + Duplicate Take Check + Viewer Audit 4 ข้อ)",
-          "Source .md: tiktok-workflow-mode-b-v4.md (พร้อมดาวน์โหลดไฟล์ .md เข้ารหัสครบทุกขั้นตอน)"
+          "CapCut 9.9.0 Native Draft (Pocket LUT 78% + Verbatim Subtitles + ≤3 Spec Captions + Viewer Audit 4 ข้อ)",
+          "ไฟล์สกิล: tiktok-workflow-mode-b-v4.md"
         ],
         prompt: "ทำ tiktok-workflow Mode B v4 (ซับตรงคำพูดทุกคำ + สเปกไม่เกิน 3 จุดตรงเหตุผล + Pocket LUT 78% + ตัดเทคซ้ำ + Viewer Audit 4 ข้อ) ให้โปรเจกต์ ... ครับ",
         previewHtml: `
           <div class="p-bg pv-tt-a">
             <div class="pv-tt-footage"></div>
             <div class="pv-tt-vig"></div>
-            <div class="pv-tt-hook"><div class="t1">🔥 Mode B v4</div><div class="t2">ซับเป๊ะทุกคำ • LUT 78% • ตัดเทคซ้ำ!</div></div>
+            <div class="pv-tt-hook"><div class="t1">Mode B v4</div><div class="t2">ซับตรงทุกคำ · LUT 78%</div></div>
             <div class="pv-tt-wave">
               <span style="height:14px"></span><span style="height:20px"></span><span style="height:16px"></span><span style="height:19px"></span><span style="height:15px"></span><span style="height:18px"></span>
             </div>
-            <div class="p-cap pv-tt-sub">อัปเกรด <span class="hl">Mode B v4</span></div>
+            <div class="p-cap pv-tt-sub">CapCut <span class="hl">Mode B v4</span></div>
           </div>`
       },
       {
@@ -1962,26 +1910,26 @@
         skill: "tiktok-workflow",
         skillLabel: "clay-visual-explainer",
         skillClass: "skill-tiktok",
-        badge: "🏺 Clay Explainer • 3D หลังหัว + Split-Screen 60fps",
+        badge: "9:16 Clay Explainer",
         hot: true,
-        title: "Clay Visual-Metaphor Explainer — คลิปเล่าเรื่อง Talking-Head + 3D/ตารางหลังหัว + ไดโอรามา Split-Screen 60fps",
+        title: "Clay Visual Explainer (3D หลังหัว + Split-Screen)",
         ratio: "9:16",
         ratios: ["9:16"],
-        engine: "HyperFrames + GSAP + Apple Vision Cutout • 60fps",
-        desc: "สไตล์คลิปพูดหน้ากล้องเล่าเรื่อง/แชร์ความรู้โทนอบอุ่น (ครีมอุ่น + สลีท + ดินปั้นส้มอิฐ): เจาะตัวคนพูดด้วย Apple Vision ซ้อนตัวอักษร 3D และพื้นหลังลายตารางไว้ด้านหลังหัวจริง สลับ Split-Screen ไดโอรามาภาพเปรียบเปรย 60fps (ฟิล์มสตริป, กราฟเทียบความสมูท, กรรไกรตัดเดดแอร์, มาสคอตดินปั้น) พร้อมซับไทยเน้นสี Keyword และ SFX ครบชุด",
-        bestFor: "คลิปแชร์ความรู้ รีวิวเครื่องมือ เล่าเบื้องหลัง หรือ Storytelling Talking-Head ความยาว 45–120 วินาที ที่อยากดึงคนดูให้ดูเพลินจนจบด้วยภาพเปรียบเปรยและมิติหน้า-หลังตัว",
+        engine: "HyperFrames + GSAP + Apple Vision · 60fps",
+        desc: "คลิปเล่าเรื่องโทนครีมอุ่นกับดินปั้นส้มอิฐ เจาะตัวคนพูดด้วย Apple Vision ซ้อนตัวอักษร 3D หลังหัว สลับไดโอรามา Split-Screen 60fps",
+        bestFor: "คลิปแชร์ความรู้ รีวิวเครื่องมือ หรือเล่าเบื้องหลังความยาว 45–120 วินาที",
         colors: ["#F4EDE4", "#1D3347", "#E56B3C", "#F0FF00"],
         features: [
-          "🧠 Apple Vision Behind-Head Depth (เจาะตัวคนพูดพื้นใส VP9 Alpha): ซ้อนตัวอักษร 3D Extruded ขนาดใหญ่และพื้นหลังลายตาราง Vintage Drafting Grid ไว้ด้านหลังหัวและลำตัวคนพูดจริงแบบเรียลไทม์",
-          "🏺 Visual Metaphor Split-Screen (จอบน 44% ไดโอรามา 60fps): แปลงคำพูดเป็นภาพเปรียบเปรยที่มีชีวิต (แถบฟิล์มเฟรมจริง + แว่นขยาย, กราฟเทียบกระตุก vs สมูท, รางไทม์ไลน์กรรไกรฉับตัดช่วงเงียบ, ตรายางปั๊มสรุป)",
-          "✨ Live Visual Cues ตรงคำพูดเป๊ะๆ: รองรับคิวภาพสดตามที่คนพูดเอ่ยถึง (การ์ดลอยเหนือหัว, พื้นหลังลายตารางหลังตัว, เปลี่ยนสไตล์ซับสด, มาสคอตดินปั้นโผล่โต้ตอบ)",
-          "🎨 Warm Editorial Craft Palette: คุมโทนครีมอุ่น (#F4EDE4) + น้ำเงินสลีท (#1D3347) + ดินปั้นส้มอิฐ (#E56B3C) + จุดเน้นเหลือง (#F0FF00) อ่านง่าย สบายตา ไม่แข็งแบบกราฟิก AI ทั่วไป",
-          "🔊 Broadcast Audio + ซับเน้น Keyword: ถอดเสียง Whisper ระดับคำ ซับไทยคำสั้นเน้นสีส้มอิฐเฉพาะคำสำคัญ + มาสเตอร์เสียงพูดคู่ BGM Groovy เบาๆ และ Micro-SFX (Pop / Whoosh / Snip / Stamp / Chime)"
+          "เจาะตัวคนพูดพื้นใส (VP9 Alpha) ด้วย Apple Vision เพื่อวางตัวอักษร 3D และพื้นตารางไว้ด้านหลังหัวและลำตัวจริง",
+          "สลับ Split-Screen จอบน 44% เป็นภาพเปรียบเปรย 60fps เช่น แถบฟิล์ม กราฟเทียบความลื่น กรรไกรตัดเดดแอร์ และตรายางสรุป",
+          "รองรับคิวภาพตามคำพูดสด เช่น การ์ดลอยเหนือหัว พื้นหลังลายตาราง และมาสคอตดินปั้น",
+          "คุมโทนสีครีมอุ่น (#F4EDE4), น้ำเงินสลีท (#1D3347), ส้มอิฐ (#E56B3C) และเหลือง (#F0FF00)",
+          "ถอดเสียง Whisper ระดับคำ ใส่ซับเน้นสีส้มอิฐเฉพาะคำสำคัญ คู่ BGM เบาๆ และ Micro-SFX (Pop, Whoosh, Snip, Stamp, Chime)"
         ],
         specs: [
-          "HyperFrames 1080×1920 60fps H.264 + AAC 48kHz (-15 ถึง -16 LUFS) + macOS Apple Vision Person Segmentation",
-          "3-Mode Layout Rotation: Talking-Head + Behind-Head 3D / Split-Screen Top Diorama (44%) / Live Interactive Cues",
-          "Source .md: clay-visual-explainer.md (สกิลครบชุดพร้อมนำไปพัฒนาต่อและสั่งงานข้ามเครื่องได้ทันที)"
+          "HyperFrames 1080×1920 60fps H.264 + AAC 48kHz (-15 ถึง -16 LUFS) + macOS Apple Vision",
+          "สลับ 3 มุม: Behind-Head 3D / Split-Screen Top Diorama (44%) / Live Visual Cues",
+          "ไฟล์สกิล: clay-visual-explainer.md"
         ],
         prompt: "ตัดต่อคลิปพูดหน้ากล้องแนวตั้ง 9:16 (1080×1920, 60fps) สไตล์ clay-visual-explainer (Visual Metaphor + Behind-Head Depth + Split-Screen Diorama): 1) ถอดเสียงคำพูดด้วย Whisper ระดับคำเพื่อซิงก์ภาพเปรียบเปรย ซับ และ SFX ให้ตรงจังหวะพูดทุกประโยค 2) ใช้ macOS Apple Vision Person Segmentation ตัดเจาะตัวคนพูดเป็นพื้นใส (VP9 Alpha .webm) ช่วงไฮไลต์เพื่อซ้อนตัวอักษร 3D และพื้นหลังลายตารางไว้ด้านหลังหัวและลำตัวจริง 3) ใช้โทนสี Warm Editorial Craft (ครีมอุ่น #F4EDE4 + น้ำเงินสลีท #1D3347 + ดินปั้นส้มอิฐ #E56B3C + จุดเน้นเหลือง #F0FF00) สลับ 3 มุมภาพ (Talking-Head + ของลอยหน้า-หลังตัว + มาสคอตดินปั้น / Split-Screen จอบน 44% ไดโอรามาแอนิเมชัน 60fps สื่อความหมายตามคำพูด / Live Visual Cues ตรงคำพูด) 4) ใส่ซับไทยคำสั้น LINE Seed Sans TH Bold เน้นสีส้มอิฐ (#FF7A45) เฉพาะ Keyword ทุกบรรทัด 5) มิกซ์เสียงพูดคมชัดคู่ BGM แนว Groovy เบาๆ + Micro-SFX รับทุกจังหวะ พร้อมตรวจ Snapshot ทุกซีนแล้วเรนเดอร์ MP4 1080×1920 60fps ให้ไฟล์คลิป ... ครับ",
         previewHtml: `
@@ -2001,32 +1949,32 @@
         skill: "tiktok-workflow",
         skillLabel: "tiktok-workflow-mode-b-v6",
         skillClass: "skill-tiktok",
-        badge: "🧊 Mode B v6 • J-Cut Hook + Liquid Glass 60fps",
+        badge: "Mode B v6 · Liquid Glass",
         hot: true,
-        title: "TikTok Workflow Mode B v6 — J-Cut เสียงพูดเปิดหัว + Bezier Zoom Curve + อนิเมชั่น Liquid Glass 60fps",
+        title: "TikTok Mode B v6 (J-Cut + Liquid Glass)",
         ratio: "9:16",
         ratios: ["9:16"],
-        engine: "CapCut Desktop (macOS) + HyperFrames ProRes 4444 Alpha • 60fps",
-        desc: "อัปเกรดการตัดต่อรีวิวสินค้าให้ลื่นและดูเหมือนคนตัดจริงทุกคลิป: เปิดหัว 5 ช็อตพร้อม J-Cut เสียงพูดทันทีไม่เงียบ, ซูมเข้า-ออกด้วยกราฟเคิร์ฟ Bezier บนฟุตเทจจริง, เสริมอนิเมชั่นกระจกใส Apple Liquid Glass 60fps แบบ Motion Blur แค่ 2–4 จุดเฉพาะตัวตามสินค้าไม่ซ้ำแพทเทิร์น และคงซับ/ไตเติล/สีไว้ใน CapCut ตามปกติ",
-        bestFor: "คลิปรีวิวสินค้าและป้ายยา TikTok / Reels / Shorts ที่อยากได้จังหวะตัดต่อมีชีวิตชีวา ซูมกราฟสนุก มีอนิเมชั่นกระจกใสระดับสตูดิโอแทรกพอดีๆ โดยไม่ซ้ำซากและไม่รก",
+        engine: "CapCut Desktop + HyperFrames ProRes Alpha · 60fps",
+        desc: "เปิดคลิป 5 ช็อตพร้อม J-Cut เสียงพูดทันที ใส่ซูม Bezier Curve บนฟุตเทจจริง และแทรกกราฟิกกระจกใส 60fps เฉพาะ 2–4 จุดตามสินค้า",
+        bestFor: "คลิปรีวิวสินค้า TikTok และ Reels ที่อยากเพิ่มกราฟิกกระจกใสพอประมาณโดยไม่ซ้ำแพทเทิร์น",
         colors: ["#0B1018", "#1B2D44", "#E2ECF8", "#34D399"],
         features: [
-          "🎙️ J-Cut Voiceover Opening (ไม่ปล่อยเปิดคลิปเงียบ): ยำ 5 ช็อตไฮไลต์ (0.55 วิ/ช็อต) พร้อมดึงเสียงพากย์จริงมาเริ่มทับช่วงเปิดทันที (หรือเปิดเสียงสินค้าจริง 1.3 วิสำหรับคลิปลำโพง/ไมค์แล้ว J-Cut เสียงพูดต่อทันที)",
-          "📈 Bezier Graph-Curve Zooms (FreeCurveInOut): ใส่กราฟซูมเข้า-ซูมออกแบบพุ่งเร็วแล้วชะลอนุ่ม (1.00 ↔ 1.16) บนฟุตเทจจริงใน CapCut พร้อม Micro-SFX (Pop / Chime / Soft Whoosh) รับทุกจังหวะ",
-          "🧊 Apple Liquid Glass Overlays (HyperFrames ProRes 4444 Alpha 60fps): เรนเดอร์เฉพาะอนิเมชั่นพื้นใสขอบกระจกเงา ไม่มีขอบสีเหลือง ไม่มีลูกศร PNG นิ่ง และไม่มีป้าย Outro ตะกร้า วางแยกชิ้นบน Overlay Track ใน CapCut",
-          "🎨 Anti-Template ไม่ซ้ำกันทุกคลิป: ออกแบบอนิเมชั่นแค่ 2–4 จุดให้ตรงกับธรรมชาติของสินค้านั้นๆ (เช่น ไทล์กระจก 3D รวมร่างเป็นแคปซูล, ปุ่ม Toggle สไลด์สเปก, ใบพัดหมุนจริง, ระดับน้ำไหลขึ้น, ป้ายหมุนสลับเมนู หรือแถบคลื่นเสียง EQ) ห้ามทำเปิดหัวการ์ดเหมือนกันทุกคลิป",
-          "🎬 คง Workflow CapCut 100% + Smart LUT Split: ซับ Verbatim ตรงคำพูดทุกคำ (Rising Blur-In 0.5s), ไตเติลเปิดคลิป, Pocket LUT 78% เฉพาะฟุต D-Log M (เว้นฟุต Rec.709 เช่น iPhone อัตโนมัติ), ตัดเดดแอร์/เทคซ้ำ, Viewer Audit 4 ข้อ และ capcut-cli lint 0 errors · 0 warnings"
+          "เปิดหัวด้วย 5 ช็อตไฮไลต์ (0.55 วิ/ช็อต) พร้อมดึงเสียงพูดเริ่มแบบ J-Cut ทันที (ถ้าเป็นลำโพงหรือไมค์ ให้เปิดเสียงสินค้าจริง 1.3 วิก่อนแล้วต่อเสียงพูด)",
+          "ใส่กราฟซูม Bezier (FreeCurveInOut, 1.00 ถึง 1.16) บนฟุตเทจจริงใน CapCut คู่ Micro-SFX เบาๆ",
+          "เรนเดอร์เฉพาะกราฟิกกระจกใสพื้นโปร่ง ProRes 4444 Alpha 60fps วางบน Overlay Track โดยไม่ใส่ขอบเหลือง ลูกศร PNG นิ่ง หรือป้าย Outro ตะกร้า",
+          "ออกแบบกราฟิกแค่ 2–4 จุดให้เข้ากับสินค้าชิ้นนั้นๆ เช่น ปุ่มสไลด์สเปก ใบพัดหมุน ระดับน้ำ หรือแถบคลื่นเสียง ไม่ใช้การ์ดเปิดหัวซ้ำทุกคลิป",
+          "คงงานซับ Verbatim, ไตเติล, Pocket LUT 78% เฉพาะฟุต D-Log M (เว้น Rec.709), ตัดเทคซ้ำ, Viewer Audit 4 ข้อ และ capcut-cli lint 0 errors"
         ],
         specs: [
-          "CapCut Desktop 10.0 Native Timeline + HyperFrames 60fps ProRes 4444 Alpha (.mov yuva444p12le) Overlay Track",
-          "Motion Grammar: Whip Fly-In/Out พร้อม Directional Motion Blur + Diagonal Glass Sheen + FreeCurveInOut Bezier Zooms + Tactile Micro-SFX",
-          "Source .md: tiktok-workflow-mode-b-v6.md (ไฟล์คำสั่งครบชุดพร้อมใช้งานข้ามเครื่องได้ทันที ไม่อ้างอิงโปรเจกต์ภายใน)"
+          "CapCut Desktop 10.0 + HyperFrames 60fps ProRes 4444 Alpha (.mov yuva444p12le)",
+          "Whip Fly-In/Out + Motion Blur + FreeCurveInOut Bezier Zooms + Micro-SFX",
+          "ไฟล์สกิล: tiktok-workflow-mode-b-v6.md"
         ],
-        prompt: "ตัดต่อคลิปรีวิวสินค้าแนวตั้ง 9:16 ใน CapCut สไตล์ Mode B v6 (J-Cut Hook + Bezier Zoom Curve + Liquid Glass Motion 60fps): 1) เปิดหัวด้วยยำ 5 ช็อตไฮไลต์ (0.55 วิ/ช็อต) พร้อมดึงเสียงพากย์จริงมาเริ่มแบบ J-Cut ทับช่วงเปิดทันที ห้ามปล่อยช่วงเปิดเงียบไร้เสียงคนพูด (ถ้าเป็นคลิปลำโพง/ไมค์ให้เปิดเสียงสินค้าจริง 1.2–1.3 วิแล้ว J-Cut เสียงพูดต่อทันที) 2) ใส่กราฟซูมเข้า-ซูมออกแบบ Bezier Curve (FreeCurveInOut พุ่งเร็วแล้วชะลอนุ่ม 1.00 ↔ 1.16) บนฟุตเทจจริง 3) ใช้ CapCut ทำซับ Verbatim ตรงคำพูดทุกคำ, ไตเติลเปิดคลิป, Pocket LUT 78% เฉพาะฟุต D-Log M (เว้นฟุต Rec.709 เช่น iPhone), ตัดเดดแอร์/เทคซ้ำ และ BGM ตามปกติ ห้ามใส่ป้าย Outro ตะกร้าและห้ามใช้ลูกศร PNG นิ่ง 4) สร้างอนิเมชั่นเสริมด้วย HyperFrames + GSAP เรนเดอร์พื้นใส ProRes 4444 Alpha (.mov 60fps) วางบน Overlay Track แค่ 2–4 จุดต่อคลิป ในสไตล์ Apple Liquid Glass (กระจกใสขอบเงาสะท้อนแสง ไม่มีขอบสีเหลืองบนการ์ด) ใช้แอนิเมชันพุ่งปาดพร้อม Motion Blur จริง และออกแบบลูกเล่นเฉพาะตัวตามสินค้าห้ามทำเปิดหัวหรือการ์ดซ้ำกันทุกคลิป 5) ใส่ Micro-SFX เบาๆ รับทุกจังหวะเด้ง/ซูม (เบา SFX ช่วงเปิดไม่ให้กลบเสียงพากย์) พร้อมตรวจ Viewer Audit 4 ข้อ + capcut-cli lint 0 errors · 0 warnings ให้โปรเจกต์ ... ครับ",
+        prompt: "ตัดต่อคลิปรีวิวสินค้าแนวตั้ง 9:16 ใน CapCut สไตล์ Mode B v6 (J-Cut Hook + Bezier Zoom Curve + Liquid Glass Motion 60fps): 1) เปิดหัวด้วยยำ 5 ช็อตไฮไลต์ (0.55 วิ/ช็อต) พร้อมดึงเสียงพากย์จริงมาเริ่มแบบ J-Cut ทับช่วงเปิดทันที ห้ามปล่อยช่วงเปิดเงียบไร้เสียงคนพูด (ถ้าเป็นคลิปลำโพง/ไมค์ให้เปิดเสียงสินค้าจริง 1.2–1.3 วิแล้ว J-Cut เสียงพูดต่อทันที) 2) ใส่กราฟซูมเข้า-ซูมออกแบบ Bezier Curve (FreeCurveInOut พุ่งเร็วแล้วชะลอนุ่ม 1.00 - 1.16) บนฟุตเทจจริง 3) ใช้ CapCut ทำซับ Verbatim ตรงคำพูดทุกคำ, ไตเติลเปิดคลิป, Pocket LUT 78% เฉพาะฟุต D-Log M (เว้นฟุต Rec.709 เช่น iPhone), ตัดเดดแอร์/เทคซ้ำ และ BGM ตามปกติ ห้ามใส่ป้าย Outro ตะกร้าและห้ามใช้ลูกศร PNG นิ่ง 4) สร้างอนิเมชั่นเสริมด้วย HyperFrames + GSAP เรนเดอร์พื้นใส ProRes 4444 Alpha (.mov 60fps) วางบน Overlay Track แค่ 2–4 จุดต่อคลิป ในสไตล์ Apple Liquid Glass (กระจกใสขอบเงาสะท้อนแสง ไม่มีขอบสีเหลืองบนการ์ด) ใช้แอนิเมชันพุ่งปาดพร้อม Motion Blur จริง และออกแบบลูกเล่นเฉพาะตัวตามสินค้าห้ามทำเปิดหัวหรือการ์ดซ้ำกันทุกคลิป 5) ใส่ Micro-SFX เบาๆ รับทุกจังหวะเด้ง/ซูม (เบา SFX ช่วงเปิดไม่ให้กลบเสียงพากย์) พร้อมตรวจ Viewer Audit 4 ข้อ + capcut-cli lint 0 errors · 0 warnings ให้โปรเจกต์ ... ครับ",
         previewHtml: `
           <div class="p-bg pv-tt-a" style="background:radial-gradient(ellipse 90% 45% at 50% 15%, rgba(92,138,196,0.35), transparent 70%), linear-gradient(180deg, #1b2d44 0%, #0d1420 100%);">
             <div class="pv-tt-vig"></div>
-            <div style="position:absolute;top:16%;left:50%;transform:translateX(-50%);padding:6px 14px;border-radius:999px;background:linear-gradient(145deg,rgba(255,255,255,0.28),rgba(20,32,48,0.62));border:1.5px solid rgba(255,255,255,0.6);box-shadow:0 8px 20px rgba(0,0,0,0.45);color:#fff;font-size:11px;font-weight:700;white-space:nowrap;">🧊 Liquid Glass 60fps</div>
+            <div style="position:absolute;top:16%;left:50%;transform:translateX(-50%);padding:6px 14px;border-radius:999px;background:linear-gradient(145deg,rgba(255,255,255,0.28),rgba(20,32,48,0.62));border:1.5px solid rgba(255,255,255,0.6);box-shadow:0 8px 20px rgba(0,0,0,0.45);color:#fff;font-size:11px;font-weight:700;white-space:nowrap;">Liquid Glass 60fps</div>
             <div style="position:absolute;top:41%;left:50%;transform:translateX(-50%);display:flex;gap:6px;">
               <div style="width:42px;height:38px;border-radius:10px;background:rgba(255,255,255,0.18);border:1.2px solid rgba(255,255,255,0.55);display:flex;align-items:center;justify-content:center;color:#fff;font-size:9px;font-weight:700;">J-Cut</div>
               <div style="width:42px;height:38px;border-radius:10px;background:rgba(255,255,255,0.24);border:1.2px solid rgba(255,255,255,0.7);display:flex;align-items:center;justify-content:center;color:#fff;font-size:9px;font-weight:700;">Curve</div>
@@ -2040,33 +1988,33 @@
         skill: "tiktok-workflow",
         skillLabel: "tiktok-workflow-mode-b-v5",
         skillClass: "skill-tiktok",
-        badge: "🚀 Mode B v5 • VO HookMix + การ์ดกราฟิกสเปก",
+        badge: "Mode B v5 · VO + การ์ดสเปก",
         hot: true,
-        title: "TikTok Workflow Mode B v5 — Hook ยำวิดีโอ 5 ช็อต + พากย์ทับ B-Roll + การ์ดสเปกรีเสิร์ช + Demo PiP",
+        title: "TikTok Mode B v5 (Hook 5 ช็อต + การ์ดสเปก)",
         ratio: "9:16",
         ratios: ["9:16"],
-        engine: "CapCut Desktop (macOS) • 60fps • v5 (≤ 60s)",
-        desc: "ต่อยอด Mode B v4 สำหรับคลิปรีวิวพากย์ทับ B-Roll: เปิด Hook ยำวิดีโอล้วน 5 ช็อต, ซิงก์เสียงพากย์ 1-ต่อ-1 (รองรับคลิปรีวิวสเปกไม่เกิน 1 นาที), เจนการ์ด Dark-Glass PNG สเปกจากการรีเสิร์ช, แทรกคลิปทดสอบเสียงจริง PiP + LUT 78% + Viewer Audit 4 ข้อ",
-        bestFor: "คลิปรีวิวสินค้าแบบพากย์ทับ B-Roll ที่อยากได้ Hook ยำวิดีโอหยุดนิ้วตั้งแต่ 3 วิแรก + การ์ดกราฟิกสเปกสวยระดับสตูดิโอ + แทรกคลิปทดสอบจริง (ต้นแบบโปรเจกต์ 1228 & 1229)",
+        engine: "CapCut Desktop (macOS) · 60fps · ≤ 60s",
+        desc: "สำหรับคลิปรีวิวพากย์ทับ B-Roll: เปิดด้วย 5 ช็อตไฮไลต์ ซิงก์เสียงพากย์ 1-ต่อ-1 สร้างการ์ดสเปก Dark-Glass PNG และแทรกคลิปทดสอบจริงแบบ PiP",
+        bestFor: "คลิปรีวิวสินค้าพากย์ทับ B-Roll ที่ต้องโชว์สเปกจากการรีเสิร์ชและคลิปทดสอบเสียงจริง (ต้นแบบ 1228 และ 1229)",
         colors: ["#0E1320", "#00F0FF", "#F0FF00", "#A855F7"],
         features: [
-          "⚡ Video-Only 5-Shot Montage Hook (0.00–2.80 วิ): ตัดยำ 5 ช็อตไฮไลต์เด็ดของสินค้า (0.55–0.60 วิ/ช็อต) เปิดหัวพร้อม Hook บน-ล่างและ SFX ปั๊มหยุดนิ้วทันที",
-          "🎙️ VO-First 2-Step & Long-Form Spec Sync (≤ 60 วิ): วางโครง+บทพากย์ให้ก่อน หรือรับ Voiceover* มาหั่นเทคซ้ำ (เอาใหม่ / ไม่ใช่ไม่เอา) + เดดแอร์ ≥ 0.25 วิ + บูสต์เสียงบาลานซ์ + ซิงก์ทุกช็อต 1-ต่อ-1",
-          "📊 Research Graphic Cards (Dark-Glass PNG 1840×840): เจนการ์ดกราฟิกสเปกจากการรีเสิร์ช (เช่น Polar Pattern, ปุ่มมัลติฟังก์ชัน, การรองรับ/ประกันศูนย์) ฟอนต์ LINE Seed Sans TH Bold วางโซน y=0.24 ไม่ชนซับ",
-          "🎧 Real Demo PiP (ไร้ขอบดำ 9:16): แทรกคลิปทดสอบจริง (เช่น เสียงจากไมค์.mp4, vol 1.0) เป็น PiP ตรงกลางบนพื้นหลัง B-Roll เต็มจอ พร้อมซับ Verbatim ตรงคำพูดจริงทุกคำ",
-          "🔥 ครบสเปก Mode B v4: ซับ Verbatim 2–3 คำ (Rising Blur-In 0.5s) + สเปกไม่เกิน 3 จุดตรงเหตุผล + Pocket LUT 78% + Auto Retouch 25/50 + FreeCurveInOut Slow Zoom + ฟังเสียงจริงตรวจ Viewer Audit 4 ข้อ + capcut-cli lint 0 errors"
+          "เปิดหัว 0.00–2.80 วิด้วย 5 ช็อตไฮไลต์ (0.55–0.60 วิ/ช็อต) คู่ข้อความ Hook บน-ล่างและ SFX",
+          "วางโครงกับบทพากย์ให้ก่อน หรือรับไฟล์ Voiceover มาตัดเทคซ้ำกับเดดแอร์ ≥ 0.25 วิ แล้วซิงก์ทุกช็อต 1-ต่อ-1 (ไม่เกิน 60 วิ)",
+          "สร้างการ์ดสเปก Dark-Glass PNG 1840×840 ฟอนต์ LINE Seed Sans TH Bold วางที่ y=0.24 ไม่ชนซับ",
+          "แทรกคลิปทดสอบจริง (เช่น เสียงจากไมค์.mp4, vol 1.0) เป็น PiP ตรงกลางบน B-Roll เต็มจอ พร้อมซับตรงคำพูดจริง",
+          "คงสเปก Mode B v4: ซับ Verbatim 2–3 คำ, สเปกไม่เกิน 3 จุด, Pocket LUT 78%, Retouch 25/50, Slow Zoom และ Viewer Audit 4 ข้อ"
         ],
         specs: [
-          "CapCut 10.0 Native Draft (5-Shot Video Hook + Dark-Glass Research PNG Cards + Real Demo PiP + Pocket LUT 78% + ≤3 Spec Key Points + Verbatim Subtitles + Viewer Audit 4 ข้อ)",
-          "ต้นแบบอ้างอิง: โปรเจกต์ 1228 (สาย Amazfit 22.48 วิ) & 1229 (ไมค์ ONIKUMA M530 55.42 วิ + 3 การ์ดรีเสิร์ช + คลิปเสียงจริง)",
-          "Source .md: tiktok-workflow-mode-b-v5.md (พร้อมดาวน์โหลดไฟล์ .md เข้ารหัสครบทุกขั้นตอน)"
+          "CapCut 10.0 Native Draft (5-Shot Hook + Dark-Glass PNG Cards + Real Demo PiP + Pocket LUT 78%)",
+          "ต้นแบบอ้างอิง: โปรเจกต์ 1228 (สาย Amazfit 22.48 วิ) และ 1229 (ไมค์ ONIKUMA M530 55.42 วิ)",
+          "ไฟล์สกิล: tiktok-workflow-mode-b-v5.md"
         ],
         prompt: "ทำ tiktok-workflow Mode B v5 (Hook ยำวิดีโอล้วน 5 ช็อต + พากย์ทับ B-Roll ซิงก์ 1-ต่อ-1 รองรับ ≤ 60 วิ + การ์ดกราฟิกสเปกจากการรีเสิร์ช + แทรกคลิปทดสอบจริง PiP + ซับตรงคำพูดทุกคำ + สเปกไม่เกิน 3 จุดตรงเหตุผล + Pocket LUT 78% + ตัดเทคซ้ำ + Viewer Audit 4 ข้อ) ให้โปรเจกต์ ... ครับ",
         previewHtml: `
           <div class="p-bg pv-tt-a">
             <div class="pv-tt-footage"></div>
             <div class="pv-tt-vig"></div>
-            <div class="pv-tt-hook"><div class="t1">🚀 Mode B v5</div><div class="t2">Hook ยำ 5 ช็อต • การ์ดสเปก • LUT 78%!</div></div>
+            <div class="pv-tt-hook"><div class="t1">Mode B v5</div><div class="t2">Hook 5 ช็อต · การ์ดสเปก · LUT 78%</div></div>
             <div class="pv-tt-wave">
               <span style="height:15px"></span><span style="height:22px"></span><span style="height:17px"></span><span style="height:21px"></span><span style="height:16px"></span><span style="height:20px"></span>
             </div>
@@ -2078,37 +2026,37 @@
         skill: "tiktok-workflow",
         skillLabel: "tiktok-workflow",
         skillClass: "skill-tiktok",
-        badge: "⚡ Mode B v2 + Hook Montage • ตัดยำไฮไลท์เปิดคลิป",
+        badge: "Mode B v2 + HookMix",
         hot: true,
-        title: "TikTok Workflow Mode B v2 + Hook Montage — ตัดยำไฮไลท์เปิดคลิป",
+        title: "TikTok Mode B v2 + Hook Montage",
         ratio: "9:16",
         ratios: ["9:16"],
-        engine: "CapCut Desktop (macOS) • 60fps • Hook Overlay",
-        desc: "ต่อยอด Mode B v2: ดึงช็อตเด็ดมาตัดยำไฮไลท์เปิดหัว 3–4 วิบน Overlay Track 1 ซิงก์เสียงพูด + ข้อความเหลือง + SFX ปั๊มทุกคัต",
-        bestFor: "คลิปรีวิวที่มีช็อตโชว์ผลลัพธ์ชัด อยากหยุดนิ้วตั้งแต่ 3 วิแรก",
+        engine: "CapCut Desktop (macOS) · 60fps · Hook Overlay",
+        desc: "ดึง 3 ช็อตเด่นจากกลาง-ท้ายคลิปมาตัดสลับเปิดหัว 3–4 วิบน Overlay Track 1 ซิงก์กับเสียงพูดต้นคลิป คู่ข้อความเหลืองและ SFX",
+        bestFor: "คลิปรีวิวที่มีช็อตเห็นผลลัพธ์ชัดและอยากดึงขึ้นมาเปิดใน 3 วิแรก",
         colors: ["#1C2833", "#F0FF00", "#38BDF8", "#FFFFFF"],
         features: [
-          "⚡ Rapid Highlight Hook Montage (0.00–3.6s): ดึง 3 ช็อตเด็ดจากกลาง-ท้ายคลิปมาสับตัดยำ (0.85–0.95s/ช็อต) บน Overlay Track 1 ซิงก์ตรงคำพูดสำคัญในประโยคเปิด",
-          "สลับข้อความ Hook ล่างสีเหลือง (#F0FF00) ทีละจังหวะตามช็อตไฮไลท์ (≤ 20 chars/sec, Safe-Zone 100%) + SFX ปั๊มครบทุกจุดตัด (patchon → click → snap → boom)",
-          "ได้สเปก Mode B v2 ครบทุกข้อ: ตัดเดดแอร์ ≥ 0.25s + ลด \"นะครับ\" พอดีๆ + FreeCurveInOut แทร็กใบหน้า/สินค้า + Auto Retouch (Whitening 25 / Even 50) + รอบตรวจมุมคนดูจริง",
-          "สร้างเป็นโปรเจกต์แยก (*_HookMix) คู่กับเวอร์ชันปกติ เพื่อให้เปรียบเทียบและแก้ช็อตบน Track 1 ใน CapCut ต่อได้อิสระโดยไม่กระทบเสียงหลัก"
+          "ดึง 3 ช็อตเด่น (0.85–0.95 วิ/ช็อต) มาวางบน Overlay Track 1 ช่วง 0.00–3.6 วิ ให้ตรงกับประโยคเปิด",
+          "สลับข้อความ Hook สีเหลือง (#F0FF00) ตามช็อต (ไม่เกิน 20 ตัวอักษร/วิ, อยู่ใน Safe Zone) คู่ SFX ทุกจุดตัด",
+          "คงเงื่อนไข Mode B v2: ตัดเดดแอร์ ≥ 0.25 วิ, ลดคำว่า นะครับ พอดีๆ, ซูม FreeCurveInOut, Auto Retouch 25/50 และตรวจมุมคนดู",
+          "แยกโปรเจกต์เป็น *_HookMix คู่กับไฟล์ปกติ เพื่อให้แก้ช็อตบน Track 1 ใน CapCut ต่อได้โดยไม่กระทบเสียงหลัก"
         ],
         specs: [
-          "CapCut 9.9.0 Native Draft (Track 0 เสียงจริง + Track 1 Overlay Highlight ปิดเสียง + FreeCurveInOut + Auto Retouch + capcut-cli lint 0 errors)",
-          "ต้นแบบอ้างอิง: โปรเจกต์ 40_Waist_Fan_HookMix (เป่าเข้าเสื้อพอง → แผ่นเย็นมีไอจริง → ไฟฉายแรง+SOS → แรง 200 ระดับ)"
+          "CapCut 9.9.0 Native Draft (Track 0 เสียงจริง + Track 1 Overlay ปิดเสียง + capcut-cli lint 0 errors)",
+          "ต้นแบบอ้างอิง: โปรเจกต์ 40_Waist_Fan_HookMix"
         ],
         prompt: "ทำ tiktok-workflow Mode B v2 + Hook Montage (ตัดยำไฮไลท์ช็อตเด็ด 3–4 วิแรกบน Overlay Track 1 ซิงก์ตรงเสียงพูดเปิดคลิป + สลับข้อความ Hook เหลืองทีละจังหวะ + SFX ปั๊มทุกคัต + ตัดเดดแอร์กระชับ + ลดนะครับพอดีๆ + ซูมเคิร์ฟแทร็กใบหน้า + Auto Retouch + ตรวจมุมคนดูจริง) ให้โปรเจกต์ ... ครับ",
         previewHtml: `
           <div class="p-bg pv-tt-a">
             <div class="pv-tt-footage"></div>
             <div class="pv-tt-vig"></div>
-            <div class="pv-tt-hook"><div class="t1">⚡ Hook Montage</div><div class="t2">ตัดยำไฮไลท์ 3.5 วิแรก!</div></div>
+            <div class="pv-tt-hook"><div class="t1">Hook Montage</div><div class="t2">ตัดยำไฮไลท์ 3.5 วิแรก</div></div>
             <div class="pv-tt-hm-strip">
-              <div class="pv-tt-hm-cut"><b>0.0s</b><span>ช็อตเด็ด 1</span></div>
-              <div class="pv-tt-hm-cut"><b>1.0s</b><span>ช็อตเด็ด 2</span></div>
-              <div class="pv-tt-hm-cut"><b>1.9s</b><span>ช็อตเด็ด 3</span></div>
+              <div class="pv-tt-hm-cut"><b>0.0s</b><span>ช็อตเด่น 1</span></div>
+              <div class="pv-tt-hm-cut"><b>1.0s</b><span>ช็อตเด่น 2</span></div>
+              <div class="pv-tt-hm-cut"><b>1.9s</b><span>ช็อตเด่น 3</span></div>
             </div>
-            <div class="p-cap pv-tt-sub">เสียงพูดลื่น <span class="hl">ภาพสับหยุดนิ้ว</span></div>
+            <div class="p-cap pv-tt-sub">เสียงพูดลื่น <span class="hl">เปิดหัวไว</span></div>
           </div>`
       }
     ];
@@ -2145,7 +2093,6 @@
     const resultLabel = document.getElementById("result-label");
     const toastEl = document.getElementById("toast");
     const searchInput = document.getElementById("search-input");
-    const topTopicInput = document.getElementById("top-topic-input");
     const pbTopicInput = document.getElementById("pb-topic");
     const pbNotesInput = document.getElementById("pb-notes");
     const pbPromptEl = document.getElementById("pb-prompt");
@@ -2159,12 +2106,12 @@
 
     function copyText(text) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast("✓ ก๊อปปี้คำสั่งแล้ว — วางใน agy CLI ได้เลย!"));
+        navigator.clipboard.writeText(text).then(() => showToast("ก๊อปปี้คำสั่งแล้ว"));
       } else {
         const ta = document.createElement("textarea");
         ta.value = text; document.body.appendChild(ta); ta.select();
         document.execCommand("copy"); document.body.removeChild(ta);
-        showToast("✓ ก๊อปปี้คำสั่งแล้ว — วางใน agy CLI ได้เลย!");
+        showToast("ก๊อปปี้คำสั่งแล้ว");
       }
     }
 
@@ -2269,10 +2216,10 @@
       });
 
       const catTotal = STYLES.filter(s => catalogSkills.includes(s.skill)).length;
-      resultLabel.textContent = `${filtered.length} / ${catTotal} styles`;
+      resultLabel.textContent = `${filtered.length} / ${catTotal} สไตล์`;
 
       if (!filtered.length) {
-        gridEl.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:64px 20px; color:var(--muted); font-size:14px;">ไม่พบสไตล์ที่ตรงกับเงื่อนไข — ลองล้างคำค้นหาหรือเปลี่ยนตัวกรองครับ</div>`;
+        gridEl.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:64px 20px; color:var(--muted); font-size:14px;">ไม่พบสไตล์ที่ตรงเงื่อนไข ลองล้างคำค้นหาหรือเปลี่ยนตัวกรอง</div>`;
         return;
       }
 
@@ -2280,13 +2227,14 @@
         const isStar = starredIds.has(s.id);
         const isSel = s.id === selectedId;
         const shortRatio = s.engine.includes("60fps") ? `${s.ratio} · 60fps` : s.ratio;
-        const catTag = s.skill === "ai-motion" ? "AI Bento 60fps" : (s.skill === "tiktok-workflow" ? "CapCut" : "Minecraft 3D");
+        const starSvg = isStar
+          ? `<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`
+          : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
         return `
         <article class="card ${isSel ? 'selected' : ''}" data-id="${s.id}">
           <div class="card-thumb">
             <div class="thumb-badges">
-              <span class="thumb-pill">${catTag}</span>
-              <button type="button" class="star-btn ${isStar ? 'starred' : ''}" data-action="star" data-id="${s.id}" title="${isStar ? 'เลิกปักดาว' : 'ปักดาวใช้บ่อย'}">${isStar ? '★' : '☆'}</button>
+              <button type="button" class="star-btn ${isStar ? 'starred' : ''}" data-action="star" data-id="${s.id}" title="${isStar ? 'เอาดาวออก' : 'ปักดาวไว้ใช้บ่อย'}">${starSvg}</button>
             </div>
             ${buildStage(s)}
           </div>
@@ -2297,9 +2245,9 @@
             </div>
             <p class="card-sub">${s.desc}</p>
             <div class="card-actions">
-              <button class="cbtn copy-main" data-action="copy" data-id="${s.id}" type="button">Copy Prompt</button>
-              <button class="cbtn md-btn" data-action="download" data-id="${s.id}" type="button" title="ดาวน์โหลดไฟล์สกิล .md">🔒 .md</button>
-              <button class="cbtn icon-only" data-action="detail" data-id="${s.id}" type="button" title="ดูรายละเอียดเต็ม">⋯</button>
+              <button class="cbtn copy-main" data-action="copy" data-id="${s.id}" type="button">ก๊อปปี้คำสั่ง</button>
+              <button class="cbtn md-btn" data-action="download" data-id="${s.id}" type="button" title="ดาวน์โหลดไฟล์ .md">.md</button>
+              <button class="cbtn icon-only" data-action="detail" data-id="${s.id}" type="button" title="ดูรายละเอียด">...</button>
             </div>
           </div>
         </article>`;
@@ -2312,9 +2260,9 @@
         <div class="vault-item">
           <div style="min-width:0;">
             <div class="vault-name">${s.title}</div>
-            <div class="vault-meta">${s.id}.md • ${s.ratio}</div>
+            <div class="vault-meta">${s.id}.md · ${s.ratio}</div>
           </div>
-          <button class="cbtn md-btn" data-vault-dl="${s.id}" type="button" style="flex-shrink:0;">🔒 โหลด .md</button>
+          <button class="cbtn md-btn" data-vault-dl="${s.id}" type="button" style="flex-shrink:0;">โหลด .md</button>
         </div>
       `).join("");
     }
@@ -2449,11 +2397,11 @@
 
     function openPasswordModal(style) {
       pendingStyle = style;
-      pwFileLabel.textContent = `📄 ${style.id}.md — ${style.title}`;
+      pwFileLabel.textContent = `${style.id}.md — ${style.title}`;
       pwInput.value = ""; pwInput.type = "password"; pwInput.classList.remove("err");
-      pwToggle.textContent = "👁";
+      pwToggle.textContent = "แสดง";
       pwStatus.textContent = ""; pwStatus.classList.remove("ok");
-      pwSubmit.disabled = false; pwSubmit.textContent = "ยืนยันและดาวน์โหลด";
+      pwSubmit.disabled = false; pwSubmit.textContent = "ดาวน์โหลด";
       pwBackdrop.classList.add("open");
       setTimeout(() => pwInput.focus(), 30);
     }
@@ -2479,7 +2427,7 @@
     pwToggle.addEventListener("click", () => {
       const show = pwInput.type === "password";
       pwInput.type = show ? "text" : "password";
-      pwToggle.textContent = show ? "🙈" : "👁";
+      pwToggle.textContent = show ? "ซ่อน" : "แสดง";
       pwInput.focus();
     });
     pwInput.addEventListener("input", () => {
@@ -2515,12 +2463,12 @@
           }
         }
         pwStatus.classList.add("ok");
-        pwStatus.textContent = "✓ รหัสผ่านถูกต้อง — กำลังดาวน์โหลดไฟล์ .md";
-        showToast(`ดาวน์โหลด ${pendingStyle.id}.md เรียบร้อยแล้ว!`);
+        pwStatus.textContent = "รหัสผ่านถูกต้อง กำลังดาวน์โหลดไฟล์ .md";
+        showToast(`ดาวน์โหลด ${pendingStyle.id}.md แล้ว`);
         setTimeout(() => closePasswordModal(), 650);
       } catch (err) {
         shakePassword(err.message || "เกิดข้อผิดพลาดในการดาวน์โหลด");
-        pwSubmit.disabled = false; pwSubmit.textContent = "ยืนยันและดาวน์โหลด";
+        pwSubmit.disabled = false; pwSubmit.textContent = "ดาวน์โหลด";
       }
     });
 
@@ -2553,7 +2501,7 @@
 
       if (target === "catalog") {
         document.getElementById("view-deck").classList.add("active");
-        setActiveSkillTab(activeSkill === "starred" ? "starred" : "minecraft-sammy");
+        setActiveSkillTab(activeSkill || "all");
       } else if (target === "vault") {
         document.getElementById("view-vault").classList.add("active");
       } else {
@@ -2644,12 +2592,10 @@
 
     function syncTopic(val) {
       topicValue = val;
-      if (topTopicInput.value !== val) topTopicInput.value = val;
       if (pbTopicInput.value !== val) pbTopicInput.value = val;
       customPromptEdited = false;
       renderPromptBuilder();
     }
-    topTopicInput.addEventListener("input", (e) => syncTopic(e.target.value));
     pbTopicInput.addEventListener("input", (e) => syncTopic(e.target.value));
     pbNotesInput.addEventListener("input", (e) => {
       notesValue = e.target.value;
@@ -2717,7 +2663,7 @@
       .then(r => r.ok ? r.json() : null)
       .then(m => {
         if (m && m.updatedAt) {
-          document.getElementById("sync-badge").textContent = `🔒 .md ครบ ${m.count} สไตล์ • ${m.updatedAt}`;
+          document.getElementById("sync-badge").textContent = `ไฟล์ .md ครบ ${m.count} สไตล์ · ${m.updatedAt}`;
         }
       })
       .catch(() => {});

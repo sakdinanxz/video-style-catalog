@@ -3,33 +3,43 @@ import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
+import { BokehPass } from "three/examples/jsm/postprocessing/BokehPass.js";
 import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import { interpolate, spring } from "remotion";
-import { getUltraTextures, tilePBR } from "../../textures/ultraTextures";
+import { getUltraTextures } from "../../textures/ultraTextures";
 import { UltraMinecraftLantern } from "../UltraShaderPipeline";
 import { LushGrassClump, VoxelFlower } from "../vfx/MinecraftVFX";
-import { BeaconPyramid3D, LumibonHero3D } from "./HybridProps3D";
+import {
+  BeaconPyramid3D,
+  getHybridTextures,
+  LumibonHero3D,
+  MinecraftBlockyClouds,
+  MinecraftVoxelTree,
+} from "./HybridProps3D";
 
-// Custom High-HDR @lumibon Dreamy Twilight-Gold Shader Pipeline
-// Silky warm volumetric bloom + peach-violet horizon + floating gold & cyan bokeh embers!
-const LumibonHDRAtmosphere: React.FC<{ phase: number; beamPower: number }> = ({
-  phase,
-  beamPower,
-}) => {
+// Upgraded Cherry-Night + Golden-Lantern Bounce + Real Shallow Lens DOF Pipeline
+// Directly modeled on user's 11.39 (Cherry Grove Starry Night + Warm Lantern Rim + Crisp 3D Skin Layers)
+// AND 11.41 (Creamy Optical Shallow DOF Bokeh + Crisp Diagonal Face Shadows!)
+const CherryNightDOFPipeline: React.FC<{
+  phase: number;
+  beamPower: number;
+  focusDist: number;
+  aperture: number;
+}> = ({ phase, beamPower, focusDist, aperture }) => {
   const { scene, gl, camera, size } = useThree();
   const tex = getUltraTextures();
 
-  // Dreamy Sunset-Violet -> Warm Peach-Gold Sky Dome (@lumibon signature color grade)
+  // Deep Royal Indigo Starry Night Sky (sampled directly from 11.39 #1D2D62 -> #334B88)
   const skyMat = useMemo(
     () =>
       new THREE.ShaderMaterial({
         side: THREE.BackSide,
         depthWrite: false,
         uniforms: {
-          topColor: { value: new THREE.Color("#2B1A4A") },
-          midColor: { value: new THREE.Color("#8B4D8B") },
-          horizonColor: { value: new THREE.Color("#FFB573") },
+          topColor: { value: new THREE.Color("#16234D") },
+          midColor: { value: new THREE.Color("#293E78") },
+          horizonColor: { value: new THREE.Color("#4B5F96") },
         },
         vertexShader: `
           varying vec3 vDir;
@@ -45,9 +55,9 @@ const LumibonHDRAtmosphere: React.FC<{ phase: number; beamPower: number }> = ({
           uniform vec3 horizonColor;
           varying vec3 vDir;
           void main() {
-            float h = clamp(vDir.y * 1.45 + 0.12, 0.0, 1.0);
-            vec3 col = mix(horizonColor, midColor, smoothstep(0.0, 0.44, h));
-            col = mix(col, topColor, smoothstep(0.38, 0.94, h));
+            float h = clamp(vDir.y * 1.55 + 0.10, 0.0, 1.0);
+            vec3 col = mix(horizonColor, midColor, smoothstep(0.0, 0.42, h));
+            col = mix(col, topColor, smoothstep(0.36, 0.92, h));
             gl_FragColor = vec4(col, 1.0);
           }
         `,
@@ -55,49 +65,35 @@ const LumibonHDRAtmosphere: React.FC<{ phase: number; beamPower: number }> = ({
     []
   );
 
-  // Volumetric Godray Light Shafts
-  const godrayMat = useMemo(
-    () =>
-      new THREE.ShaderMaterial({
-        transparent: true,
-        depthWrite: false,
-        blending: THREE.AdditiveBlending,
-        side: THREE.DoubleSide,
-        uniforms: {
-          color: { value: new THREE.Color("#FFE2A8") },
-          opacity: { value: 0.2 },
-        },
-        vertexShader: `
-          varying vec2 vUv;
-          void main() {
-            vUv = uv;
-            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-          }
-        `,
-        fragmentShader: `
-          uniform vec3 color;
-          uniform float opacity;
-          varying vec2 vUv;
-          void main() {
-            float horiz = pow(max(sin(vUv.x * 3.14159265), 0.0), 2.0);
-            float vert = smoothstep(0.0, 0.24, vUv.y) * smoothstep(1.0, 0.12, vUv.y);
-            gl_FragColor = vec4(color, horiz * vert * opacity);
-          }
-        `,
-      }),
-    []
-  );
+  // Twinkling Pixel Stars + Floating Pink Cherry Petals + Cyan Beacon Motes
+  const starGeo = useMemo(() => {
+    const count = 140;
+    const pos = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) {
+      const h1 = Math.sin(i * 127.1 + 3.1) * 43758.5453;
+      const h2 = Math.sin(i * 269.5 + 17.7) * 43758.5453;
+      const h3 = Math.sin(i * 419.2 + 41.3) * 43758.5453;
+      const theta = (h1 - Math.floor(h1)) * Math.PI * 2;
+      const phi = 0.25 + (h2 - Math.floor(h2)) * 1.15;
+      const r = 68;
+      pos[i * 3] = Math.cos(theta) * Math.cos(phi) * r;
+      pos[i * 3 + 1] = Math.sin(phi) * r;
+      pos[i * 3 + 2] = Math.sin(theta) * Math.cos(phi) * r;
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    return g;
+  }, []);
 
-  // Golden & Cyan Floating Bokeh Embers
-  const goldParticles = useMemo(() => {
-    const count = 110;
+  const petalGeo = useMemo(() => {
+    const count = 75;
     const pos = new Float32Array(count * 3);
     for (let i = 0; i < count; i++) {
       const h1 = Math.sin(i * 127.1 + 9.3) * 43758.5453;
       const h2 = Math.sin(i * 269.5 + 21.7) * 43758.5453;
       const h3 = Math.sin(i * 419.2 + 57.1) * 43758.5453;
       pos[i * 3] = ((h1 - Math.floor(h1)) - 0.5) * 14;
-      pos[i * 3 + 1] = 0.6 + (h2 - Math.floor(h2)) * 6.5;
+      pos[i * 3 + 1] = 0.8 + (h2 - Math.floor(h2)) * 6.5;
       pos[i * 3 + 2] = ((h3 - Math.floor(h3)) - 0.5) * 12;
     }
     const g = new THREE.BufferGeometry();
@@ -105,15 +101,15 @@ const LumibonHDRAtmosphere: React.FC<{ phase: number; beamPower: number }> = ({
     return g;
   }, []);
 
-  const cyanParticles = useMemo(() => {
-    const count = 65;
+  const cyanSparks = useMemo(() => {
+    const count = 55;
     const pos = new Float32Array(count * 3);
     for (let i = 0; i < count; i++) {
-      const angle = i * 2.39996;
-      const rad = 0.5 + (i % 7) * 0.48;
-      pos[i * 3] = Math.cos(angle) * rad;
-      pos[i * 3 + 1] = 2.0 + (i / count) * 9.0;
-      pos[i * 3 + 2] = Math.sin(angle) * rad;
+      const a = i * 2.39996;
+      const rad = 0.45 + (i % 6) * 0.42;
+      pos[i * 3] = Math.cos(a) * rad - 0.5;
+      pos[i * 3 + 1] = 2.0 + (i / count) * 8.5;
+      pos[i * 3 + 2] = Math.sin(a) * rad;
     }
     const g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
@@ -121,34 +117,42 @@ const LumibonHDRAtmosphere: React.FC<{ phase: number; beamPower: number }> = ({
   }, []);
 
   useEffect(() => {
-    scene.fog = new THREE.FogExp2("#9B5E8A", 0.012);
+    scene.fog = new THREE.FogExp2("#2E4175", 0.011);
     gl.toneMapping = THREE.ACESFilmicToneMapping;
-    gl.toneMappingExposure = 1.12;
+    gl.toneMappingExposure = 1.08;
     gl.shadowMap.enabled = true;
     gl.shadowMap.type = THREE.PCFSoftShadowMap;
   }, [scene, gl]);
 
-  // Calibrated @lumibon HDR UnrealBloomPass (silky glow without washing out character colors!)
-  const { composer, bloomPass } = useMemo(() => {
+  // Optical Shallow DOF (BokehPass locked to Hero!) + Tight Calibrated Bloom (threshold 1.08 = ZERO white washout!)
+  const { composer, bokehPass, bloomPass } = useMemo(() => {
     const comp = new EffectComposer(gl);
     const renderPass = new RenderPass(scene, camera);
+    const bokeh = new BokehPass(scene, camera, {
+      focus: focusDist,
+      aperture,
+      maxblur: 0.011,
+    });
     const bloom = new UnrealBloomPass(
       new THREE.Vector2(size.width, size.height),
-      0.32,
-      0.46,
-      1.04
+      0.24,
+      0.4,
+      1.08
     );
     const outputPass = new OutputPass();
     comp.addPass(renderPass);
+    comp.addPass(bokeh);
     comp.addPass(bloom);
     comp.addPass(outputPass);
-    return { composer: comp, bloomPass: bloom };
+    return { composer: comp, bokehPass: bokeh, bloomPass: bloom };
   }, [gl, scene, camera, size.width, size.height]);
 
   useEffect(() => {
-    // Softly boost bloom when Beacon erupts for dreamy @lumibon highlight glow
-    bloomPass.strength = 0.28 + beamPower * 0.14;
-  }, [bloomPass, beamPower]);
+    const u = bokehPass.uniforms as Record<string, THREE.IUniform>;
+    if (u.focus) u.focus.value = focusDist;
+    if (u.aperture) u.aperture.value = aperture;
+    bloomPass.strength = 0.22 + beamPower * 0.1;
+  }, [bokehPass, bloomPass, focusDist, aperture, beamPower]);
 
   useEffect(() => {
     composer.setSize(size.width, size.height);
@@ -162,60 +166,38 @@ const LumibonHDRAtmosphere: React.FC<{ phase: number; beamPower: number }> = ({
   return (
     <group>
       <mesh material={skyMat}>
-        <sphereGeometry args={[95, 32, 20]} />
+        <sphereGeometry args={[100, 32, 20]} />
       </mesh>
-
-      {/* Radiant Low Sunset Disc behind the Beacon Pyramid for Dramatic Rim Glow */}
-      <mesh position={[-3.2, 6.2, -26]}>
-        <circleGeometry args={[3.4, 32]} />
-        <meshBasicMaterial color="#FFE9BA" />
-      </mesh>
-
-      {/* Diagonal Warm Golden Godrays */}
-      <group>
-        {[-5.0, -2.0, 1.2, 4.4].map((rx, i) => (
-          <mesh
-            key={i}
-            position={[rx, 5.4, -7.2]}
-            rotation={[0, 0.14, -0.34]}
-            material={godrayMat}
-          >
-            <planeGeometry args={[3.2, 18]} />
-          </mesh>
-        ))}
-      </group>
-
-      {/* Floating Golden Bokeh Embers */}
+      <points geometry={starGeo}>
+        <pointsMaterial color="#F8FAFC" size={0.55} sizeAttenuation />
+      </points>
       <points
-        geometry={goldParticles}
-        position={[0, Math.sin(phase * 0.7) * 0.35 + phase * 0.12, 0]}
+        geometry={petalGeo}
+        position={[Math.sin(phase * 0.8) * 0.5, -((phase * 0.45) % 2.2), 0]}
       >
         <pointsMaterial
-          color="#FFE39C"
+          color="#FBCFE8"
           map={tex.bokehSprite}
-          size={0.34}
+          size={0.28}
           sizeAttenuation
           transparent
-          opacity={0.92}
-          blending={THREE.AdditiveBlending}
+          opacity={0.85}
           depthWrite={false}
         />
       </points>
-
-      {/* Rising Cyan Beacon Sparkles around the Beam */}
       {beamPower > 0.05 && (
         <points
-          geometry={cyanParticles}
-          position={[0, (phase * 1.8) % 3.5, 0]}
-          rotation={[0, phase * 0.7, 0]}
+          geometry={cyanSparks}
+          position={[0, (phase * 1.9) % 3.2, 0]}
+          rotation={[0, phase * 0.65, 0]}
         >
           <pointsMaterial
-            color="#7DF9FF"
+            color="#67E8F9"
             map={tex.bokehSprite}
-            size={0.36}
+            size={0.3}
             sizeAttenuation
             transparent
-            opacity={0.9 * beamPower}
+            opacity={0.88 * beamPower}
             blending={THREE.AdditiveBlending}
             depthWrite={false}
           />
@@ -225,153 +207,220 @@ const LumibonHDRAtmosphere: React.FC<{ phase: number; beamPower: number }> = ({
   );
 };
 
-// Beat 4: High-HDR 3D Character Cut-In (@lumibon Style)
-// Hero stands triumphantly on the Iron Pyramid -> raises Nether Star -> Beacon Beam erupts into the sky!
+// Warm Oak Lantern Post matching 11.39 framing posts on left & right!
+const LanternPost: React.FC<{ position: [number, number, number] }> = ({
+  position,
+}) => {
+  const tex = getUltraTextures();
+  const logMat = useMemo(
+    () =>
+      new THREE.MeshStandardMaterial({
+        map: tex.oakLog.map,
+        roughness: 0.86,
+      }),
+    [tex]
+  );
+  return (
+    <group position={position}>
+      {[0.5, 1.5, 2.5, 3.5].map((py, i) => (
+        <mesh key={i} position={[0, py, 0]} material={logMat} castShadow receiveShadow>
+          <boxGeometry args={[0.38, 1, 0.38]} />
+        </mesh>
+      ))}
+      <UltraMinecraftLantern position={[0, 4.0, 0]} scale={1.15} lightIntensity={4.8} />
+    </group>
+  );
+};
+
+// Beat 4: Cherry Blossom Night + Warm Lantern Bounce + Zoomify Shallow-DOF Hero Cut-In
+// Combines 11.39 Create aesthetic + 11.41 ECU shallow-DOF & expressive eye tracking!
 export const LumibonCutIn3D: React.FC<{ localFrame: number }> = ({
   localFrame,
 }) => {
   const { camera } = useThree();
-  const tex = getUltraTextures();
+  const htex = getHybridTextures();
   const phase = localFrame / 60;
-  const grassGround = useMemo(() => tilePBR(tex.grassTop, 28, 28, "lgrass"), [tex]);
 
-  // Ignition moment at localFrame = 78 (~1.3s into Cut-In)
+  const grassMap = useMemo(() => {
+    const m = htex.bareGrassTop.clone();
+    m.repeat.set(32, 32);
+    m.needsUpdate = true;
+    return m;
+  }, [htex]);
+
+  // Ignition at localFrame = 76
   const igniteSpring = spring({
-    frame: Math.max(0, localFrame - 78),
+    frame: Math.max(0, localFrame - 76),
     fps: 60,
-    config: { damping: 16, stiffness: 120, mass: 0.9 },
+    config: { damping: 14, stiffness: 135, mass: 0.85 },
   });
-  const beamPower = localFrame < 78 ? 0 : Math.min(1, igniteSpring);
+  const beamPower = localFrame < 76 ? 0 : Math.min(1, igniteSpring);
 
-  // Hero Arm Motion: raises glowing Nether Star high -> lowers hand in triumphant activation pose!
-  const raiseT = interpolate(localFrame, [0, 68, 86], [0, 1, 0.35], {
+  // Punchy squash-and-stretch right on activation slam!
+  const slamSquash =
+    localFrame >= 72 && localFrame <= 94
+      ? 1 - Math.sin(((localFrame - 72) / 22) * Math.PI) * 0.11
+      : 1;
+
+  // Snappy arm hoist -> activation pose (Punchy spring!)
+  const hoistSpring = spring({
+    frame: Math.max(0, localFrame - 8),
+    fps: 60,
+    config: { damping: 13, stiffness: 160, mass: 0.8 },
+  });
+  const slamDown = spring({
+    frame: Math.max(0, localFrame - 66),
+    fps: 60,
+    config: { damping: 14, stiffness: 190, mass: 0.75 },
+  });
+  const raiseT = hoistSpring * (1 - slamDown * 0.55);
+  const heroStillHoldingStar = localFrame < 74;
+
+  // Expressive Eyes & Eyebrows choreography (direct from 11.39 & 11.41 ECU!):
+  // Looks up at Nether Star -> darts left to erupting Beacon Beam -> confident look into lens!
+  const pupilX =
+    localFrame < 72
+      ? 0.35
+      : localFrame < 140
+      ? interpolate(localFrame, [72, 86], [0.35, -0.82], { extrapolateRight: "clamp" })
+      : interpolate(localFrame, [140, 156], [-0.82, 0.18], { extrapolateRight: "clamp" });
+  const pupilY =
+    localFrame < 72
+      ? 0.55
+      : localFrame < 140
+      ? interpolate(localFrame, [72, 92], [0.55, 0.35], { extrapolateRight: "clamp" })
+      : interpolate(localFrame, [140, 156], [0.35, 0.05], { extrapolateRight: "clamp" });
+  const browY =
+    localFrame >= 74 && localFrame < 138
+      ? interpolate(localFrame, [74, 84, 138], [0.0, 0.036, 0.015], {
+          extrapolateLeft: "clamp",
+          extrapolateRight: "clamp",
+        })
+      : 0.008;
+
+  // Zoomify Rapid Telephoto Whip-Zoom into Hero Close-Up after Beacon erupts (frames 108 -> 165)!
+  const zoomifyT = spring({
+    frame: Math.max(0, localFrame - 108),
+    fps: 60,
+    config: { damping: 20, stiffness: 95, mass: 1.0 },
+  });
+  const driftT = interpolate(localFrame, [0, 270], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
-  const heroStillHoldingStar = localFrame < 76;
 
-  // Dynamic Low-Angle Cinematic Orbit + Subtle Pull-Back to reveal the towering HDR Beacon Beam!
-  const orbitT = interpolate(localFrame, [0, 270], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
+  // Hero stands at [1.18, 2.0, 0.65], head center at [1.18, 3.98, 0.65]
+  const camX = interpolate(zoomifyT, [0, 1], [-0.65 + driftT * 0.5, 1.55]);
+  const camY = interpolate(zoomifyT, [0, 1], [2.65, 3.82]);
+  const camZ = interpolate(zoomifyT, [0, 1], [5.45, 3.65]);
+  const lookX = interpolate(zoomifyT, [0, 1], [0.28, 0.88]);
+  const lookY = interpolate(zoomifyT, [0, 1], [3.35, 3.76]);
+  const lookZ = interpolate(zoomifyT, [0, 1], [0.25, 0.58]);
+  const dutchRoll = interpolate(zoomifyT, [0, 1], [-0.055, -0.028]);
+
+  // Exact optical distance from camera to Hero's 3D head for razor-sharp BokehPass focus!
+  const focusDist = Math.hypot(camX - 1.18, camY - 3.95, camZ - 0.65);
 
   useEffect(() => {
-    const angle = interpolate(orbitT, [0, 1], [-0.42, 0.36]);
-    const dist = interpolate(orbitT, [0, 0.32, 1], [4.5, 4.15, 6.4]);
-    const camY = interpolate(orbitT, [0, 0.35, 1], [2.45, 2.55, 3.65]);
-    const lookY = interpolate(orbitT, [0, 0.35, 1], [3.05, 3.15, 4.25]);
-
-    camera.position.set(
-      Math.sin(angle) * dist + 0.35,
-      camY,
-      Math.cos(angle) * dist
-    );
-    camera.lookAt(0.15, lookY, 0);
+    camera.position.set(camX, camY, camZ);
+    camera.lookAt(lookX, lookY, lookZ);
+    camera.rotation.z += dutchRoll;
     if ("fov" in camera) {
-      (camera as THREE.PerspectiveCamera).fov = interpolate(
-        orbitT,
-        [0, 1],
-        [36, 44]
-      );
+      (camera as THREE.PerspectiveCamera).fov = interpolate(zoomifyT, [0, 1], [44, 29]);
       (camera as THREE.PerspectiveCamera).updateProjectionMatrix();
     }
-  }, [camera, orbitT]);
+  }, [camera, camX, camY, camZ, lookX, lookY, lookZ, dutchRoll, zoomifyT]);
 
   return (
     <>
-      <LumibonHDRAtmosphere phase={phase} beamPower={beamPower} />
+      <CherryNightDOFPipeline
+        phase={phase}
+        beamPower={beamPower}
+        focusDist={focusDist}
+        aperture={interpolate(zoomifyT, [0, 1], [0.00035, 0.00105])}
+      />
 
-      {/* Warm Rim Backlight + Rich Studio Fill for Crisp @lumibon 3D Character Separation */}
-      <hemisphereLight args={["#D8B4E2", "#3A2622", 0.78]} />
+      {/* Crisp Diagonal Night Key Light + Warm Amber Side Lantern Bounce + Cool Sky Shadow Fill (11.39 + 11.41!) */}
+      <hemisphereLight args={["#6D94DE", "#242D46", 0.72]} />
+      {/* Cool-Warm Moonlight Key casting crisp diagonal face shadows */}
       <directionalLight
-        position={[-6, 11, -12]}
-        intensity={2.4}
-        color="#FFC87C"
+        position={[9, 14, 8]}
+        intensity={1.95}
+        color="#E6EEFF"
         castShadow
         shadow-mapSize-width={2048}
         shadow-mapSize-height={2048}
         shadow-bias={-0.0004}
         shadow-normalBias={0.025}
       />
-      <directionalLight position={[7, 6, 9]} intensity={1.35} color="#FFF3E0" />
+      {/* Signature Warm Golden Lantern Side Rim Light on Hero's Cheek & Vest (matches 11.39!) */}
+      <pointLight
+        position={[3.0, 4.1, 2.0]}
+        color="#FF9C38"
+        intensity={10.5}
+        distance={11}
+        decay={1.7}
+      />
 
-      {/* Lush Ground Plane */}
+      {/* Crisp Blocky Night Clouds */}
+      <MinecraftBlockyClouds phase={phase} color="#B8C8E8" opacity={0.78} altitude={15.5} />
+
+      {/* Ground */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} receiveShadow>
-        <planeGeometry args={[60, 60]} />
-        <meshStandardMaterial
-          map={grassGround.map}
-          bumpMap={grassGround.bumpMap}
-          bumpScale={0.04}
-          roughness={0.86}
-        />
+        <planeGeometry args={[64, 64]} />
+        <meshStandardMaterial map={grassMap} color="#7DA078" roughness={0.88} />
       </mesh>
 
-      {/* Scenic Distant Voxel Hills & Tree Silhouettes for Rich Depth */}
-      {[
-        [-9.5, 1.5, -13.5, 7, 3, 5],
-        [9.8, 2.0, -14.5, 8, 4, 6],
-        [-4.8, 1.0, -16.0, 6, 2, 5],
-        [4.5, 1.2, -15.5, 6, 2.4, 5],
-      ].map(([hx, hy, hz, w, h, d], idx) => (
-        <mesh key={`hill-${idx}`} position={[hx, hy, hz]} receiveShadow>
-          <boxGeometry args={[w, h, d]} />
-          <meshStandardMaterial color="#3B6B46" roughness={0.9} />
-        </mesh>
-      ))}
-      {[
-        [-7.2, 0, -9.2, 1.15],
-        [6.8, 0, -8.6, 1.05],
-        [-11.0, 0, -6.5, 1.25],
-        [10.4, 0, -6.8, 1.2],
-      ].map(([tx, ty, tz, s], idx) => (
-        <group key={`ltree-${idx}`} position={[tx, ty, tz]} scale={s}>
-          <mesh position={[0, 2.0, 0]} castShadow>
-            <boxGeometry args={[0.9, 4.0, 0.9]} />
-            <meshStandardMaterial color="#583820" roughness={0.88} />
-          </mesh>
-          <mesh position={[0, 4.4, 0]} castShadow>
-            <boxGeometry args={[3.5, 1.8, 3.5]} />
-            <meshStandardMaterial color="#3C7444" roughness={0.86} />
-          </mesh>
-          <mesh position={[0, 5.7, 0]} castShadow>
-            <boxGeometry args={[2.1, 1.1, 2.1]} />
-            <meshStandardMaterial color="#46834D" roughness={0.86} />
-          </mesh>
-        </group>
-      ))}
+      {/* Lush Pink Cherry Blossom Grove framing the background (blurred into creamy pink bokeh!) */}
+      <MinecraftVoxelTree position={[-5.2, 0, -4.2]} variant="cherry" scale={1.15} />
+      <MinecraftVoxelTree position={[5.4, 0, -4.8]} variant="cherry" scale={1.2} />
+      <MinecraftVoxelTree position={[0.8, 0, -8.5]} variant="cherry" scale={1.32} />
+      <MinecraftVoxelTree position={[-8.4, 0, -8.8]} variant="cherry" scale={1.25} />
+      <MinecraftVoxelTree position={[8.8, 0, -8.4]} variant="cherry" scale={1.22} />
 
-      {/* Center Iron Pyramid + Erupting HDR Beacon Beam */}
+      {/* Warm Glowing Lantern Posts framing left & right (like 11.39!) */}
+      <LanternPost position={[-3.2, 0, 1.4]} />
+      <LanternPost position={[3.6, 0, 1.2]} />
+
+      {/* Center Iron Pyramid + Crisp Cyan HDR Beacon Beam */}
       <BeaconPyramid3D
-        position={[-0.35, 0, 0]}
+        position={[-0.55, 0, 0]}
         beamPower={beamPower}
         phase={phase}
         showBeaconBlock
       />
 
-      {/* Hero Standing Expressively on the Pyramid Step beside the Beacon! */}
+      {/* Upgraded 3D-Skin-Layers Hero with Goggles, Hinged Cape & Live Eye Tracking! */}
       <LumibonHero3D
-        position={[1.38, 2.0, 0.65]}
-        rotation={[0, -0.45, 0]}
-        headPitch={interpolate(beamPower, [0, 1], [-0.1, -0.26])}
-        headYaw={0.22}
-        torsoPitch={-0.05}
-        rightArmRot={[-0.55 - raiseT * 0.72, -0.28, 0.52]}
-        rightElbowBend={-0.38}
-        leftArmRot={[-0.22, -0.1, -0.16 - beamPower * 0.16]}
-        leftElbowBend={-0.25}
-        capeWave={phase * 3.8 + beamPower * 2.5}
+        position={[1.18, 2.0, 0.65]}
+        rotation={[0, -0.34, 0]}
+        squashY={slamSquash}
+        headPitch={interpolate(beamPower, [0, 1], [-0.14, -0.06])}
+        headYaw={interpolate(zoomifyT, [0, 1], [-0.18, 0.16])}
+        headRoll={interpolate(zoomifyT, [0, 1], [0.04, -0.04])}
+        pupilX={pupilX}
+        pupilY={pupilY}
+        browY={browY}
+        browTilt={beamPower > 0.3 ? 0.08 : -0.04}
+        torsoPitch={-0.04}
+        rightArmRot={
+          heroStillHoldingStar
+            ? [-0.9 - raiseT * 1.05, -0.18, 0.35]
+            : [-0.35, -0.12, 0.24]
+        }
+        rightElbowBend={heroStillHoldingStar ? -0.36 : -0.42}
+        leftArmRot={[-0.22 - beamPower * 0.35, -0.12, -0.22]}
+        leftElbowBend={-0.28}
+        capeWave={phase * 3.6 + beamPower * 2.2}
         holdNetherStar={heroStillHoldingStar}
         starPhase={phase * 2.2}
       />
 
-      {/* Atmospheric Lanterns + Flowers around the Pyramid Base */}
-      <UltraMinecraftLantern position={[-3.4, 0, 2.8]} lightIntensity={4.5} />
-      <UltraMinecraftLantern position={[3.4, 0, 2.8]} lightIntensity={4.5} />
-      <LushGrassClump position={[-3.8, 0, 3.6]} scale={1.1} />
-      <LushGrassClump position={[3.6, 0, 3.2]} scale={1.05} />
-      <VoxelFlower type="poppy" position={[-2.6, 0, 3.4]} />
-      <VoxelFlower type="daisy" position={[2.8, 0, 3.7]} />
+      {/* Foreground Foliage */}
+      <LushGrassClump position={[-3.6, 0, 3.2]} scale={1.1} tint="#588A56" />
+      <LushGrassClump position={[3.8, 0, 2.9]} scale={1.05} tint="#588A56" />
+      <VoxelFlower type="poppy" position={[-2.5, 0, 3.3]} />
+      <VoxelFlower type="daisy" position={[2.8, 0, 3.4]} />
     </>
   );
 };

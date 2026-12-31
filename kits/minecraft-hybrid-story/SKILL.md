@@ -26,11 +26,11 @@ description: Short-form (<50s) 16:9 60fps Minecraft Hybrid Storytelling Engine i
      - หัวข้อและแท็กไอเทมภาษาอังกฤษ (`Nether Star` · `Boss Drop`)
      - คำอธิบายภาษาไทยด้วยฟอนต์ `LINESeedSansTH_A_Bd.otf` (`line-height: 1.55` ไม่มีสระ/วรรณยุกต์แหว่ง)
      - **Mini-Stage แอนิเมตสดใน Tooltip (`BossDeathTooltip.tsx`):** บอส **Wither** โดนดาบเพชรฟันคริ → กระพริบแดง → ล้มเอียง 90° แบบเกมแท้ → ระเบิดเป็น **กลุ่มควันสีขาว 16 ก้อน (`ควันขาว`)** → ดรอป **Nether Star** พร้อมเม็ด **XP Orbs** เด้งลอยขึ้น!
-4. **Beat 4 — High-HDR 3D Character Cut-In สไตล์ `@lumibon` (`13.80s – 18.50s`):**
-   - กระดาษขาวปาดออกเผยฉากคัตอิน 3D แสงฟุ้งสุดละมุน (`LumibonCutIn3D.tsx`):
-     - ท้องฟ้าไล่สี Sunset Violet → Warm Peach Gold (`#2B1A4A → #8B4D8B → #FFB573`) + ลำแสง Godrays แทยง + เม็ดโบเก้ทอง/ฟ้าลอยฟุ้ง
-     - **Calibrated HDR Bloom Lock:** `UnrealBloomPass(threshold: 1.04, strength: 0.28–0.42, radius: 0.46)` + `ACESFilmicToneMapping(exposure: 1.12)` ทำให้ลำแสง **Beacon** พุ่งฟ้าและขอบแสงฟุ้งสวยโดยไม่ล้างสีตัวละครให้ซีด
-     - ตัวละคร 3D ฮู้ดดี้+ผ้าคลุม (`LumibonHero3D`) ชูดาว Nether Star ปลุกลำแสง Beacon พุ่งทะลุฟ้า พร้อมกล้อง Orbit มุมต่ำ
+4. **Beat 4 — High-HDR 3D Character Cut-In สไตล์ `@lumibon` + In-Game Mod Stack (`13.80s – 18.50s`):**
+   - กระดาษขาวปาดออกเผยฉากคัตอิน 3D ที่จูนจากคลิปเกมจริงและม็อด 5 ตัว (`skinlayers3d`, `cape-provider`, `iris`, `punchy`, `zoomify`):
+     - **3D Skin Layers & Expressive Rig (`HybridProps3D.tsx`):** ชั้นเสื้อกั๊ก ปกเสื้อ เนกไท แว่นก๊อกเกิลบนหน้าผาก ปลายแขนเสื้อ และผมยื่นนูน 3 มิติจริง (+0.035m) รับเงาตกทอดบนหน้า, ผ้าคลุม 2 ท่อนมีตรา Beacon เต็มผืน, ดวงตาพิกเซลกรอกซ้าย-ขวาได้ (`pupilX/pupilY`) และคิ้ว 3 มิติขยับแยกอิสระ
+     - **Iris / Bare-Bones Lighting & Optical BokehPass DOF (`GameplayIntro3D.tsx` & `LumibonCutIn3D.tsx`):** ฉากกลางวันใช้ท้องฟ้า `#447CD0 → #CBE7FF` + เมฆบล็อก 3D + หญ้า `#52A826` + ทางทราย `#D4B47C` ขอบหิน + ต้นไม้ทรงบล็อกขั้นบันไดและเงาแดด 45°; ฉากคัตอินกลางคืนใช้ท้องฟ้า `#16234D` + ป่าซากุระชมพู + แสงตะเกียงส้ม `#FF9C38` สะท้อนข้างแก้ม + `BokehPass` โฟกัสล็อกระยะหน้าตัวละคร + `UnrealBloomPass` (`threshold: 1.08`, `strength: 0.22–0.32`) ไม่ล้างสีตัวละคร
+     - **Zoomify + Punchy Motion:** กล้อง Zoomify บีบระยะเทเลโฟโต้ (`FOV 48 → 33` และ `44 → 29`) + Dutch Tilt อ่อนๆ + Squash-and-Stretch ตอนเปิดลำแสง Beacon
 5. **Beat 5 — Minimal Paper Outro Card (`18.20s – 20.00s`):**
    - สไลด์การ์ดกระดาษขาวปิดท้ายแบบมินิมอลคลีนๆ พร้อมไอคอนไอเทมหลัก (วนลูปเนียนหรือต่อ CTA ได้ทันที)
 

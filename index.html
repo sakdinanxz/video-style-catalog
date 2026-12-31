@@ -1466,33 +1466,34 @@
         skill: "minecraft-sammy",
         skillLabel: "minecraft-hybrid-story-16x9",
         skillClass: "skill-motion",
-        badge: "16:9 Hybrid Story <50s",
+        badge: "16:9 Hybrid Story v3",
         hot: true,
         title: "เล่าเรื่องสั้น Minecraft (<50 วิ + Crafting + @lumibon)",
         ratio: "16:9",
         ratios: ["16:9"],
-        engine: "Remotion 4 + @remotion/three + Pixel SVG UI · 60fps",
-        desc: "คลิปสั้นไม่เกิน 50 วิ สลับฉาก 3D BSL กับกระดาษขาวเข้าหน้า Crafting 3×3, Tooltip บอส Wither ระเบิดควันขาวดรอปไอเทม และคัตอิน 3D แสงฟุ้ง",
-        bestFor: "คลิปอธิบายไอเทมหรือเล่าเรื่องสั้น Minecraft 16:9 ที่ผสมฉาก 3D กับกราฟิก UI บนกระดาษขาว มีชุดโค้ดพร้อมใช้ต่อบน MacBook",
-        colors: ["#5CECE6", "#5000FF", "#FFB573", "#F6F5F0", "#100010"],
+        engine: "Remotion 4 + @remotion/three + BokehPass DOF · 60fps",
+        desc: "คลิปเล่าเรื่องสั้น 6 ช่วง (<50 วิ) จูนจากม็อด 3D Skin Layers, Cape, Iris, Punchy และ Zoomify: หมู่บ้านกลางวัน + โคลสอัปชัดตื้น + กระดาษขาว Crafting 3×3 & บอสควันขาว + ซีนหน้าบ้านตะเกียงคู่ + ป่าซากุระเปิด Beacon พร้อมไก่เกาะหัว",
+        bestFor: "คลิปเล่าเรื่องสั้นหรืออธิบายไอเทม Minecraft 16:9 ที่สลับฉาก 3D ชัดตื้นสไตล์คลิปเกมจริงกับ UI บนกระดาษขาว มี Starter Kit v3 พร้อมใช้ต่อบน MacBook",
+        colors: ["#52A826", "#5CECE6", "#5000FF", "#F5B0CE", "#F6F5F0"],
         features: [
-          "โครง 5 จังหวะในคลิปเดียว (<50 วิ, 60fps): ฉาก 3D BSL หรือคลิปเกมจริง, สไลด์กระดาษขาว (#F6F5F0) เข้าหน้า Crafting 3×3, เคอร์เซอร์เปิด Tooltip บอส, คัตอิน 3D แสงฟุ้ง, และการ์ดปิดท้าย",
-          "หน้า Crafting 3×3 (CraftingGridUI.tsx) วาดไอเทม SVG พิกเซล 16×16 คมชัด วางตรงสูตรเกมจริง เช่น Beacon (Glass 5, Obsidian 3, Nether Star ตรงกลาง) เด้งเข้าช่องทีละชิ้น",
-          "กล่อง Tooltip ขอบม่วง (#100010 / #5000FF) ใช้ชื่อไอเทมภาษาอังกฤษคู่คำอธิบายภาษาไทยฟอนต์ LINESeedSansTH พร้อมฉากย่อบอส Wither โดนฟัน ล้มเอียง 90° ระเบิดควันขาว 16 ก้อนแล้วดรอป Nether Star กับ XP Orbs",
-          "คัตอิน 3D สไตล์ @lumibon (LumibonCutIn3D.tsx) ใช้ท้องฟ้า Sunset Violet ไล่สีส้มพีช มี Godrays โบเก้ทอง-ฟ้า และตั้ง UnrealBloomPass threshold 1.04 เพื่อไม่ให้แสงกลบสีตัวละคร",
-          "แก้สูตรคราฟต์ มอนสเตอร์ และข้อความทั้งหมดได้ใน storySpec.ts มีสคริปต์สร้างเสียง SFX (generate_sfx.mjs) และ remotion.config.ts แยก macOS กับ Windows ให้แล้ว"
+          "โครง 6 ช่วงในคลิปเดียว (26–48 วิ, 60fps): 1) หมู่บ้านกลางวัน + ลุงวิลลาเจอร์ ECU ชัดตื้น 2) สไลด์กระดาษขาวเข้า Crafting 3×3 3) Tooltip บอส Wither ระเบิดควันขาว 4) ซีนแสงส้มใต้คางต่อด้วยมุมกว้างหน้าบ้านตะเกียงคู่ 5) ป่าซากุระเปิด Beacon + ไก่เกาะหัว 6) การ์ดปิดท้าย",
+          "ตัวละคร 3D Skin Layers + ผ้าคลุม + สีหน้า (HybridProps3D.tsx, StoryCharacters3D.tsx): แว่นก๊อกเกิล เสื้อกั๊ก เนกไท ปลายแขนเสื้อ และจมูกวิลลาเจอร์ยื่นนูนรับเงาจริง, ผ้าคลุม 2 ท่อนลาย Beacon เต็มผืน, ลูกตากลอกซ้าย-ขวา-ขึ้นได้ และคิ้ว 3 มิติขยับแยก",
+          "แสงสีและกล้องจูนจากคลิปในเกมจริง (VillageRaidIntro3D.tsx, CabinStaging3D.tsx, LumibonCutIn3D.tsx): กลางวันฟ้าใส #447CD0 + เมฆบล็อก 3D + แดด 45° เงาชัด, กลางคืนป่าซากุระชมพู + แสงตะเกียงส้ม #FF9C38 ข้างแก้ม, กล้อง Zoomify (FOV 48->33 / 44->29) และ BokehPass ชัดตื้นล็อกโฟกัสที่หน้าตัวละคร + UnrealBloomPass threshold 1.08",
+          "หน้า Crafting 3×3 และ Tooltip ภาษาอังกฤษ+ไทย (CraftingGridUI.tsx, BossDeathTooltip.tsx): ไอเทม SVG พิกเซล 16×16 ตรงสูตรเกมจริง, คำอธิบายไทยฟอนต์ LINESeedSansTH พร้อมแอนิเมชันบอส Wither โดนฟัน ล้มเอียง 90° ระเบิดควันขาว 16 ก้อนแล้วดรอป Nether Star กับ XP Orbs",
+          "แก้บท สูตรคราฟต์ และมอนสเตอร์ได้ใน storySpec.ts พร้อมสคริปต์สร้างเสียง SFX (generate_sfx.mjs), ภาพเทียบ visual_diff_game_vs_v3.jpg และ remotion.config.ts แยก macOS กับ Windows ใน kits/minecraft-hybrid-story/"
         ],
         specs: [
-          "1280×720 / 1920×1080 (16:9) · 60fps · H.264 CRF 18 · Remotion 4 + @remotion/three + Three.js 0.169",
-          "Starter Kit: kits/minecraft-hybrid-story/ (remotion-src/, SKILL.md, generate_sfx.mjs, qa-stills/)",
-          "ตรวจ npx tsc --noEmit และเรนเดอร์ภาพนิ่ง QA 4–6 จุดด้วย npx remotion still ก่อนเรนเดอร์ไฟล์จริง"
+          "1280×720 / 1920×1080 (16:9) · 60fps · H.264 CRF 18 · Remotion 4 + @remotion/three + Three.js 0.169 (BokehPass + UnrealBloomPass)",
+          "Starter Kit v3: kits/minecraft-hybrid-story/ (remotion-src/, SKILL.md, generate_sfx.mjs, visual_diff_game_vs_v3.jpg, qa-stills/)",
+          "ตรวจ npx tsc --noEmit และเรนเดอร์ภาพนิ่ง QA 6 จุดด้วย npx remotion still เทียบแสง สี และสระไทยก่อนเรนเดอร์จริง"
         ],
-        prompt: `ใช้สกิล minecraft-hybrid-story-16x9 สร้างคลิปเล่าเรื่องสั้น Minecraft ไม่เกิน 50 วินาที (16:9 60fps Remotion + @remotion/three) จาก Starter Kit kits/minecraft-hybrid-story/remotion-src/:
-1. Beat 1 (World / Gameplay): เปิดด้วยฉาก 3D BSL Shader หรือคลิปเกมเพลย์จริง (<OffthreadVideo />) พาเข้าหาจุดเริ่มเรื่อง
-2. Beat 2 (White Paper Slide + Crafting 3×3): สไลด์แผ่นกระดาษขาวมินิมอล (#F6F5F0) โชว์ตาราง Crafting 3×3 พิกเซลคม วางไอเทมตรงสูตรเกมจริงทีละช่องจนได้ผลลัพธ์ (หัวข้อ UI & ชื่อไอเทมภาษาอังกฤษ)
-3. Beat 3 (Animated Boss-Death Tooltip): เคอร์เซอร์ชี้ไอเทมหลัก เปิดกล่อง Tooltip ขอบม่วงคู่ คำอธิบายภาษาไทยฟอนต์ LINESeedSansTH พร้อม Mini-Stage บอส/มอนสเตอร์โดนฟัน ล้มเอียง 90° ระเบิดควันขาวดรอปไอเทม + XP Orbs
-4. Beat 4 (High-HDR 3D Cut-In @lumibon): ปาดกระดาษขาวเข้าคัตอิน 3D แสงฟุ้ง Sunset-Violet + Godrays + โบเก้ทอง/ฟ้า (Calibrated UnrealBloomPass threshold 1.04) ตัวละคร 3D โชว์พลังไอเทม
-5. ทำ Visual QA ด้วย npx remotion still ครบทุกจังหวะ (สระไทยไม่แหว่ง / สูตร 3×3 ตรง / แสงไม่ขาวโพลน) ก่อนเรนเดอร์ 60fps MP4 เรื่อง: "<ใส่ชื่อเรื่อง / สูตรคราฟต์ / มอนสเตอร์ที่ต้องการ>"`,
+        prompt: `ใช้สกิล minecraft-hybrid-story-16x9 (v3: 3D Skin Layers + Cape + Iris/Bare-Bones + BokehPass DOF + Zoomify + Punchy) สร้างคลิปเล่าเรื่องสั้น Minecraft ไม่เกิน 50 วินาที (16:9 60fps Remotion + @remotion/three) จาก Starter Kit kits/minecraft-hybrid-story/remotion-src/:
+1. Beat 1 (Village Daylight + ECU DOF): ฉากหมู่บ้านกลางวันฟ้าใส #447CD0 + เมฆบล็อก 3D + ต้นไม้ขั้นบันได + แดด 45° เงาชัด (VillageRaidIntro3D.tsx) แล้วตัดเข้าโคลสอัปชัดตื้น (BokehPass) โชว์ลูกตากลอกและเงาพาดหน้า
+2. Beat 2 (White Paper Slide + Crafting 3×3): สไลด์กระดาษขาว (#F6F5F0) โชว์ตาราง Crafting 3×3 พิกเซลคม วางไอเทมตรงสูตรเกมจริงทีละช่อง (หัวข้อ UI & ชื่อไอเทมภาษาอังกฤษ)
+3. Beat 3 (Animated Boss-Death Tooltip): เคอร์เซอร์ชี้ไอเทมหลัก เปิดกล่อง Tooltip ขอบม่วงคู่ คำอธิบายภาษาไทยฟอนต์ LINESeedSansTH พร้อม Mini-Stage บอสโดนฟัน ล้มเอียง 90° ระเบิดควันขาว 16 ก้อนดรอปไอเทม + XP Orbs
+4. Beat 4 (Night Staging): เปิดด้วยมุมเงยแสงส้มใต้คางแล้วตัดเข้ามุมกว้างสมมาตรหน้าบ้านไม้ตะเกียงคู่ (CabinStaging3D.tsx)
+5. Beat 5 (Cherry Night Cut-In + Zoomify DOF): ป่าซากุระชมพูกลางคืน + แสงตะเกียงส้มข้างแก้ม + UnrealBloomPass threshold 1.08 + กล้อง Zoomify บีบระยะเข้าโคลสอัปชัดตื้นพร้อมตัวละคร 3D Skin Layers, ผ้าคลุม, ลูกตาขยับ และกิมมิกปิดท้าย (LumibonCutIn3D.tsx)
+6. ทำ Visual QA ด้วย npx remotion still ครบทั้ง 6 ช่วง (สระไทยไม่แหว่ง / สูตร 3×3 ตรง / แสงไม่ขาวโพลน / โฟกัส BokehPass ชัดที่หน้า) ก่อนเรนเดอร์ 60fps MP4 เรื่อง: "<ใส่ชื่อเรื่อง / สูตรคราฟต์ / มอนสเตอร์ที่ต้องการ>"`,
         previewHtml: `
           <div class="pv-video-wrap" oncontextmenu="return false">
             <video src="media/mc_hybrid_story_preview.mp4" poster="media/mc_hybrid_story_poster.jpg" autoplay loop muted playsinline preload="metadata" controlsList="nodownload" disablePictureInPicture></video>

@@ -12,8 +12,137 @@ export type LightingPreset =
   | "cyberNeon"
   | "outbackWarm";
 
+export interface CameraKeyframe {
+  /** Scene-local frame number (60fps) */
+  frame: number;
+  /** Zoom level: 1.0 = Wide, 1.35–1.58 = Medium, 1.72–2.15 = Close-Up Face */
+  scale: number;
+  /** Canvas X target to frame toward center (540 = center, <540 pans left leaving right char peeking, >540 pans right leaving left char peeking) */
+  focusX?: number;
+  /** Canvas Y target to frame toward center (960 = center, 820–920 = face close-up, 1250+ = prop/bag) */
+  focusY?: number;
+  /** 2.5D orbital yaw in degrees (-6..+6) */
+  rotateYDeg?: number;
+  /** 2.5D crane tilt pitch in degrees (-4..+14) */
+  rotateXDeg?: number;
+}
+
+export interface EvaluatedCamera {
+  scale: number;
+  panX: number;
+  panY: number;
+  rotateXDeg: number;
+  rotateYDeg: number;
+  autoBlurX: number;
+  autoBlurY: number;
+}
+
+/**
+ * Evaluates a continuous multi-beat camera journey (Wide -> Medium -> Close-Up Face ->
+ * Glide Left/Right with opposite character peeking -> Pullback Wide -> Loop) with silky
+ * ease-in-out transitions, gentle orbital arc drift, and automatic velocity-driven
+ * directional motion blur on fast camera glides.
+ */
+export function evaluateCameraPath(
+  frame: number,
+  keyframes: CameraKeyframe[],
+  options?: {
+    stepped24fps?: boolean;
+    /** Adds subtle continuous orbital breathing so the camera never feels frozen (px) */
+    orbitAmpX?: number;
+    orbitAmpY?: number;
+    /** Velocity threshold & strength for automatic directional motion blur */
+    velocityBlurGain?: number;
+  }
+): EvaluatedCamera {
+  const stepped = options?.stepped24fps ?? true;
+  const orbitAmpX = options?.orbitAmpX ?? 16;
+  const orbitAmpY = options?.orbitAmpY ?? 10;
+  const velocityBlurGain = options?.velocityBlurGain ?? 0.24;
+
+  const sampleAt = (rawF: number) => {
+    if (keyframes.length === 0) {
+      return { scale: 1, panX: 0, panY: 0, rotateXDeg: 0, rotateYDeg: 0 };
+    }
+    if (keyframes.length === 1 || rawF <= keyframes[0].frame) {
+      const k = keyframes[0];
+      const fx = k.focusX ?? 540;
+      const fy = k.focusY ?? 960;
+      return {
+        scale: k.scale,
+        panX: (540 - fx) * k.scale,
+        panY: (960 - fy) * k.scale,
+        rotateXDeg: k.rotateXDeg ?? 0,
+        rotateYDeg: k.rotateYDeg ?? 0,
+      };
+    }
+    const last = keyframes[keyframes.length - 1];
+    if (rawF >= last.frame) {
+      const fx = last.focusX ?? 540;
+      const fy = last.focusY ?? 960;
+      return {
+        scale: last.scale,
+        panX: (540 - fx) * last.scale,
+        panY: (960 - fy) * last.scale,
+        rotateXDeg: last.rotateXDeg ?? 0,
+        rotateYDeg: last.rotateYDeg ?? 0,
+      };
+    }
+
+    let idx = 0;
+    for (let i = 0; i < keyframes.length - 1; i++) {
+      if (rawF >= keyframes[i].frame && rawF <= keyframes[i + 1].frame) {
+        idx = i;
+        break;
+      }
+    }
+    const a = keyframes[idx];
+    const b = keyframes[idx + 1];
+    const span = Math.max(1, b.frame - a.frame);
+    const localT = (rawF - a.frame) / span;
+    const eased = Easing.inOut(Easing.cubic)(Math.max(0, Math.min(1, localT)));
+
+    const scale = a.scale + (b.scale - a.scale) * eased;
+    const fxA = a.focusX ?? 540;
+    const fxB = b.focusX ?? 540;
+    const fyA = a.focusY ?? 960;
+    const fyB = b.focusY ?? 960;
+    const fx = fxA + (fxB - fxA) * eased;
+    const fy = fyA + (fyB - fyA) * eased;
+
+    // Gentle orbital figure-8 micro-arc so transitions flow organically instead of robotically straight
+    const arcPhase = (rawF / 60) * 1.15;
+    const arcX = Math.sin(arcPhase) * orbitAmpX;
+    const arcY = Math.cos(arcPhase * 0.82) * orbitAmpY;
+
+    return {
+      scale,
+      panX: (540 - fx) * scale + arcX,
+      panY: (960 - fy) * scale + arcY,
+      rotateXDeg: (a.rotateXDeg ?? 0) + ((b.rotateXDeg ?? 0) - (a.rotateXDeg ?? 0)) * eased,
+      rotateYDeg: (a.rotateYDeg ?? 0) + ((b.rotateYDeg ?? 0) - (a.rotateYDeg ?? 0)) * eased,
+    };
+  };
+
+  const sf = stepped ? Math.floor(frame / 2) * 2 : frame;
+  const cur = sampleAt(sf);
+  const prev = sampleAt(Math.max(0, sf - 2));
+
+  // Velocity in px per frame -> subtle directional motion blur ONLY on fast sweeps
+  const vx = Math.abs(cur.panX - prev.panX) / 2;
+  const vy = Math.abs(cur.panY - prev.panY) / 2;
+  const autoBlurX = vx > 9 ? Math.min(14, (vx - 9) * velocityBlurGain) : 0;
+  const autoBlurY = vy > 9 ? Math.min(10, (vy - 9) * velocityBlurGain) : 0;
+
+  return {
+    ...cur,
+    autoBlurX,
+    autoBlurY,
+  };
+}
+
 export interface CameraStageProps {
-  /** Far background clean-plate image (can be optically blurred for DOF) */
+  /** Far background clean-plate image (auto-uses pre-blurred /bg_blur/ when bgBlurPx > 0.2) */
   bgSrc?: string;
   /** Optional midground ground/environment plate rendered at 1.0x hero parallax */
   midgroundLayer?: React.ReactNode;
@@ -29,7 +158,7 @@ export interface CameraStageProps {
   rotateXDeg?: number;
   /** 2.5D perspective orbital yaw (e.g., sweeping arc pan: -8..+8deg) */
   rotateYDeg?: number;
-  /** Optional subtle banking roll in degrees (default 0 — never fake wobble) */
+  /** Optional subtle banking roll in degrees */
   rotateZDeg?: number;
   /** CSS 3D perspective depth in px (default 1200) */
   perspectivePx?: number;
@@ -45,7 +174,7 @@ export interface CameraStageProps {
   motionBlurX?: number;
   /** True directional motion blur along Y axis (SVG feGaussianBlur stdDeviation Y) */
   motionBlurY?: number;
-  /** Parallax multiplier for far background (default 0.45 for authentic 2.5D depth) */
+  /** Parallax multiplier for far background (default 0.52 for authentic 2.5D depth) */
   bgParallax?: number;
   /** Parallax multiplier for foreground bokeh layer (default 1.85) */
   fgParallax?: number;
@@ -166,7 +295,7 @@ export const CameraStage: React.FC<CameraStageProps> = ({
   blurPx = 0,
   motionBlurX = 0,
   motionBlurY = 0,
-  bgParallax = 0.45,
+  bgParallax = 0.52,
   fgParallax = 1.85,
   lighting = "day",
   whipIn = "none",
@@ -179,9 +308,7 @@ export const CameraStage: React.FC<CameraStageProps> = ({
 }) => {
   const frame = useCurrentFrame();
 
-  // Authentic 24fps stepped camera cadence (2-frame hold at 60fps)
   const stepFrame = stepped24fps ? Math.floor(frame / 2) * 2 : frame;
-  // Authentic 12fps hand-drawn line boil seed (steps every 5 frames at 60fps)
   const boilSeed = (Math.floor(frame / 5) % 24) + 1;
 
   // Directional Whip-Pan IN / OUT with true horizontal motion streak
@@ -223,10 +350,18 @@ export const CameraStage: React.FC<CameraStageProps> = ({
   const heroX = panX + whipOffsetX;
   const heroY = panY;
 
-  // Depth-separated parallax offsets for authentic 2.5D camera motion
-  const bgScale = 1 + (scale - 1) * Math.max(0.55, bgParallax) + (bgBlurPx > 0 ? 0.06 : 0.02);
+  // Depth-separated parallax offsets + guaranteed zero-black-edge overscan math!
   const bgX = heroX * bgParallax;
   const bgY = heroY * bgParallax;
+  // Base BG box has inset -160 (1400x2240); guarantee full viewport coverage at any pan/rotate!
+  const minBgCoverScale = Math.max(
+    1.04,
+    (540 + Math.abs(bgX)) / 660,
+    (960 + Math.abs(bgY)) / 1080,
+    1.04 + Math.abs(rotateYDeg) * 0.018 + Math.abs(rotateXDeg) * 0.016
+  );
+  const desiredBgScale = 1 + Math.max(0, scale - 1) * Math.max(0.62, bgParallax) + 0.04;
+  const bgScale = Math.max(desiredBgScale, minBgCoverScale);
 
   const fgScale = 1 + (scale - 1) * fgParallax;
   const fgX = heroX * fgParallax;
@@ -247,7 +382,6 @@ export const CameraStage: React.FC<CameraStageProps> = ({
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#141418", overflow: "hidden", opacity }}>
-      {/* Global hidden SVG filter definitions for directional motion blur */}
       <svg width={0} height={0} style={{ position: "absolute" }}>
         <defs>
           <filter id="dirMotionBlur" x="-15%" y="-15%" width="130%" height="130%">
@@ -266,27 +400,50 @@ export const CameraStage: React.FC<CameraStageProps> = ({
           filter: masterFilter || "none",
         }}
       >
-        {/* PLANE 1: FAR BACKGROUND (Optical Depth-of-Field Blur + Slower Parallax) */}
-        {bgSrc && (
-          <div
-            style={{
-              position: "absolute",
-              inset: -40,
-              transform: `${transform3D} translate(${bgX}px, ${bgY}px) scale(${bgScale})`,
-              transformOrigin: origin,
-              filter: bgBlurPx > 0.2 ? `blur(${bgBlurPx}px)` : "none",
-            }}
-          >
-            <img
-              src={bgSrc}
-              style={{
-                width: "100%",
-                height: "100%",
-                objectFit: "cover",
-              }}
-            />
-          </div>
-        )}
+        {/* PLANE 1: FAR BACKGROUND (Auto-overscan + Pre-Blurred Asset Crossfade = Zero Black Edges & Zero CPU Blur!) */}
+        {bgSrc &&
+          (() => {
+            const hasPreblurred = bgBlurPx > 0.2 && bgSrc.includes("/bg/");
+            const blurredSrc = hasPreblurred ? bgSrc.replace("/bg/", "/bg_blur/") : null;
+            const blurMix = hasPreblurred ? Math.min(1, bgBlurPx / 5.5) : 0;
+            return (
+              <div
+                style={{
+                  position: "absolute",
+                  inset: -160,
+                  transform: `${transform3D} translate(${bgX}px, ${bgY}px) scale(${bgScale})`,
+                  transformOrigin: origin,
+                  filter: !hasPreblurred && bgBlurPx > 0.2 ? `blur(${bgBlurPx}px)` : "none",
+                }}
+              >
+                {(!hasPreblurred || blurMix < 0.99) && (
+                  <img
+                    src={bgSrc}
+                    style={{
+                      position: "absolute",
+                      inset: 0,
+                      width: "100%",
+                      height: "100%",
+                      objectFit: "cover",
+                    }}
+                  />
+                )}
+                {blurredSrc && (
+                  <img
+                    src={blurredSrc}
+                    style={{
+                      position: "absolute",
+                      inset: 0,
+                      width: "100%",
+                      height: "100%",
+                      objectFit: "cover",
+                      opacity: blurMix,
+                    }}
+                  />
+                )}
+              </div>
+            );
+          })()}
 
         {/* PLANE 2: HERO FOCAL PLANE (Razor-Sharp Details, Characters, Ground Shadows & Dust) */}
         <div
@@ -306,7 +463,6 @@ export const CameraStage: React.FC<CameraStageProps> = ({
             style={{ position: "absolute", inset: 0, overflow: "visible" }}
           >
             <defs>
-              {/* Authentic 12fps hand-drawn ink boil + scene-tinted grounding shadow */}
               <filter id="inkBoil" x="-15%" y="-15%" width="130%" height="130%">
                 <feTurbulence
                   type="fractalNoise"
@@ -333,7 +489,6 @@ export const CameraStage: React.FC<CameraStageProps> = ({
                 />
               </filter>
 
-              {/* Alias for backward compatibility */}
               <filter id="charDrop" x="-15%" y="-15%" width="130%" height="130%">
                 <feTurbulence
                   type="fractalNoise"
@@ -360,7 +515,6 @@ export const CameraStage: React.FC<CameraStageProps> = ({
                 />
               </filter>
 
-              {/* Environment Rim / Bounce Glow Filter for close-up character integration */}
               <filter id="rimBounce" x="-20%" y="-20%" width="140%" height="140%">
                 <feDropShadow
                   in="SourceGraphic"
@@ -372,7 +526,6 @@ export const CameraStage: React.FC<CameraStageProps> = ({
                 />
               </filter>
 
-              {/* Organic billowing dust cloud filter */}
               <filter id="dustCloud" x="-30%" y="-30%" width="160%" height="160%">
                 <feTurbulence
                   type="fractalNoise"
@@ -396,7 +549,7 @@ export const CameraStage: React.FC<CameraStageProps> = ({
           </svg>
         </div>
 
-        {/* PLANE 3: EXTREME FOREGROUND BOKEH LAYER (Faster Parallax + Optical Foreground Blur) */}
+        {/* PLANE 3: EXTREME FOREGROUND BOKEH LAYER */}
         {foregroundLayer && (
           <div
             style={{

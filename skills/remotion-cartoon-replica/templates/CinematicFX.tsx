@@ -225,28 +225,37 @@ export const DirectionalCastShadow: React.FC<{
   color = "#2C1410",
   opacity = 0.38,
 }) => {
+  const gradId = `cshad_${Math.round(x)}_${Math.round(y)}_${color.replace("#", "")}`;
   return (
     <g transform={`translate(${x}, ${y})`}>
-      {/* Long angled cast shadow matching sun/key-light direction */}
+      <defs>
+        <radialGradient id={gradId} cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor={color} stopOpacity={opacity * 0.85} />
+          <stop offset="68%" stopColor={color} stopOpacity={opacity * 0.48} />
+          <stop offset="100%" stopColor={color} stopOpacity={0} />
+        </radialGradient>
+        <radialGradient id={`${gradId}_ao`} cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#140C0A" stopOpacity={Math.min(0.58, opacity + 0.16)} />
+          <stop offset="72%" stopColor="#140C0A" stopOpacity={opacity * 0.5} />
+          <stop offset="100%" stopColor="#140C0A" stopOpacity={0} />
+        </radialGradient>
+      </defs>
+      {/* Long angled cast shadow matching sun/key-light direction (zero CPU blur filter!) */}
       <ellipse
         cx={skewDeg < 0 ? length * 0.65 : -length * 0.65}
         cy={length * 0.25}
-        rx={width * 0.82}
-        ry={length * 0.52}
-        fill={color}
-        opacity={opacity * 0.72}
+        rx={width * 0.92}
+        ry={length * 0.58}
+        fill={`url(#${gradId})`}
         transform={`skewX(${skewDeg})`}
-        style={{ filter: "blur(5px)" }}
       />
       {/* Tight dark Contact Ambient Occlusion directly under feet/wheels */}
       <ellipse
         cx={0}
         cy={0}
-        rx={width * 0.48}
-        ry={length * 0.22}
-        fill="#140C0A"
-        opacity={Math.min(0.55, opacity + 0.14)}
-        style={{ filter: "blur(2px)" }}
+        rx={width * 0.54}
+        ry={length * 0.26}
+        fill={`url(#${gradId}_ao)`}
       />
     </g>
   );

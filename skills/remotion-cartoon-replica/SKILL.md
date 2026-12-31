@@ -63,18 +63,26 @@ description: Strict frame-accurate 9:16 60fps 2D & 2.5D cartoon story video repl
   2. **Directional Ground Cast Shadow (`DirectionalCastShadow`):** เงาตกทอดเอียงตามทิศทางดวงอาทิตย์/สปอตไลต์ (`skewX(-28deg..-38deg) scaleY(0.32..0.42)`, สีเงาตามโทนฉากเช่น `#300C12` ช่วงเย็น หรือ `#1A1410` ช่วงกลางวัน + `blur(4px)`)
   3. **Tight Contact AO Shadow:** เงาเข้มชิดใต้ฝ่าเท้า/ล้อรถ (`opacity: 0.35–0.50`) ให้ตัวละครเหยียบพื้นดินจริงไม่ลอย
 
-### Layer 4 — Multi-Axis 2.5D Camera, Motion Blur & Foreground Occlusion Wipes (`CameraStage.tsx` + `CinematicFX.tsx`)
-ใช้สเต็ปเฟรม 24fps (`Math.floor(frame / 2) * 2`) ควบคู่ CSS 3D `perspective(1200px)` และเลเยอร์ Parallax 3 ระดับ (`bgParallax: 0.4`, `hero: 1.0`, `fgParallax: 1.85`):
+### Layer 4 — Multi-Axis 2.5D Dynamic Camera Choreography (`evaluateCameraPath`), Motion Blur & Foreground Occlusion Wipes (`CameraStage.tsx` + `CinematicFX.tsx`)
+ใช้สเต็ปเฟรม 24fps (`Math.floor(frame / 2) * 2`) ควบคู่ CSS 3D `perspective(1200px)`, เลเยอร์ Parallax 3 ระดับ (`bgParallax: 0.48`, `hero: 1.0`, `fgParallax: 1.85`), **Auto-Overscan กันขอบดำ 100%**, และฟังก์ชัน **`evaluateCameraPath(frame, keyframes)`**:
 
-1. **5 ท่ามูฟกล้องหลัก (ไม่แช่นิ่งและไม่สั่นหลอกแบบ handheld!):**
-   - **Forward Dolly / Speed Dive-In:** ไหลเข้าตรงๆ (`scale 1.0 → 1.22`) หรือเร่งพุ่งทะลุวัตถุพร้อม `diveBloom` แสงขาวจ้า `6–8 เฟรม` ตัดเข้าอีกโลก
-   - **Lateral & Diagonal Tracking Pan:** เลื่อนกล้องขนานข้างหรือเฉียงไล่ตามรถ/ตัวละครวิ่ง โดยให้ฉากหลังเลื่อนช้า (`0.4x`) และกอหญ้า/ต้นไม้หน้ากล้องเลื่อนเร็ว (`1.9x`)
-   - **Orbital / Sweeping Arc (วนไปวนมา):** เคลื่อนเป็นเส้นโค้ง `panX + panY + scale + subtle rotateY (-6°..+6°)` ให้ความรู้สึกกล้องบินวนรอบตัวละครและพร็อพ 3 มิติ
-   - **Crane-Up / Bird's-Eye Pitch:** ยกกล้องขึ้นสูงพร้อมก้มมุม (`rotateX(0° → 18°)`) เปิดมุมมองกว้างเห็นฝูงสัตว์กระจายตัวบนพื้น
-   - **Directional Whip-Pan + True Directional Motion Blur:** สไลด์เร็วใน `14–26 เฟรม` พร้อม **SVG Directional Blur (`feGaussianBlur stdDeviation="24 0"`)** เบลอเฉพาะแกนทิศทางการเคลื่อน (คมกว่า circular blur มาก!)
-2. **Signature Transition — Foreground Occlusion Wipe (`ForegroundWipeTransition`):**
-   - จบช็อตด้วย **วัตถุในฉากขนาดใหญ่และเบลอพาดผ่านหน้าเลนส์** (เช่น กองลังไม้, กองกระสอบทราย/ปลอกกระสุน, ลำต้นไม้, เสาตึก) ภายใน **`20–24 เฟรม` (`0.33–0.40 วิ`)**
-   - ใช้วิธี **`clipPath` ซิงก์ติดขอบหลังวัตถุที่กำลังพาดผ่าน**: ด้านหนึ่งของวัตถุเผยฉากใหม่ทันทีในขณะที่อีกด้านยังเป็นฉากเก่า พร้อม `blur(8–14px)` + directional smear `stdDeviation="14 2"` ทำให้เปลี่ยนฉากเนียน 100% แบบหนังใหญ่!
+1. **กฎการมูฟกล้องแบบมีชีวิตต่อเนื่อง (Dynamic Wide ↔ Medium ↔ Close-Up & Edge-Peek Loop — ห้ามซูมเข้า 1.0→1.18x แล้วแช่นิ่ง!):**
+   - ในช็อตเล่าเรื่องความยาว 2.5–6 วินาที กล้องต้อง **เคลื่อนเข้า-ออกและแพนรับส่งตัวละครต่อเนื่องตลอดช็อต** ไม่หยุดนิ่ง:
+     - **Wide Shot (`scale: 1.00–1.06`, `focusX: 540`)** →
+     - **Push Medium-Left (`scale: 1.48–1.58`, `focusX: 435–465`, `rotateYDeg: -3.2`)** โฟกัสตัวละครซ้ายโดยให้ **ตัวละครฝั่งขวาโผล่ขอบเฟรมนิดนึง (Edge-Peek)** →
+     - **Tight Face Close-Up (`scale: 1.72–1.85`, `focusX: 415–430`, `focusY: 900–940`)** เจาะสีหน้า/ดวงตา →
+     - **Glide Right (`scale: 1.65–1.74`, `focusX: 655–675`, `rotateYDeg: +3.6`)** แพนรับตัวละครขวาโดยให้ **ตัวละครฝั่งซ้ายโผล่ขอบเฟรม** →
+     - **Pullback Wide (`scale: 1.04–1.10`, `focusX: 540`)** ดึงกลับกว้างเห็นทั้งสองคน แล้ววนกลับเข้าจังหวะถัดไปอย่างลื่นไหล!
+   - ใช้ `evaluateCameraPath(frame, keyframes)` เพื่อคำนวณ `scale`, `panX`, `panY`, `rotateYDeg`, `rotateXDeg`, การลอยโค้ง orbital อ่อนๆ (`orbitAmpX/Y`), และ **Velocity-Driven Directional Motion Blur (`autoBlurX/Y`)** อัตโนมัติเมื่อกล้องสวิงข้ามฝั่งเร็ว
+2. **ท่ากล้องพิเศษอื่น ๆ:**
+   - **Forward Speed Dive-In + White Bloom (`diveBloom`):** เร่งพุ่งทะลุประตู/วัตถุพร้อมแสงขาวจ้า `6–8 เฟรม`
+   - **Crane-Up / Crane-Down Tilt (`rotateXDeg`):** ก้มมุมสูงลงพื้นเปิดมุมมองกว้าง (เช่น โต๊ะโรงอาหาร / ฝูงสัตว์กระจายตัว)
+   - **Directional Whip-Pan + True Directional Motion Blur:** สไลด์เร็วใน `14–26 เฟรม` พร้อม **SVG Directional Blur (`feGaussianBlur stdDeviation="24 0"`)**
+3. **Signature Transition — Foreground Occlusion Wipe (`ForegroundWipeTransition`):**
+   - จบช็อตด้วย **วัตถุในฉากขนาดใหญ่และเบลอพาดผ่านหน้าเลนส์** (กองลังไม้, กระสอบทราย/ปลอกกระสุน, ลำต้นไม้, เสาประตู/เสาเหล็ก) ภายใน **`20–24 เฟรม` (`0.33–0.40 วิ`)**
+   - ใช้วิธี **`clipPath` ซิงก์ติดขอบหลังวัตถุที่กำลังพาดผ่าน**: ด้านหนึ่งของวัตถุเผยฉากใหม่ทันทีในขณะที่อีกด้านยังเป็นฉากเก่า พร้อม `blur(11–12px)` ทำให้เปลี่ยนฉากเนียน 100% แบบหนังใหญ่!
+4. **Performance Lock (เรนเดอร์เร็ว 8–9 นาที ไม่ช้าเป็นชั่วโมง):**
+   - พรีเบลอฉากหลัง Clean Plate ลง `public/bg_blur/*.jpg` ด้วย Python PIL (`GaussianBlur`) เพื่อใช้ Crossfade แทน CSS `blur()` สดทุกเฟรม (`CameraStage.tsx` สลับใช้ `/bg_blur/` ให้อัตโนมัติ!), ใช้ SVG `<radialGradient>` แทน `filter: blur()` บนเงาพื้น, และเรนเดอร์ด้วย `--gl=angle` (Windows GPU) หรือ Apple Silicon Hardware Acceleration!
 
 ### Layer 5 — Thai Subtitles & Audio (`AnimatedSubtitle.tsx`)
 - โหลดฟอนต์ไทย `public/fonts/LINESeedSansTH_A_Bd.otf` ผ่าน `new FontFace(...)` + `staticFile(...)` + `delayRender/continueRender`

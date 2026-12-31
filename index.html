@@ -1401,6 +1401,40 @@
 
   <script>
     const STYLES = [
+      // ==================== remotion-cartoon-replica (NEW! Strict Remotion + Nano Banana Clean Plates + 12fps Ink Boil 60fps) ====================
+      {
+        id: "remotion-cartoon-replica",
+        skill: "ai-motion",
+        skillLabel: "remotion-cartoon-replica",
+        skillClass: "skill-motion",
+        badge: "9:16 Strict Remotion Replica 60fps • ใหม่ล่าสุด! ✨",
+        hot: true,
+        title: "remotion-cartoon-replica — แกะคลิปการ์ตูน 2D เป๊ะเฟรมต่อเฟรม (Remotion + Nano Banana + 12fps Ink Boil)",
+        ratio: "9:16",
+        ratios: ["9:16"],
+        engine: "Remotion (React) + Nano Banana Clean Plates + rea-video/watch • 60fps",
+        desc: "ระบบแกะคลิปการ์ตูนเล่าเรื่อง 2D ให้เหมือนต้นฉบับทั้งฉาก แสงสี กล้อง และจังหวะขยับตัวละครแบบเฟรมต่อเฟรม (0.05 วิ) ผสานฉากหลังภาพวาด Clean Plate ป้ายภาษาไทยจาก Nano Banana + ตัวละครลายเส้น 12fps Ink Boil + กล้อง 24fps Rail Dolly & Whip-Pan + ซับ LINESeedTH",
+        bestFor: "คลิปเล่าเรื่อง 2D การ์ตูนลายเส้น/ป้ายยา/ดราม่าสั้น 9:16 ที่ต้องการรีเมกจากคลิปอ้างอิงให้เนียนระดับสตูดิโอ 100% บน Remotion ทั้ง MacBook และ Windows",
+        colors: ["#009B8D", "#FFD426", "#7353A4", "#E63B28", "#1A1817"],
+        features: [
+          "Strict Video Replication Workflow: แกะสเปกตัวเลขลง spec.json ด้วย watch + rea-video decompose + rea-video tiles ทุก 0.05 วิ (60fps MAD cadence check) ห้ามเดาจังหวะเอง",
+          "Hybrid Nano Banana Clean Plates: เจนฉากหลังภาพวาด 2D แสงเงาละเอียดแบบไร้ตัวละครพร้อมป้ายภาษาไทยครบทุกสถานที่ (1080×1920) แล้ววางตัวละคร React/SVG ทับอย่างกลมกลืน",
+          "12fps Hand-Drawn Ink Boil + Purposeful Snap Gestures: ใช้ SVG feTurbulence Ink Boil ให้ลายเส้นมีชีวิตแบบการ์ตูนวาดมือ + ยืนนิ่งเป็น Pose Hold แล้วตัดท่าฉับไวใน 3–6 เฟรม (ไร้ปัญหาโยกหัวล้มลุก)",
+          "24fps Stepped Rail-Dolly Camera: กล้องไหลเข้าบนรางนิ่งสนิททุกช็อต ผสม Whip-Pan พร้อม Motion Blur, Cross-Dissolve และซับ LINESeedTH ขอบดำคมที่ Y=70.7% ไม่ตัดสระไทย",
+          "Visual Diff บังคับก่อนเรนเดอร์จริง: เทียบ npx remotion still ทั้ง 7 ฉากหลักและเรียงเฟรม 1 วินาทีกับต้นฉบับ พร้อมสกิลครบชุดใน skills/remotion-cartoon-replica/SKILL.md ใช้ได้ทั้ง MacBook & Windows"
+        ],
+        specs: [
+          "1080×1920 (9:16 Vertical) • 60fps • H.264 CRF 18 • AAC 48kHz • Remotion React + TypeScript",
+          "Animation Spec: 12fps SVG Ink Boil (scale 2.1) · 24fps Stepped Rail Dolly · Clean Pose Hold + 3–6f Snap Gestures",
+          "Skill Path (Portable): ~/.agents/skills/remotion-cartoon-replica/SKILL.md (สำเนาพร้อมใช้ใน repo: skills/remotion-cartoon-replica/SKILL.md)"
+        ],
+        prompt: "ใช้สกิล remotion-cartoon-replica แกะคลิปต้นฉบับ \"<พาธไฟล์ต้นฉบับ.mp4>\" (พร้อมเสียง/ซับไทยใน \"<พาธโฟลเดอร์ assets>\") แบบเข้มงวด: 1) วิเคราะห์ด้วย watch + rea-video decompose + rea-video tiles ทุก 0.05 วิ ในกรอบ 1 วินาทีเพื่อจับจังหวะกล้องและการขยับตัวละครจริงแล้วสร้าง spec.json 2) ใช้ image-generator (Nano Banana) เจนฉากหลัง Clean Plate ภาพวาด 2D ป้ายภาษาไทยครบทุกฉาก 3) สร้างโปรเจกต์ Remotion (React) ด้วย 12fps Ink Boil + Pose Hold & Snap Gestures (ห้ามโยกหัวล้มลุก) + กล้อง 24fps Stepped Rail Dolly & Whip-Pan + ซับ LINESeedTH 4) ตรวจ Visual Diff ทั้งภาพนิ่ง 7 ฉากและเรียงเฟรม 1 วินาทีด้วย npx remotion still แก้จนเป๊ะก่อนเรนเดอร์ 1080×1920 60fps ลงโฟลเดอร์ renders ครับ",
+        previewHtml: `
+          <div class="pv-video-wrap" oncontextmenu="return false">
+            <video src="media/remotion_cartoon_replica_9x16_preview.mp4" poster="media/remotion_cartoon_replica_9x16_poster.jpg" autoplay loop muted playsinline preload="metadata" controlsList="nodownload" disablePictureInPicture></video>
+            <div class="pv-video-pill">▶ คลิปจริง 9:16 60fps · remotion-cartoon-replica (Nano Banana + 12fps Ink Boil)</div>
+          </div>`
+      },
       // ==================== ig-edit (NEW! 9:16 Minimal AE Virtual Camera + Full-Canvas Motion Inserts + Funk BGM 60fps) ====================
       {
         id: "ig-edit",
@@ -1604,6 +1638,54 @@
           <div class="pv-video-wrap">
             <video src="media/mc_chicken_16x9_preview.mp4" poster="media/mc_chicken_16x9_poster.jpg" autoplay loop muted playsinline preload="metadata"></video>
             <div class="pv-video-pill">▶ คลิปจริง 16:9 60fps (ไก่ล้านตัว Sildur v2)</div>
+          </div>`
+      },
+      // ==================== minecraft-remotion-bsl-replica-16x9 (NEW! Strict Remotion 3D BSL Ultra-Shader + Articulated Bendable Rigs + 60fps Visual Diff!) ====================
+      {
+        id: "minecraft-remotion-bsl-replica-16x9",
+        skill: "minecraft-sammy",
+        skillLabel: "minecraft-remotion-bsl-replica-16x9",
+        skillClass: "skill-motion",
+        badge: "16:9 Remotion BSL 60fps • ใหม่ล่าสุด! ✨",
+        hot: true,
+        title: "Remotion 3D Minecraft BSL Replica (Articulated Rigs + Visual Diff 60fps)",
+        ratio: "16:9",
+        ratios: ["16:9"],
+        engine: "Remotion 4 + @remotion/three + Three.js BSL Shader • 60fps",
+        desc: "เอนจินโคลนคลิป Minecraft 3D ด้วย Remotion + Three.js BSL Ultra-Shader ที่จูนค่าพร้อมใช้ต่อบน MacBook/Windows ทันที: ตัวละครงอเข่า/ศอก/คอได้จริง + PBR Bump & Edge AO + HDR UnrealBloom + หญ้า Alpha-Cutout + ฝุ่นเท้า + กฎ Visual Diff เข้มงวด",
+        bestFor: "แกะคลิป 3D Minecraft แนวนอน 16:9 60fps แบบวัดตัวเลขจริงลง spec.json และเทียบเฟรม Visual Diff ก่อนเรนเดอร์ (มี Starter Kit พร้อมโค้ดจูนแล้วใน kits/minecraft-remotion-bsl-replica/)",
+        colors: ["#5578B5", "#01E5F5", "#FFA033", "#72B64F", "#4B285C"],
+        features: [
+          "Strict Replication Workflow: แกะคลิปด้วย watch / rea-video + แตกเฟรมทุก 0.50s ช่วง Hook -> บันทึกค่าตัวเลขจริงลง spec.json (Timing 2 ตำแหน่ง, Layout %/px, Hex จริง, Camera/Actor Motion) ห้ามเดาลอยๆ",
+          "Articulated Bendable 3D Rigs (ArticulatedRigs.tsx): ไก่ขา 2 ท่อนงอเข่าวิ่ง + เอนลำตัว + หมุนคอ/ก้มจิกเมล็ดพืช, ซอมบี้จิ๋วงอศอก/ปรับองศาจับดาบอิสระ + คิ้วนูน 3 มิติ + ตาขาวเรืองแสงในเงาดำ, Steve & Adult Zombie ครบสัดส่วน",
+          "BSL Ultra-Shader Stack จูนล็อกแล้ว (UltraShaderPipeline.tsx): EffectComposer + UnrealBloomPass (threshold 1.02) + OutputPass, เงา 2048px PCFSoftShadowMap, ACESFilmicToneMapping, PBR bumpMap + baked Edge AO, น้ำสะท้อนแสง MeshPhysicalMaterial, ตะเกียงกรงเหล็ก HDR, หิ่งห้อย Bokeh & Godrays",
+          "Authentic Minecraft Foliage & VFX (MinecraftVFX.tsx): หญ้าสูงและดอกป๊อปปี้/เดซี่/ทานตะวันแบบ Alpha-Cutout Pixel แท้ (alphaTest 0.45) + ฝุ่นฟุ้งหลังเท้า DustPuffTrail ตอนวิ่งและเบรก",
+          "พร้อมเปิดทำต่อบน MacBook ทันที: โค้ด Remotion ครบทุกไฟล์ + remotion.config.ts แยก macOS/Windows อัตโนมัติ + SKILL.md เก็บไว้ใน kits/minecraft-remotion-bsl-replica/"
+        ],
+        specs: [
+          "1280×720 / 1920×1080 (16:9) • 60fps • H.264 CRF 18 • Remotion 4 + @remotion/three + Three.js 0.169",
+          "Starter Kit ใน Repo: kits/minecraft-remotion-bsl-replica/ (remotion-src/ + SKILL.md + spec.json + visual_diff)",
+          "Visual Diff Mandatory: รัน npx remotion still อย่างน้อย 5–8 จุดเทียบเฟรมต้นฉบับและแก้จนตรงก่อนเรนเดอร์จริง"
+        ],
+        prompt: `<ลิงก์หรือพาธคลิปต้นฉบับ> # กฎการแกะคลิปและสร้างซ้ำด้วยชุด minecraft-remotion-bsl-replica-16x9 (Strict Video Replication Rules)
+
+## 1. การวิเคราะห์ต้นฉบับ (watch / rea-video -> spec.json)
+- ห้ามเดาหรือบรรยายลอยๆ: แตกเฟรมทุก 0.50s ช่วง Hook (0-12 วิ) และจุดเปลี่ยนฉากสำคัญ แล้วถอดค่าตัวเลขจริงลง spec.json (Timing ทศนิยม 2 ตำแหน่ง, พิกัด X/Y %, ขนาด px, รหัสสี Hex จริง, Motion ค่าเริ่ม->จบ + easing)
+
+## 2. เครื่องมือและเอนจิน (Tech Stack Lock — ไม่ต้องจูนใหม่)
+- ใช้ Remotion (React) + @remotion/three + Three.js เท่านั้น (ห้ามใช้ moviepy/opencv/ffmpeg วาดกราฟิก)
+- ดึงโค้ดที่จูนแล้วจาก kits/minecraft-remotion-bsl-replica/remotion-src/ มาต่อยอดทันที (UltraShaderPipeline.tsx + ultraTextures.ts + ArticulatedRigs.tsx + MinecraftVFX.tsx + HookMaster60fps.tsx)
+- ล็อกค่า BSL Shader: UnrealBloomPass threshold 1.02, PCFSoftShadowMap 2048px, PBR bumpMap + Edge AO, น้ำ MeshPhysicalMaterial, หญ้า Alpha-Cutout, ฝุ่นเท้า DustPuffTrail, เฟรมเรต 60fps
+
+## 3. ขั้นตอนบังคับทำทุกครั้ง
+1. แกะสเปก -> สร้าง/อัปเดต spec.json ให้ครบทุกช็อต
+2. เขียนโค้ด Remotion Component แยกชัดเจน คุมการเคลื่อนไหวด้วย spring() / interpolate()
+3. ทำ Visual Diff ด้วย npx remotion still อย่างน้อย 5-8 จุดเปลี่ยนฉากสำคัญ เทียบซ้าย-ขวา (Original vs Remotion)
+4. แก้ไขจุดเพี้ยน (ตำแหน่ง, มุมกล้อง, สเกล, องศาจับดาบ/แขนขา, สี Hex, Bloom) จนตรงก่อนเรนเดอร์ MP4 จริง`,
+        previewHtml: `
+          <div class="pv-video-wrap" oncontextmenu="return false">
+            <video src="media/mc_remotion_bsl_hook_preview.mp4" poster="media/mc_remotion_bsl_hook_poster.jpg" autoplay loop muted playsinline preload="metadata" controlsList="nodownload" disablePictureInPicture></video>
+            <div class="pv-video-pill">▶ คลิปจริง 16:9 60fps · Remotion BSL Replica (Articulated Rigs)</div>
           </div>`
       },
       // ==================== minecraft-shader-clone-16x9 (Reference Clone Director Master Prompt — 8 Strict Steps!) ====================

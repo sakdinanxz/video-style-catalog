@@ -1,0 +1,4820 @@
+{
+  "meta": {
+    "title": "The Tiny Zombie Who Rode Steve (Remotion 3D Replica)",
+    "source_url": "https://youtu.be/QwGbM9gRDeU?si=JxWX4rFKyEkrjESv",
+    "uploader": "MoshiLab",
+    "resolution": {
+      "width": 1280,
+      "height": 720
+    },
+    "source_fps": 60,
+    "render_fps": 30,
+    "duration_sec": 136.0,
+    "total_shots": 76,
+    "audio_file": "audio.m4a",
+    "notes": "All Hex colors, bounding boxes, and cut timestamps measured programmatically from 1280x720 source frames."
+  },
+  "calibrated_palettes": {
+    "moon_silhouette": {
+      "sky_top": "#5578B5",
+      "sky_mid": "#5E88C5",
+      "sky_bottom": "#5F8BC8",
+      "moon_light": "#CED4DF",
+      "moon_mid": "#A8B1C4",
+      "moon_dark": "#7F8AA4",
+      "silhouette_fill": "#111217",
+      "eye_glow": "#FFFFE8",
+      "ground_dark": "#151C14",
+      "horizon_y_pct": 84.86,
+      "moon_rect_pct": {
+        "x": 23.28,
+        "y": 2.78,
+        "w": 38.36,
+        "h": 67.92
+      }
+    },
+    "cabin_night": {
+      "sky_top": "#3B5A8A",
+      "sky_bottom": "#4E76AD",
+      "oak_wood": "#8A633E",
+      "spruce_roof": "#58412D",
+      "window_glow": "#FFAE34",
+      "dirt_path": "#998D71",
+      "tall_grass": "#54866F",
+      "lake_water": "#3A5F94"
+    },
+    "dock_night": {
+      "oak_plank": "#996C45",
+      "bamboo": "#6FA35A",
+      "lantern_core": "#FFF3A8",
+      "lantern_glow": "#FF9C2A",
+      "diamond_cyan": "#01E5F5",
+      "diamond_core": "#A6FFFF"
+    },
+    "cabin_interior": {
+      "wall_oak_light": "#EE9234",
+      "wall_oak_dark": "#8D470C",
+      "cobble_trim": "#7A7B7D",
+      "rug_red": "#B81D24",
+      "rug_cream": "#F2E5C6",
+      "bed_red": "#C82222",
+      "bed_white": "#F4F2EA",
+      "chest_gold": "#D68E23"
+    },
+    "sunset_parade": {
+      "sky_top": "#6E368A",
+      "sky_mid": "#AC6BC1",
+      "sky_horizon": "#E89B72",
+      "sun_gold": "#E8C58E",
+      "silhouette": "#140A06"
+    },
+    "sunrise_finale": {
+      "sky_top": "#4B285C",
+      "sky_mid": "#7A3661",
+      "sky_horizon": "#DA8A5A",
+      "sun_bright": "#D49D4B",
+      "sun_dark": "#8D5A26",
+      "cloud_pink": "#A26682",
+      "cloud_highlight": "#EBA37B",
+      "sun_rect_pct": {
+        "x": 29.69,
+        "y": 6.94,
+        "w": 40.63,
+        "h": 72.22
+      }
+    },
+    "end_eyes": {
+      "bg": "#000000",
+      "eye_hex": "#FFFFFF",
+      "left_eye_pct": {
+        "x": 39.92,
+        "y": 36.94
+      },
+      "right_eye_pct": {
+        "x": 54.92,
+        "y": 36.94
+      },
+      "eye_size_px": 21
+    }
+  },
+  "visual_diff_checkpoints": [
+    {
+      "id": "VD01",
+      "name": "01_moon_silhouette",
+      "shot": "S01",
+      "time_sec": 1.5,
+      "frame_30fps": 45
+    },
+    {
+      "id": "VD02",
+      "name": "02_cabin_path",
+      "shot": "S02",
+      "time_sec": 5.5,
+      "frame_30fps": 165
+    },
+    {
+      "id": "VD03",
+      "name": "03_dock_charge",
+      "shot": "S04",
+      "time_sec": 9.4,
+      "frame_30fps": 282
+    },
+    {
+      "id": "VD04",
+      "name": "05_shrine_top",
+      "shot": "S34",
+      "time_sec": 60.0,
+      "frame_30fps": 1800
+    },
+    {
+      "id": "VD05",
+      "name": "06_diamond_glow",
+      "shot": "S46",
+      "time_sec": 80.5,
+      "frame_30fps": 2415
+    },
+    {
+      "id": "VD06",
+      "name": "07_cabin_interior",
+      "shot": "S55",
+      "time_sec": 101.2,
+      "frame_30fps": 3036
+    },
+    {
+      "id": "VD07",
+      "name": "08_sunset_silhouette",
+      "shot": "S61",
+      "time_sec": 110.8,
+      "frame_30fps": 3324
+    },
+    {
+      "id": "VD08",
+      "name": "09_sunrise_finale",
+      "shot": "S75",
+      "time_sec": 133.5,
+      "frame_30fps": 4005
+    },
+    {
+      "id": "VD09",
+      "name": "10_end_eyes",
+      "shot": "S76",
+      "time_sec": 135.7,
+      "frame_30fps": 4071
+    }
+  ],
+  "shots": [
+    {
+      "id": "S01",
+      "index": 1,
+      "act": "Act1_Hook",
+      "set": "moon_silhouette",
+      "sky_mode": "night_moon",
+      "description": "Chicken Jockey silhouette with iron sword runs L->R across giant pixelated full moon; Skeleton waves from left",
+      "timing": {
+        "start_sec": 0.0,
+        "end_sec": 4.0,
+        "duration_sec": 4.0,
+        "timecode": "00:00.00 - 00:04.00",
+        "start_frame_30fps": 0,
+        "end_frame_30fps": 120,
+        "start_frame_60fps": 0,
+        "end_frame_60fps": 240
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 84.86,
+        "celestial_box_px": {
+          "x": 298,
+          "y": 20,
+          "w": 491,
+          "h": 489
+        }
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#5372A8",
+          "sky_mid": "#B5BECD",
+          "center_sample": "#181C1F",
+          "ground_sample": "#0F2B14"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0,
+          "y": 1.6,
+          "z": 9.5,
+          "fov": 38
+        },
+        "camera_to": {
+          "x": 0.4,
+          "y": 1.6,
+          "z": 9.2,
+          "fov": 38
+        },
+        "duration_sec": 4.0,
+        "easing": "interpolate_linear"
+      },
+      "actors": [
+        "chicken_jockey_silhouette",
+        "skeleton_left"
+      ]
+    },
+    {
+      "id": "S02",
+      "index": 2,
+      "act": "Act1_Hook",
+      "set": "cabin_path",
+      "sky_mode": "night_blue",
+      "description": "High rear tracking down dirt path past glowing oak cabin & mossy shrine toward Steve fishing on dock",
+      "timing": {
+        "start_sec": 4.0,
+        "end_sec": 7.5,
+        "duration_sec": 3.5,
+        "timecode": "00:04.00 - 00:07.50",
+        "start_frame_30fps": 120,
+        "end_frame_30fps": 225,
+        "start_frame_60fps": 240,
+        "end_frame_60fps": 450
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 62.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#B2CAEC",
+          "sky_mid": "#597291",
+          "center_sample": "#978B65",
+          "ground_sample": "#8A846A"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0,
+          "y": 7.5,
+          "z": 13.0,
+          "fov": 45
+        },
+        "camera_to": {
+          "x": 0,
+          "y": 5.5,
+          "z": 6.5,
+          "fov": 45
+        },
+        "duration_sec": 3.5,
+        "easing": "interpolate_easeInOut"
+      },
+      "actors": [
+        "chicken_jockey_run_away",
+        "steve_dock_far"
+      ]
+    },
+    {
+      "id": "S03",
+      "index": 3,
+      "act": "Act1_Hook",
+      "set": "wooden_dock",
+      "sky_mode": "night_blue",
+      "description": "Close tracking shot of Chicken Jockey charging right along grassy dock edge with iron sword",
+      "timing": {
+        "start_sec": 7.5,
+        "end_sec": 9.0,
+        "duration_sec": 1.5,
+        "timecode": "00:07.50 - 00:09.00",
+        "start_frame_30fps": 225,
+        "end_frame_30fps": 270,
+        "start_frame_60fps": 450,
+        "end_frame_60fps": 540
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 62.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#375938",
+          "sky_mid": "#82B068",
+          "center_sample": "#FFFFFF",
+          "ground_sample": "#BB6C4E"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": -1.5,
+          "y": 1.7,
+          "z": 4.5,
+          "fov": 42
+        },
+        "camera_to": {
+          "x": 0.5,
+          "y": 1.6,
+          "z": 3.8,
+          "fov": 42
+        },
+        "duration_sec": 1.5,
+        "easing": "spring"
+      },
+      "actors": [
+        "chicken_jockey_charge"
+      ]
+    },
+    {
+      "id": "S04",
+      "index": 4,
+      "act": "Act1_Hook",
+      "set": "wooden_dock",
+      "sky_mode": "night_blue",
+      "description": "Side profile on wooden dock with center lantern & bamboo wall; Jockey lunges at Steve who holds out seeds",
+      "timing": {
+        "start_sec": 9.0,
+        "end_sec": 10.0,
+        "duration_sec": 1.0,
+        "timecode": "00:09.00 - 00:10.00",
+        "start_frame_30fps": 270,
+        "end_frame_30fps": 300,
+        "start_frame_60fps": 540,
+        "end_frame_60fps": 600
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 62.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#385952",
+          "sky_mid": "#6F6A57",
+          "center_sample": "#71A775",
+          "ground_sample": "#794D2A"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0,
+          "y": 1.9,
+          "z": 6.8,
+          "fov": 40
+        },
+        "camera_to": {
+          "x": 0.2,
+          "y": 1.9,
+          "z": 6.5,
+          "fov": 40
+        },
+        "duration_sec": 1.0,
+        "easing": "spring"
+      },
+      "actors": [
+        "chicken_jockey_dock_left",
+        "steve_dock_right",
+        "seeds"
+      ]
+    },
+    {
+      "id": "S05",
+      "index": 5,
+      "act": "Act1_Hook",
+      "set": "animal_pen",
+      "sky_mode": "night_blue",
+      "description": "Chicken distracted by seeds runs into oak fence while Baby Zombie clings on; Steve watches behind",
+      "timing": {
+        "start_sec": 10.0,
+        "end_sec": 12.0,
+        "duration_sec": 2.0,
+        "timecode": "00:10.00 - 00:12.00",
+        "start_frame_30fps": 300,
+        "end_frame_30fps": 360,
+        "start_frame_60fps": 600,
+        "end_frame_60fps": 720
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 62.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#667B9A",
+          "sky_mid": "#644B35",
+          "center_sample": "#3E5835",
+          "ground_sample": "#C6A86C"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": -1.2,
+          "y": 2.2,
+          "z": 5.2,
+          "fov": 42
+        },
+        "camera_to": {
+          "x": 0.5,
+          "y": 2.1,
+          "z": 4.8,
+          "fov": 42
+        },
+        "duration_sec": 2.0,
+        "easing": "spring"
+      },
+      "actors": [
+        "chicken_jockey_fence",
+        "steve_behind"
+      ]
+    },
+    {
+      "id": "S06",
+      "index": 6,
+      "act": "Act2_Mounts",
+      "set": "moon_silhouette",
+      "sky_mode": "night_moon",
+      "description": "Silhouette against giant moon: Baby Zombie riding a Pig galloping L->R",
+      "timing": {
+        "start_sec": 12.0,
+        "end_sec": 14.0,
+        "duration_sec": 2.0,
+        "timecode": "00:12.00 - 00:14.00",
+        "start_frame_30fps": 360,
+        "end_frame_30fps": 420,
+        "start_frame_60fps": 720,
+        "end_frame_60fps": 840
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 84.86,
+        "celestial_box_px": {
+          "x": 298,
+          "y": 20,
+          "w": 491,
+          "h": 489
+        }
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#5273A6",
+          "sky_mid": "#B7C0CF",
+          "center_sample": "#0F0B0C",
+          "ground_sample": "#172116"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0,
+          "y": 1.6,
+          "z": 9.5,
+          "fov": 38
+        },
+        "camera_to": {
+          "x": 0.3,
+          "y": 1.6,
+          "z": 9.3,
+          "fov": 38
+        },
+        "duration_sec": 2.0,
+        "easing": "interpolate_linear"
+      },
+      "actors": [
+        "pig_jockey_silhouette"
+      ]
+    },
+    {
+      "id": "S07",
+      "index": 7,
+      "act": "Act2_Mounts",
+      "set": "animal_pen",
+      "sky_mode": "night_blue",
+      "description": "Close-up front angle of Baby Zombie riding pink Pig chasing dangling orange carrot",
+      "timing": {
+        "start_sec": 14.0,
+        "end_sec": 17.0,
+        "duration_sec": 3.0,
+        "timecode": "00:14.00 - 00:17.00",
+        "start_frame_30fps": 420,
+        "end_frame_30fps": 510,
+        "start_frame_60fps": 840,
+        "end_frame_60fps": 1020
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 62.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#34572F",
+          "sky_mid": "#536992",
+          "center_sample": "#EA828D",
+          "ground_sample": "#D98487"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0.6,
+          "y": 1.8,
+          "z": 4.2,
+          "fov": 40
+        },
+        "camera_to": {
+          "x": -0.2,
+          "y": 1.8,
+          "z": 3.8,
+          "fov": 40
+        },
+        "duration_sec": 3.0,
+        "easing": "spring"
+      },
+      "actors": [
+        "pig_jockey_front",
+        "carrot"
+      ]
+    },
+    {
+      "id": "S08",
+      "index": 8,
+      "act": "Act2_Mounts",
+      "set": "wooden_dock",
+      "sky_mode": "night_blue",
+      "description": "Side dock view: Baby Zombie on Pig charges Steve; Steve tosses carrot high into the air",
+      "timing": {
+        "start_sec": 17.0,
+        "end_sec": 17.67,
+        "duration_sec": 0.67,
+        "timecode": "00:17.00 - 00:17.67",
+        "start_frame_30fps": 510,
+        "end_frame_30fps": 530,
+        "start_frame_60fps": 1020,
+        "end_frame_60fps": 1060
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 62.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#395D4F",
+          "sky_mid": "#3B5B4E",
+          "center_sample": "#899871",
+          "ground_sample": "#382310"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0,
+          "y": 2.2,
+          "z": 7.2,
+          "fov": 40
+        },
+        "camera_to": {
+          "x": 0.3,
+          "y": 2.2,
+          "z": 7.0,
+          "fov": 40
+        },
+        "duration_sec": 0.67,
+        "easing": "spring"
+      },
+      "actors": [
+        "pig_jockey_dock",
+        "steve_dock_right",
+        "carrot_toss"
+      ]
+    },
+    {
+      "id": "S09",
+      "index": 9,
+      "act": "Act2_Mounts",
+      "set": "animal_pen",
+      "sky_mode": "night_blue",
+      "description": "Pig rushes back into oak animal pen beside Chicken while Baby Zombie waves sword",
+      "timing": {
+        "start_sec": 17.67,
+        "end_sec": 20.0,
+        "duration_sec": 2.33,
+        "timecode": "00:17.67 - 00:20.00",
+        "start_frame_30fps": 530,
+        "end_frame_30fps": 600,
+        "start_frame_60fps": 1060,
+        "end_frame_60fps": 1200
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 62.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#42638E",
+          "sky_mid": "#446995",
+          "center_sample": "#40522C",
+          "ground_sample": "#371611"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": -2.5,
+          "y": 2.6,
+          "z": 6.2,
+          "fov": 42
+        },
+        "camera_to": {
+          "x": -1.8,
+          "y": 2.5,
+          "z": 5.8,
+          "fov": 42
+        },
+        "duration_sec": 2.33,
+        "easing": "interpolate_easeOut"
+      },
+      "actors": [
+        "pig_jockey_pen",
+        "chicken_pen"
+      ]
+    },
+    {
+      "id": "S10",
+      "index": 10,
+      "act": "Act2_Mounts",
+      "set": "moon_silhouette",
+      "sky_mode": "night_moon",
+      "description": "Dramatic low-angle silhouette against moon: Baby Zombie rearing high on dark Horse",
+      "timing": {
+        "start_sec": 20.0,
+        "end_sec": 21.5,
+        "duration_sec": 1.5,
+        "timecode": "00:20.00 - 00:21.50",
+        "start_frame_30fps": 600,
+        "end_frame_30fps": 645,
+        "start_frame_60fps": 1200,
+        "end_frame_60fps": 1290
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 84.86,
+        "celestial_box_px": {
+          "x": 298,
+          "y": 20,
+          "w": 491,
+          "h": 489
+        }
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#5575A8",
+          "sky_mid": "#5C7AAE",
+          "center_sample": "#08080A",
+          "ground_sample": "#040A08"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": -0.4,
+          "y": 1.2,
+          "z": 7.2,
+          "fov": 36
+        },
+        "camera_to": {
+          "x": 0.2,
+          "y": 1.5,
+          "z": 6.8,
+          "fov": 36
+        },
+        "duration_sec": 1.5,
+        "easing": "spring"
+      },
+      "actors": [
+        "horse_jockey_silhouette"
+      ]
+    },
+    {
+      "id": "S11",
+      "index": 11,
+      "act": "Act2_Mounts",
+      "set": "moon_silhouette",
+      "sky_mode": "night_moon",
+      "description": "Horse leaps across sky in front of full moon with Baby Zombie riding; Chicken watches below",
+      "timing": {
+        "start_sec": 21.5,
+        "end_sec": 23.0,
+        "duration_sec": 1.5,
+        "timecode": "00:21.50 - 00:23.00",
+        "start_frame_30fps": 645,
+        "end_frame_30fps": 690,
+        "start_frame_60fps": 1290,
+        "end_frame_60fps": 1380
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 84.86,
+        "celestial_box_px": {
+          "x": 298,
+          "y": 20,
+          "w": 491,
+          "h": 489
+        }
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#28385A",
+          "sky_mid": "#B6BFD0",
+          "center_sample": "#77819C",
+          "ground_sample": "#4E6E69"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0,
+          "y": 1.8,
+          "z": 8.5,
+          "fov": 40
+        },
+        "camera_to": {
+          "x": 0.8,
+          "y": 2.0,
+          "z": 8.2,
+          "fov": 40
+        },
+        "duration_sec": 1.5,
+        "easing": "spring"
+      },
+      "actors": [
+        "horse_jockey_leap",
+        "chicken_ground"
+      ]
+    },
+    {
+      "id": "S12",
+      "index": 12,
+      "act": "Act2_Mounts",
+      "set": "wooden_dock",
+      "sky_mode": "night_blue",
+      "description": "Dock side view: Steve stands up raising glowing Golden Apple with fishing rod in hand",
+      "timing": {
+        "start_sec": 23.0,
+        "end_sec": 23.83,
+        "duration_sec": 0.83,
+        "timecode": "00:23.00 - 00:23.83",
+        "start_frame_30fps": 690,
+        "end_frame_30fps": 715,
+        "start_frame_60fps": 1380,
+        "end_frame_60fps": 1430
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 62.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#3A4139",
+          "sky_mid": "#8F7449",
+          "center_sample": "#6B9758",
+          "ground_sample": "#E1A368"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0.6,
+          "y": 1.9,
+          "z": 5.8,
+          "fov": 40
+        },
+        "camera_to": {
+          "x": 0.8,
+          "y": 2.0,
+          "z": 5.4,
+          "fov": 40
+        },
+        "duration_sec": 0.83,
+        "easing": "spring"
+      },
+      "actors": [
+        "steve_golden_apple"
+      ]
+    },
+    {
+      "id": "S13",
+      "index": 13,
+      "act": "Act2_Mounts",
+      "set": "wooden_dock",
+      "sky_mode": "night_blue",
+      "description": "Dock wide view: Horse gallops from left toward Steve holding glowing Golden Apple",
+      "timing": {
+        "start_sec": 23.83,
+        "end_sec": 25.0,
+        "duration_sec": 1.17,
+        "timecode": "00:23.83 - 00:25.00",
+        "start_frame_30fps": 715,
+        "end_frame_30fps": 750,
+        "start_frame_60fps": 1430,
+        "end_frame_60fps": 1500
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 62.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#3D6251",
+          "sky_mid": "#39594A",
+          "center_sample": "#548D60",
+          "ground_sample": "#3F240F"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0,
+          "y": 2.1,
+          "z": 7.6,
+          "fov": 42
+        },
+        "camera_to": {
+          "x": 0.4,
+          "y": 2.1,
+          "z": 7.2,
+          "fov": 42
+        },
+        "duration_sec": 1.17,
+        "easing": "interpolate_linear"
+      },
+      "actors": [
+        "horse_jockey_dock",
+        "steve_golden_apple"
+      ]
+    },
+    {
+      "id": "S14",
+      "index": 14,
+      "act": "Act2_Mounts",
+      "set": "wooden_dock",
+      "sky_mode": "night_blue",
+      "description": "Over-shoulder Steve fishing on dock: Baby Zombie hooked and dangling on fishing line over lake",
+      "timing": {
+        "start_sec": 25.0,
+        "end_sec": 30.43,
+        "duration_sec": 5.43,
+        "timecode": "00:25.00 - 00:30.43",
+        "start_frame_30fps": 750,
+        "end_frame_30fps": 913,
+        "start_frame_60fps": 1500,
+        "end_frame_60fps": 1826
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 62.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#38547C",
+          "sky_mid": "#3B5B84",
+          "center_sample": "#71AF5A",
+          "ground_sample": "#1E2F3F"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": -1.8,
+          "y": 2.3,
+          "z": 4.8,
+          "fov": 42
+        },
+        "camera_to": {
+          "x": -1.2,
+          "y": 2.4,
+          "z": 4.4,
+          "fov": 42
+        },
+        "duration_sec": 5.43,
+        "easing": "spring"
+      },
+      "actors": [
+        "steve_back_fishing",
+        "zombie_hooked"
+      ]
+    },
+    {
+      "id": "S15",
+      "index": 15,
+      "act": "Act2_Mounts",
+      "set": "happy_ghast",
+      "sky_mode": "night_blue",
+      "description": "Baby Zombie climbs mossy stone looking across at giant Happy Ghast goggles",
+      "timing": {
+        "start_sec": 30.43,
+        "end_sec": 32.0,
+        "duration_sec": 1.57,
+        "timecode": "00:30.43 - 00:32.00",
+        "start_frame_30fps": 913,
+        "end_frame_30fps": 960,
+        "start_frame_60fps": 1826,
+        "end_frame_60fps": 1920
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 62.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#6EB478",
+          "sky_mid": "#79859B",
+          "center_sample": "#7B8BA4",
+          "ground_sample": "#132748"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": -1.5,
+          "y": 2.8,
+          "z": 5.5,
+          "fov": 42
+        },
+        "camera_to": {
+          "x": -1.0,
+          "y": 3.0,
+          "z": 5.0,
+          "fov": 42
+        },
+        "duration_sec": 1.57,
+        "easing": "interpolate_easeOut"
+      },
+      "actors": [
+        "zombie_climb",
+        "happy_ghast_side"
+      ]
+    },
+    {
+      "id": "S16",
+      "index": 16,
+      "act": "Act2_Mounts",
+      "set": "moon_silhouette",
+      "sky_mode": "night_moon",
+      "description": "Wide meadow ridge in front of moon with tall sunflower on right; tiny Baby Zombie stands alone center",
+      "timing": {
+        "start_sec": 32.0,
+        "end_sec": 33.5,
+        "duration_sec": 1.5,
+        "timecode": "00:32.00 - 00:33.50",
+        "start_frame_30fps": 960,
+        "end_frame_30fps": 1005,
+        "start_frame_60fps": 1920,
+        "end_frame_60fps": 2010
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 84.86,
+        "celestial_box_px": {
+          "x": 298,
+          "y": 20,
+          "w": 491,
+          "h": 489
+        }
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#4A6698",
+          "sky_mid": "#6F98D6",
+          "center_sample": "#A8B3C7",
+          "ground_sample": "#212D1F"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0,
+          "y": 1.5,
+          "z": 10.5,
+          "fov": 38
+        },
+        "camera_to": {
+          "x": 0,
+          "y": 1.5,
+          "z": 10.0,
+          "fov": 38
+        },
+        "duration_sec": 1.5,
+        "easing": "interpolate_linear"
+      },
+      "actors": [
+        "zombie_tiny_center",
+        "sunflower_right"
+      ]
+    },
+    {
+      "id": "S17",
+      "index": 17,
+      "act": "Act2_Mounts",
+      "set": "happy_ghast",
+      "sky_mode": "night_blue",
+      "description": "Giant Happy Ghast with red harness & huge cyan goggles rises dramatically with tiny Baby Zombie on top",
+      "timing": {
+        "start_sec": 33.5,
+        "end_sec": 35.0,
+        "duration_sec": 1.5,
+        "timecode": "00:33.50 - 00:35.00",
+        "start_frame_30fps": 1005,
+        "end_frame_30fps": 1050,
+        "start_frame_60fps": 2010,
+        "end_frame_60fps": 2100
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 62.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#324973",
+          "sky_mid": "#112605",
+          "center_sample": "#724D3B",
+          "ground_sample": "#3F4F69"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0,
+          "y": 3.2,
+          "z": 9.0,
+          "fov": 42
+        },
+        "camera_to": {
+          "x": 0,
+          "y": 4.2,
+          "z": 8.2,
+          "fov": 42
+        },
+        "duration_sec": 1.5,
+        "easing": "spring"
+      },
+      "actors": [
+        "happy_ghast_hero",
+        "zombie_on_ghast"
+      ]
+    },
+    {
+      "id": "S18",
+      "index": 18,
+      "act": "Act2_Mounts",
+      "set": "animal_pen",
+      "sky_mode": "night_blue",
+      "description": "Overhead view of wooden animal pen showing Chicken, Pig, and Horse safely inside",
+      "timing": {
+        "start_sec": 35.0,
+        "end_sec": 35.5,
+        "duration_sec": 0.5,
+        "timecode": "00:35.00 - 00:35.50",
+        "start_frame_30fps": 1050,
+        "end_frame_30fps": 1065,
+        "start_frame_60fps": 2100,
+        "end_frame_60fps": 2130
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 62.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#397746",
+          "sky_mid": "#86D697",
+          "center_sample": "#FA9135",
+          "ground_sample": "#A98865"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0,
+          "y": 8.0,
+          "z": 6.5,
+          "fov": 45
+        },
+        "camera_to": {
+          "x": 0.4,
+          "y": 7.6,
+          "z": 6.0,
+          "fov": 45
+        },
+        "duration_sec": 0.5,
+        "easing": "interpolate_linear"
+      },
+      "actors": [
+        "pen_all_animals"
+      ]
+    },
+    {
+      "id": "S19",
+      "index": 19,
+      "act": "Act2_Mounts",
+      "set": "wooden_dock",
+      "sky_mode": "night_blue",
+      "description": "High oblique angle of Steve calmly fishing at the edge of the oak dock over calm dark lake",
+      "timing": {
+        "start_sec": 35.5,
+        "end_sec": 36.0,
+        "duration_sec": 0.5,
+        "timecode": "00:35.50 - 00:36.00",
+        "start_frame_30fps": 1065,
+        "end_frame_30fps": 1080,
+        "start_frame_60fps": 2130,
+        "end_frame_60fps": 2160
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 62.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#A4DBB4",
+          "sky_mid": "#4C6136",
+          "center_sample": "#946440",
+          "ground_sample": "#926F51"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": -4.5,
+          "y": 5.5,
+          "z": 5.5,
+          "fov": 44
+        },
+        "camera_to": {
+          "x": -4.0,
+          "y": 5.2,
+          "z": 5.2,
+          "fov": 44
+        },
+        "duration_sec": 0.5,
+        "easing": "interpolate_linear"
+      },
+      "actors": [
+        "steve_dock_calm"
+      ]
+    },
+    {
+      "id": "S20",
+      "index": 20,
+      "act": "Act2_Mounts",
+      "set": "happy_ghast",
+      "sky_mode": "night_blue",
+      "description": "Giant Happy Ghast hovers over lake behind dock while Steve holds up a glowing Snowball",
+      "timing": {
+        "start_sec": 36.0,
+        "end_sec": 38.1,
+        "duration_sec": 2.1,
+        "timecode": "00:36.00 - 00:38.10",
+        "start_frame_30fps": 1080,
+        "end_frame_30fps": 1143,
+        "start_frame_60fps": 2160,
+        "end_frame_60fps": 2286
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 62.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#2C436C",
+          "sky_mid": "#8493B2",
+          "center_sample": "#F4FBFF",
+          "ground_sample": "#5B3EBC"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": -2.5,
+          "y": 2.6,
+          "z": 9.5,
+          "fov": 44
+        },
+        "camera_to": {
+          "x": -2.0,
+          "y": 2.8,
+          "z": 9.0,
+          "fov": 44
+        },
+        "duration_sec": 2.1,
+        "easing": "spring"
+      },
+      "actors": [
+        "happy_ghast_lake",
+        "steve_snowball",
+        "zombie_on_ghast"
+      ]
+    },
+    {
+      "id": "S21",
+      "index": 21,
+      "act": "Act2_Mounts",
+      "set": "happy_ghast",
+      "sky_mode": "night_blue",
+      "description": "Top of Happy Ghast head: Spider, Enderman, Creeper, Skeleton, and Baby Zombie all perched together",
+      "timing": {
+        "start_sec": 38.1,
+        "end_sec": 38.73,
+        "duration_sec": 0.63,
+        "timecode": "00:38.10 - 00:38.73",
+        "start_frame_30fps": 1143,
+        "end_frame_30fps": 1162,
+        "start_frame_60fps": 2286,
+        "end_frame_60fps": 2324
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 62.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#4C6E9E",
+          "sky_mid": "#6F8AB5",
+          "center_sample": "#8C5738",
+          "ground_sample": "#7D4E3A"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": -2.0,
+          "y": 6.5,
+          "z": 6.0,
+          "fov": 44
+        },
+        "camera_to": {
+          "x": -1.4,
+          "y": 6.2,
+          "z": 5.6,
+          "fov": 44
+        },
+        "duration_sec": 0.63,
+        "easing": "spring"
+      },
+      "actors": [
+        "happy_ghast_mobs_top"
+      ]
+    },
+    {
+      "id": "S22",
+      "index": 22,
+      "act": "Act2_Mounts",
+      "set": "happy_ghast",
+      "sky_mode": "night_blue",
+      "description": "Happy Ghast turns wide-eyed toward Steve holding snowball on dock",
+      "timing": {
+        "start_sec": 38.73,
+        "end_sec": 39.0,
+        "duration_sec": 0.27,
+        "timecode": "00:38.73 - 00:39.00",
+        "start_frame_30fps": 1162,
+        "end_frame_30fps": 1170,
+        "start_frame_60fps": 2324,
+        "end_frame_60fps": 2340
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 62.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#2C436C",
+          "sky_mid": "#8B9CB8",
+          "center_sample": "#8A9BE3",
+          "ground_sample": "#DBE5EF"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": -2.2,
+          "y": 2.6,
+          "z": 9.2,
+          "fov": 44
+        },
+        "camera_to": {
+          "x": -1.8,
+          "y": 2.6,
+          "z": 8.8,
+          "fov": 44
+        },
+        "duration_sec": 0.27,
+        "easing": "spring"
+      },
+      "actors": [
+        "happy_ghast_lake",
+        "steve_snowball"
+      ]
+    },
+    {
+      "id": "S23",
+      "index": 23,
+      "act": "Act2_Mounts",
+      "set": "happy_ghast",
+      "sky_mode": "night_blue",
+      "description": "Close-up top-down of Happy Ghast huge pixel eyes blinking up at tiny Baby Zombie",
+      "timing": {
+        "start_sec": 39.0,
+        "end_sec": 40.0,
+        "duration_sec": 1.0,
+        "timecode": "00:39.00 - 00:40.00",
+        "start_frame_30fps": 1170,
+        "end_frame_30fps": 1200,
+        "start_frame_60fps": 2340,
+        "end_frame_60fps": 2400
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 62.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#505C96",
+          "sky_mid": "#55669E",
+          "center_sample": "#4B5683",
+          "ground_sample": "#5B6AA1"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0,
+          "y": 5.5,
+          "z": 3.5,
+          "fov": 42
+        },
+        "camera_to": {
+          "x": 0,
+          "y": 5.2,
+          "z": 3.2,
+          "fov": 42
+        },
+        "duration_sec": 1.0,
+        "easing": "spring"
+      },
+      "actors": [
+        "happy_ghast_eyes_closeup"
+      ]
+    },
+    {
+      "id": "S24",
+      "index": 24,
+      "act": "Act3_Teamup",
+      "set": "wooden_dock",
+      "sky_mode": "night_blue",
+      "description": "Dock side view: defeated Baby Zombie sits slumped beside fishing Steve who reaches arm over",
+      "timing": {
+        "start_sec": 40.0,
+        "end_sec": 42.0,
+        "duration_sec": 2.0,
+        "timecode": "00:40.00 - 00:42.00",
+        "start_frame_30fps": 1200,
+        "end_frame_30fps": 1260,
+        "start_frame_60fps": 2400,
+        "end_frame_60fps": 2520
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 62.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#545140",
+          "sky_mid": "#597C5E",
+          "center_sample": "#A86048",
+          "ground_sample": "#CB9163"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0,
+          "y": 1.7,
+          "z": 5.5,
+          "fov": 40
+        },
+        "camera_to": {
+          "x": 0.2,
+          "y": 1.7,
+          "z": 5.2,
+          "fov": 40
+        },
+        "duration_sec": 2.0,
+        "easing": "interpolate_easeInOut"
+      },
+      "actors": [
+        "zombie_sad_dock",
+        "steve_dock_right"
+      ]
+    },
+    {
+      "id": "S25",
+      "index": 25,
+      "act": "Act3_Teamup",
+      "set": "mossy_shrine",
+      "sky_mode": "night_blue",
+      "description": "Close-up of Baby Zombie sitting sadly in front of mossy stone shrine with glowing cyan ender pearl",
+      "timing": {
+        "start_sec": 42.0,
+        "end_sec": 45.5,
+        "duration_sec": 3.5,
+        "timecode": "00:42.00 - 00:45.50",
+        "start_frame_30fps": 1260,
+        "end_frame_30fps": 1365,
+        "start_frame_60fps": 2520,
+        "end_frame_60fps": 2730
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 62.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#667DA6",
+          "sky_mid": "#6985B4",
+          "center_sample": "#5B7294",
+          "ground_sample": "#6880A6"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": -0.5,
+          "y": 1.5,
+          "z": 4.5,
+          "fov": 40
+        },
+        "camera_to": {
+          "x": -0.2,
+          "y": 1.5,
+          "z": 4.2,
+          "fov": 40
+        },
+        "duration_sec": 3.5,
+        "easing": "interpolate_easeOut"
+      },
+      "actors": [
+        "zombie_sad_shrine"
+      ]
+    },
+    {
+      "id": "S26",
+      "index": 26,
+      "act": "Act3_Teamup",
+      "set": "mossy_shrine",
+      "sky_mode": "night_blue",
+      "description": "Chicken walks up beside sad Baby Zombie at the base of mossy cobblestone shrine",
+      "timing": {
+        "start_sec": 45.5,
+        "end_sec": 51.67,
+        "duration_sec": 6.17,
+        "timecode": "00:45.50 - 00:51.67",
+        "start_frame_30fps": 1365,
+        "end_frame_30fps": 1550,
+        "start_frame_60fps": 2730,
+        "end_frame_60fps": 3100
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 62.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#4B5E7E",
+          "sky_mid": "#566A8B",
+          "center_sample": "#576A8B",
+          "ground_sample": "#5E9D6E"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0,
+          "y": 1.7,
+          "z": 5.5,
+          "fov": 40
+        },
+        "camera_to": {
+          "x": 0.2,
+          "y": 1.7,
+          "z": 5.3,
+          "fov": 40
+        },
+        "duration_sec": 6.17,
+        "easing": "interpolate_linear"
+      },
+      "actors": [
+        "zombie_sad_shrine",
+        "chicken_walk_in"
+      ]
+    },
+    {
+      "id": "S27",
+      "index": 27,
+      "act": "Act3_Teamup",
+      "set": "mossy_shrine",
+      "sky_mode": "night_blue",
+      "description": "Baby Zombie brightens up waving hand; Chicken leans in curiously toward green seeds",
+      "timing": {
+        "start_sec": 51.67,
+        "end_sec": 52.83,
+        "duration_sec": 1.16,
+        "timecode": "00:51.67 - 00:52.83",
+        "start_frame_30fps": 1550,
+        "end_frame_30fps": 1585,
+        "start_frame_60fps": 3100,
+        "end_frame_60fps": 3170
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 62.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#3A5B84",
+          "sky_mid": "#7086AD",
+          "center_sample": "#7ECD50",
+          "ground_sample": "#64504F"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0.2,
+          "y": 1.4,
+          "z": 4.0,
+          "fov": 38
+        },
+        "camera_to": {
+          "x": 0.0,
+          "y": 1.4,
+          "z": 3.8,
+          "fov": 38
+        },
+        "duration_sec": 1.16,
+        "easing": "spring"
+      },
+      "actors": [
+        "zombie_happy_seeds",
+        "chicken_pecking"
+      ]
+    },
+    {
+      "id": "S28",
+      "index": 28,
+      "act": "Act3_Teamup",
+      "set": "mossy_shrine",
+      "sky_mode": "night_blue",
+      "description": "Chicken happily eats green seeds beside cheering Baby Zombie at shrine",
+      "timing": {
+        "start_sec": 52.83,
+        "end_sec": 54.0,
+        "duration_sec": 1.17,
+        "timecode": "00:52.83 - 00:54.00",
+        "start_frame_30fps": 1585,
+        "end_frame_30fps": 1620,
+        "start_frame_60fps": 3170,
+        "end_frame_60fps": 3240
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 62.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#6E82A7",
+          "sky_mid": "#151F28",
+          "center_sample": "#3B6D2E",
+          "ground_sample": "#5C4B43"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0.0,
+          "y": 1.4,
+          "z": 3.8,
+          "fov": 38
+        },
+        "camera_to": {
+          "x": -0.2,
+          "y": 1.4,
+          "z": 3.7,
+          "fov": 38
+        },
+        "duration_sec": 1.17,
+        "easing": "spring"
+      },
+      "actors": [
+        "zombie_happy_seeds",
+        "chicken_pecking"
+      ]
+    },
+    {
+      "id": "S29",
+      "index": 29,
+      "act": "Act3_Teamup",
+      "set": "mossy_shrine",
+      "sky_mode": "night_blue",
+      "description": "Wider shot of mossy shrine with glowing cabin on right: Baby Zombie & Chicken celebrate together",
+      "timing": {
+        "start_sec": 54.0,
+        "end_sec": 55.47,
+        "duration_sec": 1.47,
+        "timecode": "00:54.00 - 00:55.47",
+        "start_frame_30fps": 1620,
+        "end_frame_30fps": 1664,
+        "start_frame_60fps": 3240,
+        "end_frame_60fps": 3328
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 62.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#7E89A5",
+          "sky_mid": "#3D4C61",
+          "center_sample": "#6F85AC",
+          "ground_sample": "#414045"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0,
+          "y": 2.2,
+          "z": 8.5,
+          "fov": 44
+        },
+        "camera_to": {
+          "x": 0.2,
+          "y": 2.3,
+          "z": 8.2,
+          "fov": 44
+        },
+        "duration_sec": 1.47,
+        "easing": "interpolate_linear"
+      },
+      "actors": [
+        "zombie_chicken_celebrate"
+      ]
+    },
+    {
+      "id": "S30",
+      "index": 30,
+      "act": "Act3_Teamup",
+      "set": "mossy_shrine",
+      "sky_mode": "night_blue",
+      "description": "Creeper peeks over top of mossy shrine while Baby Zombie & Chicken bond below",
+      "timing": {
+        "start_sec": 55.47,
+        "end_sec": 56.97,
+        "duration_sec": 1.5,
+        "timecode": "00:55.47 - 00:56.97",
+        "start_frame_30fps": 1664,
+        "end_frame_30fps": 1709,
+        "start_frame_60fps": 3328,
+        "end_frame_60fps": 3418
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 62.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#739AD5",
+          "sky_mid": "#54B743",
+          "center_sample": "#7A91BB",
+          "ground_sample": "#889CB7"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0.2,
+          "y": 2.3,
+          "z": 8.2,
+          "fov": 44
+        },
+        "camera_to": {
+          "x": 0.3,
+          "y": 2.4,
+          "z": 8.0,
+          "fov": 44
+        },
+        "duration_sec": 1.5,
+        "easing": "spring"
+      },
+      "actors": [
+        "zombie_chicken_celebrate",
+        "mobs_peeking"
+      ]
+    },
+    {
+      "id": "S31",
+      "index": 31,
+      "act": "Act3_Teamup",
+      "set": "mossy_shrine",
+      "sky_mode": "night_blue",
+      "description": "Enderman, Spider, Skeleton join Creeper atop mossy shrine watching Baby Zombie & Chicken",
+      "timing": {
+        "start_sec": 56.97,
+        "end_sec": 58.25,
+        "duration_sec": 1.28,
+        "timecode": "00:56.97 - 00:58.25",
+        "start_frame_30fps": 1709,
+        "end_frame_30fps": 1748,
+        "start_frame_60fps": 3418,
+        "end_frame_60fps": 3495
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 62.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#39507A",
+          "sky_mid": "#555358",
+          "center_sample": "#8096BF",
+          "ground_sample": "#303433"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0.3,
+          "y": 2.4,
+          "z": 8.0,
+          "fov": 44
+        },
+        "camera_to": {
+          "x": 0.0,
+          "y": 2.5,
+          "z": 7.8,
+          "fov": 44
+        },
+        "duration_sec": 1.28,
+        "easing": "spring"
+      },
+      "actors": [
+        "zombie_chicken_celebrate",
+        "mobs_peeking_all"
+      ]
+    },
+    {
+      "id": "S32",
+      "index": 32,
+      "act": "Act3_Teamup",
+      "set": "mossy_shrine",
+      "sky_mode": "night_blue",
+      "description": "Closer angle on Chicken & peeking night mobs above the mossy shrine",
+      "timing": {
+        "start_sec": 58.25,
+        "end_sec": 59.0,
+        "duration_sec": 0.75,
+        "timecode": "00:58.25 - 00:59.00",
+        "start_frame_30fps": 1748,
+        "end_frame_30fps": 1770,
+        "start_frame_60fps": 3495,
+        "end_frame_60fps": 3540
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 62.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#33592A",
+          "sky_mid": "#84D878",
+          "center_sample": "#5C6F8D",
+          "ground_sample": "#75925C"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0.8,
+          "y": 2.3,
+          "z": 6.2,
+          "fov": 42
+        },
+        "camera_to": {
+          "x": 0.5,
+          "y": 2.4,
+          "z": 6.0,
+          "fov": 42
+        },
+        "duration_sec": 0.75,
+        "easing": "spring"
+      },
+      "actors": [
+        "chicken_closeup",
+        "mobs_peeking_all"
+      ]
+    },
+    {
+      "id": "S33",
+      "index": 33,
+      "act": "Act3_Teamup",
+      "set": "mossy_shrine",
+      "sky_mode": "night_blue",
+      "description": "Heroic close-up of Baby Zombie mounted on Chicken raising green fist triumphantly",
+      "timing": {
+        "start_sec": 59.0,
+        "end_sec": 59.5,
+        "duration_sec": 0.5,
+        "timecode": "00:59.00 - 00:59.50",
+        "start_frame_30fps": 1770,
+        "end_frame_30fps": 1785,
+        "start_frame_60fps": 3540,
+        "end_frame_60fps": 3570
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 62.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#41608C",
+          "sky_mid": "#385A59",
+          "center_sample": "#7FAE5D",
+          "ground_sample": "#988A8A"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0,
+          "y": 4.4,
+          "z": 4.5,
+          "fov": 38
+        },
+        "camera_to": {
+          "x": 0,
+          "y": 4.5,
+          "z": 4.2,
+          "fov": 38
+        },
+        "duration_sec": 0.5,
+        "easing": "spring"
+      },
+      "actors": [
+        "chicken_jockey_fist"
+      ]
+    },
+    {
+      "id": "S34",
+      "index": 34,
+      "act": "Act3_Teamup",
+      "set": "mossy_shrine",
+      "sky_mode": "night_blue",
+      "description": "Low dramatic hero shot looking up at Chicken Jockey standing atop mossy cobblestone shrine under starry sky",
+      "timing": {
+        "start_sec": 59.5,
+        "end_sec": 60.25,
+        "duration_sec": 0.75,
+        "timecode": "00:59.50 - 01:00.25",
+        "start_frame_30fps": 1785,
+        "end_frame_30fps": 1808,
+        "start_frame_60fps": 3570,
+        "end_frame_60fps": 3615
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 62.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#293B61",
+          "sky_mid": "#263353",
+          "center_sample": "#4D8628",
+          "ground_sample": "#797C8F"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": -2.5,
+          "y": 1.6,
+          "z": 8.5,
+          "fov": 44
+        },
+        "camera_to": {
+          "x": -2.2,
+          "y": 1.8,
+          "z": 8.0,
+          "fov": 44
+        },
+        "duration_sec": 0.75,
+        "easing": "interpolate_easeOut"
+      },
+      "actors": [
+        "chicken_jockey_shrine_top"
+      ]
+    },
+    {
+      "id": "S35",
+      "index": 35,
+      "act": "Act3_Teamup",
+      "set": "mossy_shrine",
+      "sky_mode": "night_blue",
+      "description": "Close-up of Baby Zombie pointing forward atop Chicken ready to charge",
+      "timing": {
+        "start_sec": 60.25,
+        "end_sec": 60.8,
+        "duration_sec": 0.55,
+        "timecode": "01:00.25 - 01:00.80",
+        "start_frame_30fps": 1808,
+        "end_frame_30fps": 1824,
+        "start_frame_60fps": 3615,
+        "end_frame_60fps": 3648
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 62.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#3F5C88",
+          "sky_mid": "#365E3B",
+          "center_sample": "#3A5A31",
+          "ground_sample": "#978E89"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0,
+          "y": 4.4,
+          "z": 4.3,
+          "fov": 38
+        },
+        "camera_to": {
+          "x": 0.2,
+          "y": 4.5,
+          "z": 4.1,
+          "fov": 38
+        },
+        "duration_sec": 0.55,
+        "easing": "spring"
+      },
+      "actors": [
+        "chicken_jockey_point"
+      ]
+    },
+    {
+      "id": "S36",
+      "index": 36,
+      "act": "Act3_Teamup",
+      "set": "mossy_shrine",
+      "sky_mode": "night_blue",
+      "description": "Chicken Jockey leaps boldly off the mossy shrine ledge into the night air",
+      "timing": {
+        "start_sec": 60.8,
+        "end_sec": 62.0,
+        "duration_sec": 1.2,
+        "timecode": "01:00.80 - 01:02.00",
+        "start_frame_30fps": 1824,
+        "end_frame_30fps": 1860,
+        "start_frame_60fps": 3648,
+        "end_frame_60fps": 3720
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 62.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#293B61",
+          "sky_mid": "#203354",
+          "center_sample": "#8F671F",
+          "ground_sample": "#7E7C8A"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": -2.0,
+          "y": 2.2,
+          "z": 8.0,
+          "fov": 44
+        },
+        "camera_to": {
+          "x": -1.0,
+          "y": 2.6,
+          "z": 7.5,
+          "fov": 44
+        },
+        "duration_sec": 1.2,
+        "easing": "spring"
+      },
+      "actors": [
+        "chicken_jockey_leap_shrine"
+      ]
+    },
+    {
+      "id": "S37",
+      "index": 37,
+      "act": "Act3_Teamup",
+      "set": "moon_silhouette",
+      "sky_mode": "night_moon",
+      "description": "Iconic moon silhouette: Chicken Jockey mid-air victory jump as Enderman & Skeleton watch from left",
+      "timing": {
+        "start_sec": 62.0,
+        "end_sec": 64.0,
+        "duration_sec": 2.0,
+        "timecode": "01:02.00 - 01:04.00",
+        "start_frame_30fps": 1860,
+        "end_frame_30fps": 1920,
+        "start_frame_60fps": 3720,
+        "end_frame_60fps": 3840
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 84.86,
+        "celestial_box_px": {
+          "x": 298,
+          "y": 20,
+          "w": 491,
+          "h": 489
+        }
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#5B7EB6",
+          "sky_mid": "#B8C1D2",
+          "center_sample": "#919BB4",
+          "ground_sample": "#0E180D"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0,
+          "y": 1.6,
+          "z": 9.5,
+          "fov": 38
+        },
+        "camera_to": {
+          "x": 0.3,
+          "y": 1.7,
+          "z": 9.2,
+          "fov": 38
+        },
+        "duration_sec": 2.0,
+        "easing": "spring"
+      },
+      "actors": [
+        "chicken_jockey_jump_silhouette",
+        "mobs_left"
+      ]
+    },
+    {
+      "id": "S38",
+      "index": 38,
+      "act": "Act3_Teamup",
+      "set": "cabin_path",
+      "sky_mode": "night_blue",
+      "description": "Front close-up of Chicken Jockey sprinting down the path determinedly",
+      "timing": {
+        "start_sec": 64.0,
+        "end_sec": 65.5,
+        "duration_sec": 1.5,
+        "timecode": "01:04.00 - 01:05.50",
+        "start_frame_30fps": 1920,
+        "end_frame_30fps": 1965,
+        "start_frame_60fps": 3840,
+        "end_frame_60fps": 3930
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 62.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#438615",
+          "sky_mid": "#40771C",
+          "center_sample": "#609A50",
+          "ground_sample": "#767E89"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0,
+          "y": 1.5,
+          "z": 4.2,
+          "fov": 40
+        },
+        "camera_to": {
+          "x": 0,
+          "y": 1.6,
+          "z": 3.8,
+          "fov": 40
+        },
+        "duration_sec": 1.5,
+        "easing": "interpolate_linear"
+      },
+      "actors": [
+        "chicken_jockey_front"
+      ]
+    },
+    {
+      "id": "S39",
+      "index": 39,
+      "act": "Act3_Teamup",
+      "set": "cabin_path",
+      "sky_mode": "night_blue",
+      "description": "Over-shoulder Steve holding green seeds on dock as Chicken Jockey marches straight down the path",
+      "timing": {
+        "start_sec": 65.5,
+        "end_sec": 69.0,
+        "duration_sec": 3.5,
+        "timecode": "01:05.50 - 01:09.00",
+        "start_frame_30fps": 1965,
+        "end_frame_30fps": 2070,
+        "start_frame_60fps": 3930,
+        "end_frame_60fps": 4140
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 62.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#335635",
+          "sky_mid": "#496082",
+          "center_sample": "#AF832C",
+          "ground_sample": "#6E3B26"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0,
+          "y": 2.0,
+          "z": 5.5,
+          "fov": 42
+        },
+        "camera_to": {
+          "x": 0,
+          "y": 2.0,
+          "z": 5.0,
+          "fov": 42
+        },
+        "duration_sec": 3.5,
+        "easing": "interpolate_linear"
+      },
+      "actors": [
+        "chicken_jockey_march",
+        "steve_seeds_fg"
+      ]
+    },
+    {
+      "id": "S40",
+      "index": 40,
+      "act": "Act3_Teamup",
+      "set": "cabin_path",
+      "sky_mode": "night_blue",
+      "description": "Seeds scatter in the air as Chicken Jockey charges past Steve on the dock",
+      "timing": {
+        "start_sec": 69.0,
+        "end_sec": 69.65,
+        "duration_sec": 0.65,
+        "timecode": "01:09.00 - 01:09.65",
+        "start_frame_30fps": 2070,
+        "end_frame_30fps": 2090,
+        "start_frame_60fps": 4140,
+        "end_frame_60fps": 4179
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 62.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#402917",
+          "sky_mid": "#98C67B",
+          "center_sample": "#FFFEFA",
+          "ground_sample": "#958875"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0.4,
+          "y": 1.9,
+          "z": 4.2,
+          "fov": 40
+        },
+        "camera_to": {
+          "x": 0.6,
+          "y": 2.0,
+          "z": 4.0,
+          "fov": 40
+        },
+        "duration_sec": 0.65,
+        "easing": "spring"
+      },
+      "actors": [
+        "chicken_jockey_charge",
+        "seeds_burst"
+      ]
+    },
+    {
+      "id": "S41",
+      "index": 41,
+      "act": "Act4_Diamond",
+      "set": "wooden_dock",
+      "sky_mode": "night_blue",
+      "description": "Steve holds seeds at dock edge looking down over the water",
+      "timing": {
+        "start_sec": 69.65,
+        "end_sec": 71.0,
+        "duration_sec": 1.35,
+        "timecode": "01:09.65 - 01:11.00",
+        "start_frame_30fps": 2090,
+        "end_frame_30fps": 2130,
+        "start_frame_60fps": 4179,
+        "end_frame_60fps": 4260
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 62.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#664F2D",
+          "sky_mid": "#4D3C28",
+          "center_sample": "#BA7C67",
+          "ground_sample": "#8E6C47"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": -1.2,
+          "y": 2.6,
+          "z": 4.6,
+          "fov": 42
+        },
+        "camera_to": {
+          "x": -1.0,
+          "y": 2.5,
+          "z": 4.4,
+          "fov": 42
+        },
+        "duration_sec": 1.35,
+        "easing": "interpolate_linear"
+      },
+      "actors": [
+        "steve_dock_seeds"
+      ]
+    },
+    {
+      "id": "S42",
+      "index": 42,
+      "act": "Act4_Diamond",
+      "set": "moon_silhouette",
+      "sky_mode": "night_moon",
+      "description": "Baby Zombie leaps off Chicken high into the air in front of the glowing moon",
+      "timing": {
+        "start_sec": 71.0,
+        "end_sec": 72.0,
+        "duration_sec": 1.0,
+        "timecode": "01:11.00 - 01:12.00",
+        "start_frame_30fps": 2130,
+        "end_frame_30fps": 2160,
+        "start_frame_60fps": 4260,
+        "end_frame_60fps": 4320
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 84.86,
+        "celestial_box_px": {
+          "x": 298,
+          "y": 20,
+          "w": 491,
+          "h": 489
+        }
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#384F78",
+          "sky_mid": "#9198B2",
+          "center_sample": "#13A18B",
+          "ground_sample": "#7B9DDA"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0,
+          "y": 2.2,
+          "z": 6.5,
+          "fov": 40
+        },
+        "camera_to": {
+          "x": 0.3,
+          "y": 2.6,
+          "z": 6.2,
+          "fov": 40
+        },
+        "duration_sec": 1.0,
+        "easing": "spring"
+      },
+      "actors": [
+        "zombie_midair_moon",
+        "chicken_below"
+      ]
+    },
+    {
+      "id": "S43",
+      "index": 43,
+      "act": "Act4_Diamond",
+      "set": "wooden_dock",
+      "sky_mode": "night_blue",
+      "description": "Dock standoff: Steve stretches arm pushing Chicken and Baby Zombie back",
+      "timing": {
+        "start_sec": 72.0,
+        "end_sec": 76.0,
+        "duration_sec": 4.0,
+        "timecode": "01:12.00 - 01:16.00",
+        "start_frame_30fps": 2160,
+        "end_frame_30fps": 2280,
+        "start_frame_60fps": 4320,
+        "end_frame_60fps": 4560
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 62.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#212C28",
+          "sky_mid": "#A2AEC8",
+          "center_sample": "#5F4B33",
+          "ground_sample": "#3E664C"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0,
+          "y": 1.8,
+          "z": 4.8,
+          "fov": 40
+        },
+        "camera_to": {
+          "x": 0.2,
+          "y": 1.8,
+          "z": 4.6,
+          "fov": 40
+        },
+        "duration_sec": 4.0,
+        "easing": "spring"
+      },
+      "actors": [
+        "chicken_jockey_pushed",
+        "steve_push"
+      ]
+    },
+    {
+      "id": "S44",
+      "index": 44,
+      "act": "Act4_Diamond",
+      "set": "cabin_path",
+      "sky_mode": "night_blue",
+      "description": "Baby Zombie tumbles onto grass near cabin and spots a bright glowing cyan Diamond!",
+      "timing": {
+        "start_sec": 76.0,
+        "end_sec": 78.0,
+        "duration_sec": 2.0,
+        "timecode": "01:16.00 - 01:18.00",
+        "start_frame_30fps": 2280,
+        "end_frame_30fps": 2340,
+        "start_frame_60fps": 4560,
+        "end_frame_60fps": 4680
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 62.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#5D729D",
+          "sky_mid": "#705B46",
+          "center_sample": "#478B34",
+          "ground_sample": "#838462"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0,
+          "y": 2.2,
+          "z": 7.2,
+          "fov": 44
+        },
+        "camera_to": {
+          "x": 0.4,
+          "y": 2.0,
+          "z": 6.2,
+          "fov": 44
+        },
+        "duration_sec": 2.0,
+        "easing": "interpolate_easeOut"
+      },
+      "actors": [
+        "zombie_spot_diamond",
+        "diamond_ground"
+      ]
+    },
+    {
+      "id": "S45",
+      "index": 45,
+      "act": "Act4_Diamond",
+      "set": "wooden_dock",
+      "sky_mode": "night_blue",
+      "description": "Close-up of Steve fishing on dock looking curiously toward the bright cyan glow",
+      "timing": {
+        "start_sec": 78.0,
+        "end_sec": 80.0,
+        "duration_sec": 2.0,
+        "timecode": "01:18.00 - 01:20.00",
+        "start_frame_30fps": 2340,
+        "end_frame_30fps": 2400,
+        "start_frame_60fps": 4680,
+        "end_frame_60fps": 4800
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 62.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#44577F",
+          "sky_mid": "#423419",
+          "center_sample": "#99B0DA",
+          "ground_sample": "#097776"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0,
+          "y": 2.1,
+          "z": 3.5,
+          "fov": 38
+        },
+        "camera_to": {
+          "x": 0,
+          "y": 2.1,
+          "z": 3.2,
+          "fov": 38
+        },
+        "duration_sec": 2.0,
+        "easing": "interpolate_linear"
+      },
+      "actors": [
+        "steve_closeup_rod"
+      ]
+    },
+    {
+      "id": "S46",
+      "index": 46,
+      "act": "Act4_Diamond",
+      "set": "cabin_path",
+      "sky_mode": "night_blue",
+      "description": "Baby Zombie holds up glowing cyan Diamond while Spider, Creeper, Skeleton watch from background",
+      "timing": {
+        "start_sec": 80.0,
+        "end_sec": 82.0,
+        "duration_sec": 2.0,
+        "timecode": "01:20.00 - 01:22.00",
+        "start_frame_30fps": 2400,
+        "end_frame_30fps": 2460,
+        "start_frame_60fps": 4800,
+        "end_frame_60fps": 4920
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 62.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#A7AC6C",
+          "sky_mid": "#8DD78A",
+          "center_sample": "#12E6DA",
+          "ground_sample": "#8A7E64"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0,
+          "y": 1.6,
+          "z": 4.5,
+          "fov": 40
+        },
+        "camera_to": {
+          "x": 0.2,
+          "y": 1.6,
+          "z": 4.1,
+          "fov": 40
+        },
+        "duration_sec": 2.0,
+        "easing": "spring"
+      },
+      "actors": [
+        "zombie_hold_diamond",
+        "mobs_bg"
+      ]
+    },
+    {
+      "id": "S47",
+      "index": 47,
+      "act": "Act4_Diamond",
+      "set": "wooden_dock",
+      "sky_mode": "night_blue",
+      "description": "Dock side view: Baby Zombie holds glowing Diamond up to amazed Steve kneeling on dock; Chicken watches",
+      "timing": {
+        "start_sec": 82.0,
+        "end_sec": 84.0,
+        "duration_sec": 2.0,
+        "timecode": "01:22.00 - 01:24.00",
+        "start_frame_30fps": 2460,
+        "end_frame_30fps": 2520,
+        "start_frame_60fps": 4920,
+        "end_frame_60fps": 5040
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 62.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#416758",
+          "sky_mid": "#427B5A",
+          "center_sample": "#367968",
+          "ground_sample": "#283519"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0,
+          "y": 1.8,
+          "z": 6.2,
+          "fov": 42
+        },
+        "camera_to": {
+          "x": 0.2,
+          "y": 1.8,
+          "z": 5.9,
+          "fov": 42
+        },
+        "duration_sec": 2.0,
+        "easing": "spring"
+      },
+      "actors": [
+        "zombie_offer_diamond",
+        "steve_amazed",
+        "chicken_left"
+      ]
+    },
+    {
+      "id": "S48",
+      "index": 48,
+      "act": "Act4_Diamond",
+      "set": "wooden_dock",
+      "sky_mode": "night_blue",
+      "description": "Extreme close-up of Steve face illuminated bright cyan by the glowing Diamond",
+      "timing": {
+        "start_sec": 84.0,
+        "end_sec": 85.5,
+        "duration_sec": 1.5,
+        "timecode": "01:24.00 - 01:25.50",
+        "start_frame_30fps": 2520,
+        "end_frame_30fps": 2565,
+        "start_frame_60fps": 5040,
+        "end_frame_60fps": 5130
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 62.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#B3705F",
+          "sky_mid": "#5F5F77",
+          "center_sample": "#D39E7E",
+          "ground_sample": "#0CDBCB"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0,
+          "y": 2.0,
+          "z": 3.0,
+          "fov": 36
+        },
+        "camera_to": {
+          "x": 0,
+          "y": 2.0,
+          "z": 2.7,
+          "fov": 36
+        },
+        "duration_sec": 1.5,
+        "easing": "spring"
+      },
+      "actors": [
+        "steve_hypnotized_diamond"
+      ]
+    },
+    {
+      "id": "S49",
+      "index": 49,
+      "act": "Act4_Diamond",
+      "set": "wooden_dock",
+      "sky_mode": "night_blue",
+      "description": "Baby Zombie holds glowing Diamond toward camera with hypnotized Steve creeping closer behind",
+      "timing": {
+        "start_sec": 85.5,
+        "end_sec": 88.0,
+        "duration_sec": 2.5,
+        "timecode": "01:25.50 - 01:28.00",
+        "start_frame_30fps": 2565,
+        "end_frame_30fps": 2640,
+        "start_frame_60fps": 5130,
+        "end_frame_60fps": 5280
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 62.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#3D5A82",
+          "sky_mid": "#2B2B1F",
+          "center_sample": "#1898A3",
+          "ground_sample": "#3B783C"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0,
+          "y": 1.7,
+          "z": 4.2,
+          "fov": 40
+        },
+        "camera_to": {
+          "x": -0.3,
+          "y": 1.7,
+          "z": 3.9,
+          "fov": 40
+        },
+        "duration_sec": 2.5,
+        "easing": "spring"
+      },
+      "actors": [
+        "zombie_smirk_diamond",
+        "steve_creeping",
+        "chicken_right"
+      ]
+    },
+    {
+      "id": "S50",
+      "index": 50,
+      "act": "Act4_Diamond",
+      "set": "mossy_shrine",
+      "sky_mode": "night_blue",
+      "description": "Baby Zombie stands on stone block dangling glowing Diamond on a Fishing Rod in front of eager Steve",
+      "timing": {
+        "start_sec": 88.0,
+        "end_sec": 92.0,
+        "duration_sec": 4.0,
+        "timecode": "01:28.00 - 01:32.00",
+        "start_frame_30fps": 2640,
+        "end_frame_30fps": 2760,
+        "start_frame_60fps": 5280,
+        "end_frame_60fps": 5520
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 62.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#496964",
+          "sky_mid": "#35524D",
+          "center_sample": "#48765C",
+          "ground_sample": "#6B88AA"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0,
+          "y": 2.0,
+          "z": 6.5,
+          "fov": 42
+        },
+        "camera_to": {
+          "x": 0.3,
+          "y": 2.0,
+          "z": 6.2,
+          "fov": 42
+        },
+        "duration_sec": 4.0,
+        "easing": "spring"
+      },
+      "actors": [
+        "zombie_rod_diamond",
+        "steve_reaching"
+      ]
+    },
+    {
+      "id": "S51",
+      "index": 51,
+      "act": "Act4_Diamond",
+      "set": "moon_silhouette",
+      "sky_mode": "night_moon",
+      "description": "THE REVEAL! Chicken Jockey perched atop Steve shoulders dangling Diamond rod; Enderman, Creeper, Skeleton cheer",
+      "timing": {
+        "start_sec": 92.0,
+        "end_sec": 96.0,
+        "duration_sec": 4.0,
+        "timecode": "01:32.00 - 01:36.00",
+        "start_frame_30fps": 2760,
+        "end_frame_30fps": 2880,
+        "start_frame_60fps": 5520,
+        "end_frame_60fps": 5760
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 84.86,
+        "celestial_box_px": {
+          "x": 298,
+          "y": 20,
+          "w": 491,
+          "h": 489
+        }
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#496897",
+          "sky_mid": "#DDE9F5",
+          "center_sample": "#99AAC8",
+          "ground_sample": "#68789A"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0,
+          "y": 2.2,
+          "z": 7.2,
+          "fov": 40
+        },
+        "camera_to": {
+          "x": 0.3,
+          "y": 2.2,
+          "z": 6.8,
+          "fov": 40
+        },
+        "duration_sec": 4.0,
+        "easing": "spring"
+      },
+      "actors": [
+        "steve_jockey_stack",
+        "mobs_cheer_left"
+      ]
+    },
+    {
+      "id": "S52",
+      "index": 52,
+      "act": "Act4_Diamond",
+      "set": "moon_silhouette",
+      "sky_mode": "night_moon",
+      "description": "Steve runs forward carrying Chicken Jockey on his head, chasing the dangling glowing Diamond rod!",
+      "timing": {
+        "start_sec": 96.0,
+        "end_sec": 99.0,
+        "duration_sec": 3.0,
+        "timecode": "01:36.00 - 01:39.00",
+        "start_frame_30fps": 2880,
+        "end_frame_30fps": 2970,
+        "start_frame_60fps": 5760,
+        "end_frame_60fps": 5940
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 84.86,
+        "celestial_box_px": {
+          "x": 298,
+          "y": 20,
+          "w": 491,
+          "h": 489
+        }
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#2B3F64",
+          "sky_mid": "#B7C5CE",
+          "center_sample": "#8CC17D",
+          "ground_sample": "#86BD79"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0,
+          "y": 2.3,
+          "z": 6.5,
+          "fov": 42
+        },
+        "camera_to": {
+          "x": 0.5,
+          "y": 2.3,
+          "z": 6.0,
+          "fov": 42
+        },
+        "duration_sec": 3.0,
+        "easing": "spring"
+      },
+      "actors": [
+        "steve_jockey_running"
+      ]
+    },
+    {
+      "id": "S53",
+      "index": 53,
+      "act": "Act5_Stampede",
+      "set": "cabin_path",
+      "sky_mode": "night_blue",
+      "description": "Steve-Jockey dashes straight toward the cozy glowing wooden cabin!",
+      "timing": {
+        "start_sec": 99.0,
+        "end_sec": 99.92,
+        "duration_sec": 0.92,
+        "timecode": "01:39.00 - 01:39.92",
+        "start_frame_30fps": 2970,
+        "end_frame_30fps": 2998,
+        "start_frame_60fps": 5940,
+        "end_frame_60fps": 5995
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 62.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#3C4B76",
+          "sky_mid": "#4E3318",
+          "center_sample": "#FFFF7E",
+          "ground_sample": "#2F523A"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0,
+          "y": 2.2,
+          "z": 7.5,
+          "fov": 44
+        },
+        "camera_to": {
+          "x": 0,
+          "y": 2.2,
+          "z": 5.5,
+          "fov": 44
+        },
+        "duration_sec": 0.92,
+        "easing": "interpolate_linear"
+      },
+      "actors": [
+        "steve_jockey_to_cabin"
+      ]
+    },
+    {
+      "id": "S54",
+      "index": 54,
+      "act": "Act5_Stampede",
+      "set": "cabin_path",
+      "sky_mode": "night_blue",
+      "description": "Front tracking shot of Steve-Jockey sprinting rapidly chasing the bright cyan Diamond",
+      "timing": {
+        "start_sec": 99.92,
+        "end_sec": 100.75,
+        "duration_sec": 0.83,
+        "timecode": "01:39.92 - 01:40.75",
+        "start_frame_30fps": 2998,
+        "end_frame_30fps": 3022,
+        "start_frame_60fps": 5995,
+        "end_frame_60fps": 6045
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 62.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#5778AE",
+          "sky_mid": "#F9E9DC",
+          "center_sample": "#97DD58",
+          "ground_sample": "#EE8B6E"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0,
+          "y": 2.1,
+          "z": 5.5,
+          "fov": 42
+        },
+        "camera_to": {
+          "x": 0,
+          "y": 2.1,
+          "z": 4.8,
+          "fov": 42
+        },
+        "duration_sec": 0.83,
+        "easing": "spring"
+      },
+      "actors": [
+        "steve_jockey_front"
+      ]
+    },
+    {
+      "id": "S55",
+      "index": 55,
+      "act": "Act5_Stampede",
+      "set": "cabin_interior",
+      "sky_mode": "interior_warm",
+      "description": "Cozy oak-plank cabin interior (red bed, red-bordered rug, wooden chest, hanging lantern): Steve-Jockey crashes through!",
+      "timing": {
+        "start_sec": 100.75,
+        "end_sec": 101.8,
+        "duration_sec": 1.05,
+        "timecode": "01:40.75 - 01:41.80",
+        "start_frame_30fps": 3022,
+        "end_frame_30fps": 3054,
+        "start_frame_60fps": 6045,
+        "end_frame_60fps": 6108
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 62.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#C88342",
+          "sky_mid": "#845122",
+          "center_sample": "#765E32",
+          "ground_sample": "#B96B3D"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0,
+          "y": 2.1,
+          "z": 6.8,
+          "fov": 48
+        },
+        "camera_to": {
+          "x": 0,
+          "y": 2.1,
+          "z": 6.5,
+          "fov": 48
+        },
+        "duration_sec": 1.05,
+        "easing": "spring"
+      },
+      "actors": [
+        "steve_jockey_crash_interior"
+      ]
+    },
+    {
+      "id": "S56",
+      "index": 56,
+      "act": "Act5_Stampede",
+      "set": "cabin_path",
+      "sky_mode": "night_blue",
+      "description": "Exterior of wooden cabin now showing a Steve+Jockey-shaped glowing silhouette hole in the front wall!",
+      "timing": {
+        "start_sec": 101.8,
+        "end_sec": 103.92,
+        "duration_sec": 2.12,
+        "timecode": "01:41.80 - 01:43.92",
+        "start_frame_30fps": 3054,
+        "end_frame_30fps": 3118,
+        "start_frame_60fps": 6108,
+        "end_frame_60fps": 6235
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 62.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#3B527C",
+          "sky_mid": "#4B301D",
+          "center_sample": "#3F2212",
+          "ground_sample": "#568758"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0,
+          "y": 2.8,
+          "z": 10.5,
+          "fov": 44
+        },
+        "camera_to": {
+          "x": 0,
+          "y": 2.8,
+          "z": 10.0,
+          "fov": 44
+        },
+        "duration_sec": 2.12,
+        "easing": "interpolate_linear"
+      },
+      "actors": [
+        "cabin_hole_exterior"
+      ]
+    },
+    {
+      "id": "S57",
+      "index": 57,
+      "act": "Act5_Stampede",
+      "set": "animal_pen",
+      "sky_mode": "night_blue",
+      "description": "Steve-Jockey charges past the animal pen while Pig, Horse, and giant Happy Ghast watch in awe",
+      "timing": {
+        "start_sec": 103.92,
+        "end_sec": 107.0,
+        "duration_sec": 3.08,
+        "timecode": "01:43.92 - 01:47.00",
+        "start_frame_30fps": 3118,
+        "end_frame_30fps": 3210,
+        "start_frame_60fps": 6235,
+        "end_frame_60fps": 6420
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 62.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#7380A2",
+          "sky_mid": "#8CA0DF",
+          "center_sample": "#879DD9",
+          "ground_sample": "#E2C694"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": -0.5,
+          "y": 2.4,
+          "z": 8.5,
+          "fov": 44
+        },
+        "camera_to": {
+          "x": 0.5,
+          "y": 2.4,
+          "z": 8.0,
+          "fov": 44
+        },
+        "duration_sec": 3.08,
+        "easing": "spring"
+      },
+      "actors": [
+        "steve_jockey_pass_pen",
+        "pen_all_animals",
+        "happy_ghast_bg"
+      ]
+    },
+    {
+      "id": "S58",
+      "index": 58,
+      "act": "Act5_Stampede",
+      "set": "sunset_parade",
+      "sky_mode": "sunset_purple",
+      "description": "Sky turns violet-purple sunset! Creeper rides pink Pig chasing carrot; Skeleton sprints toward Horse",
+      "timing": {
+        "start_sec": 107.0,
+        "end_sec": 107.5,
+        "duration_sec": 0.5,
+        "timecode": "01:47.00 - 01:47.50",
+        "start_frame_30fps": 3210,
+        "end_frame_30fps": 3225,
+        "start_frame_60fps": 6420,
+        "end_frame_60fps": 6450
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 62.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#3F3A74",
+          "sky_mid": "#D9D5D6",
+          "center_sample": "#D18CA8",
+          "ground_sample": "#619968"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0,
+          "y": 1.9,
+          "z": 7.2,
+          "fov": 42
+        },
+        "camera_to": {
+          "x": 0.6,
+          "y": 1.9,
+          "z": 6.8,
+          "fov": 42
+        },
+        "duration_sec": 0.5,
+        "easing": "interpolate_linear"
+      },
+      "actors": [
+        "creeper_on_pig",
+        "horse_bg"
+      ]
+    },
+    {
+      "id": "S59",
+      "index": 59,
+      "act": "Act5_Stampede",
+      "set": "sunset_parade",
+      "sky_mode": "sunset_purple",
+      "description": "Skeleton mounts and gallops on Horse across purple sunset ridge with moon rising behind",
+      "timing": {
+        "start_sec": 107.5,
+        "end_sec": 109.25,
+        "duration_sec": 1.75,
+        "timecode": "01:47.50 - 01:49.25",
+        "start_frame_30fps": 3225,
+        "end_frame_30fps": 3278,
+        "start_frame_60fps": 6450,
+        "end_frame_60fps": 6555
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 62.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#7F65AE",
+          "sky_mid": "#9074BF",
+          "center_sample": "#CBC5C7",
+          "ground_sample": "#535770"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0,
+          "y": 2.0,
+          "z": 6.8,
+          "fov": 42
+        },
+        "camera_to": {
+          "x": 0.8,
+          "y": 2.0,
+          "z": 6.5,
+          "fov": 42
+        },
+        "duration_sec": 1.75,
+        "easing": "spring"
+      },
+      "actors": [
+        "skeleton_on_horse"
+      ]
+    },
+    {
+      "id": "S60",
+      "index": 60,
+      "act": "Act5_Stampede",
+      "set": "sunset_parade",
+      "sky_mode": "sunset_purple",
+      "description": "Enderman & Spider cling to giant flying Happy Ghast zooming across violet sunset sky",
+      "timing": {
+        "start_sec": 109.25,
+        "end_sec": 110.0,
+        "duration_sec": 0.75,
+        "timecode": "01:49.25 - 01:50.00",
+        "start_frame_30fps": 3278,
+        "end_frame_30fps": 3300,
+        "start_frame_60fps": 6555,
+        "end_frame_60fps": 6600
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 62.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#AEAAA9",
+          "sky_mid": "#98908E",
+          "center_sample": "#692735",
+          "ground_sample": "#B5ACE1"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": -0.5,
+          "y": 3.0,
+          "z": 7.8,
+          "fov": 44
+        },
+        "camera_to": {
+          "x": 0.5,
+          "y": 3.2,
+          "z": 7.4,
+          "fov": 44
+        },
+        "duration_sec": 0.75,
+        "easing": "spring"
+      },
+      "actors": [
+        "happy_ghast_sunset",
+        "enderman_spider"
+      ]
+    },
+    {
+      "id": "S61",
+      "index": 61,
+      "act": "Act5_Stampede",
+      "set": "sunset_parade",
+      "sky_mode": "sunset_silhouette",
+      "description": "EPIC SUNSET SILHOUETTE against giant golden square sun: Ghast top-left, Horse-rider, Pig-rider & Steve-Jockey charging!",
+      "timing": {
+        "start_sec": 110.0,
+        "end_sec": 112.0,
+        "duration_sec": 2.0,
+        "timecode": "01:50.00 - 01:52.00",
+        "start_frame_30fps": 3300,
+        "end_frame_30fps": 3360,
+        "start_frame_60fps": 6600,
+        "end_frame_60fps": 6720
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 62.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#0D0B0C",
+          "sky_mid": "#E6CF9B",
+          "center_sample": "#D5B791",
+          "ground_sample": "#140D07"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0,
+          "y": 1.8,
+          "z": 10.5,
+          "fov": 40
+        },
+        "camera_to": {
+          "x": 0.5,
+          "y": 1.8,
+          "z": 10.2,
+          "fov": 40
+        },
+        "duration_sec": 2.0,
+        "easing": "interpolate_linear"
+      },
+      "actors": [
+        "all_silhouettes_parade"
+      ]
+    },
+    {
+      "id": "S62",
+      "index": 62,
+      "act": "Act5_Stampede",
+      "set": "sunset_parade",
+      "sky_mode": "sunset_purple",
+      "description": "Creeper on Pig, Skeleton on Horse, and Happy Ghast charging full-speed under pink-purple sky",
+      "timing": {
+        "start_sec": 112.0,
+        "end_sec": 114.0,
+        "duration_sec": 2.0,
+        "timecode": "01:52.00 - 01:54.00",
+        "start_frame_30fps": 3360,
+        "end_frame_30fps": 3420,
+        "start_frame_60fps": 6720,
+        "end_frame_60fps": 6840
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 62.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#A2988F",
+          "sky_mid": "#84BA64",
+          "center_sample": "#BAA9DF",
+          "ground_sample": "#F3928C"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0,
+          "y": 2.0,
+          "z": 7.5,
+          "fov": 44
+        },
+        "camera_to": {
+          "x": 0.6,
+          "y": 2.0,
+          "z": 7.0,
+          "fov": 44
+        },
+        "duration_sec": 2.0,
+        "easing": "spring"
+      },
+      "actors": [
+        "full_mob_parade"
+      ]
+    },
+    {
+      "id": "S63",
+      "index": 63,
+      "act": "Act5_Stampede",
+      "set": "sunset_parade",
+      "sky_mode": "sunset_purple",
+      "description": "Front hero tracking shot of entire parade: Steve-Jockey leading with Diamond rod, all mobs flanking!",
+      "timing": {
+        "start_sec": 114.0,
+        "end_sec": 116.0,
+        "duration_sec": 2.0,
+        "timecode": "01:54.00 - 01:56.00",
+        "start_frame_30fps": 3420,
+        "end_frame_30fps": 3480,
+        "start_frame_60fps": 6840,
+        "end_frame_60fps": 6960
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 62.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#6D4583",
+          "sky_mid": "#B9A3C9",
+          "center_sample": "#BFB1CA",
+          "ground_sample": "#4A7349"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0,
+          "y": 2.1,
+          "z": 6.8,
+          "fov": 44
+        },
+        "camera_to": {
+          "x": 0,
+          "y": 2.2,
+          "z": 6.2,
+          "fov": 44
+        },
+        "duration_sec": 2.0,
+        "easing": "spring"
+      },
+      "actors": [
+        "steve_jockey_lead_parade"
+      ]
+    },
+    {
+      "id": "S64",
+      "index": 64,
+      "act": "Act5_Stampede",
+      "set": "sunrise_finale",
+      "sky_mode": "sunset_clouds",
+      "description": "High mountain ridge overlooking vast sea of pink-lit blocky clouds; Steve-Jockey sprints toward edge",
+      "timing": {
+        "start_sec": 116.0,
+        "end_sec": 117.0,
+        "duration_sec": 1.0,
+        "timecode": "01:56.00 - 01:57.00",
+        "start_frame_30fps": 3480,
+        "end_frame_30fps": 3510,
+        "start_frame_60fps": 6960,
+        "end_frame_60fps": 7020
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 72.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#6A4F86",
+          "sky_mid": "#F0AAC2",
+          "center_sample": "#49763F",
+          "ground_sample": "#568750"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": -2.5,
+          "y": 3.8,
+          "z": 8.5,
+          "fov": 46
+        },
+        "camera_to": {
+          "x": -1.5,
+          "y": 3.6,
+          "z": 7.8,
+          "fov": 46
+        },
+        "duration_sec": 1.0,
+        "easing": "interpolate_linear"
+      },
+      "actors": [
+        "steve_jockey_cliff_approach"
+      ]
+    },
+    {
+      "id": "S65",
+      "index": 65,
+      "act": "Act5_Stampede",
+      "set": "sunrise_finale",
+      "sky_mode": "sunset_clouds",
+      "description": "Side tracking on grassy cliff edge as Steve leans forward reaching for glowing Diamond in sky",
+      "timing": {
+        "start_sec": 117.0,
+        "end_sec": 117.93,
+        "duration_sec": 0.93,
+        "timecode": "01:57.00 - 01:57.93",
+        "start_frame_30fps": 3510,
+        "end_frame_30fps": 3538,
+        "start_frame_60fps": 7020,
+        "end_frame_60fps": 7076
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 72.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#2A2C55",
+          "sky_mid": "#E9DBAA",
+          "center_sample": "#477247",
+          "ground_sample": "#4A7A48"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0,
+          "y": 2.2,
+          "z": 6.2,
+          "fov": 42
+        },
+        "camera_to": {
+          "x": 0.8,
+          "y": 2.2,
+          "z": 5.8,
+          "fov": 42
+        },
+        "duration_sec": 0.93,
+        "easing": "spring"
+      },
+      "actors": [
+        "steve_jockey_cliff_run"
+      ]
+    },
+    {
+      "id": "S66",
+      "index": 66,
+      "act": "Act5_Stampede",
+      "set": "sunrise_finale",
+      "sky_mode": "sunset_clouds",
+      "description": "Close front shot of Steve-Jockey at cliff edge with Creeper-Pig & Skeleton-Horse braking behind",
+      "timing": {
+        "start_sec": 117.93,
+        "end_sec": 118.47,
+        "duration_sec": 0.54,
+        "timecode": "01:57.93 - 01:58.47",
+        "start_frame_30fps": 3538,
+        "end_frame_30fps": 3554,
+        "start_frame_60fps": 7076,
+        "end_frame_60fps": 7108
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 72.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#B7AAE0",
+          "sky_mid": "#91C66E",
+          "center_sample": "#3D8270",
+          "ground_sample": "#C27B5F"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0,
+          "y": 2.1,
+          "z": 5.6,
+          "fov": 42
+        },
+        "camera_to": {
+          "x": 0.2,
+          "y": 2.1,
+          "z": 5.2,
+          "fov": 42
+        },
+        "duration_sec": 0.54,
+        "easing": "spring"
+      },
+      "actors": [
+        "steve_jockey_lead_parade"
+      ]
+    },
+    {
+      "id": "S67",
+      "index": 67,
+      "act": "Act5_Stampede",
+      "set": "sunrise_finale",
+      "sky_mode": "sunset_clouds",
+      "description": "Wide mountain edge: mobs stop and watch as Steve-Jockey keeps running straight off the cliff",
+      "timing": {
+        "start_sec": 118.47,
+        "end_sec": 119.33,
+        "duration_sec": 0.86,
+        "timecode": "01:58.47 - 01:59.33",
+        "start_frame_30fps": 3554,
+        "end_frame_30fps": 3580,
+        "start_frame_60fps": 7108,
+        "end_frame_60fps": 7160
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 72.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#7E507F",
+          "sky_mid": "#C6B4E4",
+          "center_sample": "#B86143",
+          "ground_sample": "#865D47"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0,
+          "y": 2.5,
+          "z": 9.5,
+          "fov": 44
+        },
+        "camera_to": {
+          "x": 0.4,
+          "y": 2.5,
+          "z": 9.2,
+          "fov": 44
+        },
+        "duration_sec": 0.86,
+        "easing": "interpolate_linear"
+      },
+      "actors": [
+        "mobs_stop_cliff",
+        "steve_jockey_edge"
+      ]
+    },
+    {
+      "id": "S68",
+      "index": 68,
+      "act": "Act5_Stampede",
+      "set": "sunrise_finale",
+      "sky_mode": "sunset_clouds",
+      "description": "Dramatic side cliff shot: Steve-Jockey launches off the sheer stone cliff into pink cloud abyss!",
+      "timing": {
+        "start_sec": 119.33,
+        "end_sec": 122.25,
+        "duration_sec": 2.92,
+        "timecode": "01:59.33 - 02:02.25",
+        "start_frame_30fps": 3580,
+        "end_frame_30fps": 3668,
+        "start_frame_60fps": 7160,
+        "end_frame_60fps": 7335
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 72.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#67447C",
+          "sky_mid": "#7F5595",
+          "center_sample": "#948975",
+          "ground_sample": "#92818B"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0,
+          "y": 2.2,
+          "z": 10.5,
+          "fov": 44
+        },
+        "camera_to": {
+          "x": 0.8,
+          "y": 2.0,
+          "z": 10.0,
+          "fov": 44
+        },
+        "duration_sec": 2.92,
+        "easing": "spring"
+      },
+      "actors": [
+        "steve_jockey_off_cliff"
+      ]
+    },
+    {
+      "id": "S69",
+      "index": 69,
+      "act": "Act5_Stampede",
+      "set": "sunrise_finale",
+      "sky_mode": "sunset_clouds",
+      "description": "Downward shot of Steve purple legs stepping into thin air far above pink-lit clouds",
+      "timing": {
+        "start_sec": 122.25,
+        "end_sec": 122.83,
+        "duration_sec": 0.58,
+        "timecode": "02:02.25 - 02:02.83",
+        "start_frame_30fps": 3668,
+        "end_frame_30fps": 3685,
+        "start_frame_60fps": 7335,
+        "end_frame_60fps": 7370
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 72.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#AE93BE",
+          "sky_mid": "#31DDC3",
+          "center_sample": "#683AD0",
+          "ground_sample": "#8FB663"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0,
+          "y": 5.5,
+          "z": 3.5,
+          "fov": 46
+        },
+        "camera_to": {
+          "x": 0,
+          "y": 5.0,
+          "z": 3.5,
+          "fov": 46
+        },
+        "duration_sec": 0.58,
+        "easing": "spring"
+      },
+      "actors": [
+        "steve_legs_air"
+      ]
+    },
+    {
+      "id": "S70",
+      "index": 70,
+      "act": "Act5_Stampede",
+      "set": "sunrise_finale",
+      "sky_mode": "sunset_clouds",
+      "description": "POV straight down past Steve feet at tiny green world & dropped sword far below the clouds",
+      "timing": {
+        "start_sec": 122.83,
+        "end_sec": 123.2,
+        "duration_sec": 0.37,
+        "timecode": "02:02.83 - 02:03.20",
+        "start_frame_30fps": 3685,
+        "end_frame_30fps": 3696,
+        "start_frame_60fps": 7370,
+        "end_frame_60fps": 7392
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 72.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#56A765",
+          "sky_mid": "#C5A8BC",
+          "center_sample": "#BCAFB6",
+          "ground_sample": "#4B7A5A"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0,
+          "y": 7.5,
+          "z": 0.5,
+          "fov": 50
+        },
+        "camera_to": {
+          "x": 0,
+          "y": 6.8,
+          "z": 0.5,
+          "fov": 50
+        },
+        "duration_sec": 0.37,
+        "easing": "interpolate_easeIn"
+      },
+      "actors": [
+        "steve_feet_pov_down"
+      ]
+    },
+    {
+      "id": "S71",
+      "index": 71,
+      "act": "Act5_Stampede",
+      "set": "sunrise_finale",
+      "sky_mode": "sunset_clouds",
+      "description": "Mid-air side shot above clouds: Baby Zombie on Chicken dangles glowing cyan Diamond before floating Steve",
+      "timing": {
+        "start_sec": 123.2,
+        "end_sec": 124.0,
+        "duration_sec": 0.8,
+        "timecode": "02:03.20 - 02:04.00",
+        "start_frame_30fps": 3696,
+        "end_frame_30fps": 3720,
+        "start_frame_60fps": 7392,
+        "end_frame_60fps": 7440
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 72.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#45376C",
+          "sky_mid": "#979179",
+          "center_sample": "#DAFFFE",
+          "ground_sample": "#80689A"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0,
+          "y": 2.0,
+          "z": 6.0,
+          "fov": 40
+        },
+        "camera_to": {
+          "x": 0.2,
+          "y": 2.0,
+          "z": 5.8,
+          "fov": 40
+        },
+        "duration_sec": 0.8,
+        "easing": "spring"
+      },
+      "actors": [
+        "midair_diamond_faceoff"
+      ]
+    },
+    {
+      "id": "S72",
+      "index": 72,
+      "act": "Act5_Stampede",
+      "set": "sunrise_finale",
+      "sky_mode": "sunset_clouds",
+      "description": "Close-up of Baby Zombie grinning on flapping Chicken gliding safely above clouds",
+      "timing": {
+        "start_sec": 124.0,
+        "end_sec": 126.0,
+        "duration_sec": 2.0,
+        "timecode": "02:04.00 - 02:06.00",
+        "start_frame_30fps": 3720,
+        "end_frame_30fps": 3780,
+        "start_frame_60fps": 7440,
+        "end_frame_60fps": 7560
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 72.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#664174",
+          "sky_mid": "#82A450",
+          "center_sample": "#B9D445",
+          "ground_sample": "#B35D44"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0,
+          "y": 2.0,
+          "z": 4.2,
+          "fov": 38
+        },
+        "camera_to": {
+          "x": 0,
+          "y": 2.1,
+          "z": 3.9,
+          "fov": 38
+        },
+        "duration_sec": 2.0,
+        "easing": "spring"
+      },
+      "actors": [
+        "chicken_jockey_glide_closeup"
+      ]
+    },
+    {
+      "id": "S73",
+      "index": 73,
+      "act": "Act5_Stampede",
+      "set": "sunrise_finale",
+      "sky_mode": "sunset_clouds",
+      "description": "Close-up of Steve smiling happily holding the glowing Diamond as mobs watch from distant cliff",
+      "timing": {
+        "start_sec": 126.0,
+        "end_sec": 129.0,
+        "duration_sec": 3.0,
+        "timecode": "02:06.00 - 02:09.00",
+        "start_frame_30fps": 3780,
+        "end_frame_30fps": 3870,
+        "start_frame_60fps": 7560,
+        "end_frame_60fps": 7740
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 72.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#875787",
+          "sky_mid": "#CEC1C8",
+          "center_sample": "#D8C4C5",
+          "ground_sample": "#0E9A91"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0,
+          "y": 2.0,
+          "z": 4.5,
+          "fov": 40
+        },
+        "camera_to": {
+          "x": 0,
+          "y": 1.9,
+          "z": 4.8,
+          "fov": 40
+        },
+        "duration_sec": 3.0,
+        "easing": "spring"
+      },
+      "actors": [
+        "steve_happy_fall"
+      ]
+    },
+    {
+      "id": "S74",
+      "index": 74,
+      "act": "Act5_Stampede",
+      "set": "sunrise_finale",
+      "sky_mode": "sunset_clouds",
+      "description": "Top-down dramatic shot of Steve skydiving joyfully down through clouds toward the green world below",
+      "timing": {
+        "start_sec": 129.0,
+        "end_sec": 132.0,
+        "duration_sec": 3.0,
+        "timecode": "02:09.00 - 02:12.00",
+        "start_frame_30fps": 3870,
+        "end_frame_30fps": 3960,
+        "start_frame_60fps": 7740,
+        "end_frame_60fps": 7920
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 72.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#BC9CAB",
+          "sky_mid": "#C2A0B1",
+          "center_sample": "#BE9AB6",
+          "ground_sample": "#AD8DB2"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0,
+          "y": 8.0,
+          "z": 1.0,
+          "fov": 48
+        },
+        "camera_to": {
+          "x": 0,
+          "y": 7.2,
+          "z": 1.0,
+          "fov": 48
+        },
+        "duration_sec": 3.0,
+        "easing": "interpolate_easeIn"
+      },
+      "actors": [
+        "steve_skydiving_down"
+      ]
+    },
+    {
+      "id": "S75",
+      "index": 75,
+      "act": "Act6_Finale",
+      "set": "sunrise_finale",
+      "sky_mode": "sunrise_gold",
+      "description": "GLORIOUS SUNRISE FINALE: Chicken Jockey flies victoriously centered in front of giant golden pixel Sun over clouds!",
+      "timing": {
+        "start_sec": 132.0,
+        "end_sec": 135.33,
+        "duration_sec": 3.33,
+        "timecode": "02:12.00 - 02:15.33",
+        "start_frame_30fps": 3960,
+        "end_frame_30fps": 4060,
+        "start_frame_60fps": 7920,
+        "end_frame_60fps": 8120
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 72.0,
+        "celestial_box_px": {
+          "x": 380,
+          "y": 50,
+          "w": 520,
+          "h": 520
+        }
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#4D255A",
+          "sky_mid": "#7EB14C",
+          "center_sample": "#E80007",
+          "ground_sample": "#D88D70"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "none"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0,
+          "y": 2.0,
+          "z": 8.2,
+          "fov": 40
+        },
+        "camera_to": {
+          "x": 0,
+          "y": 2.1,
+          "z": 7.2,
+          "fov": 40
+        },
+        "duration_sec": 3.33,
+        "easing": "spring"
+      },
+      "actors": [
+        "chicken_jockey_sunrise_hero"
+      ]
+    },
+    {
+      "id": "S76",
+      "index": 76,
+      "act": "Act6_Finale",
+      "set": "end_eyes",
+      "sky_mode": "pure_black",
+      "description": "Instant cut to pure #000000 black with two crisp glowing white pixel eyes (x:39.9%, 54.9%, y:36.9%, 21px)",
+      "timing": {
+        "start_sec": 135.33,
+        "end_sec": 136.0,
+        "duration_sec": 0.67,
+        "timecode": "02:15.33 - 02:16.00",
+        "start_frame_30fps": 4060,
+        "end_frame_30fps": 4080,
+        "start_frame_60fps": 8120,
+        "end_frame_60fps": 8160
+      },
+      "layout": {
+        "resolution_px": [
+          1280,
+          720
+        ],
+        "subject_center_pct": {
+          "x": 50.0,
+          "y": 52.0
+        },
+        "horizon_y_pct": 62.0,
+        "celestial_box_px": null
+      },
+      "visuals": {
+        "measured_hex": {
+          "sky_top": "#000000",
+          "sky_mid": "#000000",
+          "center_sample": "#000000",
+          "ground_sample": "#000000"
+        },
+        "stroke_px": 0,
+        "border_radius_px": 0,
+        "drop_shadow": "0 0 12px #FFFFFF"
+      },
+      "motion": {
+        "camera_from": {
+          "x": 0,
+          "y": 0,
+          "z": 5,
+          "fov": 40
+        },
+        "camera_to": {
+          "x": 0,
+          "y": 0,
+          "z": 5,
+          "fov": 40
+        },
+        "duration_sec": 0.67,
+        "easing": "step"
+      },
+      "actors": [
+        "glowing_white_eyes"
+      ]
+    }
+  ]
+}

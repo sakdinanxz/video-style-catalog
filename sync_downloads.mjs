@@ -26,15 +26,19 @@ const SKILL_ROOTS = [
   "/Users/dovyqwe/.gemini/config/plugins/claude-skills/skills",
   "/Users/dovyqwe/.claude/skills",
   "/Users/dovyqwe/.gemini/config/plugins/superpowers/skills",
+  path.join(ROOT, "skills"),
 ];
 
 // Explicit style-id -> skill folder(s) mapping (auto-fallback parses skillLabel for any future style!)
 const STYLE_TO_SKILLS = {
+  "remotion-cartoon-replica": ["remotion-cartoon-replica"],
+  "ig-edit": ["ig-edit"],
   "minecraft-3char-cinema-16x9": ["minecraft-3char-cinema-16x9"],
   "minecraft-vertical-1m-zombie": ["minecraft-vertical-1m-zombie"],
   "minecraft-3d-viral-cover": ["minecraft-3d-viral-cover"],
   "minecraft-horizontal-16x9": ["minecraft-horizontal-16x9"],
   "minecraft-shader-clone-16x9": ["minecraft-shader-clone-16x9"],
+  "minecraft-remotion-bsl-replica-16x9": ["minecraft-remotion-bsl-replica-16x9"],
   "hybrid-25d-camera": ["hybrid-25d-camera"],
   "minecraft-stickman": ["minecraft-stickman"],
   "minecraft-stickman-cover": ["minecraft-stickman-cover"],
@@ -98,6 +102,10 @@ function findSkillMd(skillName) {
     const custom = "/Users/dovyqwe/.agents/skills/tiktok-workflow-mode-b-v6/SKILL.md";
     if (fs.existsSync(custom)) return custom;
     return findSkillMd("tiktok-workflow");
+  }
+  if (skillName === "minecraft-remotion-bsl-replica-16x9") {
+    const inRepo = path.join(ROOT, "kits", "minecraft-remotion-bsl-replica", "SKILL.md");
+    if (fs.existsSync(inRepo)) return inRepo;
   }
   for (const root of SKILL_ROOTS) {
     const candidate = path.join(root, skillName, "SKILL.md");

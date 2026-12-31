@@ -21,12 +21,13 @@ export interface StorySpec {
   height: number;
   totalFrames: number;
   beats: {
-    gameplayIntro: { start: number; end: number };
+    villageIntro: { start: number; end: number };
     paperSlideIn: { start: number; duration: number };
     craftingUi: { start: number; end: number };
     bossTooltip: { start: number; end: number };
     paperWipeOut: { start: number; duration: number };
-    lumibonCutIn: { start: number; end: number };
+    cabinStaging: { start: number; end: number };
+    cherryCutIn: { start: number; end: number };
     outroCard: { start: number; end: number };
   };
   crafting: {
@@ -38,7 +39,7 @@ export interface StorySpec {
       [CraftItemId, CraftItemId, CraftItemId]
     ];
     output: CraftItemId;
-    focusSlot: [number, number]; // [row, col] hovered for tooltip
+    focusSlot: [number, number];
   };
   tooltip: {
     itemName: string;
@@ -54,23 +55,20 @@ export const STORY_SPEC: StorySpec = {
   fps: 60,
   width: 1280,
   height: 720,
-  totalFrames: 1200, // 20.00s @ 60fps (<50s short-form storytelling blueprint)
+  totalFrames: 1560, // 26.00s @ 60fps — full 6-beat showcase combining 11.39 + 11.40 + 11.41 + Hybrid UI
   beats: {
-    gameplayIntro: { start: 0, end: 270 }, // 0.00s - 4.50s (underlaps slide-in smoothly)
-    paperSlideIn: { start: 226, duration: 36 }, // 3.77s - 4.37s
-    craftingUi: { start: 240, end: 846 }, // 4.00s - 14.10s (Crafting + Boss Tooltip live on white paper)
-    bossTooltip: { start: 540, end: 846 }, // 9.00s - 14.10s
-    paperWipeOut: { start: 822, duration: 30 }, // 13.70s - 14.20s
-    lumibonCutIn: { start: 828, end: 1110 }, // 13.80s - 18.50s
-    outroCard: { start: 1092, end: 1200 }, // 18.20s - 20.00s
+    villageIntro: { start: 0, end: 292 }, // 0.00s - 4.87s (Shot 1A Village + Shot 1B Villager ECU DOF)
+    paperSlideIn: { start: 256, duration: 34 }, // 4.27s - 4.83s
+    craftingUi: { start: 270, end: 848 }, // 4.50s - 14.13s
+    bossTooltip: { start: 534, end: 848 }, // 8.90s - 14.13s
+    paperWipeOut: { start: 822, duration: 28 }, // 13.70s - 14.17s
+    cabinStaging: { start: 828, end: 1104 }, // 13.80s - 18.40s (Shot 4A Red Reveal + Shot 4B Flat Cabin Wide)
+    cherryCutIn: { start: 1104, end: 1468 }, // 18.40s - 24.47s (Shot 5A Beacon Ignition + Shot 5B Zoomify DOF + Chicken)
+    outroCard: { start: 1452, end: 1560 }, // 24.20s - 26.00s
   },
   crafting: {
     title: "Crafting",
     outputLabel: "Beacon",
-    // Authentic Minecraft Beacon 3x3 Recipe:
-    // Row 0: Glass, Glass, Glass
-    // Row 1: Glass, Nether Star, Glass
-    // Row 2: Obsidian, Obsidian, Obsidian
     grid: [
       ["glass", "glass", "glass"],
       ["glass", "nether_star", "glass"],
@@ -95,70 +93,82 @@ export const STORY_SPEC: StorySpec = {
   captions: [
     {
       id: "c1",
-      startFrame: 18,
-      endFrame: 120,
-      text: "อยากได้พลังแสง Beacon แบบนี้...",
-      highlight: "Beacon",
+      startFrame: 14,
+      endFrame: 126,
+      text: "หมู่บ้านกำลังสงบสุขอยู่ดีๆ...",
+      highlight: "หมู่บ้าน",
       theme: "dark",
-      tag: "ACT 01 · WORLD",
     },
     {
       id: "c2",
-      startFrame: 124,
-      endFrame: 224,
-      text: "ก่อนอื่น ต้องรู้จักสูตรคราฟต์ของมันก่อน!",
-      highlight: "สูตรคราฟต์",
+      startFrame: 138,
+      endFrame: 254,
+      text: "จู่ๆ ลุงวิลลาเจอร์ก็หันขวับ... ฝูง Pillager บุก!",
+      highlight: "Pillager",
       theme: "dark",
     },
     {
       id: "c3",
-      startFrame: 264,
-      endFrame: 410,
-      text: "วาง Glass 5 ชิ้น + Obsidian 3 ก้อนเป็นฐาน",
-      highlight: "Glass 5",
+      startFrame: 288,
+      endFrame: 422,
+      text: "ต้องรีบคราฟต์ Beacon: Glass 5 + Obsidian 3",
+      highlight: "Beacon",
       theme: "light",
-      tag: "CRAFTING 3×3",
     },
     {
       id: "c4",
-      startFrame: 414,
-      endFrame: 534,
-      text: "และหัวใจสำคัญตรงกลาง... Nether Star!",
-      highlight: "Nether Star!",
+      startFrame: 428,
+      endFrame: 526,
+      text: "แล้ววาง Nether Star ไว้ตรงกลาง!",
+      highlight: "Nether Star",
       theme: "light",
     },
     {
       id: "c5",
-      startFrame: 556,
-      endFrame: 700,
-      text: "ซึ่งต้องปราบบอส Wither ให้ระเบิดเป็นควันขาวก่อน",
+      startFrame: 552,
+      endFrame: 696,
+      text: "ต้องปราบบอส Wither ให้ระเบิดเป็นควันขาวก่อน",
       highlight: "ควันขาว",
       theme: "light",
-      tag: "BOSS DROP",
     },
     {
       id: "c6",
-      startFrame: 704,
+      startFrame: 702,
       endFrame: 816,
-      text: "พอบอสล้ม ดาว Nether Star ก็จะดรอปออกมาทันที!",
+      text: "พอบอสล้ม ดาว Nether Star ก็จะดรอปออกมาทันที",
       highlight: "Nether Star",
       theme: "light",
     },
     {
       id: "c7",
-      startFrame: 858,
-      endFrame: 985,
-      text: "เอาไปวางบนพีระมิดเหล็ก แล้วปลุกพลังแสง...",
-      highlight: "ปลุกพลังแสง",
+      startFrame: 842,
+      endFrame: 932,
+      text: "ได้ดาวมาแล้ว... คืนนี้แหละได้เวลาเอาคืน!",
+      highlight: "เอาคืน!",
       theme: "dark",
-      tag: "HDR CUT-IN",
     },
     {
       id: "c8",
-      startFrame: 990,
+      startFrame: 944,
       endFrame: 1094,
-      text: "แค่นี้ Beacon ระดับตำนานก็พร้อมลุย!",
+      text: "วางแผนหน้าบ้านกับลุงให้เรียบร้อย...",
+      highlight: "หน้าบ้าน",
+      theme: "dark",
+    },
+    {
+      id: "c9",
+      startFrame: 1122,
+      endFrame: 1255,
+      text: "จุดลำแสง Beacon กลางป่าซากุระ!",
       highlight: "Beacon",
+      theme: "dark",
+    },
+    {
+      id: "c10",
+      startFrame: 1268,
+      endFrame: 1442,
+      text: "พร้อมลุย... เดี๋ยว ไก่ขึ้นไปทำอะไรบนหัว?!",
+      highlight: "บนหัว?!",
       theme: "dark",
     },
   ],

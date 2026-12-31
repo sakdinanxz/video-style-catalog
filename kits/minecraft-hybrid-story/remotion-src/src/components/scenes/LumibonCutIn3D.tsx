@@ -17,6 +17,7 @@ import {
   MinecraftBlockyClouds,
   MinecraftVoxelTree,
 } from "./HybridProps3D";
+import { HoppingChicken3D } from "./StoryCharacters3D";
 
 // Upgraded Cherry-Night + Golden-Lantern Bounce + Real Shallow Lens DOF Pipeline
 // Directly modeled on user's 11.39 (Cherry Grove Starry Night + Warm Lantern Rim + Crisp 3D Skin Layers)
@@ -276,22 +277,48 @@ export const LumibonCutIn3D: React.FC<{ localFrame: number }> = ({
   const raiseT = hoistSpring * (1 - slamDown * 0.55);
   const heroStillHoldingStar = localFrame < 74;
 
+  // Cheeky 3D Minecraft Chicken drops right onto Hero's goggles during Zoomify Close-Up (11.39 comedy nod!)
+  const chickenDropFrame = 176;
+  const chickenSpring = spring({
+    frame: Math.max(0, localFrame - chickenDropFrame),
+    fps: 60,
+    config: { damping: 11, stiffness: 145, mass: 0.85 },
+  });
+  const chickenVisible = localFrame >= chickenDropFrame;
+  const chickenY = interpolate(chickenSpring, [0, 1], [6.4, 4.35]);
+  const chickenLandBounce =
+    localFrame >= chickenDropFrame + 14 && localFrame <= chickenDropFrame + 32
+      ? 1 - Math.sin(((localFrame - (chickenDropFrame + 14)) / 18) * Math.PI) * 0.08
+      : 1;
+
   // Expressive Eyes & Eyebrows choreography (direct from 11.39 & 11.41 ECU!):
-  // Looks up at Nether Star -> darts left to erupting Beacon Beam -> confident look into lens!
+  // Looks up at Nether Star -> darts left to Beacon -> looks into camera -> shoots STRAIGHT UP when Chicken lands on head!
   const pupilX =
     localFrame < 72
       ? 0.35
       : localFrame < 140
       ? interpolate(localFrame, [72, 86], [0.35, -0.82], { extrapolateRight: "clamp" })
-      : interpolate(localFrame, [140, 156], [-0.82, 0.18], { extrapolateRight: "clamp" });
+      : localFrame < chickenDropFrame + 10
+      ? interpolate(localFrame, [140, 156], [-0.82, 0.12], { extrapolateRight: "clamp" })
+      : interpolate(localFrame, [chickenDropFrame + 10, chickenDropFrame + 22], [0.12, 0], {
+          extrapolateRight: "clamp",
+        });
   const pupilY =
     localFrame < 72
       ? 0.55
       : localFrame < 140
       ? interpolate(localFrame, [72, 92], [0.55, 0.35], { extrapolateRight: "clamp" })
-      : interpolate(localFrame, [140, 156], [0.35, 0.05], { extrapolateRight: "clamp" });
+      : localFrame < chickenDropFrame + 10
+      ? interpolate(localFrame, [140, 156], [0.35, 0.05], { extrapolateRight: "clamp" })
+      : interpolate(localFrame, [chickenDropFrame + 10, chickenDropFrame + 20], [0.05, 0.96], {
+          extrapolateRight: "clamp",
+        });
   const browY =
-    localFrame >= 74 && localFrame < 138
+    localFrame >= chickenDropFrame + 10
+      ? interpolate(localFrame, [chickenDropFrame + 10, chickenDropFrame + 20], [0.01, 0.044], {
+          extrapolateRight: "clamp",
+        })
+      : localFrame >= 74 && localFrame < 138
       ? interpolate(localFrame, [74, 84, 138], [0.0, 0.036, 0.015], {
           extrapolateLeft: "clamp",
           extrapolateRight: "clamp",
@@ -304,19 +331,23 @@ export const LumibonCutIn3D: React.FC<{ localFrame: number }> = ({
     fps: 60,
     config: { damping: 20, stiffness: 95, mass: 1.0 },
   });
-  const driftT = interpolate(localFrame, [0, 270], [0, 1], {
+  const driftT = interpolate(localFrame, [0, 350], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
 
   // Hero stands at [1.18, 2.0, 0.65], head center at [1.18, 3.98, 0.65]
-  const camX = interpolate(zoomifyT, [0, 1], [-0.65 + driftT * 0.5, 1.55]);
-  const camY = interpolate(zoomifyT, [0, 1], [2.65, 3.82]);
-  const camZ = interpolate(zoomifyT, [0, 1], [5.45, 3.65]);
-  const lookX = interpolate(zoomifyT, [0, 1], [0.28, 0.88]);
-  const lookY = interpolate(zoomifyT, [0, 1], [3.35, 3.76]);
-  const lookZ = interpolate(zoomifyT, [0, 1], [0.25, 0.58]);
-  const dutchRoll = interpolate(zoomifyT, [0, 1], [-0.055, -0.028]);
+  // Smoothly pulls slightly back & tilts up when Chicken hops onto head so full Chicken + Hero fit cleanly!
+  const camX = interpolate(zoomifyT, [0, 1], [-0.65 + driftT * 0.5, 1.48]);
+  const camY =
+    interpolate(zoomifyT, [0, 1], [2.65, 3.92]) + chickenSpring * 0.32;
+  const camZ =
+    interpolate(zoomifyT, [0, 1], [5.45, 4.15]) + chickenSpring * 0.72;
+  const lookX = interpolate(zoomifyT, [0, 1], [0.28, 0.96]);
+  const lookY =
+    interpolate(zoomifyT, [0, 1], [3.35, 3.95]) + chickenSpring * 0.32;
+  const lookZ = interpolate(zoomifyT, [0, 1], [0.25, 0.62]);
+  const dutchRoll = interpolate(zoomifyT, [0, 1], [-0.055, -0.02]);
 
   // Exact optical distance from camera to Hero's 3D head for razor-sharp BokehPass focus!
   const focusDist = Math.hypot(camX - 1.18, camY - 3.95, camZ - 0.65);
@@ -394,14 +425,14 @@ export const LumibonCutIn3D: React.FC<{ localFrame: number }> = ({
       <LumibonHero3D
         position={[1.18, 2.0, 0.65]}
         rotation={[0, -0.34, 0]}
-        squashY={slamSquash}
+        squashY={slamSquash * chickenLandBounce}
         headPitch={interpolate(beamPower, [0, 1], [-0.14, -0.06])}
         headYaw={interpolate(zoomifyT, [0, 1], [-0.18, 0.16])}
         headRoll={interpolate(zoomifyT, [0, 1], [0.04, -0.04])}
         pupilX={pupilX}
         pupilY={pupilY}
         browY={browY}
-        browTilt={beamPower > 0.3 ? 0.08 : -0.04}
+        browTilt={localFrame >= chickenDropFrame + 10 ? -0.1 : beamPower > 0.3 ? 0.08 : -0.04}
         torsoPitch={-0.04}
         rightArmRot={
           heroStillHoldingStar
@@ -415,6 +446,17 @@ export const LumibonCutIn3D: React.FC<{ localFrame: number }> = ({
         holdNetherStar={heroStillHoldingStar}
         starPhase={phase * 2.2}
       />
+
+      {/* Cheeky 3D Minecraft Chicken perched right on Hero's goggles (11.39 finale nod!) */}
+      {chickenVisible && (
+        <HoppingChicken3D
+          position={[1.15, chickenY, 0.68]}
+          rotation={[0, -0.22, 0]}
+          scale={0.76}
+          flapPhase={localFrame < chickenDropFrame + 28 ? phase * 2.5 : phase * 0.5}
+          headTilt={Math.sin(phase * 3.2) * 0.22}
+        />
+      )}
 
       {/* Foreground Foliage */}
       <LushGrassClump position={[-3.6, 0, 3.2]} scale={1.1} tint="#588A56" />

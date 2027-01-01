@@ -1431,30 +1431,30 @@
       {
         id: "ai-bento-popout-60fps",
         skill: "ai-motion",
-        skillLabel: "4-core-skills (watch + hyperframes + gsap + ffmpeg)",
+        skillLabel: "ai-bento-popout-60fps",
         skillClass: "skill-motion",
-        badge: "9:16 Bento Pop-Out",
+        badge: "9:16 Bento Pop-Out v2.0",
         hot: true,
-        title: "Talking-Head Bento หัวทะลุกรอบ 60fps",
+        title: "Talking-Head Bento หัวทะลุกรอบ 60fps (v2.0 Self-Contained)",
         ratio: "9:16",
         ratios: ["9:16"],
-        engine: "HyperFrames + GSAP + RVM AI Matting · 60fps",
-        desc: "วางคนพูดในกรอบขอบมนบนพื้นขาวลายตาราง เจาะพื้นหลังให้หัวล้นขอบกรอบออกมา มีการ์ด Bento UI และซับทีละ 1–2 คำตรงจังหวะพูด",
-        bestFor: "คลิปพูดหน้ากล้องสอนใช้ AI หรือแชร์ความรู้ที่อยากได้ภาพสะอาดและมีกราฟิกประกอบคำพูด",
+        engine: "HyperFrames + GSAP + RVM ONNX 2-Layer Matting · 60fps",
+        desc: "วางคนพูดในกรอบขอบมน 44px บนพื้นขาวลายตาราง 56px (#F7F8FA) เจาะหัวทะลุกรอบ 3D ด้วยสคริปต์ RVM ONNX ไร้ขอบดำ พร้อมโค้ดการ์ด Dark Command Deck + Bento UI #1–#4 + ซับเบลอลอยขึ้น 1–2 คำครบจบในไฟล์เดียว (Mac & Windows)",
+        bestFor: "คลิปพูดหน้ากล้องสอนใช้ AI หรือแชร์ความรู้ที่ลูกค้าโหลดไฟล์ .md เดียวไปรันได้จริงทันทีโดยไม่ต้องลงสกิลเสริมแยก",
         colors: ["#0084FF", "#0066E6", "#38BDF8", "#F7F8FA", "#111318"],
         features: [
-          "ใช้ RobustVideoMatting ONNX ซ้อน 2 เลเยอร์ให้หัวและผมของคนพูดล้นขอบบนกรอบออกมาบนพื้นตาราง 56px (#F7F8FA) โดยไม่มีขอบดำ",
-          "เปิดคลิป 0–3 วิแรกด้วยการ์ดดำ (#111318) โชว์ตัวเลข 4 SKILLS สีน้ำเงิน (#0084FF) แถบโหลด Terminal และไฟสถานะวิ่งทีละสกิล",
-          "การ์ด Bento UI ขึ้นตรงคำพูด เช่น การ์ด 4 ใบคลี่พัด, การ์ดอันดับ #1–#4, การ์ดลอยเหนือหัว, เส้นโค้ง GSAP, ไทม์ไลน์ FFmpeg และผัง 2×2",
-          "ซับ LINESeedTH ทีละ 1–2 คำ ค่อยๆ ชัดจากเบลอ 11px เป็น 0px เน้นคำสำคัญสีฟ้า (#5CC8FF) และสลับสีตัวอักษรเมื่อเจอฉากพื้นขาว",
-          "ใช้ 4 สกิลพื้นฐาน (watch, hyperframes, gsap-timeline, ffmpeg-skill) ตัดพยางค์พูดผิดได้ละเอียด 10ms ด้วย FFmpeg acrossfade และตั้งความดัง -14 LUFS"
+          "มีสคริปต์ Python RobustVideoMatting ONNX (scripts/rvm_matte.py) พร้อมโหลดโมเดลอัตโนมัติ + สูตร CSS 2-Layer Head Pop-Out (clip-path ช่วงหัว) ไร้ขอบดำ ใช้ได้ทั้ง Mac และ Windows",
+          "มีโค้ด HTML/CSS/GSAP สำเร็จรูปของการ์ด Dark Swiss-Tech Command Deck (0–3 วิ: 4 SKILLS สีน้ำเงิน #0084FF + Terminal bar 0–100% + 4 pills ไฟวิ่ง)",
+          "มีแม่แบบการ์ด Bento UI ครบทุกแบบ: การ์ดอันดับ #1–#4 (หัวแถบฟ้า + badge), การ์ดคลี่พัดลอยเหนือหัว และผัง 2×2 ซิงก์คำพูด",
+          "ซับ LINESeedTH ทีละ 1–2 คำด้วย GSAP Blur-Rise (11px → 0px) เน้นคำสำคัญสีฟ้า (#5CC8FF) และสลับสีอัตโนมัติเมื่อเจอพื้นขาว",
+          "ครบขั้นตอนถอดคำต่อคำด้วย Whisper, ตัดคำพูดผิดเนียน 10ms ด้วย FFmpeg acrossfade, มาสเตอร์ -14 LUFS และ HyperFrames QA Check ครบจบในไฟล์ .md เดียว"
         ],
         specs: [
-          "1080×1920 (9:16) · 60fps · H.264 CRF 16 · AAC 48kHz -14 LUFS",
-          "โทนสี: #0084FF, #0066E6, #38BDF8, #F7F8FA, #111318",
-          "Stack: watch + hyperframes + gsap-timeline + ffmpeg-skill + RobustVideoMatting ONNX"
+          "1080×1920 (9:16) · 60fps · H.264 CRF 16 yuv420p · AAC 48kHz -14 LUFS",
+          "Self-Contained Kit: Layout Blueprint + RVM ONNX Script + 2-Layer Pop-Out CSS + Bento Card Templates + Blur-Rise Captions",
+          "Skill: ~/.agents/skills/ai-bento-popout-60fps/SKILL.md (สำเนาใน repo: skills/ai-bento-popout-60fps/)"
         ],
-        prompt: "ทำคลิปแนวตั้ง 9:16 60fps แนว AI Talking-Head Bento Pop-Out (พื้นหลังสีขาวลายตาราง #F7F8FA + กรอบคนพูดขอบมน + AI Matting หัวทะลุกรอบ 3D + ช่วงเปิด Dark Swiss-Tech Command Deck ธีมสีฟ้า #0084FF + การ์ด Bento UI ซิงก์คำพูด + ซับเบลอเฟดลอยขึ้นทีละ 1–2 คำ) ด้วย 4 สกิลพื้นฐาน (watch, hyperframes, gsap-timeline, ffmpeg-skill) จากคลิป... ครับ",
+        prompt: "ใช้สกิล ai-bento-popout-60fps (v2.0 Self-Contained) ตัดต่อคลิปแนวตั้ง 9:16 60fps จากไฟล์ \"<พาธไฟล์คลิปคนพูด.mp4>\" ให้เหมือนตัวอย่าง: 1) ถอดคำต่อคำด้วย Whisper แล้วตัดคำพูดผิด/เดดแอร์ด้วย FFmpeg acrossfade 10ms + ปรับเสียง -14 LUFS 2) รันสคริปต์ RVM ONNX (rvm_matte.py) สร้าง alpha matte ซ้อน 2 เลเยอร์ให้หัวคนพูดทะลุขอบบนกรอบมน 44px บนพื้นขาวลายตาราง 56px (#F7F8FA) ไร้ขอบดำ 3) ใส่ช่วงเปิด 0–3 วิ Dark Swiss-Tech Command Deck ธีมฟ้า #0084FF + การ์ด Bento UI (#1–#4 / การ์ดคลี่พัด) ซิงก์คำพูด + ซับ LINESeedTH เบลอลอยขึ้น (11px→0px) ทีละ 1–2 คำเน้นสีฟ้า #5CC8FF 4) รัน hyperframes check + snapshot ตรวจขอบหัวทะลุกรอบก่อนเรนเดอร์ out/final.mp4 ครับ",
         previewHtml: `
           <div class="pv-video-wrap" oncontextmenu="return false">
             <video src="media/bento_popout_9x16_preview.mp4" poster="media/bento_popout_9x16_poster.jpg" autoplay loop muted playsinline preload="metadata" controlsList="nodownload" disablePictureInPicture></video>

@@ -33,6 +33,7 @@ const SKILL_ROOTS = [
 // Explicit style-id -> skill folder(s) mapping (auto-fallback parses skillLabel for any future style!)
 const STYLE_TO_SKILLS = {
   "remotion-cartoon-replica": ["remotion-cartoon-replica"],
+  "ai-bento-popout-60fps": ["ai-bento-popout-60fps"],
   "ig-edit": ["ig-edit"],
   "minecraft-3char-cinema-16x9": ["minecraft-3char-cinema-16x9"],
   "minecraft-vertical-1m-zombie": ["minecraft-vertical-1m-zombie"],

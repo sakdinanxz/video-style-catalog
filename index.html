@@ -8,10 +8,11 @@
   <script>
     (function () {
       try {
-        var pref = localStorage.getItem("taddai-catalog-theme") || "light";
+        var qTheme = new URLSearchParams(location.search).get("theme");
+        var pref = qTheme || localStorage.getItem("taddai-catalog-theme") || "light";
         var mode = pref === "auto"
           ? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
-          : pref;
+          : (pref === "dark" ? "dark" : "light");
         document.documentElement.setAttribute("data-theme", mode);
       } catch (e) {}
     })();
@@ -699,7 +700,52 @@
     }
     .g-thumb video, .g-thumb img {
       width: 100%; height: 100%; object-fit: cover; display: block;
-      transition: transform 0.55s var(--spring);
+      transition: transform 0.55s var(--spring), opacity 0.28s ease;
+    }
+    .g-thumb .g-hover-video {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; opacity: 0; pointer-events: none; z-index: 2;
+      transition: opacity 0.28s ease;
+    }
+    .g-card.is-playing .g-thumb .g-hover-video { opacity: 1; }
+    .g-live-pill {
+      position: absolute; right: 9px; bottom: 9px; z-index: 6;
+      font-family: var(--mono); font-size: 9.5px; font-weight: 700;
+      padding: 3px 8px; border-radius: 999px;
+      background: rgba(0, 132, 255, 0.88); color: #fff;
+      display: inline-flex; align-items: center; gap: 5px;
+      opacity: 0; transform: translateY(4px);
+      transition: all 0.22s var(--spring); pointer-events: none;
+      backdrop-filter: blur(8px);
+    }
+    .g-live-pill::before {
+      content: ""; width: 5px; height: 5px; border-radius: 50%; background: #fff;
+      animation: livePulse 1.1s ease-in-out infinite;
+    }
+    @keyframes livePulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.75); } }
+    .g-card.is-playing .g-live-pill { opacity: 1; transform: translateY(0); }
+
+    /* Live hover motion for CSS-art TikTok/CapCut cards without MP4 */
+    .g-card:hover .pv-tt-wave span {
+      animation: eqBounce 0.7s ease-in-out infinite alternate;
+    }
+    .g-card:hover .pv-tt-wave span:nth-child(2) { animation-delay: 0.1s; }
+    .g-card:hover .pv-tt-wave span:nth-child(3) { animation-delay: 0.2s; }
+    .g-card:hover .pv-tt-wave span:nth-child(4) { animation-delay: 0.3s; }
+    .g-card:hover .pv-tt-wave span:nth-child(5) { animation-delay: 0.15s; }
+    .g-card:hover .pv-tt-wave span:nth-child(6) { animation-delay: 0.25s; }
+    @keyframes eqBounce {
+      from { transform: scaleY(0.55); }
+      to { transform: scaleY(1.35); }
+    }
+    .g-card:hover .pv-tt-hm-cut {
+      transform: translateY(-3px);
+      border-color: rgba(56, 189, 248, 0.7);
+      transition: all 0.25s var(--spring);
+    }
+    .g-card:hover .pv-tt-hook {
+      transform: scale(1.05);
+      transition: transform 0.35s var(--spring);
     }
     .g-card:hover .g-thumb img, .g-card:hover .g-thumb video { transform: scale(1.045); }
     .g-thumb .pv-cover-showcase { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
@@ -2098,8 +2144,22 @@
           v.pause();
           v.preload = "metadata";
         });
-        card.addEventListener("mouseenter", () => { hoveredCardIdx = i; });
-        card.addEventListener("mouseleave", () => { if (hoveredCardIdx === i) hoveredCardIdx = -1; });
+        card.addEventListener("mouseenter", () => {
+          hoveredCardIdx = i;
+          const v = card.querySelector("video");
+          if (v && i !== lastActiveSnapped) {
+            v.muted = true;
+            v.play().catch(() => {});
+          }
+        });
+        card.addEventListener("mouseleave", () => {
+          if (hoveredCardIdx === i) hoveredCardIdx = -1;
+          const v = card.querySelector("video");
+          if (v && i !== lastActiveSnapped) {
+            v.pause();
+            v.muted = true;
+          }
+        });
         frag.appendChild(card);
         cardNodes.push(card);
       });
@@ -2392,12 +2452,15 @@
         const num = String(STYLES.findIndex(x => x.id === s.id) + 1).padStart(2, "0");
         const isStar = starredIds.has(s.id);
         let thumbHtml = s.previewHtml;
+        let videoSrc = "";
         if (thumbHtml.includes("<video")) {
+          const sm = thumbHtml.match(/src="([^"]+)"/);
           const pm = thumbHtml.match(/poster="([^"]+)"/);
+          if (sm) videoSrc = sm[1];
           if (pm) thumbHtml = `<img src="${pm[1]}" alt="${s.title}" loading="lazy" />`;
         }
         return `
-          <article class="g-card" data-id="${s.id}">
+          <article class="g-card" data-id="${s.id}" ${videoSrc ? `data-hover-video="${videoSrc}"` : ""}>
             <div class="g-thumb">
               <div class="g-top-chips">
                 <span class="g-no">no. ${num}</span>
@@ -2406,6 +2469,7 @@
                 </button>
               </div>
               ${thumbHtml}
+              ${videoSrc ? `<span class="g-live-pill">PREVIEW</span>` : ``}
             </div>
             <div class="g-body">
               <div class="g-meta-row">
@@ -2672,8 +2736,47 @@
       }
     });
 
-    // ==================== NAVIGATION, SEARCH & THEME ====================
+    // Hover-to-Play live preview video on Gallery Grid cards (lazy-mounted & flicker-free!)
+    const catalogGridEl = document.getElementById("catalog-grid");
+    catalogGridEl.addEventListener("pointerenter", (e) => {
+      const card = e.target && e.target.matches && e.target.matches(".g-card[data-hover-video]") ? e.target : null;
+      if (!card) return;
+      const thumb = card.querySelector(".g-thumb");
+      let vid = thumb.querySelector("video.g-hover-video");
+      if (!vid) {
+        vid = document.createElement("video");
+        vid.className = "g-hover-video";
+        vid.src = card.dataset.hoverVideo;
+        vid.muted = true;
+        vid.loop = true;
+        vid.playsInline = true;
+        vid.preload = "auto";
+        thumb.appendChild(vid);
+      }
+      vid.currentTime = 0;
+      vid.play().then(() => card.classList.add("is-playing")).catch(() => {});
+    }, true);
+
+    catalogGridEl.addEventListener("pointerleave", (e) => {
+      const card = e.target && e.target.matches && e.target.matches(".g-card[data-hover-video]") ? e.target : null;
+      if (!card) return;
+      card.classList.remove("is-playing");
+      const vid = card.querySelector("video.g-hover-video");
+      if (vid) vid.pause();
+    }, true);
+
+    // ==================== NAVIGATION, SEARCH & UNIFIED THEME SYNC ====================
     const VALID_VIEWS = new Set(["catalog", "capcut", "cover-studio", "motion-picker", "vault"]);
+    function getCurrentTheme() {
+      return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+    }
+    function syncAllIframesTheme(mode) {
+      document.querySelectorAll("iframe.app-frame").forEach((fr) => {
+        if (fr.contentWindow) {
+          try { fr.contentWindow.postMessage({ type: "taddai-theme", theme: mode }, "*"); } catch {}
+        }
+      });
+    }
     function switchView(v) {
       const target = VALID_VIEWS.has(v) ? v : "catalog";
       activeView = target;
@@ -2682,7 +2785,17 @@
       const viewEl = document.getElementById(`view-${target}`);
       if (viewEl) viewEl.classList.add("active");
       const frame = document.getElementById(`frame-${target}`);
-      if (frame && !frame.getAttribute("src")) frame.setAttribute("src", frame.dataset.src);
+      if (frame) {
+        const mode = getCurrentTheme();
+        if (!frame.getAttribute("src")) {
+          const base = frame.dataset.src;
+          const sep = base.includes("?") ? "&" : "?";
+          frame.onload = () => syncAllIframesTheme(getCurrentTheme());
+          frame.setAttribute("src", `${base}${sep}theme=${mode}`);
+        } else {
+          syncAllIframesTheme(mode);
+        }
+      }
       if (location.hash !== `#${target}`) history.replaceState(null, "", `#${target}`);
     }
 
@@ -2704,6 +2817,7 @@
     function applyTheme(mode) {
       document.documentElement.setAttribute("data-theme", mode);
       try { localStorage.setItem("taddai-catalog-theme", mode); } catch {}
+      syncAllIframesTheme(mode);
     }
     document.getElementById("theme-toggle").addEventListener("click", () => {
       const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";

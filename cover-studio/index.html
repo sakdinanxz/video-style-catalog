@@ -322,22 +322,269 @@
       border: 1px solid rgba(27,217,106,0.28);
       padding: 7px 10px; border-radius: 9px;
     }
+  
+    /* === TADDAI BLUE CI UNIFIED LIGHT & DARK THEME === */
+    :root {
+      --bg: #F7F8FA;
+      --grid: #E8EAEE;
+      --panel: #FFFFFF;
+      --surface-soft: #F1F5F9;
+      --card: #F8FAFC;
+      --border: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.16);
+      --accent: #0084FF;
+      --accent-deep: #0066E6;
+      --accent-soft: #EBF5FF;
+      --green: #06C755;
+      --red: #EF4444;
+      --text: #111318;
+      --muted: #64748B;
+    }
+    html[data-theme="dark"] {
+      --bg: #0A0E17;
+      --grid: #151D2F;
+      --panel: #111726;
+      --surface-soft: #172033;
+      --card: #141C2E;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --accent: #2E9BFF;
+      --accent-deep: #0077F0;
+      --accent-soft: rgba(0, 132, 255, 0.16);
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+    }
+    body {
+      background-color: var(--bg) !important;
+      background-image:
+        linear-gradient(to right, var(--grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid) 1px, transparent 1px) !important;
+      background-size: 56px 56px !important;
+      color: var(--text) !important;
+    }
+    header {
+      background: var(--panel) !important;
+      border-bottom: 1px solid var(--border) !important;
+    }
+    .brand { color: var(--text) !important; font-size: 16.5px !important; }
+    .brand .mc-px { filter: drop-shadow(0 2px 4px rgba(0, 132, 255, 0.2)); }
+    .pill-v2 {
+      background: var(--accent-soft) !important;
+      color: var(--accent) !important;
+      border-color: rgba(0, 132, 255, 0.24) !important;
+    }
+    aside.left, aside.right {
+      background: var(--panel) !important;
+      border-color: var(--border) !important;
+    }
+    .tabs {
+      background: var(--surface-soft) !important;
+      border: 1px solid var(--border) !important;
+    }
+    .tab-btn { color: var(--muted) !important; transition: all 0.18s ease; }
+    .tab-btn.active {
+      background: var(--panel) !important;
+      color: var(--accent) !important;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+    .cat-pill {
+      display: inline-flex !important;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-soft) !important;
+      color: var(--text) !important;
+      border: 1px solid var(--border) !important;
+    }
+    .cat-pill:hover { border-color: var(--accent) !important; color: var(--accent) !important; }
+    .cat-pill.active {
+      background: var(--accent) !important;
+      color: #FFFFFF !important;
+      border-color: var(--accent) !important;
+    }
+    .preset-card {
+      background: var(--card) !important;
+      border: 1px solid var(--border) !important;
+      border-left: 4px solid var(--accent) !important;
+    }
+    .preset-card:hover {
+      background: var(--accent-soft) !important;
+      border-color: var(--accent) !important;
+    }
+    .preset-card.active {
+      background: var(--accent-soft) !important;
+      border-color: var(--accent) !important;
+    }
+    .preset-title { color: var(--text) !important; }
+    .preset-sub { color: var(--muted) !important; }
+    .preset-cat-tag {
+      background: var(--surface-soft) !important;
+      color: var(--muted) !important;
+      border: 1px solid var(--border);
+    }
+    .preset-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .card {
+      background: var(--card) !important;
+      border: 1px solid var(--border) !important;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--surface-soft) !important;
+      color: var(--text) !important;
+      border: 1px solid var(--border-strong) !important;
+      border-radius: 10px !important;
+      transition: all 0.16s ease !important;
+    }
+    .btn:hover {
+      border-color: var(--accent) !important;
+      color: var(--accent) !important;
+      background: var(--accent-soft) !important;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #0A96FF, #0066E6) !important;
+      color: #FFFFFF !important;
+      border-color: transparent !important;
+    }
+    .btn-primary:hover { color: #FFFFFF !important; filter: brightness(1.06); }
+    .btn-green {
+      background: var(--accent-soft) !important;
+      color: var(--accent) !important;
+      border-color: rgba(0, 132, 255, 0.28) !important;
+    }
+    .btn-green:hover {
+      background: var(--accent) !important;
+      color: #FFFFFF !important;
+    }
+    .asset-tile {
+      background: var(--panel) !important;
+      border: 1px solid var(--border) !important;
+      color: var(--text) !important;
+      display: flex !important;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 6px !important;
+      border-radius: 12px !important;
+      transition: all 0.18s ease !important;
+    }
+    .asset-tile:hover {
+      border-color: var(--accent) !important;
+      background: var(--accent-soft) !important;
+      transform: translateY(-2px);
+    }
+    .drop-zone {
+      display: flex !important;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--accent-soft) !important;
+      border: 1.5px dashed rgba(0, 132, 255, 0.45) !important;
+      color: var(--text) !important;
+    }
+    .keep-bg-toggle {
+      background: var(--surface-soft) !important;
+      border: 1px solid var(--border) !important;
+      color: var(--text) !important;
+    }
+    .mini-btn {
+      background: var(--surface-soft) !important;
+      color: var(--text) !important;
+      border: 1px solid var(--border) !important;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .mini-btn:hover { border-color: var(--accent) !important; color: var(--accent) !important; }
+    input[type="text"], input[type="number"], select, textarea {
+      background: var(--panel) !important;
+      color: var(--text) !important;
+      border: 1px solid var(--border-strong) !important;
+      border-radius: 9px !important;
+    }
+    .layer-item {
+      background: var(--panel) !important;
+      border: 1px solid var(--border) !important;
+      color: var(--text) !important;
+    }
+    .layer-item.active {
+      background: var(--accent-soft) !important;
+      border-color: var(--accent) !important;
+    }
+    .hint {
+      background: var(--panel) !important;
+      border: 1px solid var(--border) !important;
+      color: var(--muted) !important;
+      padding: 8px 14px;
+      border-radius: 999px;
+      display: inline-flex !important;
+      align-items: center;
+      gap: 10px;
+    }
+    .mc-px {
+      display: inline-block;
+      vertical-align: middle;
+      image-rendering: pixelated;
+      flex-shrink: 0;
+    }
+    .ring-swatch {
+      width: 14px; height: 14px; border-radius: 50%; display: inline-block;
+      border: 2.5px solid currentColor; flex-shrink: 0;
+    }
+
   </style>
+
+  <script>
+    (function () {
+      function applySharedTheme(mode) {
+        var m = mode === "dark" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", m);
+        try { localStorage.setItem("taddai-catalog-theme", m); } catch (e) {}
+      }
+      var qTheme = new URLSearchParams(location.search).get("theme");
+      var saved = null;
+      try { saved = localStorage.getItem("taddai-catalog-theme"); } catch (e) {}
+      applySharedTheme(qTheme || saved || "light");
+      window.addEventListener("message", function (ev) {
+        if (ev && ev.data && ev.data.type === "taddai-theme") {
+          applySharedTheme(ev.data.theme);
+        }
+      });
+      window.addEventListener("storage", function (ev) {
+        if (ev.key === "taddai-catalog-theme" && ev.newValue) {
+          applySharedTheme(ev.newValue);
+        }
+      });
+    })();
+  </script>
+
 </head>
 <body>
   <header>
     <div class="brand">
-      <span>MC Viral Cover Studio</span>
+      <span class="mc-slot" data-mc="grass" data-size="22"></span><span>MC Cover Studio</span>
       <span class="pill-v2">v2.2 · Import + 15 พรีเซ็ต + รีเซ็ต</span>
     </div>
     <div class="top-actions">
-      <button class="btn btn-green" onclick="document.getElementById('bgFile').click()" title="นำเข้าภาพเกมเปล่ามาทำปก (หรือกด Ctrl+V วางได้เลย)">🖼️ อิมพอร์ตรูปปก</button>
-      <button class="btn" onclick="resetCurrentPreset()" title="รีเซ็ตเลย์เอาต์กลับเป็นค่าเริ่มต้นของพรีเซ็ตนี้">🔄 รีเซ็ตพรีเซ็ต</button>
+      <button class="btn btn-green" onclick="document.getElementById('bgFile').click()" title="นำเข้าภาพเกมเปล่ามาทำปก (หรือกด Ctrl+V วางได้เลย)"><span class="mc-slot" data-mc="painting" data-size="16"></span>อิมพอร์ตรูปปก</button>
+      <button class="btn" onclick="resetCurrentPreset()" title="รีเซ็ตเลย์เอาต์กลับเป็นค่าเริ่มต้นของพรีเซ็ตนี้"><span class="mc-slot" data-mc="compass" data-size="16"></span>รีเซ็ตพรีเซ็ต</button>
       <button class="btn" onclick="resetBg()" title="รีเซ็ตซูม/ตำแหน่ง/สีของรูปพื้นหลัง">↩ รีเซ็ตฉาก</button>
       <button class="btn" onclick="undo()" title="Ctrl+Z">↶ ย้อนกลับ</button>
       <button class="btn" onclick="redo()" title="Ctrl+Y">↷ ทำซ้ำ</button>
-      <button class="btn" onclick="saveProjectJSON()">💾 JSON</button>
-      <button class="btn" onclick="document.getElementById('loadJson').click()">📂 โหลด</button>
+      <button class="btn" onclick="saveProjectJSON()"><span class="mc-slot" data-mc="chest" data-size="16"></span>JSON</button>
+      <button class="btn" onclick="document.getElementById('loadJson').click()"><span class="mc-slot" data-mc="book" data-size="16"></span>โหลด</button>
       <input id="loadJson" type="file" accept=".json" style="display:none" />
       <button class="btn btn-primary" onclick="exportPNG()">⬇ Export PNG</button>
     </div>
@@ -356,7 +603,7 @@
     <!-- TAB 0: CATEGORIZED PRESET LIBRARY (15 PRESETS) -->
     <div id="tab-presets" class="tab-pane" style="display:flex;flex-direction:column;gap:9px;">
       <label class="drop-zone" for="bgFile">
-        🖼️ <b>อิมพอร์ตรูปเกมเปล่าที่นี่</b> (คลิก / ลากวาง / กด <b>Ctrl+V</b>)
+        <span class="mc-slot" data-mc="painting" data-size="18"></span><b>อิมพอร์ตรูปเกมเปล่าที่นี่</b> (คลิก / ลากวาง / กด <b>Ctrl+V</b>)
       </label>
       <label class="keep-bg-toggle">
         <input id="keepBgCheck" type="checkbox" />
@@ -364,11 +611,11 @@
       </label>
       <div class="cat-bar" id="catBar">
         <button class="cat-pill active" onclick="filterCategory('all', this)">ทั้งหมด (15)</button>
-        <button class="cat-pill" onclick="filterCategory('comeback', this)">🔥 คัมแบ็ก/เล่าเรื่อง</button>
-        <button class="cat-pill" onclick="filterCategory('boss', this)">😱 บอส/ช็อก</button>
-        <button class="cat-pill" onclick="filterCategory('mod', this)">🧩 Mod/Shader</button>
-        <button class="cat-pill" onclick="filterCategory('challenge', this)">⚔️ แกล้ง/ชาเลนจ์</button>
-        <button class="cat-pill" onclick="filterCategory('build', this)">💎 ฟาร์ม/สร้าง</button>
+        <button class="cat-pill" onclick="filterCategory('comeback', this)"><span class="mc-slot" data-mc="flame" data-size="15"></span>คัมแบ็ก/เล่าเรื่อง</button>
+        <button class="cat-pill" onclick="filterCategory('boss', this)"><span class="mc-slot" data-mc="creeper" data-size="15"></span>บอส/ช็อก</button>
+        <button class="cat-pill" onclick="filterCategory('mod', this)"><span class="mc-slot" data-mc="modrinth" data-size="15"></span>Mod/Shader</button>
+        <button class="cat-pill" onclick="filterCategory('challenge', this)"><span class="mc-slot" data-mc="sword" data-size="15"></span>แกล้ง/ชาเลนจ์</button>
+        <button class="cat-pill" onclick="filterCategory('build', this)"><span class="mc-slot" data-mc="diamond" data-size="15"></span>ฟาร์ม/สร้าง</button>
       </div>
       <div class="preset-list" id="presetList"></div>
     </div>
@@ -378,21 +625,21 @@
       <div class="card">
         <div class="card-title">คลังสติกเกอร์พิกเซลขอบขาว (คลิกเพื่อเพิ่ม)</div>
         <div class="grid-3">
-          <div class="asset-tile" onclick="addSticker('sword')"><span class="asset-emoji">⚔️</span>ดาบเพชร</div>
-          <div class="asset-tile" onclick="addSticker('heart')"><span class="asset-emoji">❤️</span>หัวใจเต็ม</div>
-          <div class="asset-tile" onclick="addSticker('halfheart')"><span class="asset-emoji">💔</span>หัวใจครึ่ง</div>
-          <div class="asset-tile" onclick="addSticker('grass')"><span class="asset-emoji">🟩</span>บล็อกหญ้า</div>
-          <div class="asset-tile" onclick="addSticker('diamond')"><span class="asset-emoji">💎</span>เพชร</div>
-          <div class="asset-tile" onclick="addSticker('pickaxe')"><span class="asset-emoji">⛏️</span>พิแอ็กซ์</div>
-          <div class="asset-tile" onclick="addSticker('tnt')"><span class="asset-emoji">🧨</span>TNT</div>
-          <div class="asset-tile" onclick="addSticker('creeper')"><span class="asset-emoji">😈</span>ครีปเปอร์</div>
-          <div class="asset-tile" onclick="addSticker('crown')"><span class="asset-emoji">👑</span>มงกุฎทอง</div>
-          <div class="asset-tile" onclick="addSticker('apple')"><span class="asset-emoji">🍏</span>แอปเปิ้ลทอง</div>
-          <div class="asset-tile" onclick="addSticker('flame')"><span class="asset-emoji">🔥</span>ไฟพิกเซล</div>
-          <div class="asset-tile" onclick="addSticker('bolt')"><span class="asset-emoji">⚡</span>สายฟ้า</div>
-          <div class="asset-tile" onclick="addSticker('qmark')"><span class="asset-emoji">❓</span>??? พิกเซล</div>
-          <div class="asset-tile" onclick="addSticker('modrinth')"><span class="asset-emoji">🟢</span>Modrinth</div>
-          <div class="asset-tile" onclick="document.getElementById('customStickerFile').click()"><span class="asset-emoji">📤</span>รูปตัวเอง</div>
+          <div class="asset-tile" onclick="addSticker('sword')"><span class="mc-slot" data-mc="sword" data-size="30"></span>ดาบเพชร</div>
+          <div class="asset-tile" onclick="addSticker('heart')"><span class="mc-slot" data-mc="heart" data-size="30"></span>หัวใจเต็ม</div>
+          <div class="asset-tile" onclick="addSticker('halfheart')"><span class="mc-slot" data-mc="halfheart" data-size="30"></span>หัวใจครึ่ง</div>
+          <div class="asset-tile" onclick="addSticker('grass')"><span class="mc-slot" data-mc="grass" data-size="30"></span>บล็อกหญ้า</div>
+          <div class="asset-tile" onclick="addSticker('diamond')"><span class="mc-slot" data-mc="diamond" data-size="30"></span>เพชร</div>
+          <div class="asset-tile" onclick="addSticker('pickaxe')"><span class="mc-slot" data-mc="pickaxe" data-size="30"></span>พิแอ็กซ์</div>
+          <div class="asset-tile" onclick="addSticker('tnt')"><span class="mc-slot" data-mc="tnt" data-size="30"></span>TNT</div>
+          <div class="asset-tile" onclick="addSticker('creeper')"><span class="mc-slot" data-mc="creeper" data-size="30"></span>ครีปเปอร์</div>
+          <div class="asset-tile" onclick="addSticker('crown')"><span class="mc-slot" data-mc="crown" data-size="30"></span>มงกุฎทอง</div>
+          <div class="asset-tile" onclick="addSticker('apple')"><span class="mc-slot" data-mc="apple" data-size="30"></span>แอปเปิ้ลทอง</div>
+          <div class="asset-tile" onclick="addSticker('flame')"><span class="mc-slot" data-mc="flame" data-size="30"></span>ไฟพิกเซล</div>
+          <div class="asset-tile" onclick="addSticker('bolt')"><span class="mc-slot" data-mc="bolt" data-size="30"></span>สายฟ้า</div>
+          <div class="asset-tile" onclick="addSticker('qmark')"><span class="mc-slot" data-mc="qmark" data-size="30"></span>??? พิกเซล</div>
+          <div class="asset-tile" onclick="addSticker('modrinth')"><span class="mc-slot" data-mc="modrinth" data-size="30"></span>Modrinth</div>
+          <div class="asset-tile" onclick="document.getElementById('customStickerFile').click()"><span class="mc-slot" data-mc="chest" data-size="30"></span>รูปตัวเอง</div>
         </div>
         <input id="customStickerFile" type="file" accept="image/*" style="display:none" />
       </div>
@@ -403,10 +650,10 @@
       <div class="card">
         <div class="card-title">คลังวงกลมเรืองแสง (เพิ่มได้ไม่จำกัด)</div>
         <div class="grid-2">
-          <button class="btn" onclick="addRing('#FF2222')">🔴 วงแดงเรืองแสง</button>
-          <button class="btn" onclick="addRing('#FFE135')">🟡 วงเหลืองเรืองแสง</button>
-          <button class="btn" onclick="addRing('#1BD96A')">🟢 วงเขียว Modrinth</button>
-          <button class="btn" onclick="addRing('#38BDF8')">🔵 วงฟ้าไซเบอร์</button>
+          <button class="btn" onclick="addRing('#FF2222')"><span class="ring-swatch" style="color:#FF2222;"></span>วงแดงเรืองแสง</button>
+          <button class="btn" onclick="addRing('#FFE135')"><span class="ring-swatch" style="color:#FFE135;"></span>วงเหลืองเรืองแสง</button>
+          <button class="btn" onclick="addRing('#1BD96A')"><span class="ring-swatch" style="color:#1BD96A;"></span>วงเขียว Modrinth</button>
+          <button class="btn" onclick="addRing('#38BDF8')"><span class="ring-swatch" style="color:#0084FF;"></span>วงฟ้าไซเบอร์</button>
         </div>
       </div>
       <div class="card">
@@ -418,7 +665,7 @@
           <button class="btn" onclick="addArrow('#38BDF8')">↪ ลูกศรโค้งฟ้า</button>
         </div>
         <div style="font-size:11.5px;color:var(--muted);line-height:1.45;">
-          💡 คลิกเลือกลูกศรบนภาพ แล้วลากจุด <b>หาง · จุดดัดโค้ง · หัวลูกศร</b> ได้อิสระทุกทิศทาง!
+          ทิป: คลิกเลือกลูกศรบนภาพ แล้วลากจุด <b>หาง · จุดดัดโค้ง · หัวลูกศร</b> ได้อิสระทุกทิศทาง!
         </div>
       </div>
     </div>
@@ -428,21 +675,21 @@
       <div class="card">
         <div class="card-title">คลังข้อความ 3D (LINE Seed)</div>
         <div class="grid-2">
-          <button class="btn" onclick="addText3D('พาดหัวใหม่!!','#FFFFFF',130)">➕ ข้อความ 3D ขาว</button>
-          <button class="btn" onclick="addText3D('ในรอบ 8 ปี!!','#FFE135',150)">➕ ข้อความ 3D เหลือง</button>
-          <button class="btn" onclick="addText3D('ไม่ทันยุคนี้!!','#FF453A',145)">➕ ข้อความ 3D แดง</button>
-          <button class="btn" onclick="addText3D('MODRINTH','#1BD96A',145)">➕ ข้อความ 3D เขียว</button>
+          <button class="btn" onclick="addText3D('พาดหัวใหม่!!','#FFFFFF',130)">+ ข้อความ 3D ขาว</button>
+          <button class="btn" onclick="addText3D('ในรอบ 8 ปี!!','#FFE135',150)">+ ข้อความ 3D เหลือง</button>
+          <button class="btn" onclick="addText3D('ไม่ทันยุคนี้!!','#FF453A',145)">+ ข้อความ 3D แดง</button>
+          <button class="btn" onclick="addText3D('MODRINTH','#1BD96A',145)">+ ข้อความ 3D เขียว</button>
         </div>
       </div>
       <div class="card">
         <div class="card-title">คลังป้ายชี้จุดพีค &amp; ป้าย Hook ล่าง</div>
         <div class="grid-2">
-          <button class="btn" onclick="addCallout('ผ้าคลุมเพื่อนลงให้?!','#FF2222')">🏷️ ป้ายแดงขอบขาว</button>
-          <button class="btn" onclick="addCallout('อึดจัด!! ปวดหัวละ','#FFE135')">🏷️ ป้ายเหลืองขอบขาว</button>
-          <button class="btn" onclick="addCallout('ทิ้งเกม = ทิ้งสมอง','#1BD96A')">🏷️ ป้ายเขียวขอบขาว</button>
-          <button class="btn" onclick="addCallout('DAY 100!!','#0F172A')">🏷️ ป้ายดำขอบขาว</button>
+          <button class="btn" onclick="addCallout('ผ้าคลุมเพื่อนลงให้?!','#FF2222')"><span class="mc-slot" data-mc="tag" data-size="15"></span>ป้ายแดงขอบขาว</button>
+          <button class="btn" onclick="addCallout('อึดจัด!! ปวดหัวละ','#FFE135')"><span class="mc-slot" data-mc="tag" data-size="15"></span>ป้ายเหลืองขอบขาว</button>
+          <button class="btn" onclick="addCallout('ทิ้งเกม = ทิ้งสมอง','#1BD96A')"><span class="mc-slot" data-mc="tag" data-size="15"></span>ป้ายเขียวขอบขาว</button>
+          <button class="btn" onclick="addCallout('DAY 100!!','#0F172A')"><span class="mc-slot" data-mc="tag" data-size="15"></span>ป้ายดำขอบขาว</button>
         </div>
-        <button class="btn" onclick="addHookBar()">🎬 เพิ่มป้าย Hook ด้านล่าง</button>
+        <button class="btn" onclick="addHookBar()"><span class="mc-slot" data-mc="sign" data-size="16"></span>เพิ่มป้าย Hook ด้านล่าง</button>
       </div>
     </div>
 
@@ -469,8 +716,8 @@
           <input id="bgVig" type="range" min="0" max="1" step="0.05" value="0.65" />
         </div>
         <div class="grid-2" style="margin-top:4px;">
-          <button class="btn" onclick="autoCropHud()">✨ ซูมตัด HUD</button>
-          <button class="btn" onclick="resetBg()">🔄 รีเซ็ตฉากหลัง</button>
+          <button class="btn" onclick="autoCropHud()"><span class="mc-slot" data-mc="eye" data-size="16"></span>ซูมตัด HUD</button>
+          <button class="btn" onclick="resetBg()"><span class="mc-slot" data-mc="compass" data-size="16"></span>รีเซ็ตฉากหลัง</button>
         </div>
       </div>
     </div>
@@ -482,7 +729,7 @@
       <canvas id="cv" width="1920" height="1080"></canvas>
     </div>
     <div class="hint">
-      <span>🖼️ <b>อิมพอร์ตรูป / ลากวาง / Ctrl+V</b> ใส่รูปเกมเปล่าได้ทันที</span>
+      <span><span class="mc-slot" data-mc="painting" data-size="15"></span> <b>อิมพอร์ตรูป / ลากวาง / Ctrl+V</b> ใส่รูปเกมเปล่าได้ทันที</span>
       <span>• <b>ลากย้าย/ย่อขยาย</b> ได้ทุกชิ้น</span>
       <span>• ลูกศรดัดได้ <b>3 จุด</b></span>
       <span>• กด <b>Delete</b> ลบ</span>
@@ -495,9 +742,9 @@
       <div class="card-title">
         <span id="inspTitle">คุณสมบัติชิ้นที่เลือก</span>
         <div style="display:flex;gap:4px;">
-          <button class="mini-btn" onclick="resetSelectedLayer()" title="รีเซ็ตขนาด/องศาชิ้นนี้">🔄</button>
-          <button class="mini-btn" onclick="duplicateSelected()" title="คัดลอก">📋</button>
-          <button class="mini-btn" onclick="deleteSelected()" title="ลบ" style="color:#FF6B63;">🗑</button>
+          <button class="mini-btn" onclick="resetSelectedLayer()" title="รีเซ็ตขนาด/องศาชิ้นนี้"><span class="mc-slot" data-mc="compass" data-size="14"></span></button>
+          <button class="mini-btn" onclick="duplicateSelected()" title="คัดลอก"><span class="mc-slot" data-mc="book" data-size="14"></span></button>
+          <button class="mini-btn" onclick="deleteSelected()" title="ลบ" style="color:#FF6B63;"><span class="mc-slot" data-mc="lava" data-size="14"></span></button>
         </div>
       </div>
       <div id="inspBody" style="display:flex;flex-direction:column;gap:8px;font-size:12.5px;color:var(--muted);">
@@ -541,8 +788,28 @@
       flame: { size: 12, rects: [[5,0,2,2,'#EF4444'],[4,2,4,3,'#F97316'],[2,5,8,5,'#EF4444'],[4,5,4,4,'#FACC15'],[5,7,2,3,'#FEF08A'],[3,10,6,2,'#DC2626']] },
       bolt: { size: 12, rects: [[6,0,4,2,'#FACC15'],[4,2,5,2,'#FFE135'],[2,4,8,2,'#FFE135'],[5,6,5,2,'#F59E0B'],[3,8,5,2,'#FACC15'],[2,10,3,2,'#FEF08A']] },
       qmark: { size: 12, rects: [[3,1,6,2,'#FFE135'],[2,2,2,2,'#FFE135'],[8,2,2,3,'#F59E0B'],[5,5,4,2,'#FFE135'],[5,7,2,2,'#F59E0B'],[5,10,2,2,'#FFE135']] },
-      modrinth: { size: 12, rects: [[2,0,8,2,'#1BD96A'],[0,2,12,8,'#1BD96A'],[2,10,8,2,'#1BD96A'],[2,2,8,8,'#091E13'],[3,4,2,5,'#1BD96A'],[5,5,2,2,'#1BD96A'],[7,4,2,5,'#1BD96A']] }
+      modrinth: { size: 12, rects: [[2,0,8,2,'#1BD96A'],[0,2,12,8,'#1BD96A'],[2,10,8,2,'#1BD96A'],[2,2,8,8,'#091E13'],[3,4,2,5,'#1BD96A'],[5,5,2,2,'#1BD96A'],[7,4,2,5,'#1BD96A']] },
+      painting: { size: 12, rects: [[0,0,12,12,'#8B5A2B'],[1,1,10,10,'#38BDF8'],[1,6,10,5,'#22C55E'],[2,2,3,2,'#F8FAFC'],[7,4,3,3,'#FACC15']] },
+      compass: { size: 12, rects: [[3,1,6,10,'#94A3B8'],[1,3,10,6,'#94A3B8'],[2,2,8,8,'#334155'],[3,3,6,6,'#1E293B'],[5,3,2,3,'#EF4444'],[5,6,2,3,'#F8FAFC']] },
+      chest: { size: 12, rects: [[0,1,12,10,'#B45309'],[0,1,12,2,'#D97706'],[0,5,12,1,'#111827'],[5,4,2,3,'#FACC15'],[1,2,10,1,'#F59E0B']] },
+      book: { size: 12, rects: [[2,1,8,10,'#7C3AED'],[3,2,7,8,'#0084FF'],[2,2,2,8,'#1E3A8A'],[4,3,5,1,'#F8FAFC'],[4,5,4,1,'#DBEAFE'],[8,9,2,2,'#FACC15']] },
+      tag: { size: 12, rects: [[1,4,7,5,'#D6C7A9'],[7,3,4,7,'#B8A37E'],[8,5,2,2,'#1E293B'],[2,5,4,1,'#475569'],[2,7,3,1,'#475569']] },
+      sign: { size: 12, rects: [[1,1,10,6,'#B45309'],[2,2,8,4,'#D97706'],[3,3,6,1,'#FEF3C7'],[3,5,4,1,'#FEF3C7'],[5,7,2,5,'#78350F']] },
+      eye: { size: 12, rects: [[3,1,6,10,'#0F766E'],[1,3,10,6,'#0F766E'],[2,2,8,8,'#14B8A6'],[3,3,6,6,'#5EEAD4'],[5,3,2,6,'#111827'],[4,4,1,2,'#FFFFFF']] },
+      house: { size: 12, rects: [[5,1,2,2,'#92400E'],[3,3,6,2,'#B45309'],[1,5,10,2,'#78350F'],[2,7,8,5,'#D6B485'],[5,8,2,4,'#78350F'],[3,8,1,2,'#38BDF8'],[8,8,1,2,'#38BDF8']] },
+      lava: { size: 12, rects: [[2,2,8,2,'#F97316'],[3,2,6,1,'#FACC15'],[1,4,10,2,'#94A3B8'],[2,6,8,5,'#64748B'],[3,7,6,3,'#94A3B8']] }
     };
+
+    function mcIconSvg(key, px = 22) {
+      const art = PIXEL_ART[key] || PIXEL_ART.grass;
+      const rects = art.rects.map(([x,y,w,h,c]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`).join('');
+      return `<svg class="mc-px" width="${px}" height="${px}" viewBox="0 0 ${art.size} ${art.size}" shape-rendering="crispEdges">${rects}</svg>`;
+    }
+    function hydrateMcSlots() {
+      document.querySelectorAll('.mc-slot').forEach(el => {
+        el.innerHTML = mcIconSvg(el.dataset.mc || 'grass', Number(el.dataset.size || 18));
+      });
+    }
 
     // --- 15 CATEGORIZED HIGH-CTR MINECRAFT PRESETS ---
     function mkPreset(cfg) {
@@ -568,7 +835,7 @@
     const PRESET_LIBRARY = [
       // 1. COMEBACK / STORY
       mkPreset({
-        id:'comeback8y', cat:'comeback', catLabel:'คัมแบ็ก', icon:'🔥', accent:'#FFE135',
+        id:'comeback8y', cat:'comeback', catLabel:'คัมแบ็ก', icon:'flame', accent:'#FFE135',
         title:'กลับมาเล่นรอบ 8 ปี + ผ้าคลุม', sub:'กลับมาเล่น ในรอบ 8 ปี!! · PVP 1.8.9',
         bg:{ src:'presets/f_ice.png', zoom:1.16, x:55, y:28, sat:1.24, con:1.14, vig:0.65 },
         t1:'กลับมาเล่น', c1:'#FFFFFF', s1:128, t2:'ในรอบ 8 ปี!!', c2:'#FFE135', s2:162,
@@ -577,7 +844,7 @@
         pill:'PVP 1.8.9', pillBg:'#FF2D20', hMain:'งงไปหมดแล้ว', hAcc:'ลืมวิธีคราฟ!!'
       }),
       mkPreset({
-        id:'ep1survival', cat:'comeback', catLabel:'เล่าเรื่อง', icon:'🌱', accent:'#22C55E',
+        id:'ep1survival', cat:'comeback', catLabel:'เล่าเรื่อง', icon:'grass', accent:'#22C55E',
         title:'EP.1 เริ่มต้นเอาชีวิตรอด', sub:'เริ่มต้นใหม่ เอาชีวิตรอด!! · มือใหม่หัดเล่น',
         bg:{ src:'presets/f_cape.png', zoom:1.16, x:95, y:24, sat:1.24, con:1.14, vig:0.62 },
         t1:'เริ่มต้นใหม่', c1:'#FFFFFF', s1:130, t2:'เอาชีวิตรอด!!', c2:'#FFE135', s2:148,
@@ -587,7 +854,7 @@
         pill:'EP.1', pillBg:'#22C55E', hMain:'คืนแรกจะรอดไหม', hAcc:'พาคนดูมาสอนผม!'
       }),
       mkPreset({
-        id:'100days', cat:'comeback', catLabel:'100 วัน', icon:'👑', accent:'#38BDF8',
+        id:'100days', cat:'comeback', catLabel:'100 วัน', icon:'crown', accent:'#38BDF8',
         title:'100 วัน Hardcore รอดไหม?!', sub:'100 วัน รอดไหมวะ?! · ตาย = ลบโลก',
         bg:{ src:'presets/f_ice.png', zoom:1.20, x:60, y:25, sat:1.28, con:1.16, vig:0.68 },
         t1:'100 วัน', c1:'#38BDF8', s1:158, t2:'รอดไหมวะ?!', c2:'#FFFFFF', s2:142,
@@ -598,7 +865,7 @@
 
       // 2. BOSS / SHOCK
       mkPreset({
-        id:'warden', cat:'boss', catLabel:'บอสช็อก', icon:'😱', accent:'#FF453A',
+        id:'warden', cat:'boss', catLabel:'บอสช็อก', icon:'creeper', accent:'#FF453A',
         title:'เจอบอส Warden ช็อก!!', sub:'ตัวอะไรวะ?! ไม่ทันยุคนี้!! · อึดจัด',
         bg:{ src:'presets/f_outro.png', zoom:1.22, x:95, y:20, sat:1.26, con:1.15, vig:0.72 },
         t1:'ตัวอะไรวะ?!', c1:'#FFFFFF', s1:144, t2:'ไม่ทันยุคนี้!!', c2:'#FF453A', s2:150,
@@ -608,7 +875,7 @@
         pill:'รอบ 8 ปี', pillBg:'#FFE135', hMain:'เจอตัวนี้เข้าไป', hAcc:'วิ่งหนีแทบไม่ทัน!'
       }),
       mkPreset({
-        id:'halfheart', cat:'boss', catLabel:'เกือบตาย', icon:'💔', accent:'#EF4444',
+        id:'halfheart', cat:'boss', catLabel:'เกือบตาย', icon:'halfheart', accent:'#EF4444',
         title:'เหลือหัวใจครึ่งดวง!! (Clutch)', sub:'เกือบตาย!! เหลือครึ่งดวง! · รอดมาได้ไง',
         bg:{ src:'presets/f_outro.png', zoom:1.26, x:80, y:10, sat:1.30, con:1.18, vig:0.76 },
         t1:'เกือบตาย!!', c1:'#FF453A', s1:150, t2:'เหลือครึ่งดวง!', c2:'#FFFFFF', s2:136,
@@ -618,7 +885,7 @@
         pill:'CLUTCH', pillBg:'#FF2222', hMain:'เสี้ยววินาทีเฉียดตาย', hAcc:'รอดมาได้ไงวะ?!'
       }),
       mkPreset({
-        id:'creepy', cat:'boss', catLabel:'หลอน/แปลก', icon:'👁️', accent:'#A855F7',
+        id:'creepy', cat:'boss', catLabel:'หลอน/แปลก', icon:'eye', accent:'#A855F7',
         title:'อย่าหันหลัง!! เจอของแปลก', sub:'อย่าหันหลัง!! มันอยู่ตรงนั้น · ???',
         bg:{ src:'presets/f_outro.png', zoom:1.20, x:90, y:22, sat:0.95, con:1.22, vig:0.85 },
         t1:'อย่าหันหลัง!!', c1:'#FFFFFF', s1:136, t2:'มันอยู่ตรงนั้น', c2:'#FF453A', s2:142,
@@ -630,7 +897,7 @@
 
       // 3. MODS / SHADER
       mkPreset({
-        id:'modrinth', cat:'mod', catLabel:'Modrinth', icon:'🟢', accent:'#1BD96A',
+        id:'modrinth', cat:'mod', catLabel:'Modrinth', icon:'modrinth', accent:'#1BD96A',
         title:'Modrinth ยุคใหม่ งงหมดแล้ว!', sub:'MODRINTH งงไปหมดแล้ว!! · ทิ้งเกม = ทิ้งสมอง',
         bg:{ src:'presets/f_cape.png', zoom:1.16, x:95, y:24, sat:1.24, con:1.14, vig:0.65 },
         t1:'MODRINTH', c1:'#1BD96A', s1:150, t2:'งงไปหมดแล้ว!!', c2:'#FFFFFF', s2:132,
@@ -640,16 +907,16 @@
         pill:'NEW ERA', pillBg:'#1BD96A', hMain:'รื้อฟื้นใหม่หมด', hAcc:'พาคนดูมาสอนผม!'
       }),
       mkPreset({
-        id:'ultrashader', cat:'mod', catLabel:'Shader', icon:'✨', accent:'#38BDF8',
+        id:'ultrashader', cat:'mod', catLabel:'Shader', icon:'bolt', accent:'#38BDF8',
         title:'ลง Shader ภาพโคตรสวย!!', sub:'ภาพอย่างสวย!! มายคราฟจริงดิ?! · Ultra Shader',
         bg:{ src:'presets/f_ice.png', zoom:1.14, x:55, y:26, sat:1.36, con:1.16, vig:0.55 },
         t1:'ภาพอย่างสวย!!', c1:'#38BDF8', s1:136, t2:'มายคราฟจริงดิ?!', c2:'#FFFFFF', s2:128,
         rx:1008, ry:645, rw:135, rh:135, ringC:'#38BDF8', arrC:'#38BDF8',
-        tag:'คอมแทบระเบิด 🔥', tx:1175, ty:475, tagBg:'#0EA5E9', st1:'modrinth', st2:'diamond',
+        tag:'คอมแทบระเบิด!!', tx:1175, ty:475, tagBg:'#0EA5E9', st1:'modrinth', st2:'diamond',
         pill:'SHADER', pillBg:'#0284C7', hMain:'เปิดสุดทุกอย่าง 60FPS', hAcc:'น้ำสะท้อนอย่างกับของจริง!'
       }),
       mkPreset({
-        id:'brokenmod', cat:'mod', catLabel:'รีวิวม็อด', icon:'🧩', accent:'#F97316',
+        id:'brokenmod', cat:'mod', catLabel:'รีวิวม็อด', icon:'modrinth', accent:'#F97316',
         title:'ลงม็อดนี้เข้าไป เกมพังเลย!!', sub:'ลงม็อดนี้เข้าไป เกมพังเลย!! · ห้ามลงตาม',
         bg:{ src:'presets/f_cape.png', zoom:1.18, x:90, y:20, sat:1.28, con:1.15, vig:0.65 },
         t1:'ลงม็อดนี้เข้าไป', c1:'#FFFFFF', s1:122, t2:'เกมพังเลย!!', c2:'#FFE135', s2:156,
@@ -661,17 +928,17 @@
 
       // 4. CHALLENGE / TROLL / PVP
       mkPreset({
-        id:'tnttroll', cat:'challenge', catLabel:'แกล้งเพื่อน', icon:'🧨', accent:'#FF2222',
+        id:'tnttroll', cat:'challenge', catLabel:'แกล้งเพื่อน', icon:'tnt', accent:'#FF2222',
         title:'วาง TNT แกล้งเพื่อนบ้านหาย!!', sub:'วาง TNT 1000 ลูก บ้านเพื่อนหาย!!',
         bg:{ src:'presets/f_cape.png', zoom:1.18, x:95, y:24, sat:1.30, con:1.18, vig:0.70 },
         t1:'วาง TNT 1000 ลูก', c1:'#FFE135', s1:122, t2:'บ้านเพื่อนหาย!!', c2:'#FF453A', s2:142,
         rx:1065, ry:640, rw:130, rh:150, ringC:'#FF2222', arrC:'#FF2222',
         asx:465, asy:495, acx:655, acy:685, aex:915, aey:628,
-        tag:'เพื่อนร้องไห้แน่ 😂', tx:1225, ty:465, tagBg:'#FF2222', st1:'tnt', st2:'flame',
+        tag:'เพื่อนร้องไห้แน่!!', tx:1225, ty:465, tagBg:'#FF2222', st1:'tnt', st2:'flame',
         pill:'TROLL', pillBg:'#FF2222', hMain:'แกล้งเพื่อนหนักจัด', hAcc:'โดนด่ายับแน่นอน!'
       }),
       mkPreset({
-        id:'pvp1v10', cat:'challenge', catLabel:'PVP', icon:'⚔️', accent:'#F59E0B',
+        id:'pvp1v10', cat:'challenge', catLabel:'PVP', icon:'sword', accent:'#F59E0B',
         title:'1 รุม 10 ใครจะรอด?!', sub:'1 รุม 10 ใครจะรอด?! · PVP โคตรตึง',
         bg:{ src:'presets/f_ice.png', zoom:1.20, x:60, y:22, sat:1.28, con:1.18, vig:0.68 },
         t1:'1 รุม 10', c1:'#FFE135', s1:168, t2:'ใครจะรอด?!', c2:'#FFFFFF', s2:140,
@@ -680,7 +947,7 @@
         pill:'PVP PRO', pillBg:'#F59E0B', hMain:'เดือดจัดทั้งเซิร์ฟ', hAcc:'ตบยับไม่ยั้งมือ!'
       }),
       mkPreset({
-        id:'donttouch', cat:'challenge', catLabel:'ชาเลนจ์', icon:'😈', accent:'#22C55E',
+        id:'donttouch', cat:'challenge', catLabel:'ชาเลนจ์', icon:'creeper', accent:'#22C55E',
         title:'ห้ามแตะสีเขียว พลาด = ตาย!!', sub:'ห้ามแตะสีเขียว พลาด = ตาย!! · ยากเกินไปไหม',
         bg:{ src:'presets/f_outro.png', zoom:1.18, x:90, y:22, sat:1.28, con:1.15, vig:0.68 },
         t1:'ห้ามแตะสีเขียว', c1:'#1BD96A', s1:126, t2:'พลาด = ตาย!!', c2:'#FF453A', s2:150,
@@ -692,7 +959,7 @@
 
       // 5. BUILD / FARM / RICH
       mkPreset({
-        id:'richdiamond', cat:'build', catLabel:'ฟาร์มรวย', icon:'💎', accent:'#38BDF8',
+        id:'richdiamond', cat:'build', catLabel:'ฟาร์มรวย', icon:'diamond', accent:'#38BDF8',
         title:'รวยจัด!! เจอเพชรไม่หยุด!', sub:'รวยจัด!! เจอเพชรไม่หยุด! · ดวงดีเกินมนุษย์',
         bg:{ src:'presets/f_ice.png', zoom:1.16, x:55, y:28, sat:1.30, con:1.15, vig:0.62 },
         t1:'รวยจัด!!', c1:'#38BDF8', s1:158, t2:'เจอเพชรไม่หยุด!', c2:'#FFFFFF', s2:126,
@@ -701,23 +968,23 @@
         pill:'MINING', pillBg:'#0284C7', hMain:'ลงเหมืองแค่ 10 นาที', hAcc:'ได้เพชรเต็มตัว!!'
       }),
       mkPreset({
-        id:'secretbase', cat:'build', catLabel:'สร้างฐาน', icon:'🏠', accent:'#FACC15',
+        id:'secretbase', cat:'build', catLabel:'สร้างฐาน', icon:'house', accent:'#FACC15',
         title:'สร้างฐานลับใต้ดิน เนียน 100%', sub:'ฐานลับใต้ดิน เพื่อนหาไม่เจอ! · ซ่อนของ',
         bg:{ src:'presets/f_cape.png', zoom:1.16, x:95, y:24, sat:1.25, con:1.14, vig:0.64 },
         t1:'ฐานลับใต้ดิน', c1:'#FFE135', s1:136, t2:'เพื่อนหาไม่เจอ!', c2:'#FFFFFF', s2:128,
         rx:1065, ry:640, rw:130, rh:150, ringC:'#FFE135', arrC:'#1BD96A',
         asx:465, asy:495, acx:655, acy:685, aex:915, aey:628,
-        tag:'เนียนจัด 100% 🤫', tx:1225, ty:465, tagBg:'#1BD96A', st1:'apple',
+        tag:'เนียนจัด 100%', tx:1225, ty:465, tagBg:'#1BD96A', st1:'apple',
         pill:'SECRET BASE', pillBg:'#FFE135', hMain:'ซ่อนทางเข้าลับสุดยอด', hAcc:'เดินผ่านยังไม่รู้!!'
       }),
       mkPreset({
-        id:'maxgear', cat:'build', catLabel:'โชว์ของ', icon:'👑', accent:'#F59E0B',
+        id:'maxgear', cat:'build', catLabel:'โชว์ของ', icon:'crown', accent:'#F59E0B',
         title:'ของฟูลเซ็ต!! โหดเกินต้าน!', sub:'ของฟูลเซ็ต!! โหดเกินต้าน! · บอสไหนก็มาดิ',
         bg:{ src:'presets/f_outro.png', zoom:1.22, x:95, y:20, sat:1.30, con:1.16, vig:0.66 },
         t1:'ของฟูลเซ็ต!!', c1:'#FFE135', s1:142, t2:'โหดเกินต้าน!', c2:'#FFFFFF', s2:142,
         rx:1050, ry:560, rw:130, rh:160, ringC:'#FFE135', arrC:'#FFE135',
         asx:450, asy:495, acx:660, acy:630, aex:905, aey:560,
-        tag:'MAX ENCHANT ✨', tx:1205, ty:455, tagBg:'#F59E0B', st1:'crown', st2:'sword',
+        tag:'MAX ENCHANT', tx:1205, ty:455, tagBg:'#F59E0B', st1:'crown', st2:'sword',
         pill:'MAX GEAR', pillBg:'#F59E0B', hMain:'อัปเกรดของจนสุดทาง', hAcc:'บอสไหนก็มาดิครับ!'
       })
     ];
@@ -773,7 +1040,8 @@
       currentCat = cat;
       document.querySelectorAll('.cat-pill').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      renderPresetCards();
+      hydrateMcSlots();
+    renderPresetCards();
     }
 
     function renderPresetCards() {
@@ -785,7 +1053,7 @@
         el.className = 'preset-card' + (p.id === activePresetId ? ' active' : '');
         el.style.borderLeftColor = p.accent;
         el.innerHTML = `
-          <span class="preset-icon">${p.icon}</span>
+          <span class="preset-icon">${mcIconSvg(p.icon, 22)}</span>
           <div class="preset-info">
             <div class="preset-title">${p.title}</div>
             <div class="preset-sub">${p.sub}</div>
@@ -868,7 +1136,7 @@
       if (!confirm('ล้างองค์ประกอบทั้งหมดบนภาพใช่ไหม?')) return;
       project.layers = []; selectedId = null;
       snapshotHistory(); refreshUI(); render();
-      showToast('🧹 ล้างองค์ประกอบทั้งหมดแล้ว');
+      showToast('ล้างองค์ประกอบทั้งหมดแล้ว');
     }
     function resetCurrentPreset() {
       const p = PRESET_LIBRARY.find(x => x.id === activePresetId) || PRESET_LIBRARY[0];
@@ -882,7 +1150,7 @@
       syncBgInputs();
       if (!keepBg) loadBg(project.bg.src);
       snapshotHistory(); refreshUI(); render();
-      showToast('🔄 รีเซ็ตพรีเซ็ต "' + p.title + '" แล้ว');
+      showToast('<span class="mc-slot" data-mc="compass" data-size="16"></span>รีเซ็ตพรีเซ็ต "' + p.title + '" แล้ว');
     }
     function resetBg() {
       project.bg.zoom = 1.0;
@@ -901,7 +1169,7 @@
       project.bg.sat = 1.24;
       project.bg.con = 1.14;
       syncBgInputs(); snapshotHistory(); render();
-      showToast('✨ ซูมตัด HUD อัตโนมัติ (1.16x) เรียบร้อย!');
+      showToast('<span class="mc-slot" data-mc="eye" data-size="16"></span>ซูมตัด HUD อัตโนมัติ (1.16x) เรียบร้อย!');
     }
     function resetSelectedLayer() {
       const sel = getSelected();
@@ -913,7 +1181,7 @@
       else if (sel.type === 'callout') { sel.rot = 0; sel.size = 38; }
       else if (sel.type === 'hook') { sel.rot = -1.5; sel.x = 68; sel.y = 944; }
       snapshotHistory(); refreshUI(); render();
-      showToast('🔄 รีเซ็ตชิ้นที่เลือกเรียบร้อย!');
+      showToast('รีเซ็ตชิ้นที่เลือกเรียบร้อย!');
     }
 
     // --- DRAWING ---
@@ -1305,7 +1573,7 @@
       document.getElementById('keepBgCheck').checked = true;
       loadBg(dataUrl);
       snapshotHistory();
-      showToast('🖼️ นำเข้ารูปปกแล้ว! กดเลือกพรีเซ็ตทั้ง 15 แบบได้เลย');
+      showToast('นำเข้ารูปปกแล้ว! กดเลือกพรีเซ็ตทั้ง 15 แบบได้เลย');
     }
 
     // Support Ctrl+V paste image directly from clipboard (e.g. Win+Shift+S screenshot)

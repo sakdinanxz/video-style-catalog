@@ -490,7 +490,196 @@
       box-shadow: 0 14px 36px rgba(0,0,0,0.5);
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  
+    /* === TADDAI BLUE CI UNIFIED LIGHT & DARK THEME === */
+    :root {
+      --bg: #F7F8FA;
+      --grid: #E8EAEE;
+      --panel: #FFFFFF;
+      --card: #FFFFFF;
+      --card-hover: #F8FAFC;
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.16);
+      --text: #111318;
+      --muted: #64748B;
+      --cyan: #0084FF;
+      --rose: #0066E6;
+      --yellow: #0084FF;
+      --green: #06C755;
+      --blue-soft: #EBF5FF;
+    }
+    html[data-theme="dark"] {
+      --bg: #0A0E17;
+      --grid: #151D2F;
+      --panel: #111726;
+      --card: #111726;
+      --card-hover: #172033;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --cyan: #2E9BFF;
+      --rose: #0077F0;
+      --yellow: #38BDF8;
+      --blue-soft: rgba(0, 132, 255, 0.16);
+    }
+    body {
+      background-color: var(--bg) !important;
+      background-image:
+        linear-gradient(to right, var(--grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid) 1px, transparent 1px) !important;
+      background-size: 56px 56px !important;
+      color: var(--text) !important;
+    }
+    .studio-logo {
+      background: linear-gradient(135deg, #0A96FF, #0066E6) !important;
+      box-shadow: 0 8px 20px rgba(0, 132, 255, 0.28) !important;
+      color: #fff !important;
+    }
+    .project-bar {
+      background: var(--panel) !important;
+      border-color: var(--border-strong) !important;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+    }
+    .project-clear { background: var(--blue-soft) !important; color: var(--cyan) !important; }
+    .spec-strip {
+      background: var(--panel) !important;
+      border: 1px solid var(--border) !important;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+    }
+    .spec-pill {
+      color: var(--text) !important;
+      background: var(--blue-soft) !important;
+      border-color: rgba(0, 132, 255, 0.16) !important;
+    }
+    .spec-pill strong {
+      color: var(--cyan) !important;
+      font-weight: 700;
+    }
+    .spec-strip-label {
+      color: var(--cyan) !important;
+      font-weight: 700;
+    }
+    .mode-card, .card, .prompt-panel, .timeline-card {
+      background: var(--card) !important;
+      border-color: var(--border) !important;
+      color: var(--text) !important;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s, box-shadow 0.28s !important;
+    }
+    .mode-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0, 132, 255, 0.38) !important;
+      box-shadow: 0 18px 40px rgba(0, 132, 255, 0.12) !important;
+    }
+    .phone-col {
+      background: radial-gradient(circle at 50% 25%, rgba(0, 132, 255, 0.10), transparent 70%), #EFF4FA !important;
+      border-right: 1px solid var(--border) !important;
+    }
+    html[data-theme="dark"] .phone-col {
+      background: radial-gradient(circle at 50% 25%, rgba(46, 155, 255, 0.14), transparent 70%), #0B101B !important;
+    }
+    .mode-title {
+      color: var(--text) !important;
+      font-weight: 800;
+    }
+    .mode-badge {
+      background: var(--blue-soft) !important;
+      border: 1px solid rgba(0, 132, 255, 0.24) !important;
+      color: var(--cyan) !important;
+      font-weight: 700;
+    }
+    .mode-card p, .mode-card li, .card-desc, .mode-desc, .mode-tag { color: var(--muted) !important; }
+    .mode-points li::before { color: var(--cyan) !important; }
+    .mode-actions { border-top: 1px solid var(--border) !important; }
+    .btn {
+      background: var(--bg) !important;
+      border: 1px solid var(--border-strong) !important;
+      color: var(--text) !important;
+      border-radius: 10px !important;
+    }
+    .btn:hover {
+      background: var(--blue-soft) !important;
+      border-color: var(--cyan) !important;
+      color: var(--cyan) !important;
+    }
+    .btn-dl {
+      background: #FEF3C7 !important;
+      border-color: rgba(217, 119, 6, 0.35) !important;
+      color: #92400E !important;
+    }
+    .btn-dl:hover {
+      background: #FDE68A !important;
+      color: #78350F !important;
+    }
+    html[data-theme="dark"] .btn-dl {
+      background: rgba(250, 204, 21, 0.12) !important;
+      border-color: rgba(250, 204, 21, 0.35) !important;
+      color: #FDE047 !important;
+    }
+    html[data-theme="dark"] .btn-dl:hover {
+      background: rgba(250, 204, 21, 0.22) !important;
+      color: #FEF08A !important;
+    }
+    .modal, .pw-card {
+      background: var(--panel) !important;
+      color: var(--text) !important;
+      border-color: var(--border-strong) !important;
+    }
+    .modal-list li { color: var(--text) !important; }
+    .modal-close {
+      background: var(--bg) !important;
+      color: var(--muted) !important;
+      border-color: var(--border) !important;
+    }
+    .modal-close:hover { color: var(--text) !important; background: var(--blue-soft) !important; }
+    .pw-input-row input {
+      background: var(--bg) !important;
+      color: var(--text) !important;
+      border-color: var(--border-strong) !important;
+    }
+    .prompt-box, pre, code {
+      background: var(--bg) !important;
+      color: var(--text) !important;
+      border-color: var(--border) !important;
+    }
+    .copy-btn, .btn-copy, .btn-primary {
+      background: linear-gradient(135deg, #0A96FF, #0066E6) !important;
+      color: #FFFFFF !important;
+      border: none !important;
+      box-shadow: 0 4px 12px rgba(0, 132, 255, 0.24);
+    }
+    .btn-primary:hover {
+      filter: brightness(1.06);
+      color: #FFFFFF !important;
+    }
+
   </style>
+
+  <script>
+    (function () {
+      function applySharedTheme(mode) {
+        var m = mode === "dark" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", m);
+        try { localStorage.setItem("taddai-catalog-theme", m); } catch (e) {}
+      }
+      var qTheme = new URLSearchParams(location.search).get("theme");
+      var saved = null;
+      try { saved = localStorage.getItem("taddai-catalog-theme"); } catch (e) {}
+      applySharedTheme(qTheme || saved || "light");
+      window.addEventListener("message", function (ev) {
+        if (ev && ev.data && ev.data.type === "taddai-theme") {
+          applySharedTheme(ev.data.theme);
+        }
+      });
+      window.addEventListener("storage", function (ev) {
+        if (ev.key === "taddai-catalog-theme" && ev.newValue) {
+          applySharedTheme(ev.newValue);
+        }
+      });
+    })();
+  </script>
+
 </head>
 <body>
   <div class="wrap">

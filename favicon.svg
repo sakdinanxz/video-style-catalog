@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#FF6B2B"/>
-      <stop offset="52%" stop-color="#F25C2A"/>
-      <stop offset="100%" stop-color="#FACC15"/>
+      <stop offset="0%" stop-color="#0A96FF"/>
+      <stop offset="55%" stop-color="#0084FF"/>
+      <stop offset="100%" stop-color="#005AD6"/>
     </linearGradient>
     <linearGradient id="bolt" x1="0" y1="0" x2="0.8" y2="1">
       <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="100%" stop-color="#FFF7D6"/>
+      <stop offset="100%" stop-color="#DBEAFE"/>
     </linearGradient>
   </defs>
   <rect width="64" height="64" rx="16" fill="url(#bg)"/>

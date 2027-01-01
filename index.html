@@ -1367,28 +1367,28 @@
         skill: "ai-motion",
         skillLabel: "remotion-cartoon-replica",
         skillClass: "skill-motion",
-        badge: "9:16 Remotion 2.5D v2.2",
+        badge: "9:16 Remotion 2.5D v2.4",
         hot: true,
-        title: "การ์ตูน 2.5D แกะเฟรมต่อเฟรม + Production Bible (v2.2)",
+        title: "การ์ตูน 2.5D แกะเฟรมต่อเฟรม + Base Rig & Style DNA (v2.4)",
         ratio: "9:16",
         ratios: ["9:16"],
-        engine: "Remotion + Nano Banana + Production Bible & Smooth 2.5D Camera · 60fps",
-        desc: "แกะและทำคลิปการ์ตูนเล่าเรื่อง 9:16 พร้อมแผ่น Production Bible ตัวละครและ Storyboard ก่อนลงมือทำ กล้องมูฟนุ่มนวลแบบ Wide ↔ Medium ซ้าย/ขวา (อีกฝั่งโผล่ขอบเฟรม) ↔ Close-Up แยก 3 ระนาบชัดลึก วัตถุหน้ากล้องพาดตัดฉาก และลายเส้น 12fps Ink Boil",
-        bestFor: "คลิปเล่าเรื่องการ์ตูน 2D/2.5D แนวประวัติศาสตร์ เทค หรือดราม่าสั้น 9:16 ที่อยากให้ดีไซน์ตัวละครคงที่ กล้องมูฟนุ่มเป็นธรรมชาติ และใช้ต่อได้ทั้ง MacBook กับ Windows",
+        engine: "Remotion + Nano Banana + Style DNA Base Rig & Production Bible · 60fps",
+        desc: "สร้างหรือแกะคลิปการ์ตูน 2.5D แนวตั้ง 9:16 ให้หน้าตา ลายเส้น สเกลตัวละคร และโทนสีตรงมาตรฐานตัวอย่าง 100% ทุกเรื่อง พร้อม Base Rig กลาง (หัวขาวครีม #FBFBF2 + แขนขาสติ๊กแมน #1A1817), Production Bible, กล้องมูฟนุ่ม 3 ระนาบ DOF, ไวป์ 22 เฟรม, โหมด A/B และตัวตรวจ validate_spec.py",
+        bestFor: "คลิปเล่าเรื่องการ์ตูน 2D/2.5D แนวความรู้ ข่าวสาร ประวัติศาสตร์ หรือดราม่าสั้น 9:16 ที่ลูกค้าต้องการให้ AI เจนเรื่องใหม่แต่หน้าตาลายเส้นเป๊ะเหมือนคลิปตัวอย่างทุกเครื่อง (ทั้ง MacBook และ Windows)",
         colors: ["#009B8D", "#FFD426", "#E86896", "#E63B28", "#1A1817"],
         features: [
-          "สร้างแผ่น Production Bible ก่อนลงมือทำ: เจน Character Turnaround 6 มุม, Expression Range 9–10 สีหน้า, Action Poses 6 ท่า, Color Palette และ Storyboard 10 ช่องเก็บไว้ใน production_bible/",
-          "กล้องมูฟนุ่มนวลด้วย evaluateCameraPath (Easing.inOut(sin)): ใช้ 2–3 จังหวะพอดีต่อช็อต สลับ Wide (1.0x) ↔ Medium ซ้าย/ขวา (1.28–1.38x อีกฝั่งโผล่ขอบเฟรมไม่หั่นหัว) ↔ Close-Up เฉพาะจุดอารมณ์ พร้อม Auto-Overscan กันขอบดำและ localFrame กันบัคช็อตแบ่งครึ่ง",
-          "แยก 3 ระนาบความชัดแบบเรนเดอร์ไว: พรีเบลอฉากหลัง (public/bg_blur/) ลดเวลาเรนเดอร์ ~10 เท่า ฝังป้ายลงฉากหลังไม่หลุด Parallax คู่กับวัตถุหน้าเลนส์เบลอ (fgBlurPx 5–12px) และตัดฉากด้วยวัตถุเบลอพาดบังเลนส์ใน 22 เฟรม",
-          "มีแสงสะท้อนสีฉาก เงาตกทอดเอียงตามทิศแสง (radialGradient 0ms) ลายเส้น 12fps SVG Ink Boil ดวงตาเหลือบมอง ท่าวิ่ง 2 ข้อต่อ ฝูงสัตว์วิ่งกระจายเรียงตามระยะลึก และฝุ่นฟุ้ง",
-          "มีไฟล์เทมเพลตและตัวอย่าง Production Bible ครบชุดใน skills/remotion-cartoon-replica/ ใช้ได้ทันทีทั้ง MacBook และ Windows"
+          "ล็อก Visual Style DNA + Base Rig กลาง (templates/CharacterBase.tsx) ฝังพร้อมใช้ในไฟล์ .md: หัวขาวครีม #FBFBF2 + แขนขาสติ๊กแมน 7.5px + เสื้อผ้าสีสด + 10 อารมณ์ (halfLid/cheekyGrin/shocked) + Pose Hold & 3-frame Snap Pop",
+          "รองรับชัดเจน 2 โหมด: โหมด A แกะคลิปต้นฉบับ .mp4 และโหมด B สร้างเรื่องใหม่จากพล็อต/สคริปต์ (ไม่ถามหา source.mp4) พร้อม Prompt Template ฉากหลังเวกเตอร์สีสดและ Smart DOF (Wide คม 0px / Medium & Close-Up เบลอ 4–7px)",
+          "สร้างแผ่น Production Bible (6 มุมมอง + 6+ อารมณ์ + ท่าทาง + Storyboard 10 ช่อง) และภาพอ้างอิง examples/style_reference.jpg ล็อกสเกลตัวละครแน่นจอ 9:16 (Y = 45–52% / เท้า 82–88%) ก่อนเขียนโค้ด",
+          "กล้องมูฟนุ่ม 2–3 จังหวะ/ช็อต (Wide ↔ Medium ซ้าย/ขวา อีกฝั่งโผล่ขอบเฟรม ↔ Close-Up เฉพาะจุดอารมณ์) ด้วย localFrame 100% + ไวป์วัตถุหน้าเลนส์ 22 เฟรม + เงาสะท้อนสีฉาก 10–15% + ซับ LINESeedTH ขอบดำคม",
+          "มี scripts/validate_spec.py ตรวจกฎเหล็กอัตโนมัติก่อนเรนเดอร์ + บังคับตรวจ Stills 3–5 เฟรมและ Contact Sheet ทั้งคลิป (H.264 yuv420p, AAC 48kHz peak < -1 dBFS) ใช้ได้ทันทีทั้ง MacBook และ Windows"
         ],
         specs: [
-          "1080×1920 (9:16) · 60fps · H.264 CRF 18 · AAC 48kHz · Remotion React + TypeScript",
-          "Production Bible · Smooth Wide↔Medium↔Close-Up Edge-Peek · 3-Plane DOF · 22f Foreground Wipe · 12fps Ink Boil · Volumetric Dust",
-          "Skill: ~/.agents/skills/remotion-cartoon-replica/SKILL.md (สำเนาใน repo: skills/remotion-cartoon-replica/)"
+          "1080×1920 (9:16) · 60fps (ตัวละคร 12fps) · H.264 yuv420p · AAC 48kHz · Remotion React + TypeScript",
+          "Style DNA + CharacterBase Rig · Mode A/B · Production Bible · Smart 3-Plane DOF · 22f Foreground Wipe · validate_spec.py QA Gate",
+          "Skill: ~/.agents/skills/remotion-cartoon-replica/SKILL.md (สำเนาพร้อม templates & scripts ใน repo: skills/remotion-cartoon-replica/)"
         ],
-        prompt: "ใช้สกิล remotion-cartoon-replica (v2.2 Production Bible & Smooth Cinema) แกะ/สร้างคลิปการ์ตูน 2.5D 9:16 60fps จาก \"<พาธไฟล์ต้นฉบับ.mp4>\" (พร้อมเสียง/ซับไทยใน \"<พาธโฟลเดอร์ assets>\") แบบเข้มงวด: 1) วิเคราะห์ด้วย watch + rea-video decompose + rea-video tiles ทุก 0.05–0.08 วิ แล้วสร้าง spec.json 2) สร้างแผ่น Production Bible (Character Turnaround 6 มุม + Expression Range + Action Poses + Storyboard 10 ช่อง) ด้วย image-generator เก็บไว้ใน production_bible/ ก่อนลงมือทำ 3) เจนฉากหลัง Clean Plate ป้ายภาษาไทย (ฝังป้ายลงรูปตรงๆ ไม่ให้หลุด Parallax) + พรีเบลอลง public/bg_blur/ 4) สร้างโปรเจกต์ Remotion ด้วย CameraStage + evaluateCameraPath แบบนุ่มนวล 2–3 จังหวะ/ช็อต (Wide ↔ Medium ซ้าย/ขวา อีกฝั่งโผล่ขอบเฟรม ↔ Close-Up เฉพาะจุดอารมณ์ ส่ง localFrame ทุกช็อตแบ่งครึ่ง) + 3-Plane DOF + ForegroundWipeTransition (22f) + แสงสีกระทบ/เงาตกทอด + 12fps Ink Boil + ฝุ่นฟุ้ง + ซับ LINESeedTH 5) ตรวจ Visual Diff และ Contact Sheet ทั้งคลิปให้ไร้บัคก่อนส่งให้ดู (ยังไม่ต้อง push ขึ้น Catalog จนกว่าจะสั่ง) ครับ",
+        prompt: "ใช้สกิล remotion-cartoon-replica (v2.4 Visual Style DNA + Base Rig) สร้างคลิปการ์ตูน 2.5D 9:16 60fps [โหมด B: เรื่อง \"<หัวข้อ/พล็อตเรื่อง>\" ความยาว <N> วินาที | หรือ โหมด A: แกะจาก \"<พาธไฟล์ต้นฉบับ.mp4>\"] ตามกฎ v2.4: 1) ล็อก Visual Style DNA ตามภาพตัวอย่าง Catalog (หัวขาวครีม #FBFBF2 + แขนขาสติ๊กแมน #1A1817 หนา 7.5px + เสื้อผ้าสีสด + ฉากเวกเตอร์สีสดสะอาด + Hero Prop คมชัด) และใช้ Base Rig (CartoonRig) สร้างตัวละครใหม่ 100% 2) สร้าง Production Bible (6 มุม + 6+ อารมณ์ + ท่าทาง + Storyboard 10 ช่อง) ลง production_bible/ ก่อนเขียนโค้ด 3) เจนฉากหลัง Clean Plate ป้ายภาษาไทย (Wide คม 0px + พรีเบลอลง public/bg_blur/ 4–7px สำหรับ Medium/Close-Up) 4) เขียน spec.json แล้วรัน scripts/validate_spec.py ให้ผ่านก่อนเรนเดอร์ ใช้ localFrame ทุกช็อต + กล้องมูฟนุ่ม 2–3 จังหวะ (Wide ↔ Medium Edge-Peek ↔ Close-Up) + ไวป์ 22 เฟรม + 12fps Pose Hold & Snap Pop + ซับ LINESeedTH 5) ตรวจภาพนิ่ง 3–5 เฟรมและ Contact Sheet (yuv420p, AAC 48kHz peak < -1 dBFS) ให้ผ่านครบก่อนส่งงานครับ",
         previewHtml: `
           <div class="pv-video-wrap" oncontextmenu="return false">
             <video src="media/remotion_cartoon_replica_9x16_preview.mp4" poster="media/remotion_cartoon_replica_9x16_poster.jpg" autoplay loop muted playsinline preload="metadata" controlsList="nodownload" disablePictureInPicture></video>

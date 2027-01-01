@@ -1,159 +1,252 @@
 ---
 name: remotion-cartoon-replica
-description: Strict frame-accurate 9:16 60fps 2D & 2.5D cartoon story video replication system combining rea-video + watch (1-second 60fps frame-by-frame motion cadence & pixel measurement), Nano Banana (image-generator) painterly Thai clean-plate backgrounds, 3-plane optical Depth-of-Field (blurred BG & foreground bokeh with razor-sharp close-up details), multi-axis 2.5D camera choreography (forward/lateral/diagonal/orbital/crane-tilt + directional motion blur), diegetic Foreground Occlusion Wipe transitions (20–24f blurred crate/pillar/tree sweep with synced clipPath), environment color-bounce & directional cast shadows, authentic 12fps hand-drawn SVG Ink Boil characters with expressive pupil-tracking eyes, purposeful snap gestures, 2-joint running gait & Y-sorted herd scatter + billowing dust VFX, LINE Seed Thai subtitles, and mandatory npx remotion still Visual Diff loops in Remotion (React). Works identically on macOS (MacBook) and Windows without retuning.
+description: สร้างหรือแกะคลิปการ์ตูน 2.5D ขนาด 9:16 60fps ด้วย Remotion ให้ภาพตรงสไตล์ Hybrid Stickman-Cartoon ใน Catalog 100% (หัวขาวครีม #FBFBF2 + แขนขาสติ๊กแมนเส้นหนา #1A1817 + ฉากเวกเตอร์สีสด + Production Bible + Base Rig + กล้อง 3 ระนาบ DOF + ไวป์ 22 เฟรม + ซับ LINESeedTH) รองรับทั้งโหมด A (แกะคลิป .mp4) และโหมด B (สร้างเรื่องใหม่จากพล็อต) ใช้ได้ทั้ง macOS และ Windows
+version: 2.4
 ---
 
-# `remotion-cartoon-replica` v2.2 — Strict 2D/2.5D Cartoon Cinema Replication System (Production Bible + Remotion + Nano Banana + 12fps Ink Boil + Smooth 2.5D Camera + DOF + Foreground Wipes)
+# `remotion-cartoon-replica` v2.4 — Visual Style DNA + Base Rig + Production Bible + Strict QA
 
-ระบบแกะและผลิตคลิปการ์ตูนเล่าเรื่อง 2D / 2.5D (9:16 · 60fps) ให้ได้คุณภาพระดับสตูดิโอทั้ง **องค์ประกอบภาพ ความชัดลึก (Depth-of-Field) โคลสอัพรายละเอียดคมชัด แสงสีกระทบและเงาตกทอด การมูฟกล้องหลายแกนพร้อม Motion Blur การตัดฉากแบบมีวัตถุบังหน้ากล้อง (Foreground Wipe) การแสดงสีหน้า-ดวงตา ท่าวิ่ง ฝูงสัตว์กระจายตัว ฝุ่นฟุ้ง และจังหวะขยับเฟรมต่อเฟรม** โดยล็อก Tech Stack เป็น **Remotion (React + TypeScript)** 100% พร้อมสเปกและเทมเพลตที่ใช้ได้ทันทีทั้ง **macOS (MacBook)** และ **Windows** ไม่ต้องจูนใหม่
-
----
-
-## 1. กฎเหล็กการวิเคราะห์ต้นฉบับ (Strict Analysis Rules — ห้ามเดา!)
-
-1. **แกะโครงสร้าง & เวลาคัตด้วย `rea-video` + `watch`:**
-   - รัน `watch.py --engine local --detail balanced --no-whisper --resolution 540 --max-frames 40` เพื่อดูภาพรวมทุกฉากและดึงคีย์เฟรมเปลี่ยนฉากสำคัญ
-   - รัน `rea-video decompose "<source.mp4>" -o "<out_dir>" --lang en` เพื่อได้ไทม์ไลน์ช็อตระดับมิลลิวินาที (`video/rhythm.md`), แยกสเต็มเสียง (`stems/`), และบรรจุภัณฑ์ (`video/packaging.md`)
-2. **บังคับแกะเฟรมต่อเฟรมในกรอบ 1 วินาทีจริง (`rea-video tiles --every 0.05` หรือ `0.08`):**
-   - ก่อนเขียนแอนิเมชันตัวละครหรือทรานซิชัน **ห้ามเดาจังหวะเอง!** ต้องสกัดแถบเฟรม 1 วินาทีเพื่อวัดค่าจริง 5 อย่าง:
-     - **Animation Cadence:** เดินเฟรมกี่ fps (24fps stepped camera `Math.floor(frame/2)*2`, 12fps hand-drawn Ink Boil `Math.floor(frame/5)`)
-     - **Pose Hold vs Gesture:** ตัวละครยืนค้างนิ่งแล้วเปลี่ยนสีหน้า/ดวงตา/ท่าแขนใน `3–6 เฟรม` (`0.05–0.10 วิ`) หรือเดิน/วิ่งต่อเนื่อง
-     - **Depth Layers & DOF:** ระยะใดชัดคม (Hero Plane `blur(0px)`), ฉากหลังเบลอกี่ px (`4–9px`), วัตถุหน้ากล้องเบลอกี่ px (`4–12px`)
-     - **Camera Path & Motion Blur:** กล้องพุ่งเข้า/แพนข้าง/เฉียง/วน/ยกมุมสูงกี่องศา และช่วง Whip-Pan ใช้ Directional Blur แกน X (`stdDeviation="22 0"`) หรือ Radial Dive Bloom กี่เฟรม
-     - **Transition Type & Frame Count:** คัตปกติ / Cross-Dissolve (`16–18f`) / Whip-Pan (`14–27f`) / **Foreground Occlusion Wipe (`20–24f` วัตถุเบลอพาดผ่านหน้าเลนส์พร้อม `clipPath` ซ่อนรอยตัด)**
-3. **ถอดสเปกเป็นตัวเลขลง `spec.json` เสมอ:**
-   - **Timing:** เวลาเริ่ม-จบ ทศนิยม 2 ตำแหน่ง + เลขเฟรมที่ 60fps (`startFrame`, `endFrame`)
-   - **Layout & Depth:** พิกัด X/Y (`%`), สเกล (`px`), ระนาบความลึก (`bgParallax`, `fgParallax`, `bgBlurPx`, `fgBlurPx`)
-   - **Visuals & Lighting:** รหัสสี Hex ธีมหลัก, สีแสงกระทบ (Color Bounce / Rim Light), มุมและความยาวเงาตกทอด (`castShadowSkew`, `castShadowColor`), ความหนาเส้นหมึก (`#1A1817`, `7–8px`)
-   - **Motion & VFX:** ค่าเริ่ม → ค่าจบ + ระยะเวลา + Easing + พารามิเตอร์ฝุ่น/ฝูงสัตว์/ทิศทาง Wipe
+สกิลสร้างและแกะคลิปการ์ตูนเล่าเรื่อง 2.5D แนวตั้ง **9:16 (1080×1920 · 60fps)** ด้วย **Remotion (React + TypeScript)** ที่รวม **เอกลักษณ์ภาพแบบคลิปตัวอย่างใน Video Style Catalog (v2.2)** เข้ากับ **ระบบกฎเหล็กและการตรวจสอบอัตโนมัติ (v2.3)** เพื่อให้ลูกค้าหรือเครื่องปลายทางรันแล้วได้สไตล์ภาพ ลายเส้น สเกลตัวละคร โทนสี และจังหวะแอนิเมชันตรงมาตรฐานสตูดิโอทุกครั้ง ทั้งบน **macOS (MacBook)** และ **Windows**
 
 ---
 
-## 2. สถาปัตยกรรม 5 เลเยอร์ระดับสตูดิโอ (Hybrid 2.5D Studio Pipeline)
+## 0. การเลือกโหมด (ทำก่อนเริ่มงานทุกครั้ง)
 
-> **Tech Stack Lock:** ใช้ **Remotion (React + TypeScript)** เท่านั้น ห้ามใช้ `moviepy`, `opencv` หรือ `ffmpeg` วาดข้อความ/กราฟิก/แอนิเมชัน (ใช้ `ffmpeg`/`ffprobe` เฉพาะดึงข้อมูล วิเคราะห์เฟรม และทำพรีวิว)
-
-### Layer 1 — Multi-Plane Painterly Clean Plates & Crisp Close-Up Details (`image-generator` / Nano Banana)
-- เจนฉากหลังภาพวาด 2D/2.5D แบบ **Clean Plates (ไร้ตัวละคร ไร้ซับ ไร้พร็อพที่ขยับ)** โดยอ้างอิงธีมสีและแสงจากต้นฉบับตรงๆ
-- **กฎความชัดและรายละเอียดตามธีม (Close-Up Detail & Theme Fidelity):**
-  - แยกเลเยอร์ **Far Background** (ท้องฟ้า เมฆ ภูเขา อัฒจันทร์ ตึกไกล — ใส่ `bgBlurPx: 4–9px` ให้มิติลึก) ออกจาก **Hero Midground / Ground Plane** (พื้นดินแตกระแหง ป้ายไม้ ลวดลายไม้ ปลอกกระสุน ลู่วิ่ง — ต้อง **คมชัดละเอียดเห็นพื้นผิว** เหมาะกับธีมและโทนสีฉาก!)
-  - เมื่อเข้าช็อต **Close-Up รายละเอียด** (เช่น ป้ายปี 1932, ขนนกอีมู, หน้าปัด/โลโก้รถแข่ง, กองปลอกกระสุน, ดวงตาตัวละคร) รายละเอียดต้องคมกริบ (`blur: 0px`) ในขณะที่ฉากหลังและวัตถุใกล้เลนส์เบลอนุ่มแบบเลนส์กล้องจริง (Tilt-Shift / Shallow DOF)
-  - แปลป้ายในฉากเป็นภาษาไทยสะอาดตาในจังหวะเจนภาพเลย (หรือแยกเป็น SVG/React ป้ายที่มีพื้นผิวไม้/โลหะคมชัด) และปรับขนาดเป็น `1080×1920` ลง `public/bg/*.jpg`
-
-### Layer 2 — Expressive Characters, Eyes, Running Gait, Herd & Volumetric Dust (`Characters.tsx` + `CinematicFX.tsx`)
-- **กฎระยะกล้องแนวตั้ง 9:16:** Medium Shot ตัวละครต้องแน่นเฟรม (`scale: 1.9x–2.65x`), ศีรษะอยู่ที่ `Y = 45%–52%`, เท้าแตะพื้น `Y = 82%–88%`
-- **เส้นหมึก & 12fps Hand-Drawn Ink Boil (`filter="url(#inkBoil)"`):**
-  - ❌ **ห้ามใส่การโยกหัว/โยกตัวด้วย sine wave ตลอดเวลา** (ตุ๊กตาล้มลุก)
-  - ✅ **Pose Hold + Snap Gestures (`3–6 เฟรม`)** + `feTurbulence` 12fps Ink Boil (`scale="2.1"`, `seed` เปลี่ยนทุก 5 เฟรมที่ 60fps)
-- **สีหน้าและดวงตาที่เล่าเรื่องได้ (`ExpressiveEyes` ใน `CinematicFX.tsx`):**
-  - **Pupil Tracking:** ลูกตาดำเหลือบมองเป้าหมาย/คู่แข่ง/ป้ายก่อนหันหัว
-  - **Eyelid & Brow Acting:** เปลือกตาหรี่ครึ่งตาแบบหงุดหงิด/เจ้าเล่ห์ (`eyelidCut: 0.45`), ตาเบิกโพลงตกใจสุดขีด (`wideShock`), คิ้วขมวดเอียงตามอารมณ์ + เส้นเลือดปูดหน้าผาก / หยดเหงื่อ / กะพริบตาธรรมชาติทุก ~3 วิ
-- **ท่าทางวิ่งแบบ 2 ข้อต่อ (`computeRunningGait` ใน `CinematicFX.tsx`):**
-  - สำหรับคนหรือสัตว์วิ่ง (เช่น นกอีมูวิ่งแซงรถ, ตัวละครวิ่งหนี): ใช้ขา 2 ท่อน (เข่า + ข้อเท้าแบบ Scissor Stride) + ลำตัวโน้มไปข้างหน้า (`+10°–15°`) + คอ/ศีรษะขยับสวนจังหวะก้าว (Counter-Phase Bob) + ขนหาง/แขนแกว่งตามความเร็ว + ใส่ Directional Motion Blur เบาๆ ที่ขา/ล้อช่วงสปีดสูง
-- **ฝูงสัตว์/ฝูงชนวิ่งกระจายตัว (`HerdScatterController` ใน `CinematicFX.tsx`):**
-  - วาดอินสแตนซ์ 15–30 ตัวพร้อม **เรียงลำดับทับซ้อนตามแกน Y (`Y-Depth Painter's Sort`)** เพื่อให้ตัวหน้าบังตัวหลังสมจริง
-  - สุ่ม `phaseOffset` ของแต่ละตัวไม่ให้ก้าวขาพร้อมกันแบบหุ่นยนต์, คำนวณมุมวิ่งกระจาย (`theta`), กลับด้าน `scaleX(-1)` ตามทิศทางวิ่ง, และปล่อย **ฝุ่นใต้ฝีเท้า** ทุกจังหวะเท้าแตะพื้น
-- **ฝุ่นฟุ้งมีมิติ (`VolumetricDustSystem` ใน `CinematicFX.tsx`):**
-  - ก้อนฝุ่นหลายชั้นสีเข้ากับพื้นดิน (`#E7CFA5` → `#C9A474`) ใช้ขอบเมฆออร์แกนิก ขยายตัว (`scale 0.4 → 1.9`) ลอยขึ้นและพัดตามลมแล้วจางหายใน `18–35 เฟรม` วางซ้อนทั้งหลังและหน้าขา/ล้อรถ (`mode="radialBurst"` สำหรับฝูงแตกกระจาย และ `mode="trail"` สำหรับรถ/สัตว์วิ่งไล่ล่า)
-
-### Layer 3 — Lighting, Color Bounce & Directional Cast Shadows (`CameraStage.tsx` + `CinematicFX.tsx`)
-- ❌ **ห้ามวางตัวละครสีขาวแบนๆ เหมือนสติกเกอร์แปะทับฉากหลัง!**
-- ✅ **บังคับใส่ 3 องค์ประกอบแสงเงาทุกช็อต:**
-  1. **Environment Color Bounce & Rim Light:** ผิวหน้าและเสื้อผ้าตัวละครต้องสะท้อนโทนแสงฉากจริง เช่น ฉากอาทิตย์ตกสีชมพูม่วง (`sunsetMagenta`) มีแสงอมชมพู/แดงตกกระทบขอบหน้า, ฉากออฟฟิศไซเบอร์ (`cyberNeon`) มีแสงริมฟ้าอมเขียวจากลูกโลกโฮโลแกรม + อุ่นจากกระจก, ฉากกลางแจ้งทะเลทราย (`outbackWarm`) มีแสงแดดอุ่นจัดด้านบนและเงาอุ่นด้านล่าง
-  2. **Directional Ground Cast Shadow (`DirectionalCastShadow`):** เงาตกทอดเอียงตามทิศทางดวงอาทิตย์/สปอตไลต์ (`skewX(-28deg..-38deg) scaleY(0.32..0.42)`, สีเงาตามโทนฉากเช่น `#300C12` ช่วงเย็น หรือ `#1A1410` ช่วงกลางวัน + `blur(4px)`)
-  3. **Tight Contact AO Shadow:** เงาเข้มชิดใต้ฝ่าเท้า/ล้อรถ (`opacity: 0.35–0.50`) ให้ตัวละครเหยียบพื้นดินจริงไม่ลอย
-
-### Layer 4 — Multi-Axis 2.5D Dynamic Camera Choreography (`evaluateCameraPath`), Motion Blur & Foreground Occlusion Wipes (`CameraStage.tsx` + `CinematicFX.tsx`)
-ใช้สเต็ปเฟรม 24fps (`Math.floor(frame / 2) * 2`) ควบคู่ CSS 3D `perspective(1200px)`, เลเยอร์ Parallax 3 ระดับ (`bgParallax: 0.48`, `hero: 1.0`, `fgParallax: 1.85`), **Auto-Overscan กันขอบดำ 100%**, และฟังก์ชัน **`evaluateCameraPath(frame, keyframes)`**:
-
-1. **กฎการมูฟกล้องแบบนุ่มนวลมีชีวิต (Smooth Wide ↔ Medium ↔ Close-Up & Edge-Peek — ห้ามมูฟไว/ถี่จนเวียนหัว!):**
-   - ในช็อตเล่าเรื่องความยาว 3–6 วินาที ใช้เพียง **2–3 จังหวะนุ่มๆ** (แต่ละจังหวะไหลช้าๆ นาน **`1.5–2.6 วินาที` (`90–155 เฟรม`)** ด้วย `Easing.inOut(Easing.sin)` และปิดการส่ายเลข 8 `orbitAmpX=0, orbitAmpY=0`):
-     - **Wide Shot (`scale: 1.00–1.05`, `focusX: 540`)** →
-     - **Gentle Medium-Left (`scale: 1.28–1.38`, `focusX: 460–485`, `rotateYDeg: -1.8`)** โฟกัสตัวละครซ้ายโดยให้ **ตัวละครฝั่งขวาโผล่ขอบเฟรมสวยๆ ไม่หั่นหัว (Edge-Peek)** →
-     - **Smooth Glide Right (`scale: 1.28–1.38`, `focusX: 600–625`, `rotateYDeg: +1.8`)** แพนรับตัวละครขวาโดยให้ **ตัวละครฝั่งซ้ายโผล่ขอบเฟรม** →
-     - **Calm Pullback Wide (`scale: 1.04–1.08`, `focusX: 540`)** ดึงกลับกว้างเห็นทั้งสองคน
-     - **Close-Up Face (`scale: 1.44–1.56`)** ใช้เฉพาะจังหวะอารมณ์สำคัญ (เช่น สีหน้าหม่นลง, โคลสอัพกระเป๋า, พี่ยามซับตาในศาล, ผู้พิพากษาทุบค้อน)
-   - **กฎกันบัคช็อตแบ่งครึ่ง (`localFrame` — CRITICAL!):** ทุกช็อตที่มีการสลับครึ่งแรก/ครึ่งหลังภายในคอมโพเนนต์เดียว (`if (!isPart2) ... else ...`) **ต้องส่ง `localFrame={subFrame}`** เข้า `<CameraStage>` เสมอ ไม่อย่างนั้น `whipOut` จะอ่านเฟรมรวมแล้วเหวี่ยงฉากหลุดจอตั้งแต่เฟรมแรกของครึ่งหลัง!
-   - **กฎกันป้ายซ้อนเวลา Parallax:** ห้ามวางสติกเกอร์/ป้ายบนฉากหลัง (เช่น ป้ายประตูอัตโนมัติ) เป็น SVG ลอยบน Hero Plane (`1.0x`) ทับรูปฉากหลัง (`0.45x`) เพราะจะเลื่อนหลุดจากกัน ให้เพนต์/เจนลงบนรูป Clean Plate + `public/bg_blur/` โดยตรง!
-   - **กฎกัน Fade ดำแวบ & เสียงเหลื่อม:** เมื่อใช้ `ForegroundWipeTransition` (`22f`) หรือ `fadeInFrames` (`16–18f`) ให้คงเวลาเริ่มช็อตใหม่ที่ `shot.from` เป๊ะ (0ms drift) แล้วขยายความยาวช็อตเก่าซ้อนใต้ด้านล่างแทน!
-2. **ท่ากล้องพิเศษอื่น ๆ:**
-   - **Forward Speed Dive-In + White Bloom (`diveBloom`):** เร่งพุ่งทะลุประตู/วัตถุพร้อมแสงขาวจ้า `6–8 เฟรม`
-   - **Crane-Up / Crane-Down Tilt (`rotateXDeg`):** ก้มมุมสูงลงพื้นเปิดมุมมองกว้าง (เช่น โต๊ะโรงอาหาร / ฝูงสัตว์กระจายตัว)
-   - **Directional Whip-Pan + True Directional Motion Blur:** สไลด์เร็วใน `14–26 เฟรม` พร้อม **SVG Directional Blur (`feGaussianBlur stdDeviation="24 0"`)**
-3. **Signature Transition — Foreground Occlusion Wipe (`ForegroundWipeTransition`):**
-   - จบช็อตด้วย **วัตถุในฉากขนาดใหญ่และเบลอพาดผ่านหน้าเลนส์** (กองลังไม้, กระสอบทราย/ปลอกกระสุน, ลำต้นไม้, เสาประตู/เสาเหล็ก) ภายใน **`20–24 เฟรม` (`0.33–0.40 วิ`)**
-   - ใช้วิธี **`clipPath` ซิงก์ติดขอบหลังวัตถุที่กำลังพาดผ่าน**: ด้านหนึ่งของวัตถุเผยฉากใหม่ทันทีในขณะที่อีกด้านยังเป็นฉากเก่า พร้อม `blur(11–12px)` ทำให้เปลี่ยนฉากเนียน 100% แบบหนังใหญ่!
-4. **Performance Lock (เรนเดอร์เร็ว 8–9 นาที ไม่ช้าเป็นชั่วโมง):**
-   - พรีเบลอฉากหลัง Clean Plate ลง `public/bg_blur/*.jpg` ด้วย Python PIL (`GaussianBlur`) เพื่อใช้ Crossfade แทน CSS `blur()` สดทุกเฟรม (`CameraStage.tsx` สลับใช้ `/bg_blur/` ให้อัตโนมัติ!), ใช้ SVG `<radialGradient>` แทน `filter: blur()` บนเงาพื้น, และเรนเดอร์ด้วย `--gl=angle` (Windows GPU) หรือ Apple Silicon Hardware Acceleration!
-
-### Layer 5 — Thai Subtitles & Audio (`AnimatedSubtitle.tsx`)
-- โหลดฟอนต์ไทย `public/fonts/LINESeedSansTH_A_Bd.otf` ผ่าน `new FontFace(...)` + `staticFile(...)` + `delayRender/continueRender`
-- สเปกซับมาตรฐาน: ตำแหน่ง `top: "69.5%"` (`Y = 70.7%`, `X = 50%`), `fontSize: 54`, `color: "#FFFFFF"`, `WebkitTextStroke: "13px #141414"`, `paintOrder: "stroke fill"`, `textShadow: "0px 4px 10px rgba(0, 0, 0, 0.72)"` (สระ/วรรณยุกต์ไทยไม่แตก)
-- แอนิเมชันเข้า: `spring({ damping: 18, stiffness: 260, mass: 0.6 })` scale `0.92 → 1.0`, opacity `0 → 1` ใน `0.12s`
-- วาง `<Audio src={staticFile("audio/master_mix.mp3")} />` ซิงก์กับ `src/data/captions.json` (เสียงพูด + BGM + Whoosh ทุก Foreground Wipe/Whip-Pan + Footstep/Dust/Engine SFX)
+- **โหมด A (Clone / Replica):** เมื่อผู้ใช้ส่งไฟล์ `source.mp4` มาให้แกะจังหวะและมุมกล้อง
+  - วิเคราะห์ด้วย `watch` + `rea-video decompose` + `rea-video tiles --every 0.05` (ถ้าไม่มี `rea-video` ให้ใช้ `ffmpeg` แยกเฟรมแทน ห้ามหยุดงาน)
+- **โหมด B (Original Story):** เมื่อไม่มี `source.mp4` แต่มีหัวข้อ พล็อต หรือสคริปต์
+  - **ห้ามขอหรือพูดถึง `source.mp4` หรือ `rea-video` เด็ดขาด** ให้สร้างเรื่อง ตัวละครใหม่ ฉากใหม่ และเสียงพากย์ใหม่ตาม Style DNA ด้านล่างทันที
+- มีทั้งสองอย่าง → ใช้โหมด A และใช้สคริปต์เฉพาะบทพูดและซับ
+- ไม่ชัดเจน → ถามคำถามเดียวเท่านั้น
 
 ---
 
-## 3. โครงสร้างเทมเพลตพร้อมใช้ในชุดสกิล (`templates/`)
+## 1. Visual Style DNA — ล็อกหน้าตาให้เหมือนคลิปตัวอย่างใน Catalog 100% (กฎเหล็ก!)
 
-ใน `video-style-catalog/skills/remotion-cartoon-replica/templates/` มีไฟล์พร้อมก๊อปลง `src/components/` ทันที:
-- **`CameraStage.tsx`** — กล้อง 2.5D 3 เลเยอร์ (DOF `bgBlurPx`/`fgBlurPx`, Parallax, 3D `rotateX`/`rotateY`, Directional Motion Blur `feGaussianBlur stdDeviation="x y"`, Dive Bloom, และ 9 Lighting/Color-Bounce Presets)
-- **`CinematicFX.tsx`** — ครบชุด `ForegroundWipeTransition` (synced `clipPath` + ลังไม้/กระสอบ/ต้นไม้/เสา), `DirectionalCastShadow`, `VolumetricDustSystem`, `computeRunningGait`, `HerdScatterController`, และ `ExpressiveEyes`
-- **`Characters.tsx`** & **`Props.tsx`** — ตัวละครลายเส้น 12fps Ink Boil + Pose Hold & Snap Gestures
-- **`AnimatedSubtitle.tsx`** — ซับไทย `LINESeedSansTH_A_Bd` ไม่ตัดสระ
-- **`remotion.config.ts`** — ตรวจ Chrome อัตโนมัติทั้ง macOS & Windows
+> **Visual Reference Check (บังคับเมื่อมีโฟลเดอร์สกิล):** ก่อนเจน Production Bible และก่อนเขียนโค้ดตัวละคร ให้เปิดดูไฟล์ `examples/style_reference.jpg` และ `examples/sheet01_grandma_and_storyboard.jpg` เพื่อล็อกลายเส้น สีหน้า สเกล และความสว่างสดของฉาก (แต่ **ห้ามนำตัวละครเดิมใน `Characters.tsx` ไปใช้ในเรื่องใหม่** เว้นแต่ผู้ใช้สั่งชัดเจน)
+
+### 1.1 DNA ตัวละคร (Hybrid Stickman-Cartoon — ห้ามเพี้ยนเป็นอนิเมะหรือสีเนื้อ!)
+- **หัว:** ทรงกลม/ไข่สี **ขาวครีม `#FBFBF2`** เท่านั้น (ปรับโทนอ่อนตามแสงฉากได้ เช่น กลางคืน `#D4DAEB`, เย็น `#FFF4E0`) **ห้ามใช้สีเนื้อคน**
+- **เส้นหมึก:** `#1A1817` หนาคมชัด (`strokeWidth: 6.5–8px`)
+- **แขนและขา:** **เส้นหมึกดำเดี่ยว (`strokeWidth: 7.5px`, `strokeLinecap="round"`)** สไตล์สติ๊กแมนการ์ตูน ไม่ใช้วาดแขนหนาสีเนื้อ
+- **ลำตัวและเสื้อผ้า:** ทรงเรขาคณิตสะอาด (สี่เหลี่ยมมน/คางหมู) ลงสีแบนสดจัดจ้าน (Flat Cel Color) ในโทนพาเลตหลัก `#009B8D`, `#FFD426`, `#E86896`, `#E63B28`, `#654B9E`, `#2B6CB0`
+- **ใบหน้าเส้นน้อยแต่คม:** ตาจุดดำ, เปลือกตาครึ่งตาเจ้าเล่ห์ (`halfLid`), ตาเบิกโพลงตกใจ (`shocked`), ยิ้มเจ้าเล่ห์เห็นฟัน (`cheekyGrin`), ยิ้มกว้าง (`bigSmile`), หม่นลง (`sad`) + คิ้วเส้นเดียว + ลูกตาเหลือบมอง (`eyeX`, `eyeY`)
+- **สเกลแน่นจอ 9:16 (ห้ามตัวเล็กจิ๋ว!):**
+  - **Wide Shot:** `scale: 1.45–1.75` เห็นตัวละครครบเต็มตัวไม่ตัดขอบ
+  - **Medium Shot (ซ้าย/ขวา):** `scale: 1.95–2.45` — **ศีรษะอยู่ช่วง `Y = 45%–52%`**, **เท้าแตะพื้นช่วง `Y = 82%–88%`**
+  - **Close-Up (เฉพาะจุดอารมณ์):** `scale: 2.65–3.15` เห็นสีหน้าชัดเต็มจอ
+- **การขยับตัวละคร (12fps Pose Hold + Snap Pop):**
+  - ตัวละครต้องขยับที่ **12 fps เท่านั้น** (`const step12 = Math.floor(localFrame / 5)`) ห้ามขยับตัวละครที่ 60 fps
+  - **ห้ามใส่การโยกหัว/โยกตัวด้วย `Math.sin` ต่อเนื่องตลอดเวลา (ตุ๊กตาล้มลุก)**
+  - ใช้ **Pose Hold นิ่งๆ** + เด้ง **Snap Pop 3 เฟรม** เฉพาะจังหวะเปลี่ยนอารมณ์/ท่าทาง (`beatFrames`) + กะพริบตาธรรมชาติ + **12fps SVG Ink Boil** (`feTurbulence` เปลี่ยน `seed` ทุก 5 เฟรม)
+- **Hero Foreground Prop:** ทุกเรื่องควรมี **พร็อพพระเอกขนาดใหญ่คมชัด** (เช่น กระเป๋า, สินค้า, ป้าย, เครื่องมือประจำเรื่อง) วางที่มือตัวละครหรือระยะหน้า-กลาง เพื่อให้ภาพมีมิติและเล่าเรื่องทันที
+
+### 1.2 DNA ฉากหลัง Clean Plate + ป้ายภาษาไทย (Bright 2D Vector-Cartoon)
+- พื้นหลังต้องเป็น **Clean Plate 100% ไร้ตัวละคร**
+- **ป้ายภาษาไทยต้องฝังลงบนภาพพื้นหลังโดยตรง** ห้ามซ้อนข้อความ React ทับลอยบน Hero Plane (เพราะจะเลื่อนหลุด Parallax) และห้ามมีข้อความซ้ำกัน
+- **Prompt Template มาตรฐานสำหรับ `image-generator` (Nano Banana):**
+  ```text
+  9:16 vertical clean-plate 2D vector cartoon background (NO people, NO characters, NO subtitles).
+  Style: Bright, vibrant, clean flat-shaded Thai web-cartoon illustration with crisp dark ink outlines (#1A1817),
+  saturated cheerful colors, clean geometric architecture, sharp daylight contrast — matching modern 2D animated story shorts.
+  NO muddy watercolor grunge, NO desaturated brown haze (unless explicitly required by a dramatic weather shot).
+  Include a clean flat signboard area for crisp Thai text: "<ข้อความป้ายไทยที่อ่านง่ายที่ขนาด 9:16>".
+  Leave the bottom 30% ground plane clean and open for foreground characters to stand on.
+  ```
+- ถ้า `image-generator` สะกดภาษาไทยเพี้ยน ให้เจนป้ายเปล่าแล้วใช้ Python PIL วาดฟอนต์ `LINESeedSansTH_Bd` ลงในไฟล์ `public/bg/*.png` โดยตรงก่อนสร้าง `public/bg_blur/*.png`
+- **กฎความเบลอ 3 ระนาบแบบฉลาด (Smart Optical DOF):**
+  - ต้องสร้างไฟล์พรีเบลอลง `public/bg_blur/` (PIL `GaussianBlur(radius=5..7)`) ให้ **ทุกพื้นหลัง** เพื่อเรนเดอร์เร็วและไม่กิน CPU
+  - **ช็อตเปิด/Wide Shot:** ใช้ฉากหลังคมชัด **`bgBlurPx = 0`** (`public/bg/`) เพื่อโชว์ฉากและป้ายภาษาไทยคมกริบเหมือนภาพเปิดใน Catalog (หรือ `4–6px` หากต้องการเน้นตัวละคร)
+  - **ช็อต Medium ซ้าย/ขวา และ Close-Up:** ใช้ไฟล์จาก **`public/bg_blur/` ที่ `4–7px`** เท่านั้น เพื่อให้ตัวละครและ Hero Prop เด้งคมชัดออกจากฉากหลัง
 
 ---
 
-## 4. ตั้งค่าข้ามระบบ macOS (MacBook) & Windows (Zero-Friction Setup)
+## 2. การตรวจความพร้อมและข้อกำหนดทางเทคนิค
 
-```ts
-import fs from "node:fs";
-import { Config } from "@remotion/cli/config";
+- ตรวจก่อนเริ่มงานทุกครั้ง: **Node.js >= 18**, **ffmpeg**, **Python ที่มี PIL**, **Google Chrome**, และฟอนต์ **LINE Seed Sans TH Bold**
+- **ห้ามติดตั้งแพ็กเกจแบบ global เงียบๆ** ติดตั้งในโฟลเดอร์โปรเจกต์เท่านั้น
+- ถ้าไม่มีฟอนต์ LINE Seed ให้ใช้ **Noto Sans Thai** หรือ **Sarabun** แทน และต้องรายงานผู้ใช้ (ตรวจสิทธิ์การใช้งานก่อนแจกจ่ายทุกครั้ง)
+- ถ้า Chrome ใช้งานไม่ได้ ต้องหยุดและรายงาน ห้ามข้ามขั้นตอนเรนเดอร์
+- **สเปกเอาต์พุตบังคับ:**
+  - ความละเอียด: `1080 × 1920`
+  - เฟรมเรต: `60 fps` (กล้องและพื้นหลัง 60 fps, ตัวละคร 12 fps)
+  - โค้ด: **H.264 (`yuv420p`)** + เสียง **AAC 48 kHz** (ถ้า Remotion ส่งออกเป็น `yuvj420p` ให้แปลงด้วย ffmpeg `-pix_fmt yuv420p -color_range tv -c:a copy` ก่อนส่งมอบ)
+- **กฎ `localFrame` (ห้ามฝ่าฝืน):**
+  - **ห้ามใช้ตัวแปร `frame` แบบ global (`useCurrentFrame()`) ภายในคอมโพเนนต์ของช็อตหรือตัวละคร**
+  - ทุกคอมโพเนนต์ของช็อตต้องรับ `localFrame` ที่เริ่มนับจาก `0` ทุกครั้ง
 
-Config.setVideoImageFormat("jpeg");
-Config.setOverwriteOutput(true);
+---
 
-const chromeCandidates = [
-  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", // macOS
-  "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",  // Windows 64-bit
-  "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe",
-];
-const foundChrome = chromeCandidates.find((p) => fs.existsSync(p));
-if (foundChrome) {
-  Config.setBrowserExecutable(foundChrome);
+## 3. กล้อง ความลึก แสงเงา และ Foreground Wipe 22 เฟรม
+
+- **กรอบภาพที่อนุญาต:** `Wide`, `MediumLeft`, `MediumRight`, หรือ `CloseUp` เท่านั้น
+  - `MediumLeft` / `MediumRight` **ต้องให้อีกฝั่งโผล่ที่ขอบเฟรม (Edge-Peek)** อย่างสวยงามไม่หั่นหัว
+  - `CloseUp` ใช้ได้ **เฉพาะจุดที่มีอารมณ์สำคัญเท่านั้น**
+- **จังหวะกล้อง:** `2` ถึง `3` คีย์เฟรมต่อช็อตเท่านั้น (ห้ามเกิน 3 คีย์) ใช้ `Easing.inOut(Easing.sin)` ห้ามใช้การเคลื่อนเชิงเส้น และห้ามแพนเร็วเกินจนกระตุก
+- **3 ระนาบ Parallax:** Far BG (`0.48–0.52x` พร้อม Auto-Overscan กันขอบดำ), Midground/Hero (`1.0x`), Foreground Bokeh (`1.70–1.85x`, `fgBlurPx: 5–10px`)
+- **แสงเงา:** เงาด้านมืดของตัวละครต้องมี **สีสะท้อนจากพื้นหลังความเข้ม `10–15%`** + เงาตกทอดใต้เท้า (`DirectionalCastShadow` แบบ SVG `radialGradient` เพื่อเรนเดอร์เร็ว)
+- **Foreground Occlusion Wipe:**
+  - ยาว **22 เฟรมพอดี** (`wipeDurationFrames = 22`) ด้วยวัตถุเบลอพาดผ่านเลนส์ (`crateStack`, `sandbagStack`, `treeTrunk`, `darkPillar`) พร้อม `clipPath` ซิงก์หลังวัตถุ
+  - **ห้ามมีไวป์สองครั้งติดกัน**, **ห้ามมีไวป์ในช็อตสุดท้าย**, และ **ห้ามจบช็อตค้างอยู่ที่เฟรมของไวป์**
+- **ฝุ่น/อนุภาคลอย (เมื่อฉากมีฝุ่น):** `8–20` อนุภาค ความทึบ `0.3–0.6` และห้ามลอยทับพื้นที่ซับ
+
+---
+
+## 4. Production Bible & Base Rig (`CartoonRig` พร้อมใช้ทันที)
+
+1. **Production Bible (บังคับสร้างก่อนเขียนโค้ด Remotion):**
+   - ตัวละครทุกตัวต้องมีสัดส่วนหัวต่อลำตัวคงที่ในทุกท่า
+   - เก็บไว้ในโฟลเดอร์ `production_bible/` ครบ 4 ส่วน: **มุมมอง 6 มุม (Turnaround)**, **ชุดอารมณ์อย่างน้อย 6 อารมณ์**, **ท่าทาง (Action Poses)**, และ **Storyboard 10 ช่อง**
+2. **Base Rig กลาง (`templates/CharacterBase.tsx`):**
+   - ใช้ `CartoonRig` ด้านล่างเป็นโครงสร้างฐานสำหรับสร้างตัวละครใหม่ทุกเรื่อง (แค่เปลี่ยน `hairStyle`, `outfitColor`, `vestColor`, `accentColor`, `glasses`, `handProp`) จะได้ **ตัวละครใหม่ 100% ที่ลายเส้น สัดส่วน และสีหน้าตรงคลิปตัวอย่างใน Catalog เป๊ะทุกครั้ง**
+
+```tsx
+// templates/CharacterBase.tsx — Minimal Portable Base Rig (v2.4)
+// หัวขาวครีม #FBFBF2 | แขนขาสติ๊กแมน #1A1817 หนา 7.5px | 12fps | Pose Hold + 3f Snap Pop | localFrame only
+import React from "react";
+import { interpolate } from "remotion";
+
+export const INK = "#1A1817";
+export type RigMood =
+  | "neutral" | "happy" | "smugSmile" | "cheekyGrin" | "bigSmile"
+  | "sad" | "hopeful" | "surprised" | "shocked" | "halfLid" | "angry";
+export type RigPose =
+  | "idle" | "handsOnHips" | "pointUp" | "reachLeft" | "reachRight"
+  | "holdPropRight" | "holdPropLeft" | "bothHandsUp" | "bow";
+
+function snapPop(localFrame: number, beats: number[] = []) {
+  let sx = 1, sy = 1;
+  for (const bf of beats) {
+    if (localFrame >= bf && localFrame < bf + 10) {
+      const p = interpolate(localFrame - bf, [0, 3, 6, 10], [0, 1, -0.32, 0], { extrapolateRight: "clamp" });
+      sy += p * 0.05;
+      sx -= p * 0.032;
+    }
+  }
+  return { sx, sy };
 }
-```
 
-- **Windows PowerShell:** เรียก `npm.cmd` และ `npx.cmd` แทน `npm`/`npx`
-- **macOS (MacBook):** เรียก `npm` และ `npx` ได้ตามปกติ, ใช้ `--concurrency=8` หรือ `10` บน Apple Silicon
+export const CartoonRig: React.FC<{
+  localFrame: number; x: number; y: number; scale?: number; flipX?: boolean;
+  mood?: RigMood; pose?: RigPose; outfitColor?: string; accentColor?: string;
+  vestColor?: string; hairStyle?: "bun" | "shortMessy" | "cap" | "bob" | "spiky" | "bald";
+  hairColor?: string; glasses?: boolean; talking?: boolean; walking?: boolean;
+  eyeX?: number; eyeY?: number; beatFrames?: number[];
+  bounceColor?: string; bounceOpacity?: number; tint?: "normal" | "sunset" | "night";
+  handProp?: React.ReactNode; filterId?: string;
+}> = ({
+  localFrame, x, y, scale = 2.15, flipX = false, mood = "neutral", pose = "idle",
+  outfitColor = "#654B9E", accentColor = "#FFD426", vestColor, hairStyle = "shortMessy",
+  hairColor = "#2B2A29", glasses = false, talking = false, walking = false,
+  eyeX = 0, eyeY = 0, beatFrames = [], bounceColor = "#E8A25C", bounceOpacity = 0.13,
+  tint = "normal", handProp, filterId = "inkBoil",
+}) => {
+  const step12 = Math.floor(Math.max(0, localFrame) / 5); // STRICT 12 FPS
+  const blinking = step12 % 36 === 34;
+  const talkOpen = talking && step12 % 3 === 1;
+  const stride = walking ? Math.sin(step12 * 1.15) : 0;
+  const walkBob = walking ? -Math.abs(Math.cos(step12 * 1.15)) * 6 : 0;
+  const { sx, sy } = snapPop(localFrame, beatFrames);
+  const headFill = tint === "night" ? "#D4DAEB" : tint === "sunset" ? "#FFF4E0" : "#FBFBF2";
+  const bounce = Math.max(0.1, Math.min(0.15, bounceOpacity));
+  const propXY = pose === "reachLeft" || pose === "holdPropLeft" ? [-78, -158] : pose === "pointUp" ? [76, -242] : [78, -158];
+
+  return (
+    <g transform={`translate(${x}, ${y + walkBob}) scale(${(flipX ? -scale : scale) * sx}, ${scale * sy})`} filter={filterId ? `url(#${filterId})` : undefined}>
+      {/* Stickman Legs (#1A1817, 7.5px) */}
+      <g stroke={INK} strokeWidth={7.5} strokeLinecap="round" fill="none">
+        <line x1={-16} y1={-92} x2={-16 - stride * 18} y2={-4} />
+        <line x1={16} y1={-92} x2={16 + stride * 18} y2={-4} />
+        <line x1={-25 - stride * 18} y1={-3} x2={-7 - stride * 18} y2={-3} strokeWidth={8.5} />
+        <line x1={7 + stride * 18} y1={-3} x2={25 + stride * 18} y2={-3} strokeWidth={8.5} />
+      </g>
+      <g transform={`rotate(${pose === "bow" ? 18 : 0}, 0, -92)`}>
+        {/* Flat Geometric Torso */}
+        <path d="M -36 -196 Q 0 -204 36 -196 L 44 -90 L -44 -90 Z" fill={outfitColor} stroke={INK} strokeWidth={6.5} strokeLinejoin="round" />
+        {vestColor && <path d="M -26 -194 L -32 -90 L 32 -90 L 26 -194 Q 0 -184 -26 -194 Z" fill={vestColor} stroke={INK} strokeWidth={5.2} strokeLinejoin="round" />}
+        <path d="M 12 -196 L 36 -196 L 42 -92 L 12 -92 Z" fill={bounceColor} opacity={bounce} />
+        <circle cx={0} cy={-160} r={3.8} fill={accentColor} stroke={INK} strokeWidth={2.4} />
+        <circle cx={0} cy={-134} r={3.8} fill={accentColor} stroke={INK} strokeWidth={2.4} />
+        {/* Stickman Arms (#1A1817, 7.5px) */}
+        <g stroke={INK} strokeWidth={7.5} strokeLinecap="round" strokeLinejoin="round" fill="none">
+          <path d={pose === "reachLeft" || pose === "holdPropLeft" ? "M -38 -182 Q -58 -166 -78 -158" : pose === "bothHandsUp" ? "M -38 -182 Q -68 -204 -70 -238" : "M -38 -182 Q -50 -148 -44 -114"} />
+          <path d={pose === "pointUp" ? "M 38 -182 Q 64 -202 74 -240" : pose === "reachRight" || pose === "holdPropRight" ? "M 38 -182 Q 58 -166 78 -158" : pose === "bothHandsUp" ? "M 38 -182 Q 68 -204 70 -238" : "M 38 -182 Q 50 -148 44 -114"} />
+        </g>
+        {handProp && <g transform={`translate(${propXY[0]}, ${propXY[1]})`}>{handProp}</g>}
+        {/* Cream-White Head (#FBFBF2) */}
+        <g transform="translate(0, -252)">
+          {hairStyle === "bun" && <circle cx={0} cy={-66} r={22} fill={hairColor} stroke={INK} strokeWidth={6} />}
+          <ellipse cx={0} cy={0} rx={57} ry={55} fill={headFill} stroke={INK} strokeWidth={6.8} />
+          <path d="M 12 -52 A 57 55 0 0 1 12 52 Q 32 24 28 0 Q 32 -24 12 -52 Z" fill={bounceColor} opacity={bounce} />
+          {hairStyle === "shortMessy" && <path d="M -56 -12 Q -54 -56 0 -58 Q 54 -56 56 -12 Q 34 -34 10 -28 L 0 -42 L -14 -28 Q -38 -34 -56 -12 Z" fill={hairColor} stroke={INK} strokeWidth={5.5} strokeLinejoin="round" />}
+          {hairStyle === "bun" && <path d="M -54 -14 Q -48 -55 0 -56 Q 48 -55 54 -14 Q 28 -36 0 -36 Q -28 -36 -54 -14 Z" fill={hairColor} stroke={INK} strokeWidth={5.5} strokeLinejoin="round" />}
+          {hairStyle === "cap" && <g><path d="M -56 -18 Q -52 -66 0 -66 Q 52 -66 56 -18 Z" fill={outfitColor} stroke={INK} strokeWidth={5.8} /><ellipse cx={0} cy={-18} rx={64} ry={10} fill={outfitColor} stroke={INK} strokeWidth={5.5} /></g>}
+          {/* Minimalist Eyes */}
+          {blinking ? (
+            <><line x1={-27} y1={-6} x2={-9} y2={-6} stroke={INK} strokeWidth={5} strokeLinecap="round" /><line x1={9} y1={-6} x2={27} y2={-6} stroke={INK} strokeWidth={5} strokeLinecap="round" /></>
+          ) : mood === "halfLid" || mood === "smugSmile" ? (
+            <><line x1={-29} y1={-10} x2={-7} y2={-10} stroke={INK} strokeWidth={5} strokeLinecap="round" /><circle cx={-18 + eyeX} cy={-4 + eyeY} r={4.6} fill={INK} /><line x1={7} y1={-10} x2={29} y2={-10} stroke={INK} strokeWidth={5} strokeLinecap="round" /><circle cx={18 + eyeX} cy={-4 + eyeY} r={4.6} fill={INK} /></>
+          ) : mood === "shocked" ? (
+            <><circle cx={-18} cy={-6} r={12.5} fill="#FFF" stroke={INK} strokeWidth={4.5} /><circle cx={-18} cy={-6} r={4.2} fill={INK} /><circle cx={18} cy={-6} r={12.5} fill="#FFF" stroke={INK} strokeWidth={4.5} /><circle cx={18} cy={-6} r={4.2} fill={INK} /></>
+          ) : (
+            <><circle cx={-18 + eyeX} cy={-6 + eyeY} r={5.6} fill={INK} /><circle cx={18 + eyeX} cy={-6 + eyeY} r={5.6} fill={INK} /></>
+          )}
+          {glasses && <g fill="none" stroke={INK} strokeWidth={4.4}><circle cx={-18} cy={-6} r={16.5} fill="rgba(255,255,255,0.22)" /><circle cx={18} cy={-6} r={16.5} fill="rgba(255,255,255,0.22)" /><line x1={-1.5} y1={-6} x2={1.5} y2={-6} /></g>}
+          {/* Mouth */}
+          {talkOpen ? <ellipse cx={0} cy={22} rx={11} ry={10} fill="#5C2828" stroke={INK} strokeWidth={4.5} />
+            : mood === "cheekyGrin" ? <path d="M -26 14 Q 0 42 26 14 Z" fill="#FFF" stroke={INK} strokeWidth={4.8} strokeLinejoin="round" />
+            : mood === "sad" || mood === "angry" ? <path d="M -16 28 Q 0 14 16 28" fill="none" stroke={INK} strokeWidth={4.8} strokeLinecap="round" />
+            : mood === "shocked" || mood === "surprised" ? <ellipse cx={0} cy={22} rx={10} ry={13} fill="#3A2828" stroke={INK} strokeWidth={4.5} />
+            : <path d="M -16 17 Q 0 29 16 17" fill="none" stroke={INK} strokeWidth={4.8} strokeLinecap="round" />}
+        </g>
+      </g>
+    </g>
+  );
+};
+```
 
 ---
 
-## 5. ขั้นตอนบังคับทำทุกครั้ง (Mandatory Workflow)
+## 5. ซับไทย (Catalog Signature Style)
 
-1. **แกะสเปก & แกะ 1 วินาทีเฟรมต่อเฟรม:** รัน `watch` + `rea-video decompose` + `rea-video tiles --every 0.05` (ทั้งช็อตแอ็กติ้งและช็อต Wipe/Whip Transition) → สร้าง `spec.json`
-2. **สร้าง Production Bible (Character Turnaround + Expression Range + Action Poses + Storyboard Sheet) ก่อนลงมือทำ:**
-   - สั่ง `image-generator` (Nano Banana) สร้างแผ่น **Character & Storyboard Production Bible** เก็บไว้ใน `production_bible/` (6-View Turnaround: Front / 3/4 Front / Left / Right / Back / 3/4 Back + 9–10 Expression Range + 6 Action Poses + Color Palette + 10-Panel Storyboard) เพื่อล็อกดีไซน์ตัวละครและสีหน้าให้คงที่ทุกฉากและนำไปต่อยอดได้ตลอด
-3. **สร้าง Clean Plates แยกความลึก + พรีเบลอ:** สั่ง `image-generator` เจนฉากหลังภาพวาดป้ายภาษาไทย (ฝังป้ายประตู/ป้ายร้านลงรูปตรงๆ ไม่ให้ลอยหลุด Parallax) → รีไซส์ `1080×1920` ลง `public/bg/` และพรีเบลอลง `public/bg_blur/` ด้วย PIL
-4. **ประกอบฉาก Remotion 2.5D:** ใช้ `CameraStage` (`evaluateCameraPath` แบบนุ่มนวล 2–3 จังหวะ/ช็อต, `localFrame` กันบัคช็อตแบ่งครึ่ง, 3-Plane DOF, Color Bounce) + `CinematicFX` (`ForegroundWipeTransition`, `DirectionalCastShadow` radialGradient, `VolumetricDustSystem`, `HerdScatterController`, `ExpressiveEyes`) + `Characters` (12fps Ink Boil) + `AnimatedSubtitle`
-5. **ตรวจ Visual Diff 2 มิติ (Layout/Lighting + Full Audit):**
-   - เรนเดอร์ `npx remotion still` จุดหลัก (รวมช็อต Close-Up, ช็อตครึ่งหลังที่ใช้ `localFrame`, ช็อตกลาง Wipe Transition) → ตรวจความคมชัดและกันขอบดำ
-   - หลังเรนเดอร์ตรวจ Contact Sheet ตลอดทั้งคลิป (ทุก 1.5 วิ) เพื่อยืนยันว่าไม่มีช็อตใดหลุดเฟรมหรือบัค
-6. **เรนเดอร์มาสเตอร์ 60fps (`--gl=angle`):**
-   ```bash
-   npx remotion render MainComposition "<output_path.mp4>" --codec=h264 --crf=18 --gl=angle --concurrency=10
-   ```
-   ตรวจไฟล์ปลายทางด้วย `ffprobe` (`1080×1920`, `60fps`, `AAC`, เฟรมครบ) — **และให้ผู้ใช้ตรวจดูก่อนเสมอ อย่าเพิ่ง push ขึ้น Catalog จนกว่าผู้ใช้จะสั่ง!**
+- **ฟอนต์:** `LINESeedSansTH Bold` (หรือฟอนต์ไทยสำรองตามข้อ 2 พร้อมรายงาน)
+- **สไตล์มาตรฐาน (เหมือนคลิปตัวอย่างบนเว็บ):**
+  - ตำแหน่ง: **`top: "69.5%"`** (`X = 50%`) วางหลบใบหน้าตัวละครอย่างสะอาด
+  - รูปแบบ: `fontSize: 54`, `color: "#FFFFFF"`, `WebkitTextStroke: "13px #141414"`, `paintOrder: "stroke fill"`, `textShadow: "0px 4px 10px rgba(0, 0, 0, 0.72)"` — **ไม่มีกล่องแคปซูลดำ** (ถ้าผู้ใช้สั่งขอซับแบบแคปซูลล่างสุด ให้ย้ายลงโซนล่าง 12% ได้)
+- **จังหวะและจำนวนคำ:** ซิงก์ตรงกับเสียงภายใน **`0.1 วินาที`**, แบ่งบรรทัดสั้นกระชับอ่านได้ในพริบตา (แนะนำ 2–4 คำ หรือไม่เกิน 2 คำสำหรับสไตล์จังหวะไว) และ **ห้ามบังใบหน้าตัวละคร**
 
 ---
 
-## 6. คำสั่งเรียกใช้งานด่วน (Copy-Paste Prompt สำหรับ MacBook & Windows)
+## 6. `spec.json`, การเรนเดอร์ และเกณฑ์ตรวจคุณภาพบังคับ (Pre/Post-Render QA Gate)
 
-```text
-ใช้สกิล remotion-cartoon-replica (v2.0 Cinema-Depth) แกะ/สร้างคลิปการ์ตูน 2.5D 9:16 60fps จาก "<พาธไฟล์ต้นฉบับ.mp4>" (พร้อมเสียง/ซับไทยใน "<พาธโฟลเดอร์ assets>") แบบเข้มงวด:
-1. วิเคราะห์ด้วย watch + rea-video decompose + rea-video tiles ทุก 0.05–0.08 วิ เพื่อจับจังหวะกล้อง ความเบลอฉากหลัง-หน้ากล้อง (DOF) และเฟรม Wipe Transition แล้วสร้าง spec.json
-2. ใช้ image-generator (Nano Banana) เจนฉากหลัง Clean Plate แยกเลเยอร์คมชัดตามธีมสีและแสงของเรื่อง พร้อมป้ายภาษาไทย
-3. สร้างโปรเจกต์ Remotion (React) ด้วย CameraStage (3-Plane DOF ฉากหลังเบลอ + โคลสอัพคมชัด + กล้องมูฟหน้า/ข้าง/เฉียง/วน/ยกมุมสูง + Directional Motion Blur + แสงกระทบสีฉากและเงาตกทอด) + ForegroundWipeTransition (วัตถุเบลอพาดบังหน้ากล้องแล้วเปลี่ยนฉากเนียนใน 20–24 เฟรม) + 12fps Ink Boil + ExpressiveEyes + ท่าวิ่ง 2 ข้อต่อ/ฝูงสัตว์วิ่งกระจายตัว + ฝุ่นฟุ้งมีมิติ + ซับ LINESeedTH
-4. ตรวจ Visual Diff ทั้งช็อตโคลสอัพ ช็อตกลาง Wipe และเรียงเฟรม 1 วินาทีด้วย npx remotion still แก้จนเป๊ะก่อนเรนเดอร์ 1080×1920 60fps ลงโฟลเดอร์ renders ครับ
-```
+1. **เขียน `spec.json` ก่อนเขียนโค้ดทุกครั้ง:**
+   - เวลาเริ่มของช็อตเท่ากับผลรวมความยาวช็อตก่อนหน้า (ไม่มีช่องว่างหรือซ้อนทับ)
+   - คีย์กล้อง `2–3` คีย์ต่อช็อต เฟรมเรียงจากน้อยไปมาก ใช้ `ease-in-out`
+   - ทุกพาธไฟล์ (`bgFile`, `bgBlurFile`, `audioFile`, `fontFile`, `productionBibleFiles`) มีอยู่จริงบนดิสก์
+   - ซับทุกบรรทัด `endSec > startSec` และอยู่ในช่วงเวลาของช็อตนั้น
+   - **ต้องรัน `scripts/validate_spec.py` ให้ผ่าน 0 errors ก่อนเรนเดอร์ทุกครั้ง**
+2. **ตรวจภาพนิ่งก่อนเรนเดอร์เต็ม:**
+   - รัน `npx remotion still` อย่างน้อย **3–5 เฟรม** (Wide, Medium ซ้าย/ขวา, Close-Up, กลาง Wipe) แล้วเปิดตรวจด้วยตาจริง
+   - แก้ทุกปัญหาการจัดวาง สเกล หรือเส้นหมึกจากภาพนิ่งให้เรียบร้อยก่อนสั่งเรนเดอร์เต็ม
+3. **ตรวจคุณภาพหลังเรนเดอร์ (บังคับก่อนส่งมอบ):**
+   - สร้าง **Contact Sheet** ทั้งคลิป (และในโหมด A เทียบเฟรมต้นฉบับกับเฟรมที่เรนเดอร์ในเวลาเดียวกัน)
+   - ตรวจ: หน้าตาตรง Style DNA (หัว `#FBFBF2` + แขนขาสติ๊กแมน + สีสด), ใบหน้าเห็นชัด, ซับไม่บังหน้า, ป้ายภาษาไทยอ่านออก, ตัวละครไม่ถูกตัดขอบในช็อต Wide
+   - ความยาวตรง `spec.json` ภายใน **`0.05 วินาที`**
+   - เสียงมีอยู่จริง AAC 48 kHz และ **peak ต่ำกว่า `-1 dBFS`**
+   - โค้ดวิดีโอ **H.264 `yuv420p`** (`1080×1920`, `60fps`), ไม่มีเฟรมดำสนิทหรือขาวสนิทนอกช่วงไวป์
+   - **ห้ามส่งงานที่ยังไม่ผ่านข้อใดข้อหนึ่ง** และ **ห้ามเผยแพร่ขึ้น Catalog โดยไม่ได้รับคำสั่งชัดเจน**
+
+---
+
+## 7. โครงสร้างชุดไฟล์ในสกิล & การตั้งค่าข้ามระบบ (macOS & Windows)
+
+- `skills/remotion-cartoon-replica/SKILL.md` — คู่มือ v2.4 ฉบับเต็ม (ใช้งานเดี่ยวๆ ได้ทันทีเมื่อดาวน์โหลดเป็นไฟล์ `.md`)
+- `templates/CharacterBase.tsx` — Base Rig กลางสไตล์ Catalog (`CartoonRig`)
+- `templates/CameraStage.tsx`, `templates/CinematicFX.tsx`, `templates/AnimatedSubtitle.tsx`, `templates/remotion.config.ts`
+- `scripts/validate_spec.py` — ตัวตรวจ `spec.json` อัตโนมัติก่อนเรนเดอร์
+- `examples/style_reference.jpg`, `examples/sheet01_grandma_and_storyboard.jpg`, `examples/sheet02_guard_and_cast.jpg` — ภาพอ้างอิง Style DNA และ Production Bible
+- **Cross-Platform:** `remotion.config.ts` ตรวจหา Chrome อัตโนมัติทั้ง macOS (`/Applications/Google Chrome.app/...`) และ Windows (`C:\Program Files\Google\Chrome\...`) — Windows ใช้ `npm.cmd`/`npx.cmd` และ `--gl=angle`, macOS Apple Silicon ใช้ `--concurrency=50%`
+
+## 8. การรายงานผลเมื่อส่งมอบ
+
+ระบุให้ครบถ้วนและกระชับ: โหมดที่ใช้ (`A` หรือ `B`), พาธไฟล์ `out/final.mp4`, ความยาว/ความละเอียด/fps/โค้ด/audio peak, การสำรองทั้งหมดที่ใช้ (ฟอนต์/เสียง/เครื่องมือ), และปัญหาที่ยังค้าง (ถ้ามี)

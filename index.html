@@ -2184,10 +2184,10 @@
     }
 
     function tickSpring() {
-      // 1) Spring integrate carousel position (silky damped harmonic spring)
+      // 1) Spring integrate carousel position (crisp, responsive, follows your hand)
       if (!isDragging && stageList.length) {
-        const force = (targetPos - pos) * 0.14;
-        vel = (vel + force) * 0.76;
+        const force = (targetPos - pos) * 0.21;
+        vel = (vel + force) * 0.73;
         if (Math.abs(targetPos - pos) < 0.0008 && Math.abs(vel) < 0.0008) {
           pos = targetPos;
           vel = 0;
@@ -2197,8 +2197,8 @@
       }
 
       // 2) Spring integrate mode morph (0 = Fan Deck <-> 1 = Arc Focus)
-      const mForce = (modeTarget - modeMorph) * 0.15;
-      modeVel = (modeVel + mForce) * 0.76;
+      const mForce = (modeTarget - modeMorph) * 0.18;
+      modeVel = (modeVel + mForce) * 0.74;
       if (Math.abs(modeTarget - modeMorph) < 0.0008 && Math.abs(modeVel) < 0.0008) {
         modeMorph = modeTarget;
         modeVel = 0;
@@ -2229,22 +2229,22 @@
             continue;
           }
 
-          // Fan Deck coordinates (Ethanm876 Video 2 #4)
-          const fanX = off * (narrow ? 56 : 96);
+          // Fan Deck coordinates (Ethanm876 Video 2 #4 — generous side peek for easy clicking)
+          const fanX = off * (narrow ? 68 : 118);
           const fanY = absOff * 16 + (absOff < 0.35 ? -6 * (1 - absOff / 0.35) : 6);
-          const fanRot = off * 5.6;
-          const fanSc = Math.max(0.76, 1.0 - absOff * 0.068);
-          const fanOp = Math.max(0, 1.0 - Math.max(0, absOff - 0.15) * 0.18);
+          const fanRot = off * 5.8;
+          const fanSc = Math.max(0.76, 1.0 - absOff * 0.065);
+          const fanOp = Math.max(0, 1.0 - Math.max(0, absOff - 0.15) * 0.16);
 
           // Arc Focus coordinates (Ethanm876 Video 1 #3)
-          const degStep = narrow ? 18 : 17.5;
+          const degStep = narrow ? 18 : 18.5;
           const rad = (off * degStep * Math.PI) / 180;
-          const R = narrow ? 350 : 610;
+          const R = narrow ? 350 : 620;
           const arcX = Math.sin(rad) * R;
           const arcY = (1 - Math.cos(rad)) * R + (absOff < 0.5 ? -24 * (1 - absOff * 2) : 14);
           const arcRot = off * degStep * 0.88;
-          const arcSc = Math.max(0.72, 1.04 - absOff * 0.088);
-          const arcOp = Math.max(0, 1.0 - Math.max(0, absOff - 0.15) * 0.19);
+          const arcSc = Math.max(0.72, 1.04 - absOff * 0.085);
+          const arcOp = Math.max(0, 1.0 - Math.max(0, absOff - 0.15) * 0.17);
 
           // Blend smoothly between Fan Deck & Arc Focus!
           let tx = fanX + (arcX - fanX) * m;
@@ -2253,12 +2253,12 @@
           let sc = fanSc + (arcSc - fanSc) * m;
           let op = fanOp + (arcOp - fanOp) * m;
 
-          // Subtle hover peek lift on neighbor cards!
+          // Clear hover peek lift on neighbor cards so clicking nearby cards feels effortless!
           if (!isDragging && hoveredCardIdx === i && absOff >= 0.45) {
-            ty -= 16;
-            tx += Math.sign(off) * 10;
-            sc += 0.03;
-            op = Math.min(1, op + 0.14);
+            ty -= 20;
+            tx += Math.sign(off) * 14;
+            sc += 0.04;
+            op = Math.min(1, op + 0.18);
           }
 
           // Edge fade for smooth infinite wraparound
@@ -2269,33 +2269,41 @@
           node.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
           node.style.opacity = op.toFixed(3);
           node.style.zIndex = String(Math.round(40 - absOff * 8));
-          node.style.pointerEvents = op > 0.15 ? "auto" : "none";
+          node.style.pointerEvents = op > 0.12 ? "auto" : "none";
         }
       }
 
       requestAnimationFrame(tickSpring);
     }
 
-    // Live 1:1 Pointer Drag + Momentum Throw
+    // Live 1:1 Pointer Drag + Effortless Tap/Click on Nearby Cards
+    let downCardEl = null;
+    let pointerCaptured = false;
     stageEl.addEventListener("pointerdown", (e) => {
       if (e.target.closest("button")) return;
+      downCardEl = e.target.closest(".deck-card");
       isDragging = true;
       dragMoved = false;
+      pointerCaptured = false;
       dragStartX = e.clientX;
       dragStartPos = pos;
       lastPointerX = e.clientX;
       lastPointerTime = performance.now();
       dragVelocity = 0;
       vel = 0;
-      stageEl.classList.add("is-dragging");
-      stageEl.setPointerCapture(e.pointerId);
     });
 
     stageEl.addEventListener("pointermove", (e) => {
       if (!isDragging || !stageList.length) return;
       const dx = e.clientX - dragStartX;
-      if (Math.abs(dx) > 6) dragMoved = true;
-      const pxPerCard = window.innerWidth < 640 ? 115 : 155;
+      if (!dragMoved && Math.abs(dx) > 6) {
+        dragMoved = true;
+        stageEl.classList.add("is-dragging");
+        try { stageEl.setPointerCapture(e.pointerId); pointerCaptured = true; } catch {}
+      }
+      if (!dragMoved) return;
+      // Short, effortless drag distance (follows your hand tightly!)
+      const pxPerCard = window.innerWidth < 640 ? 74 : 92;
       pos = dragStartPos - dx / pxPerCard;
 
       const now = performance.now();
@@ -2309,18 +2317,35 @@
       if (!isDragging) return;
       isDragging = false;
       stageEl.classList.remove("is-dragging");
-      try { stageEl.releasePointerCapture(e.pointerId); } catch {}
-      if (dragMoved) {
-        // Momentum throw!
-        const momentum = Math.max(-2.6, Math.min(2.6, dragVelocity * 4.5));
-        targetPos = Math.round(pos + momentum);
-        vel = dragVelocity * 0.55;
+      if (pointerCaptured) {
+        try { stageEl.releasePointerCapture(e.pointerId); } catch {}
+        pointerCaptured = false;
       }
+      if (dragMoved) {
+        // Responsive flick: even a quick light swipe advances cleanly!
+        let momentum = Math.max(-3.2, Math.min(3.2, dragVelocity * 3.2));
+        if (Math.abs(pos - dragStartPos) > 0.14 && Math.abs(pos - dragStartPos) < 0.5 && Math.abs(momentum) < 0.45) {
+          targetPos = Math.round(dragStartPos) + Math.sign(pos - dragStartPos);
+        } else {
+          targetPos = Math.round(pos + momentum);
+        }
+        vel = dragVelocity * 0.48;
+      } else if (downCardEl && stageList.length && e.type === "pointerup") {
+        // Crisp direct click on nearby card (or open modal if already center!)
+        const idx = Number(downCardEl.dataset.idx);
+        const off = shortestOffset(idx, targetPos, stageList.length);
+        if (Math.abs(off) < 0.15) {
+          openModal(downCardEl.dataset.id);
+        } else {
+          targetPos = Math.round(targetPos) + Math.round(off);
+        }
+      }
+      downCardEl = null;
     }
     stageEl.addEventListener("pointerup", endDrag);
     stageEl.addEventListener("pointercancel", endDrag);
 
-    // Click card: focus side card OR handle quick sound/expand buttons
+    // Quick sound/expand buttons inside cards
     stageEl.addEventListener("click", (e) => {
       const soundBtn = e.target.closest("[data-card-sound]");
       if (soundBtn) {
@@ -2344,33 +2369,25 @@
         openModal(expandBtn.dataset.cardExpand);
         return;
       }
-      if (dragMoved) return;
-      const card = e.target.closest(".deck-card");
-      if (!card || !stageList.length) return;
-      const idx = Number(card.dataset.idx);
-      const off = shortestOffset(idx, targetPos, stageList.length);
-      if (Math.abs(off) < 0.1) {
-        openModal(card.dataset.id);
-      } else {
-        targetPos = Math.round(targetPos) + Math.round(off);
-      }
     });
 
-    // Smooth Trackpad Horizontal & Wheel Scrubbing over Showcase Stage!
-    let wheelAccum = 0;
-    let wheelResetTimer = null;
+    // Direct 1:1 Trackpad & Mouse-Wheel Scrubbing (follows your fingers immediately + magnetic snap!)
+    let wheelSnapTimer = null;
     stageEl.addEventListener("wheel", (e) => {
       if (!stageList.length) return;
-      const primaryDelta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
-      if (Math.abs(primaryDelta) < 2) return;
+      const isHoriz = Math.abs(e.deltaX) > Math.abs(e.deltaY) * 0.7;
+      const primaryDelta = isHoriz ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
+      if (Math.abs(primaryDelta) < 1) return;
       e.preventDefault();
-      wheelAccum += primaryDelta;
-      if (Math.abs(wheelAccum) >= 48) {
-        stepDelta(wheelAccum > 0 ? 1 : -1);
-        wheelAccum = 0;
-      }
-      clearTimeout(wheelResetTimer);
-      wheelResetTimer = setTimeout(() => { wheelAccum = 0; }, 160);
+      // Directly scrub pos & targetPos so cards follow fingers immediately with minimal swipe!
+      const step = primaryDelta / 85;
+      pos += step;
+      targetPos = pos;
+      vel = 0;
+      clearTimeout(wheelSnapTimer);
+      wheelSnapTimer = setTimeout(() => {
+        targetPos = Math.round(pos);
+      }, 95);
     }, { passive: false });
 
     dotsEl.addEventListener("click", (e) => {

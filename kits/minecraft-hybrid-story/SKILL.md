@@ -1,11 +1,12 @@
 ---
 name: minecraft-hybrid-story-16x9
-description: Short-form (<50s) 16:9 60fps Minecraft Hybrid Storytelling Engine v3 in Remotion 4 + @remotion/three — calibrated from real in-game mods (skinlayers3d, cape-provider, iris, punchy, zoomify) with Bare-Bones daylight village & Villager ECU BokehPass DOF, White-Canvas Paper Slide 3x3 Crafting Grid UI, animated Boss-Death White-Smoke Tooltip (EN+TH LINESeedSansTH), deadpan two-lantern cabin staging, and Cherry Blossom Night Zoomify DOF Cut-In. MacBook & Windows ready.
+description: Short-form (<50s) 16:9 60fps Minecraft Hybrid Storytelling Engine v3.1 (Self-Contained) in Remotion 4 + @remotion/three — calibrated from real in-game mods (skinlayers3d, cape-provider, iris, punchy, zoomify) with Bare-Bones daylight village & Villager ECU BokehPass DOF, White-Canvas Paper Slide 3x3 Crafting Grid UI, animated Boss-Death White-Smoke Tooltip (EN+TH), deadpan two-lantern cabin staging, and Cherry Blossom Night Zoomify DOF Cut-In. 100% portable for MacBook & Windows.
+version: 3.1
 ---
 
-# minecraft-hybrid-story-16x9 (v3) — Short-Form (<50s) Minecraft Hybrid Story Engine (60fps)
+# minecraft-hybrid-story-16x9 (v3.1 Self-Contained) — Short-Form (<50s) Minecraft Hybrid Story Engine (60fps)
 
-ชุดเอนจินและ Starter Kit สำหรับสร้างคลิปเล่าเรื่องสั้น Minecraft ความยาวไม่เกิน 50 วินาที (16:9 60fps) ด้วย Remotion 4 + `@remotion/three` + Three.js ที่จูนจากคลิปในเกมจริงและม็อด 5 ตัว (`skinlayers3d`, `cape-provider`, `iris`, `punchy`, `zoomify`) พร้อมเปิดทำต่อได้ทันทีทั้งบน MacBook (macOS) และ Windows
+ชุดสกิลและเอนจินแบบ **จบในไฟล์เดียว (Self-Contained)** สำหรับสร้างคลิปเล่าเรื่องสั้น Minecraft ความยาวไม่เกิน 50 วินาที (16:9 60fps) ด้วย Remotion 4 + `@remotion/three` + Three.js ที่จูนจากคลิปในเกมจริงและม็อด 5 ตัว (`skinlayers3d`, `cape-provider`, `iris`, `punchy`, `zoomify`) ลูกค้าโหลดไปสร้างโปรเจกต์ใหม่และเรนเดอร์ได้ทันทีทั้งบน **macOS (MacBook)** และ **Windows** โดยไม่ต้องมีโฟลเดอร์ต้นฉบับจากเครื่องอื่น
 
 ---
 
@@ -49,23 +50,69 @@ description: Short-form (<50s) 16:9 60fps Minecraft Hybrid Storytelling Engine v
 
 ---
 
-## 4. วิธีดึงไปทำต่อบน MacBook ทันที (ไม่ต้องจูนใหม่)
+## 4. วิธีสร้างโปรเจกต์ใหม่แบบ Standalone (macOS & Windows — ไม่อิงไฟล์ภายนอก)
 
+### 4.1 สร้างโปรเจกต์และติดตั้งแพ็กเกจเฉพาะในโปรเจกต์ (ห้ามลง global เงียบๆ)
 ```bash
-cd ~/video-style-catalog && git pull
-mkdir -p ~/.agents/skills/minecraft-hybrid-story-16x9
-cp kits/minecraft-hybrid-story/SKILL.md ~/.agents/skills/minecraft-hybrid-story-16x9/SKILL.md
-cp -R kits/minecraft-hybrid-story/remotion-src ~/my-mc-hybrid-story
-cd ~/my-mc-hybrid-story && npm install
+mkdir my-mc-hybrid-story && cd my-mc-hybrid-story
+npm init -y
+npm install react react-dom remotion @remotion/cli @remotion/three three @react-three/fiber
+npm install -D typescript @types/react @types/three
+```
+- **ฟอนต์ไทย:** ใช้ `LINESeedSansTH` หากมีในเครื่อง หรือโหลด **Noto Sans Thai Bold** จาก Google Fonts อัตโนมัติ (แจ้งผู้ใช้เมื่อใช้ฟอนต์สำรอง)
+- **เสียง SFX (`scripts/generate_sfx.mjs`):** หากผู้ใช้ไม่ได้ส่งไฟล์เสียง Mojang มา ให้สังเคราะห์ Procedural UI Click / Sword Crit / Smoke Poof / Beacon Hum ด้วย Node/Python (48kHz WAV, peak `< -1.5 dBFS`) เพื่อไม่ให้ติดไฟล์หาย
+
+### 4.2 โครงสร้างไฟล์หลัก + ค่า Shader/UI ที่ล็อกไว้แล้ว
+```tsx
+// remotion.config.ts — Cross-Platform Auto-Chrome (macOS & Windows)
+import { Config } from "@remotion/cli/config";
+import fs from "node:fs";
+Config.setVideoImageFormat("jpeg");
+const chromePaths = [
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe",
+];
+const found = chromePaths.find((p) => fs.existsSync(p));
+if (found) Config.setBrowserExecutable(found);
+```
+
+```ts
+// src/data/storySpec.ts — Portable 6-Beat Blueprint Schema (<50s @ 60fps)
+export interface HybridStorySpec {
+  fps: 60;
+  width: 1920;
+  height: 1080;
+  titleEn: string;
+  titleTh: string;
+  craftingRecipe: (string | null)[]; // 9 slots (3x3) -> resultItem
+  resultItem: string;
+  beats: {
+    villageIntroFrames: number;   // Beat 1A+1B (FOV 28->25 Villager ECU BokehPass)
+    craftingSlideFrames: number;  // Beat 2 (Paper Slide #F6F5F0 + 3x3 crispEdges SVG)
+    bossTooltipFrames: number;    // Beat 3 (Tooltip #100010/#5000FF + 16 white smoke puffs)
+    cabinStagingFrames: number;   // Beat 4 (Red underlit reveal + symmetric lantern cabin)
+    cherryZoomifyFrames: number;  // Beat 5 (Bloom threshold >= 1.08 + FOV 44->29 + HoppingChicken3D)
+    outroCardFrames: number;      // Beat 6 (Minimal Paper Outro)
+  };
+}
+```
+- **กฎ Post-Processing (`EffectComposer`):** ตั้ง `UnrealBloomPass` ที่ `threshold >= 1.08`, `strength: 0.22–0.32`, `radius: 0.42` + `BokehPass` เปิดเฉพาะ Beat 1B และ Beat 5 (คำนวณ `focus = distance(camPos, targetHead)` อัตโนมัติ)
+- **กฎ Pixel UI (`CraftingGridUI` & `BossDeathTooltip`):** ใช้ SVG `shapeRendering="crispEdges"`, กรอบ Tooltip สี `#100010` ขอบไล่เฉด `#5000FF → #28007F`, และอนิเมชันสไลด์กระดาษด้วย `spring({ fps: 60, config: { damping: 16, stiffness: 200 } })`
+
+### 4.3 คำสั่งตรวจ QA & เรนเดอร์ (macOS & Windows)
+```bash
+npx tsc --noEmit
 npx remotion bundle src/index.ts --out-dir=out/bundle
 npx remotion still out/bundle MinecraftHybridStory60fps out/qa_check.png --frame=1345 --gl=angle
-npx remotion render out/bundle MinecraftHybridStory60fps out/final_60fps.mp4 --gl=angle --codec=h264 --crf=18
+npx remotion render out/bundle MinecraftHybridStory60fps out/final_60fps.mp4 --gl=angle --codec=h264 --crf=18 --pixel-format=yuv420p
 ```
+> **Windows:** ใช้ `npx.cmd` หรือ `.\node_modules\.bin\remotion.cmd` พร้อม `--gl=angle`
 
 ---
 
 ## 5. คำสั่งเรียกใช้งานด่วน (Prompt Template)
 
 ```text
-ใช้สกิล minecraft-hybrid-story-16x9 (v3: 3D Skin Layers + Cape + Iris/Bare-Bones + BokehPass DOF + Zoomify + Punchy) สร้างคลิปเล่าเรื่องสั้น Minecraft ไม่เกิน 50 วินาที (16:9 60fps Remotion + @remotion/three) จาก Starter Kit kits/minecraft-hybrid-story/remotion-src/ ผสมหมู่บ้านกลางวัน + โคลสอัปชัดตื้น -> สไลด์กระดาษขาวเข้า Crafting 3×3 และ Tooltip บอสระเบิดควันขาว -> ซีนหน้าบ้านตะเกียงคู่ -> ป่าซากุระ Zoomify DOF เปิดลำแสง Beacon พร้อมตรวจ Visual QA ด้วย npx remotion still ครบทั้ง 6 ช่วงก่อนเรนเดอร์ไฟล์จริง เรื่อง: "<หัวข้อหรือไอเทม/สูตรคราฟต์ที่ต้องการ>"
+ใช้สกิล minecraft-hybrid-story-16x9 (v3.1 Self-Contained: 3D Skin Layers + Cape + Iris/Bare-Bones + BokehPass DOF + Zoomify + Punchy) สร้างคลิปเล่าเรื่องสั้น Minecraft ไม่เกิน 50 วินาที (16:9 60fps Remotion + @remotion/three) แบบ Standalone ผสมหมู่บ้านกลางวัน + โคลสอัปชัดตื้น -> สไลด์กระดาษขาวเข้า Crafting 3×3 และ Tooltip บอสระเบิดควันขาว -> ซีนหน้าบ้านตะเกียงคู่ -> ป่าซากุระ Zoomify DOF เปิดลำแสง Beacon พร้อมตรวจ Visual QA ด้วย npx remotion still ครบทั้ง 6 ช่วงและเรนเดอร์ H.264 yuv420p เรื่อง: "<หัวข้อหรือไอเทม/สูตรคราฟต์ที่ต้องการ>"
 ```

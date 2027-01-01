@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01 21:27",
+  "updatedAt": "2027-01-01 23:24",
   "count": 19,
   "items": [
     {
@@ -13,8 +13,10 @@
     {
       "id": "ig-edit",
       "filename": "ig-edit.md",
-      "bytes": 3807,
-      "sources": []
+      "bytes": 24297,
+      "sources": [
+        "ig-edit"
+      ]
     },
     {
       "id": "ai-bento-popout-60fps",
@@ -27,7 +29,7 @@
     {
       "id": "minecraft-hybrid-story-16x9",
       "filename": "minecraft-hybrid-story-16x9.md",
-      "bytes": 17199,
+      "bytes": 19487,
       "sources": [
         "minecraft-hybrid-story"
       ]
@@ -35,7 +37,7 @@
     {
       "id": "minecraft-remotion-bsl-replica-16x9",
       "filename": "minecraft-remotion-bsl-replica-16x9.md",
-      "bytes": 13771,
+      "bytes": 13957,
       "sources": [
         "minecraft-remotion-bsl-replica"
       ]
@@ -43,7 +45,7 @@
     {
       "id": "minecraft-3char-cinema-16x9",
       "filename": "minecraft-3char-cinema-16x9.md",
-      "bytes": 14735,
+      "bytes": 18120,
       "sources": [
         "minecraft-3char-cinema-16x9"
       ]
@@ -51,7 +53,7 @@
     {
       "id": "minecraft-vertical-1m-zombie",
       "filename": "minecraft-vertical-1m-zombie.md",
-      "bytes": 40097,
+      "bytes": 42250,
       "sources": [
         "minecraft-vertical-1m-zombie"
       ]
@@ -67,7 +69,7 @@
     {
       "id": "minecraft-horizontal-16x9",
       "filename": "minecraft-horizontal-16x9.md",
-      "bytes": 26522,
+      "bytes": 28065,
       "sources": [
         "minecraft-horizontal-16x9"
       ]
@@ -99,23 +101,23 @@
     {
       "id": "tiktok-mode-a",
       "filename": "tiktok-mode-a.md",
-      "bytes": 23242,
+      "bytes": 11655,
       "sources": [
-        "tiktok-workflow"
+        "tiktok-workflow-portable"
       ]
     },
     {
       "id": "tiktok-mode-b",
       "filename": "tiktok-mode-b.md",
-      "bytes": 23364,
+      "bytes": 11761,
       "sources": [
-        "tiktok-workflow"
+        "tiktok-workflow-portable"
       ]
     },
     {
       "id": "tiktok-mode-b-v4",
       "filename": "tiktok-workflow-mode-b-v4.md",
-      "bytes": 15479,
+      "bytes": 16410,
       "sources": [
         "tiktok-workflow-mode-b-v4"
       ]
@@ -123,7 +125,7 @@
     {
       "id": "clay-visual-explainer",
       "filename": "clay-visual-explainer.md",
-      "bytes": 17038,
+      "bytes": 18762,
       "sources": [
         "clay-visual-explainer"
       ]
@@ -131,7 +133,7 @@
     {
       "id": "tiktok-mode-b-v6",
       "filename": "tiktok-workflow-mode-b-v6.md",
-      "bytes": 17844,
+      "bytes": 17441,
       "sources": [
         "tiktok-workflow-mode-b-v6"
       ]
@@ -139,7 +141,7 @@
     {
       "id": "tiktok-mode-b-v5",
       "filename": "tiktok-workflow-mode-b-v5.md",
-      "bytes": 16994,
+      "bytes": 15728,
       "sources": [
         "tiktok-workflow-mode-b-v5"
       ]
@@ -147,9 +149,9 @@
     {
       "id": "tiktok-mode-b-v2-hookmix",
       "filename": "tiktok-mode-b-v2-hookmix.md",
-      "bytes": 24213,
+      "bytes": 12141,
       "sources": [
-        "tiktok-workflow"
+        "tiktok-workflow-portable"
       ]
     }
   ]

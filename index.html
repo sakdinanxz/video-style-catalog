@@ -1400,28 +1400,28 @@
         skill: "ai-motion",
         skillLabel: "ig-edit",
         skillClass: "skill-motion",
-        badge: "9:16 AE Camera Minimal",
+        badge: "9:16 AE Camera Minimal v2.0",
         hot: true,
-        title: "ig-edit กล้องซูมมินิมอล 60fps",
+        title: "ig-edit กล้องซูมมินิมอล 60fps (v2.0 Self-Contained)",
         ratio: "9:16",
         ratios: ["9:16"],
-        engine: "HyperFrames + GSAP + RVM Matting · 60fps",
-        desc: "งานตัดต่อพูดหน้ากล้องแนวเรียบ ใช้กล้องเสมือนซูมเข้า-ออกสลับภาพแทรกเต็มจอ มีเพลง Funk Groove กับซาวด์เอฟเฟกต์เบาๆ 15 เสียง",
-        bestFor: "คลิป IG Reels หรือ TikTok สายสอน AI เทค หรือเล่าเรื่องที่เน้นอ่านง่ายและไม่ใส่เอฟเฟกต์เยอะ",
+        engine: "HyperFrames + GSAP + RVM ONNX Matting · 60fps",
+        desc: "งานตัดต่อพูดหน้ากล้องแนวเรียบแบบ Self-Contained ใช้กล้องเสมือน (#ae-cam) ซูมเข้า-ออกสลับภาพแทรกเต็มจอ 3 ธีม พร้อมสคริปต์ RVM ONNX หัวทะลุกรอบ และสคริปต์สังเคราะห์เพลง Funk Groove + SFX มินิมอล 15 เสียงครบจบในไฟล์เดียว (Mac & Windows)",
+        bestFor: "คลิป IG Reels หรือ TikTok สายสอน AI เทค หรือเล่าเรื่องที่เน้นอ่านง่าย ลูกค้าโหลดไฟล์ .md เดียวไปรันได้ทันที",
         colors: ["#0084FF", "#163F7A", "#632225", "#F6F7F9", "#111827"],
         features: [
-          "กล้องเสมือน (#ae-cam) ซูมเข้า 1.24–1.28x ไปที่กราฟิกด้านบนแล้วดึงกลับมาหน้าคนพูด พร้อมแพนตามจุดที่พูดถึงทีละจุด",
-          "สลับ 3 มุมภาพตลอดคลิป: กรอบคนพูดแบบหัวล้นขอบบน, ภาพแทรกเต็มจอ (พื้นตารางขาว, น้ำเงิน #163F7A, แดงเข้ม #632225), และมุมคนพูดเต็มจอ",
-          "ซับ LINESeedTH แบบเลื่อนขึ้นจากเบลอ วางหลบหน้าคนพูดและเสื้อผ้าอัตโนมัติตาม 4 โซนภาพ",
-          "เพลงพื้นหลัง Funk Groove ที่คัดย่านเสียงพูด 2.2kHz (volume 0.30) คู่กับ SFX 15 เสียงที่ตรงจังหวะคัตและคลิก",
-          "ใช้งานผ่าน ~/.agents/skills/ig-edit/SKILL.md โดยมีไฟล์เพลงและ SFX เก็บไว้ในโฟลเดอร์สกิล"
+          "กล้องเสมือน (#ae-cam) ซูมเข้า 1.24–1.28x ไปที่กราฟิกด้านบนแล้วดึงกลับมาหน้าคนพูด พร้อมโค้ด HTML/CSS/GSAP สำเร็จรูปในไฟล์เดียว",
+          "สลับ 3 มุมภาพตลอดคลิป: กรอบคนพูดแบบหัวทะลุขอบบน (มีสคริปต์ RVM ONNX rvm_matte.py ในตัว + fallback ขอบมนคลีน), ภาพแทรกเต็มจอ 3 ธีม (#F6F7F9 / #163F7A / #632225), และมุมคนพูดเต็มจอ",
+          "ซับ LINESeedTH (พร้อม fallback Noto Sans Thai) แบบเลื่อนขึ้นจากเบลอ วางหลบหน้าคนพูดและเสื้อผ้าอัตโนมัติตาม 4 โซนภาพ",
+          "มีสคริปต์ Python (gen_ig_audio.py) สังเคราะห์เพลง Funk Groove (EQ หลบเสียงพูด 2.2kHz) + SFX มินิมอล 15 เสียงในเครื่องทันที ไม่ง้อไฟล์เสียงภายนอก",
+          "ครบขั้นตอน Whisper word-sync + FFmpeg 10ms acrossfade + -14 LUFS + HyperFrames QA Check ใช้ได้ทั้ง MacBook และ Windows"
         ],
         specs: [
-          "1080×1920 (9:16) · 60fps · H.264 CRF 16 · AAC 48kHz -14 LUFS",
-          "โทนสี: #0084FF, #163F7A, #632225, #F6F7F9, #111827",
-          "Skill: ~/.agents/skills/ig-edit/SKILL.md"
+          "1080×1920 (9:16) · 60fps · H.264 CRF 16 yuv420p · AAC 48kHz -14 LUFS",
+          "Self-Contained Kit v2.0: #ae-cam Blueprint + RVM ONNX Script + Procedural Funk BGM & 15 SFX + 4-Zone Blur-Fade Subtitles",
+          "Skill: ~/.agents/skills/ig-edit/SKILL.md (สำเนาใน repo: skills/ig-edit/)"
         ],
-        prompt: "ใช้สกิล ig-edit ตัดคลิป \"<พาธไฟล์วิดีโอ.mp4>\" สไตล์มินิมอล 9:16 60fps กล้อง AE ซูมเข้า-ออกโฟกัสโมชั่นด้านบน สลับ Full-Canvas Motion Inserts + เพลงพื้นหลัง Funk Groove + SFX มินิมอล + ซับเบลอเฟดไม่ทับหน้าครับ",
+        prompt: "ใช้สกิล ig-edit (v2.0 Self-Contained) ตัดคลิป \"<พาธไฟล์วิดีโอ.mp4>\" สไตล์มินิมอล 9:16 60fps: 1) ถอดเสียง Whisper + ตัดเดดแอร์ acrossfade 10ms + -14 LUFS 2) รันสคริปต์ RVM ONNX (rvm_matte.py) ไดคัตหัวทะลุกรอบ + รัน gen_ig_audio.py สร้างเพลง Funk Groove (EQ 2.2kHz) และ SFX มินิมอล 15 เสียง 3) ใช้กล้องเสมือน AE (#ae-cam) ซูมเข้า-ออกโฟกัสโมชั่นด้านบน สลับ Full-Canvas Motion Inserts 3 ธีม + ซับเบลอเฟด 4 โซนไม่ทับหน้า 4) ตรวจ hyperframes check + snapshot 6 จุดก่อนเรนเดอร์ 60fps ครับ",
         previewHtml: `
           <div class="pv-video-wrap" oncontextmenu="return false">
             <video src="media/ig_edit_9x16_preview.mp4" poster="media/ig_edit_9x16_poster.jpg" autoplay loop muted playsinline preload="metadata" controlsList="nodownload" disablePictureInPicture></video>
@@ -1466,34 +1466,34 @@
         skill: "minecraft-sammy",
         skillLabel: "minecraft-hybrid-story-16x9",
         skillClass: "skill-motion",
-        badge: "16:9 Hybrid Story v3",
+        badge: "16:9 Hybrid Story v3.1",
         hot: true,
         title: "เล่าเรื่องสั้น Minecraft (<50 วิ + Crafting + @lumibon)",
         ratio: "16:9",
         ratios: ["16:9"],
         engine: "Remotion 4 + @remotion/three + BokehPass DOF · 60fps",
-        desc: "คลิปเล่าเรื่องสั้น 6 ช่วง (<50 วิ) จูนจากม็อด 3D Skin Layers, Cape, Iris, Punchy และ Zoomify: หมู่บ้านกลางวัน + โคลสอัปชัดตื้น + กระดาษขาว Crafting 3×3 & บอสควันขาว + ซีนหน้าบ้านตะเกียงคู่ + ป่าซากุระเปิด Beacon พร้อมไก่เกาะหัว",
-        bestFor: "คลิปเล่าเรื่องสั้นหรืออธิบายไอเทม Minecraft 16:9 ที่สลับฉาก 3D ชัดตื้นสไตล์คลิปเกมจริงกับ UI บนกระดาษขาว มี Starter Kit v3 พร้อมใช้ต่อบน MacBook",
+        desc: "คลิปเล่าเรื่องสั้น 6 ช่วง (<50 วิ) แบบ Self-Contained จูนจากม็อด 3D Skin Layers, Cape, Iris, Punchy และ Zoomify: หมู่บ้านกลางวัน + โคลสอัปชัดตื้น + กระดาษขาว Crafting 3×3 & บอสควันขาว + ซีนหน้าบ้านตะเกียงคู่ + ป่าซากุระเปิด Beacon พร้อมรัน Standalone ทั้ง MacBook & Windows",
+        bestFor: "คลิปเล่าเรื่องสั้นหรืออธิบายไอเทม Minecraft 16:9 ที่สลับฉาก 3D ชัดตื้นสไตล์คลิปเกมจริงกับ UI บนกระดาษขาว ลูกค้าโหลดไฟล์ .md เดียวไปสร้างโปรเจกต์ได้ทันที",
         colors: ["#52A826", "#5CECE6", "#5000FF", "#F5B0CE", "#F6F5F0"],
         features: [
           "โครง 6 ช่วงในคลิปเดียว (26–48 วิ, 60fps): 1) หมู่บ้านกลางวัน + ลุงวิลลาเจอร์ ECU ชัดตื้น 2) สไลด์กระดาษขาวเข้า Crafting 3×3 3) Tooltip บอส Wither ระเบิดควันขาว 4) ซีนแสงส้มใต้คางต่อด้วยมุมกว้างหน้าบ้านตะเกียงคู่ 5) ป่าซากุระเปิด Beacon + ไก่เกาะหัว 6) การ์ดปิดท้าย",
-          "ตัวละคร 3D Skin Layers + ผ้าคลุม + สีหน้า (HybridProps3D.tsx, StoryCharacters3D.tsx): แว่นก๊อกเกิล เสื้อกั๊ก เนกไท ปลายแขนเสื้อ และจมูกวิลลาเจอร์ยื่นนูนรับเงาจริง, ผ้าคลุม 2 ท่อนลาย Beacon เต็มผืน, ลูกตากลอกซ้าย-ขวา-ขึ้นได้ และคิ้ว 3 มิติขยับแยก",
-          "แสงสีและกล้องจูนจากคลิปในเกมจริง (VillageRaidIntro3D.tsx, CabinStaging3D.tsx, LumibonCutIn3D.tsx): กลางวันฟ้าใส #447CD0 + เมฆบล็อก 3D + แดด 45° เงาชัด, กลางคืนป่าซากุระชมพู + แสงตะเกียงส้ม #FF9C38 ข้างแก้ม, กล้อง Zoomify (FOV 48->33 / 44->29) และ BokehPass ชัดตื้นล็อกโฟกัสที่หน้าตัวละคร + UnrealBloomPass threshold 1.08",
-          "หน้า Crafting 3×3 และ Tooltip ภาษาอังกฤษ+ไทย (CraftingGridUI.tsx, BossDeathTooltip.tsx): ไอเทม SVG พิกเซล 16×16 ตรงสูตรเกมจริง, คำอธิบายไทยฟอนต์ LINESeedSansTH พร้อมแอนิเมชันบอส Wither โดนฟัน ล้มเอียง 90° ระเบิดควันขาว 16 ก้อนแล้วดรอป Nether Star กับ XP Orbs",
-          "แก้บท สูตรคราฟต์ และมอนสเตอร์ได้ใน storySpec.ts พร้อมสคริปต์สร้างเสียง SFX (generate_sfx.mjs), ภาพเทียบ visual_diff_game_vs_v3.jpg และ remotion.config.ts แยก macOS กับ Windows ใน kits/minecraft-hybrid-story/"
+          "ตัวละคร 3D Skin Layers + ผ้าคลุม 2 ท่อน + ลูกตากลอกและคิ้ว 3 มิติขยับแยกได้ รับเงาตกทอดจริง",
+          "แสงสีและกล้องจูนจากคลิปในเกมจริง: กลางวันฟ้าใส #447CD0 + แดด 45°, กลางคืนป่าซากุระชมพู + แสงตะเกียงส้ม #FF9C38, กล้อง Zoomify (FOV 44->29) และ BokehPass + UnrealBloomPass (threshold >= 1.08)",
+          "หน้า Crafting 3×3 พิกเซลคม (crispEdges SVG) + Tooltip ขอบม่วงคู่ภาษาอังกฤษ+ไทย (LINESeedSansTH / fallback Noto Sans Thai) พร้อมบอสระเบิดควันขาว 16 ก้อน",
+          "v3.1 Self-Contained: ฝังคำสั่งสร้างโปรเจกต์ Standalone, remotion.config.ts ตรวจหา Chrome อัตโนมัติทั้ง macOS/Windows, โครงสร้าง storySpec.ts และแนวทาง Procedural SFX ครบในไฟล์เดียว"
         ],
         specs: [
-          "1280×720 / 1920×1080 (16:9) · 60fps · H.264 CRF 18 · Remotion 4 + @remotion/three + Three.js 0.169 (BokehPass + UnrealBloomPass)",
-          "Starter Kit v3: kits/minecraft-hybrid-story/ (remotion-src/, SKILL.md, generate_sfx.mjs, visual_diff_game_vs_v3.jpg, qa-stills/)",
+          "1280×720 / 1920×1080 (16:9) · 60fps · H.264 yuv420p CRF 18 · Remotion 4 + @remotion/three + Three.js",
+          "Self-Contained v3.1 (MacBook & Windows): Standalone Setup + storySpec.ts + Cross-Platform remotion.config.ts + 6-Frame QA Gate",
           "ตรวจ npx tsc --noEmit และเรนเดอร์ภาพนิ่ง QA 6 จุดด้วย npx remotion still เทียบแสง สี และสระไทยก่อนเรนเดอร์จริง"
         ],
-        prompt: `ใช้สกิล minecraft-hybrid-story-16x9 (v3: 3D Skin Layers + Cape + Iris/Bare-Bones + BokehPass DOF + Zoomify + Punchy) สร้างคลิปเล่าเรื่องสั้น Minecraft ไม่เกิน 50 วินาที (16:9 60fps Remotion + @remotion/three) จาก Starter Kit kits/minecraft-hybrid-story/remotion-src/:
-1. Beat 1 (Village Daylight + ECU DOF): ฉากหมู่บ้านกลางวันฟ้าใส #447CD0 + เมฆบล็อก 3D + ต้นไม้ขั้นบันได + แดด 45° เงาชัด (VillageRaidIntro3D.tsx) แล้วตัดเข้าโคลสอัปชัดตื้น (BokehPass) โชว์ลูกตากลอกและเงาพาดหน้า
-2. Beat 2 (White Paper Slide + Crafting 3×3): สไลด์กระดาษขาว (#F6F5F0) โชว์ตาราง Crafting 3×3 พิกเซลคม วางไอเทมตรงสูตรเกมจริงทีละช่อง (หัวข้อ UI & ชื่อไอเทมภาษาอังกฤษ)
-3. Beat 3 (Animated Boss-Death Tooltip): เคอร์เซอร์ชี้ไอเทมหลัก เปิดกล่อง Tooltip ขอบม่วงคู่ คำอธิบายภาษาไทยฟอนต์ LINESeedSansTH พร้อม Mini-Stage บอสโดนฟัน ล้มเอียง 90° ระเบิดควันขาว 16 ก้อนดรอปไอเทม + XP Orbs
-4. Beat 4 (Night Staging): เปิดด้วยมุมเงยแสงส้มใต้คางแล้วตัดเข้ามุมกว้างสมมาตรหน้าบ้านไม้ตะเกียงคู่ (CabinStaging3D.tsx)
-5. Beat 5 (Cherry Night Cut-In + Zoomify DOF): ป่าซากุระชมพูกลางคืน + แสงตะเกียงส้มข้างแก้ม + UnrealBloomPass threshold 1.08 + กล้อง Zoomify บีบระยะเข้าโคลสอัปชัดตื้นพร้อมตัวละคร 3D Skin Layers, ผ้าคลุม, ลูกตาขยับ และกิมมิกปิดท้าย (LumibonCutIn3D.tsx)
-6. ทำ Visual QA ด้วย npx remotion still ครบทั้ง 6 ช่วง (สระไทยไม่แหว่ง / สูตร 3×3 ตรง / แสงไม่ขาวโพลน / โฟกัส BokehPass ชัดที่หน้า) ก่อนเรนเดอร์ 60fps MP4 เรื่อง: "<ใส่ชื่อเรื่อง / สูตรคราฟต์ / มอนสเตอร์ที่ต้องการ>"`,
+        prompt: `ใช้สกิล minecraft-hybrid-story-16x9 (v3.1 Self-Contained: 3D Skin Layers + Cape + Iris/Bare-Bones + BokehPass DOF + Zoomify + Punchy) สร้างคลิปเล่าเรื่องสั้น Minecraft ไม่เกิน 50 วินาที (16:9 60fps Remotion + @remotion/three) แบบ Standalone:
+1. Beat 1 (Village Daylight + ECU DOF): ฉากหมู่บ้านกลางวันฟ้าใส #447CD0 + เมฆบล็อก 3D + ต้นไม้ขั้นบันได + แดด 45° เงาชัด แล้วตัดเข้าโคลสอัปชัดตื้น (BokehPass) โชว์ลูกตากลอกและเงาพาดหน้า
+2. Beat 2 (White Paper Slide + Crafting 3×3): สไลด์กระดาษขาว (#F6F5F0) โชว์ตาราง Crafting 3×3 พิกเซลคม วางไอเทมตรงสูตรเกมจริงทีละช่อง
+3. Beat 3 (Animated Boss-Death Tooltip): เคอร์เซอร์ชี้ไอเทมหลัก เปิดกล่อง Tooltip ขอบม่วงคู่ คำอธิบายภาษาไทยพร้อม Mini-Stage บอสโดนฟัน ล้มเอียง 90° ระเบิดควันขาว 16 ก้อนดรอปไอเทม + XP Orbs
+4. Beat 4 (Night Staging): เปิดด้วยมุมเงยแสงส้มใต้คางแล้วตัดเข้ามุมกว้างสมมาตรหน้าบ้านไม้ตะเกียงคู่
+5. Beat 5 (Cherry Night Cut-In + Zoomify DOF): ป่าซากุระชมพูกลางคืน + แสงตะเกียงส้มข้างแก้ม + UnrealBloomPass threshold 1.08 + กล้อง Zoomify บีบระยะเข้าโคลสอัปชัดตื้นพร้อมตัวละคร 3D Skin Layers, ผ้าคลุม และกิมมิกปิดท้าย
+6. ทำ Visual QA ด้วย npx remotion still ครบทั้ง 6 ช่วงก่อนเรนเดอร์ H.264 yuv420p 60fps MP4 เรื่อง: "<ใส่ชื่อเรื่อง / สูตรคราฟต์ / มอนสเตอร์ที่ต้องการ>"`,
         previewHtml: `
           <div class="pv-video-wrap" oncontextmenu="return false">
             <video src="media/mc_hybrid_story_preview.mp4" poster="media/mc_hybrid_story_poster.jpg" autoplay loop muted playsinline preload="metadata" controlsList="nodownload" disablePictureInPicture></video>
@@ -1505,42 +1505,28 @@
         skill: "minecraft-sammy",
         skillLabel: "minecraft-remotion-bsl-replica-16x9",
         skillClass: "skill-motion",
-        badge: "16:9 Remotion BSL",
+        badge: "16:9 Remotion BSL v2.0",
         hot: true,
-        title: "โคลนคลิป Minecraft 3D BSL (Remotion)",
+        title: "โคลนคลิป Minecraft 3D BSL (Remotion v2.0)",
         ratio: "16:9",
         ratios: ["16:9"],
         engine: "Remotion 4 + @remotion/three + BSL Shader · 60fps",
-        desc: "ชุดแกะคลิป Minecraft 3D ด้วย Remotion และ Three.js จูนค่าแสง BSL, ตัวละครงอข้อต่อได้จริง และมีขั้นตอนเทียบภาพ Visual Diff ก่อนเรนเดอร์",
-        bestFor: "งานแกะคลิป Minecraft 3D แนวนอน 16:9 ที่ต้องวัดตำแหน่งกล้อง สเกล และเวลาลง spec.json แล้วทำซ้ำให้ใกล้ต้นฉบับที่สุด",
+        desc: "ชุดแกะคลิป Minecraft 3D ด้วย Remotion และ Three.js แบบ Self-Contained ฝังค่าแสง BSL, ฟังก์ชันเจน Procedural PBR Edge-AO, ตัวละครงอข้อต่อได้จริง และขั้นตอนเทียบภาพ Visual Diff ก่อนเรนเดอร์ (Mac & Windows)",
+        bestFor: "งานแกะคลิป Minecraft 3D แนวนอน 16:9 ที่ต้องวัดตำแหน่งกล้อง สเกล และเวลาลง spec.json แล้วทำซ้ำให้ใกล้ต้นฉบับที่สุดโดยไม่ต้องพึ่งโฟลเดอร์ภายนอก",
         colors: ["#5578B5", "#01E5F5", "#FFA033", "#72B64F", "#4B285C"],
         features: [
-          "แตกเฟรมต้นฉบับทุก 0.50 วิช่วง 0–12 วิแรกด้วย watch หรือ rea-video แล้วจดเวลา พิกัด % ขนาด px สี Hex และระยะกล้องลง spec.json",
-          "ตัวละครงอข้อต่อได้ (ArticulatedRigs.tsx): ไก่งอเข่าวิ่งและก้มจิกเมล็ด, ซอมบี้จิ๋วงอศอกและปรับองศาจับดาบพร้อมคิ้วนูน 3 มิติ, Steve และ Adult Zombie",
-          "ชุดแสง BSL จูนไว้ใน UltraShaderPipeline.tsx: EffectComposer + UnrealBloomPass (threshold 1.02), เงา PCFSoftShadowMap 2048px, PBR bumpMap + Edge AO และน้ำ MeshPhysicalMaterial",
+          "แตกเฟรมต้นฉบับทุก 0.50 วิช่วง 0–12 วิแรกด้วย watch หรือ ffprobe/ffmpeg มาตรฐาน แล้วจดเวลา พิกัด % ขนาด px สี Hex และระยะกล้องลง spec.json",
+          "ตัวละครงอข้อต่อ 2 ท่อนได้จริง (ArticulatedRigs): เข่า-ศอก-คอ-ปีกไก่งอวิ่งได้, ซอมบี้จิ๋วปรับองศาจับดาบพร้อมคิ้วนูน 3 มิติ, Steve และ Adult Zombie",
+          "ฝังค่าแสง BSL + โค้ดเจน Procedural 16×16 PBR Edge-AO + bumpMap ในไฟล์เดียว: UnrealBloomPass (threshold 1.02), เงา PCFSoftShadowMap 2048px และน้ำ MeshPhysicalMaterial",
           "หญ้าสูงและดอกไม้แบบ Alpha-Cutout (alphaTest 0.45) กับฝุ่นหลังเท้า DustPuffTrail ตอนวิ่งและเบรก",
-          "เก็บซอร์สโค้ด Remotion และ remotion.config.ts แยก macOS/Windows ไว้ครบใน kits/minecraft-remotion-bsl-replica/"
+          "v2.0 Self-Contained: สร้างโปรเจกต์ใหม่แบบ Standalone ได้ทันทีทั้ง MacBook และ Windows พร้อมเรนเดอร์ H.264 yuv420p"
         ],
         specs: [
-          "1280×720 / 1920×1080 (16:9) · 60fps · H.264 CRF 18 · Remotion 4 + @remotion/three + Three.js 0.169",
-          "Starter Kit: kits/minecraft-remotion-bsl-replica/ (remotion-src/, SKILL.md, spec.json, visual_diff)",
+          "1280×720 / 1920×1080 (16:9) · 60fps · H.264 yuv420p CRF 18 · Remotion 4 + @remotion/three + Three.js",
+          "Self-Contained v2.0: Standalone Bootstrap + Procedural PBR Edge-AO Code + BSL HDR Lock + Cross-Platform Auto-Chrome",
           "เรนเดอร์ภาพนิ่งด้วย npx remotion still อย่างน้อย 5–8 จุดเทียบกับต้นฉบับก่อนเรนเดอร์ MP4"
         ],
-        prompt: `<ลิงก์หรือพาธคลิปต้นฉบับ> # กฎการแกะคลิปและสร้างซ้ำด้วยชุด minecraft-remotion-bsl-replica-16x9 (Strict Video Replication Rules)
-
-## 1. การวิเคราะห์ต้นฉบับ (watch / rea-video -> spec.json)
-- ห้ามเดาหรือบรรยายลอยๆ: แตกเฟรมทุก 0.50s ช่วง Hook (0-12 วิ) และจุดเปลี่ยนฉากสำคัญ แล้วถอดค่าตัวเลขจริงลง spec.json (Timing ทศนิยม 2 ตำแหน่ง, พิกัด X/Y %, ขนาด px, รหัสสี Hex จริง, Motion ค่าเริ่ม->จบ + easing)
-
-## 2. เครื่องมือและเอนจิน (Tech Stack Lock — ไม่ต้องจูนใหม่)
-- ใช้ Remotion (React) + @remotion/three + Three.js เท่านั้น (ห้ามใช้ moviepy/opencv/ffmpeg วาดกราฟิก)
-- ดึงโค้ดที่จูนแล้วจาก kits/minecraft-remotion-bsl-replica/remotion-src/ มาต่อยอดทันที (UltraShaderPipeline.tsx + ultraTextures.ts + ArticulatedRigs.tsx + MinecraftVFX.tsx + HookMaster60fps.tsx)
-- ล็อกค่า BSL Shader: UnrealBloomPass threshold 1.02, PCFSoftShadowMap 2048px, PBR bumpMap + Edge AO, น้ำ MeshPhysicalMaterial, หญ้า Alpha-Cutout, ฝุ่นเท้า DustPuffTrail, เฟรมเรต 60fps
-
-## 3. ขั้นตอนบังคับทำทุกครั้ง
-1. แกะสเปก -> สร้าง/อัปเดต spec.json ให้ครบทุกช็อต
-2. เขียนโค้ด Remotion Component แยกชัดเจน คุมการเคลื่อนไหวด้วย spring() / interpolate()
-3. ทำ Visual Diff ด้วย npx remotion still อย่างน้อย 5-8 จุดเปลี่ยนฉากสำคัญ เทียบซ้าย-ขวา (Original vs Remotion)
-4. แก้ไขจุดเพี้ยน (ตำแหน่ง, มุมกล้อง, สเกล, องศาจับดาบ/แขนขา, สี Hex, Bloom) จนตรงก่อนเรนเดอร์ MP4 จริง`,
+        prompt: `<ลิงก์หรือพาธคลิปต้นฉบับ> ใช้สกิล minecraft-remotion-bsl-replica-16x9 (v2.0 Self-Contained BSL Replica Engine) แกะสเปกตัวเลขลง spec.json (แตกเฟรมทุก 0.50s ช่วง Hook 0-12s ด้วย ffmpeg/ffprobe) -> สร้างโปรเจกต์ Remotion + @remotion/three + BSL Ultra-Shader (UnrealBloomPass threshold 1.02, PCFSoftShadowMap 2048px, Procedural PBR Edge-AO + bumpMap, น้ำ MeshPhysicalMaterial, Articulated 2-segment Rigs, 60fps) -> ทำ Visual Diff ด้วย npx remotion still อย่างน้อย 5-8 จุดเทียบซ้าย-ขวาและแก้จนตรงก่อนเรนเดอร์ไฟล์ H.264 yuv420p จริงครับ`,
         previewHtml: `
           <div class="pv-video-wrap" oncontextmenu="return false">
             <video src="media/mc_remotion_bsl_hook_preview.mp4" poster="media/mc_remotion_bsl_hook_poster.jpg" autoplay loop muted playsinline preload="metadata" controlsList="nodownload" disablePictureInPicture></video>
@@ -1552,28 +1538,28 @@
         skill: "minecraft-sammy",
         skillLabel: "minecraft-3char-cinema-16x9",
         skillClass: "skill-motion",
-        badge: "16:9 55 ช็อต 3 ตัวละคร",
+        badge: "16:9 3-Char Cinema v2.0",
         hot: true,
-        title: "หนังสั้น Minecraft 3 ตัวละคร 16:9",
+        title: "หนังสั้น Minecraft 3 ตัวละคร 16:9 (v2.0 Self-Contained)",
         ratio: "16:9",
         ratios: ["16:9"],
         engine: "Three.js Sildur 4K + 55 Shots · 60fps",
-        desc: "หนังสั้นแนวนอน 55 ช็อต สำหรับตัวละคร 3 ตัวคุยโต้ตอบกัน (สตีฟ ไก่ดิ่ง และลุงวิลลาเจอร์) สลับมุมกล้อง 12 แบบตามจังหวะเสียง",
-        bestFor: "คลิปหนังสั้น YouTube 16:9 ความยาว 2–3 นาทีขึ้นไปที่มีบทสนทนาหลายตัวละคร",
+        desc: "หนังสั้นแนวนอน 50–60 ช็อต แบบ Self-Contained สำหรับตัวละคร 3 ตัวคุยโต้ตอบกัน สลับมุมกล้อง 12 แบบตามจังหวะเสียง รองรับทั้ง ElevenLabs และ edge-tts ฟรี พร้อมสร้างเท็กซ์เจอร์ 16×16 อัตโนมัติ (Mac & Windows)",
+        bestFor: "คลิปหนังสั้น YouTube 16:9 ความยาว 2–3 นาทีขึ้นไปที่มีบทสนทนาหลายตัวละคร ใช้งานได้ทันทีโดยไม่ต้องมีเทมเพลตส่วนตัว",
         colors: ["#38BDF8", "#FACC15", "#EF4444", "#22C55E", "#F97316"],
         features: [
-          "หั่นไฟล์เสียง ElevenLabs ที่รวม 3 ตัวละครด้วย silencedetect และ Whisper ใส่ 12ms micro-fade เรียงเป็น 55 ช็อต และตัด BGM เงียบตรงจังหวะหักมุม",
+          "หั่นและร้อยเสียงพากย์ 3 ตัวละครด้วย silencedetect + Whisper (รองรับทั้ง ElevenLabs และ edge-tts ฟรีแยกโทน 3 คาแรกเตอร์) ใส่ 12ms micro-fade และตัด BGM เงียบตรงจังหวะหักมุม",
           "สลับมุมกล้อง 12 แบบตามประโยค เช่น ECU, Low-Angle, OTS ข้ามไหล่, Dutch Angle, Top-Down, POV บ่อลาวา, Bird's-eye และ Worm's-eye",
-          "ทำสีหน้าและพร็อพ 3D เฉพาะตัว เช่น วิลลาเจอร์ยักคิ้วแสยะยิ้มตบม้วนสัญญา, สตีฟตาเบิกปากอ้า, หีบเพชรเปิดฝาได้ 24 ก้อน และป้อมซอมบี้ 240 ตัว",
-          "HUD แนวนอนจัดหลบพื้นที่: Hotbar 5 ช่องกับหัวใจมุมซ้ายบน, ตัวนับเพชรมุมขวาบน (0/64 ถึง 2,000,000) และซับแยกสีตามคนพูด (สตีฟ=ฟ้า, ไก่ดิ่ง=ทอง, ลุงวิลลาเจอร์=แดง)",
-          "ตรวจ 6-Point 16:9 QA Gate, hyperframes check 0 errors และตรวจไฟล์ MP4 ด้วย ffprobe กับ contact sheet 9 เฟรม"
+          "สีหน้า 3D อินเนอร์แรง (smug/panic/shock) เจนด้วย Canvas 16×16 + พร็อพหีบเพชรเปิดฝาได้และป้อมซอมบี้ พร้อมกฎ Strict Boolean(visible) กันวัตถุลอย",
+          "HUD แนวนอนจัดหลบพื้นที่: Hotbar 5 ช่อง, ตัวนับเป้าหมายมุมขวาบน และซับ JUNGLE SMP 3D แยกสีผู้พูดอัตโนมัติ",
+          "v2.0 Self-Contained: ครบขั้นตอนสร้างโปรเจกต์ Standalone + 5-Track HyperFrames Audio Contract + ตรวจ hyperframes check 0 errors และ contact sheet 9 เฟรม"
         ],
         specs: [
-          "1920×1080 (16:9) · 60fps · 55 Shots · 170.33s · Three.js WebGL2 + HyperFrames + GSAP",
-          "Skill: ~/.agents/skills/minecraft-3char-cinema-16x9/SKILL.md",
-          "ต้นแบบอ้างอิง: ~/.agents/video-templates/mc-diamond-debt-16x9/"
+          "1920×1080 (16:9) · 60fps · 50–60 Shots · H.264 yuv420p · AAC 48kHz · Three.js WebGL2 + HyperFrames + GSAP",
+          "Self-Contained v2.0 (Mac & Windows): Standalone Setup + Procedural 16×16 Textures + Optional edge-tts/ElevenLabs",
+          "Skill: ~/.agents/skills/minecraft-3char-cinema-16x9/SKILL.md (สำเนาใน repo: skills/minecraft-3char-cinema-16x9/)"
         ],
-        prompt: "ใช้สกิล minecraft-3char-cinema-16x9 (16:9 60fps หนังสั้น 3 ตัวละคร 55 ช็อต + ภาษากล้องหนัง 12 แบบ + สีหน้า 3D กวนตีน/ช็อกสุดขีด + หีบเพชร 3D + ตัดเรียงเสียง 3 ตัวละคร + Hard Silent Drop) ทำคลิปแนวนอนเรื่อง... โดยใช้บทและไฟล์เสียงนี้ครับ",
+        prompt: "ใช้สกิล minecraft-3char-cinema-16x9 (v2.0 Self-Contained 16:9 60fps หนังสั้น 3 ตัวละคร 50–60 ช็อต + ภาษากล้องหนัง 12 แบบ + สีหน้า 3D กวนตีน/ช็อก + พร็อพ 3D + ร้อยเสียง 3 ตัวละคร + Hard Silent Drop + QA Gate) ทำคลิปแนวนอนเรื่อง... โดยใช้บทหรือไฟล์เสียงนี้ครับ",
         previewHtml: `
           <div class="pv-video-wrap">
             <video src="media/mc_diamond_debt_16x9_preview.mp4" poster="media/mc_diamond_debt_16x9_poster.jpg" autoplay loop muted playsinline preload="metadata"></video>
@@ -1585,28 +1571,28 @@
         skill: "minecraft-sammy",
         skillLabel: "minecraft-vertical-1m-zombie",
         skillClass: "skill-shopee",
-        badge: "9:16 V6 48 ช็อต",
+        badge: "9:16 V6.1 Self-Contained",
         hot: true,
-        title: "เอาชีวิตรอด Minecraft 9:16 (V6)",
+        title: "เอาชีวิตรอด Minecraft 9:16 (V6.1 Self-Contained)",
         ratio: "9:16",
         ratios: ["9:16"],
         engine: "Three.js Sildur 4K + Bokeh · 60fps",
-        desc: "คลิปเอาชีวิตรอดแนวตั้ง 40–48 ช็อต ตัดจังหวะไว ใส่ฟิสิกส์กระโดด 0.60 วิ หน้าจอเตาเผากับโต๊ะคราฟต์จริง มุมผ่าตัดอุโมงค์ และ Bokeh 4K",
-        bestFor: "คลิปชาเลนจ์หรือเอาชีวิตรอดแนวตั้ง 9:16 ความยาว 60–180 วินาที",
+        desc: "คลิปเอาชีวิตรอดแนวตั้ง 40–48 ช็อต ตัดจังหวะไว ฉบับ V6.1 Self-Contained ใส่ฟิสิกส์กระโดด 0.60 วิ หน้าจอเตาเผา/โต๊ะคราฟต์ 3×3 มุมผ่าตัดอุโมงค์ Bokeh 4K พร้อม Procedural 16×16 Textures + ไฟ 32 เฟรม และ Fallback เสียงครบในไฟล์เดียว (Mac & Windows)",
+        bestFor: "คลิปชาเลนจ์หรือเอาชีวิตรอดแนวตั้ง 9:16 ความยาว 60–180 วินาที ที่ลูกค้าโหลดไฟล์ .md เดียวไปรันได้จริงโดยไม่ต้องมีไฟล์เกมหรือเทมเพลตส่วนตัว",
         colors: ["#FACC15", "#22C55E", "#EF4444", "#38BDF8", "#F97316"],
         features: [
-          "ซิงก์เสียง Whisper ระดับพยางค์ 0.05 วิ (หั่น 20 วิท้ายเช็ก Drift), ฟิสิกส์กระโดด 0.60 วิ (1.25 บล็อก) และมีเช็กลิสต์ QA 18 ข้อในไฟล์ .md",
+          "ซิงก์เสียง Whisper ระดับพยางค์ 0.05 วิ (หั่น 20 วิท้ายเช็ก Drift), ฟิสิกส์กระโดด 0.60 วิ (1.25 บล็อก) และมีตารางวิเคราะห์บั๊ก 20 จุด + เช็กลิสต์ QA 18 ข้อครบในไฟล์ .md",
           "โชว์ขั้นตอนเล่นจริง: รอยแตกบล็อก 10 สเตจ, แร่ Raw Iron, ไอเทมเด้งเข้าช่อง Hotbar, UI เตาเผา และโต๊ะคราฟต์ 3×3",
           "สลับ 40–48 ช็อตไว มีมุม Ghost ผ่าตัดชั้นดินข้ามวันคืน, Jump-Cut 4 มุมตอนสร้างป้อม, มุมกว้างตอนวิ่งหนี และซูมออก 46m เผยแมป",
-          "ใช้ Sildur's Vibrant Extreme-VL, เงา 4K, Circular Bokeh DOF 16-Tap, ไฟ 20fps และแผนที่ 2 ป้ายเส้นแดงขอบขาว",
-          "มิกซ์เสียง 5 แทร็ก: พากย์ ElevenLabs (-14 LUFS), เสียงม็อบกับประตู Mojang, Action SFX, BGM ที่ตัดเงียบตรงมุก และ Meme SFX"
+          "V6.1 Self-Contained: เจนเท็กซ์เจอร์บล็อก 16×16 + ไฟพิกเซล 32 เฟรม 20fps ด้วย Canvas อัตโนมัติ (หรือวางไฟล์แท้ทับได้), เงา 4K, Circular Bokeh DOF 16-Tap และแผนที่ 2 ป้ายเส้นแดงขอบขาว",
+          "มิกซ์เสียง 5 แทร็ก: รองรับทั้ง ElevenLabs และ edge-tts ฟรี (-14 LUFS) + Procedural/Mojang SFX + BGM ตัดเงียบตรงมุก + Meme SFX"
         ],
         specs: [
-          "1080×1920 (9:16) · 60fps · 40–48 Shots · Three.js WebGL2 + HyperFrames + GSAP",
-          "Skill: ~/.agents/skills/minecraft-vertical-1m-zombie/SKILL.md",
-          "ต้นแบบอ้างอิง: zombie_1m_7days_9x16_60fps_v5.mp4, touch_green_die_9x16_60fps_v2.mp4"
+          "1080×1920 (9:16) · 60fps · 40–48 Shots · H.264 yuv420p · AAC 48kHz · Three.js WebGL2 + HyperFrames + GSAP",
+          "Self-Contained V6.1 (Mac & Windows): Standalone Setup + Procedural 16×16 & 32-Frame Pixel Fire + 18-Point QA Matrix",
+          "Skill: ~/.agents/skills/minecraft-vertical-1m-zombie/SKILL.md (สำเนาใน repo: skills/minecraft-vertical-1m-zombie/)"
         ],
-        prompt: "ใช้แม่แบบ minecraft-vertical-1m-zombie V6 Director Polish (9:16 60fps 40–48 ช็อตไว + กระโดด Minecraft จริง 0.60 วิ + รอยแตก 10 สเตจ + Object Insert เด้งเข้า Slot + UI เตาเผา/โต๊ะคราฟต์ 3×3 + มุม Ghost ผ่าตัดขวางข้ามวันคืน + Jump-Cut สร้างป้อม 4 มุม + แผนที่ 2 จุดคมชัด + 4K Bokeh + 18-Point QA) ทำเรื่อง... ส่งบทพากย์ ElevenLabs แบบประหยัดพื้นที่มาให้ตรวจก่อนครับ",
+        prompt: "ใช้สกิล minecraft-vertical-1m-zombie (V6.1 Self-Contained Director Polish: 9:16 60fps 40–48 ช็อตไว + กระโดด Minecraft จริง 0.60 วิ + รอยแตก 10 สเตจ + Object Insert เด้งเข้า Slot + UI เตาเผา/โต๊ะคราฟต์ 3×3 + มุม Ghost ผ่าตัดขวางข้ามวันคืน + Jump-Cut สร้างป้อม 4 มุม + แผนที่ 2 จุดคมชัด + 4K Bokeh + Procedural Assets + 18-Point QA) ทำเรื่อง... ส่งบทพากย์มาให้ตรวจก่อนครับ",
         previewHtml: `
           <div class="pv-video-wrap">
             <video src="media/mc_zombie_1m_9x16_preview.mp4" poster="media/mc_zombie_1m_9x16_poster.jpg" autoplay loop muted playsinline preload="metadata"></video>
@@ -1652,28 +1638,28 @@
         skill: "minecraft-sammy",
         skillLabel: "minecraft-horizontal-16x9",
         skillClass: "skill-motion",
-        badge: "16:9 Sildur v2.03",
+        badge: "16:9 Sildur v2.1",
         hot: true,
-        title: "แนวนอนไก่ล้านตัว 16:9 (Sildur v2.03)",
+        title: "แนวนอนไก่ล้านตัว 16:9 (Sildur v2.1 Self-Contained)",
         ratio: "16:9",
         ratios: ["16:9"],
         engine: "Three.js Sildur v2.03 + 3,000+ Mobs · 60fps",
-        desc: "คลิปเล่าเรื่องแนวนอน 29 ช็อต ใช้แสง Sildur v2.03 รองรับฝูงม็อบ 3,000+ ตัว และวาง storyboard.md ก่อนเริ่มเขียนโค้ด",
-        bestFor: "คลิปเล่าเรื่อง YouTube 16:9 ความยาว 80–120 วินาทีขึ้นไป",
+        desc: "คลิปเล่าเรื่องแนวนอน 29 ช็อต แบบ Self-Contained ใช้แสง Sildur v2.03 (ฝังสูตร GLSL Tonemap/Water), รองรับฝูงม็อบ 3,000+ ตัว (InstancedMesh), Procedural 16×16 Textures และวาง storyboard.md ก่อนเขียนโค้ด (Mac & Windows)",
+        bestFor: "คลิปเล่าเรื่อง YouTube 16:9 ความยาว 80–120 วินาทีขึ้นไป ลูกค้าโหลดไฟล์ .md เดียวไปสร้างโปรเจกต์ได้ทันที",
         colors: ["#FACC15", "#4ADE80", "#38BDF8", "#D946EF", "#F97316"],
         features: [
-          "ไล่ขั้นตอนตามลำดับ: วิเคราะห์ไฟล์ต้นฉบับ (ffprobe, แตกเฟรม 0.5s, Whisper) -> เขียน storyboard.md 29 ช็อต -> ตรวจ 6-Point QA -> เรนเดอร์ 60fps",
-          "ใช้ Sildur's Vibrant v2.03 Extreme-VL (2-Pass HDR): ท้องฟ้า Rayleigh/Mie, เมฆ 3D fBM, คลื่นน้ำ 3 ชั้น, 7-Tap Bloom, Godrays และ Uncharted2Tonemap",
-          "ตัวละคร streetwear_king ผมสั้น หูฟังไทเทเนียม ผ้าคลุม Minecon 2015 หน้าโกเล็ม และเลือกสวมมงกุฎหรือหมวกคริสต์มาสได้",
-          "โครง 29 ช็อตมี Crane Pull-Back, Cape Orbit, Flashback 07:00, FPV, Timelapse 00:01–00:10, แผนที่แม่น้ำ, ตัวนับวิ่งสด 986,045 ตัว และ Nether Portal",
-          "ซับ JUNGLE SMP 3D (LINESeedSansTH + MonaDisplay) ทีละ 1–3 คำ กับ Chapter Card #1–#3"
+          "ไล่ขั้นตอนตามลำดับ 5 ด่าน: วิเคราะห์ไฟล์ต้นฉบับ (ffprobe, แตกเฟรม 0.5s, Whisper) -> เขียน storyboard.md 29 ช็อต -> ตรวจ 6-Point QA -> เรนเดอร์ 60fps",
+          "ใช้ Sildur's Vibrant v2.03 Extreme-VL (2-Pass HDR): ท้องฟ้า Rayleigh/Mie, เมฆ 3D fBM, คลื่นน้ำ worldPos.xz*2.15, 7-Tap Bloom, Godrays และ Uncharted2Tonemap (ฝังสูตร GLSL ในไฟล์)",
+          "ตัวละคร streetwear_king + ผ้าคลุม 3D 5 ลาย + หมวก 3D สต็อก พร้อมกฎ Headroom และฝ่ามือผิวพีชไม่ดำคล้ำ",
+          "โครง 29 ช็อตมี Crane Pull-Back 3,000+ ม็อบ, Cape Orbit, Flashback, FPV, Timelapse 00:01–00:10, แผนที่แม่น้ำ, Live Counter วิ่งสด และ Nether Portal",
+          "v2.1 Self-Contained: สร้างโปรเจกต์ Standalone + Procedural 16×16 Textures + Optional edge-tts/ElevenLabs + ฟอนต์ LINESeedSansTH/Noto Sans Thai ครบจบในไฟล์เดียว"
         ],
         specs: [
-          "1920×1080 (16:9) · 60fps · 29 Shots · Three.js WebGL2 + HyperFrames + GSAP",
-          "Skill: ~/.agents/skills/minecraft-horizontal-16x9/SKILL.md",
-          "ต้นแบบอ้างอิง: final_1225_sildurs_v2.mp4 (84.20s 60fps)"
+          "1920×1080 (16:9) · 60fps · 29 Shots · H.264 yuv420p · AAC 48kHz · Three.js WebGL2 + HyperFrames + GSAP",
+          "Self-Contained v2.1 (Mac & Windows): Standalone Setup + Sildur GLSL Reference + 5-Track Audio Contract + 6-Point QA Gate",
+          "Skill: ~/.agents/skills/minecraft-horizontal-16x9/SKILL.md (สำเนาใน repo: skills/minecraft-horizontal-16x9/)"
         ],
-        prompt: "ใช้สกิล minecraft-horizontal-16x9 (16:9 60fps Sildur's Vibrant v2.03 + 29 ช็อตมาตรฐานไก่ล้านตัว + storyboard.md + 6-Point QA) ทำคลิปแนวนอนเรื่อง... วิเคราะห์และวาง storyboard.md ให้ผมตรวจก่อนเขียนโค้ดครับ",
+        prompt: "ใช้สกิล minecraft-horizontal-16x9 (v2.1 Self-Contained 16:9 60fps Sildur's Vibrant v2.03 + 29 ช็อตมาตรฐานไก่ล้านตัว + storyboard.md + Procedural Assets + 6-Point QA) ทำคลิปแนวนอนเรื่อง... วิเคราะห์และวาง storyboard.md ให้ผมตรวจก่อนเขียนโค้ดครับ",
         previewHtml: `
           <div class="pv-video-wrap">
             <video src="media/mc_chicken_16x9_preview.mp4" poster="media/mc_chicken_16x9_poster.jpg" autoplay loop muted playsinline preload="metadata"></video>
@@ -1811,20 +1797,21 @@
         ratio: "9:16",
         ratios: ["9:16"],
         engine: "CapCut Desktop (macOS) · 60fps",
-        desc: "คัดและเรียงช็อต B-Roll 24–26 วิ ใส่สี House Look กับ Slow Zoom แล้วส่งบทให้พากย์ก่อนซิงก์ซับ",
-        bestFor: "คลิปรีวิวหรือแกะกล่องที่ถ่ายแยกหลายช็อต ไม่มีเสียงพูดหน้ากล้อง",
+        engine: "FFmpeg + Whisper + Optional CapCut · 60fps",
+        desc: "คัดและเรียงช็อต B-Roll 24–26 วิ แบบ Self-Contained (Mac & Windows) ใส่สี House Look กับ Slow Zoom แล้วส่งบทให้พากย์ก่อนซิงก์ซับ",
+        bestFor: "คลิปรีวิวหรือแกะกล่องที่ถ่ายแยกหลายช็อต ไม่มีเสียงพูดหน้ากล้อง ใช้ได้ทั้ง Standalone FFmpeg และ CapCut Desktop",
         colors: ["#273746", "#F0FF00", "#FFFFFF", "#1E8E4A"],
         features: [
           "คัดและเรียงช็อตตามโครง Hook -> Problem -> Unbox -> Feature -> CTA ความยาวราว 24–26 วิ",
-          "ใส่ House Look: Whitening 25, Even 50, Vignette 26, Green Orange 15, D-Log M LUT และ HSL",
-          "ใส่ Slow Zoom เข้า-ออกแบบ Curve และย่อขนาดข้อความด้านบนไม่ให้ล้น Safe Zone",
-          "หลังอัดเสียงพากย์เสร็จ นำมาซิงก์ภาพ 1-ต่อ-1 และใส่ซับ Rising Blur-In ให้ตรงเสียง"
+          "ใส่ House Look: Color Grade โทนอุ่น-ทีล + Vignette (หรือ .cube LUT ถ้ามี) และซับ Rising Blur-In ไม่ล้น Safe Zone",
+          "ใส่ Slow Zoom เข้า-ออกแบบ Curve และส่งออก H.264 yuv420p 60fps + AAC 48kHz -14 LUFS",
+          "v2.0 Self-Contained: รันจบได้ทันทีทั้ง MacBook & Windows ด้วย FFmpeg + Whisper (รองรับโหมดเสริม CapCut Desktop)"
         ],
         specs: [
-          "CapCut 9.9.0 Native Draft (ซิงก์ 3 ไฟล์ + capcut-cli lint 0 errors)",
-          "Retro Funk1095 (0.018) + SFX (Finger, Snap, Boom, Click, Pipipi)"
+          "1080×1920 (9:16) · 60fps · H.264 yuv420p · AAC 48kHz -14 LUFS",
+          "Self-Contained v2.0 (Mac & Windows): FFmpeg + Whisper Standalone + Optional CapCut Desktop"
         ],
-        prompt: "ทำ tiktok-workflow Mode A (ตัด B-Roll + ส่งบทพากย์ก่อน) ให้โปรเจกต์ ... ครับ",
+        prompt: "ใช้สกิล tiktok-mode-a (v2.0 Self-Contained: ตัด B-Roll 24–26 วิ + ส่งบทพากย์ก่อน -> ซิงก์ซับ Rising Blur-In) ให้โฟลเดอร์ฟุตเทจ/โปรเจกต์ \"<พาธโฟลเดอร์>\" ครับ",
         previewHtml: `
           <div class="p-bg pv-tt-a">
             <div class="pv-tt-footage"></div>
@@ -1838,26 +1825,26 @@
         skill: "tiktok-workflow",
         skillLabel: "tiktok-workflow",
         skillClass: "skill-tiktok",
-        badge: "Mode B · เสียงดิบ",
+        badge: "Mode B · Self-Contained",
         hot: true,
         title: "TikTok Mode B (ใช้เสียงดิบ เหลือ 1 เทค)",
         ratio: "9:16",
         ratios: ["9:16"],
-        engine: "CapCut Desktop (macOS) · 60fps",
-        desc: "ตัดเทคเสีย พูดซ้ำ และช่วงเงียบออกให้เหลือ 1 เทค คงเสียงพูดจริงในคลิป ใส่สี Slow Zoom และซับจบในรอบเดียว",
-        bestFor: "คลิปพูดหน้ากล้องที่อัดยาวและใช้เสียงจริงจากคลิปได้เลย",
+        engine: "FFmpeg + Whisper + Optional CapCut · 60fps",
+        desc: "ตัดเทคเสีย พูดซ้ำ และช่วงเงียบออกให้เหลือ 1 เทค คงเสียงพูดจริงในคลิป ใส่สี Slow Zoom และซับจบในรอบเดียว (Mac & Windows)",
+        bestFor: "คลิปพูดหน้ากล้องที่อัดยาวและใช้เสียงจริงจากคลิปได้เลย รันจบได้ทันทีทั้ง MacBook & Windows",
         colors: ["#1C2833", "#86EFAC", "#F0FF00", "#FFFFFF"],
         features: [
-          "ฟังเสียงจริงคู่ silencedetect เพื่อตัดคำว่า เอาใหม่ ช่วงพูดซ้ำ และเดดแอร์ออก",
-          "คงเสียงพูดจริงในคลิปที่ volume 1.0 ไม่ต้องอัดพากย์ใหม่",
-          "ใส่ House Look, Slow Zoom Curve สลับคัต และปรับสเกลข้อความไม่ให้ล้นขอบ",
-          "ใส่ Hook, Key Points และซับ Rising Blur-In ให้ตรงเสียงพูดจริงพร้อม Export"
+          "ถอดเสียง Whisper คู่ silencedetect ตัดคำว่า เอาใหม่ ช่วงพูดซ้ำ และเดดแอร์ ต่อรอยเนียน acrossfade 10ms",
+          "คงเสียงพูดจริงในคลิปและปรับระดับ -14 LUFS ไม่ต้องอัดพากย์ใหม่",
+          "ใส่ House Look Color Grade, Slow Zoom Curve สลับคัต และปรับข้อความให้อยู่ใน Safe Zone 9:16",
+          "v2.0 Self-Contained: ใส่ Hook, Key Points และซับ Rising Blur-In ส่งออก 60fps ทันที (รองรับโหมดเสริม CapCut Desktop)"
         ],
         specs: [
-          "CapCut 9.9.0 Native Draft (capcut-cli lint 0 errors · 0 warnings)",
-          "Retro Funk1095 (0.018) + SFX ตามจังหวะคัต"
+          "1080×1920 (9:16) · 60fps · H.264 yuv420p · AAC 48kHz -14 LUFS",
+          "Self-Contained v2.0 (Mac & Windows): FFmpeg + Whisper Standalone + Optional CapCut Desktop"
         ],
-        prompt: "ทำ tiktok-workflow Mode B (ใช้เสียงดิบในคลิป ตัดเทคเสียเหลือ 1 เทค + ใส่ซับเลย) ให้โปรเจกต์ ... ครับ",
+        prompt: "ใช้สกิล tiktok-mode-b (v2.0 Self-Contained: ใช้เสียงดิบในคลิป ตัดเทคเสียเหลือ 1 เทค acrossfade 10ms + ใส่ซับ Rising Blur-In + -14 LUFS) ให้คลิป \"<พาธไฟล์คลิป.mp4>\" ครับ",
         previewHtml: `
           <div class="p-bg pv-tt-a">
             <div class="pv-tt-footage"></div>
@@ -1874,27 +1861,27 @@
         skill: "tiktok-workflow",
         skillLabel: "tiktok-workflow-mode-b-v4",
         skillClass: "skill-tiktok",
-        badge: "Mode B v4 · LUT 78%",
+        badge: "Mode B v4.1 · Self-Contained",
         hot: true,
-        title: "TikTok Mode B v4 (ซับตรงทุกคำ + LUT 78%)",
+        title: "TikTok Mode B v4.1 (ซับตรงทุกคำ + LUT 78%)",
         ratio: "9:16",
         ratios: ["9:16"],
-        engine: "CapCut Desktop (macOS) · 60fps · v4",
-        desc: "ซับตรงคำพูดทุกคำตาม word timestamps, ขึ้นสเปกไม่เกิน 3 จุดเฉพาะตอนมีเหตุผล, Pocket LUT 75–80%, ตัดเทคซ้ำ และตรวจ Viewer Audit 4 ข้อ",
-        bestFor: "คลิปพูดหน้ากล้องขายของที่ต้องการซับตรงคำ สี LUT 78% และคัดเทคซ้ำออกเกลี้ยง",
+        engine: "FFmpeg + Whisper + Optional CapCut · 60fps",
+        desc: "ซับตรงคำพูดทุกคำตาม word timestamps, ขึ้นสเปกไม่เกิน 3 จุดเฉพาะตอนมีเหตุผล, LUT 78% (พร้อม Color Grade สำรอง), ตัดเทคซ้ำ และตรวจ Viewer Audit 4 ข้อ (Mac & Windows)",
+        bestFor: "คลิปพูดหน้ากล้องขายของที่ต้องการซับตรงคำ คัดเทคซ้ำเกลี้ยง และรันได้ทันทีทั้ง macOS & Windows",
         colors: ["#1C2833", "#38BDF8", "#F0FF00", "#10B981"],
         features: [
-          "ซับ Verbatim ตรงคำพูดทุกคำ ทีละ 2–3 คำ ซิงก์ตาม Whisper word timestamps และฟังตรวจซ้ำ (Rising Blur-In 0.5s, ไม่เกิน 20 ตัวอักษร/วิ)",
-          "ขึ้น Key Spec ไม่เกิน 3 ครั้งต่อคลิป ความยาว 1 บรรทัด เฉพาะช่วงที่พูดเหตุผลรองรับและไม่ซ้ำคำกับซับ",
-          "ปรับ Pocket 3 LUT เป็น 75–80% (ค่าตั้งต้น 78%) คง House Look (Vignette 26, Green Orange 15, Retouch 25/50, FreeCurveInOut 1.00–1.17x)",
+          "ซับ Verbatim ตรงคำพูดทุกคำ ทีละ 2–3 คำ ซิงก์ตาม Whisper word timestamps (Rising Blur-In 0.5s, ไม่เกิน 20 ตัวอักษร/วิ)",
+          "ขึ้น Key Spec ไม่เกิน 3 ครั้งต่อคลิป เฉพาะช่วงที่พูดเหตุผลรองรับและไม่ซ้ำคำกับซับ",
+          "รองรับ LUT 75–80% (ค่าตั้งต้น 78%) พร้อม FFmpeg Color Grade สำรองเมื่อไม่มีไฟล์ .cube LUT",
           "เช็ก Duplicate Take หากพูดซ้ำเกิน ~60% ในช่วง 5 วิ ให้เก็บเฉพาะเทคที่ลื่นและครบที่สุด ลบเทคซ้ำทั้งภาพและเสียง",
-          "ตรวจ Viewer Audit 4 ข้อทุกครั้งก่อนส่ง พร้อม capcut-cli lint 0 errors · 0 warnings"
+          "v4.1 Self-Contained: ตรวจ Viewer Audit 4 ข้อก่อนส่งมอบ ใช้ได้ทั้ง Standalone FFmpeg และ CapCut Desktop"
         ],
         specs: [
-          "CapCut 9.9.0 Native Draft (Pocket LUT 78% + Verbatim Subtitles + ≤3 Spec Captions + Viewer Audit 4 ข้อ)",
-          "ไฟล์สกิล: tiktok-workflow-mode-b-v4.md"
+          "1080×1920 (9:16) · 60fps · H.264 yuv420p · AAC 48kHz -14 LUFS",
+          "Self-Contained v4.1 (Mac & Windows): Verbatim Subs + ≤3 Specs + 78% LUT/Color Fallback + Viewer Audit 4 ข้อ"
         ],
-        prompt: "ทำ tiktok-workflow Mode B v4 (ซับตรงคำพูดทุกคำ + สเปกไม่เกิน 3 จุดตรงเหตุผล + Pocket LUT 78% + ตัดเทคซ้ำ + Viewer Audit 4 ข้อ) ให้โปรเจกต์ ... ครับ",
+        prompt: "ใช้สกิล tiktok-workflow-mode-b-v4 (v4.1 Self-Contained: ซับตรงคำพูดทุกคำ + สเปกไม่เกิน 3 จุดตรงเหตุผล + LUT 78%/Color Grade + ตัดเทคซ้ำ + Viewer Audit 4 ข้อ) ให้คลิป/โปรเจกต์ \"<พาธไฟล์หรือชื่อโปรเจกต์>\" ครับ",
         previewHtml: `
           <div class="p-bg pv-tt-a">
             <div class="pv-tt-footage"></div>
@@ -1911,28 +1898,28 @@
         skill: "tiktok-workflow",
         skillLabel: "clay-visual-explainer",
         skillClass: "skill-tiktok",
-        badge: "9:16 Clay Explainer",
+        badge: "9:16 Clay Explainer v2.0",
         hot: true,
-        title: "Clay Visual Explainer (3D หลังหัว + Split-Screen)",
+        title: "Clay Visual Explainer v2.0 (3D หลังหัว + Split-Screen)",
         ratio: "9:16",
         ratios: ["9:16"],
-        engine: "HyperFrames + GSAP + Apple Vision · 60fps",
-        desc: "คลิปเล่าเรื่องโทนครีมอุ่นกับดินปั้นส้มอิฐ เจาะตัวคนพูดด้วย Apple Vision ซ้อนตัวอักษร 3D หลังหัว สลับไดโอรามา Split-Screen 60fps",
-        bestFor: "คลิปแชร์ความรู้ รีวิวเครื่องมือ หรือเล่าเบื้องหลังความยาว 45–120 วินาที",
+        engine: "HyperFrames + GSAP + Vision/RVM ONNX · 60fps",
+        desc: "คลิปเล่าเรื่องโทนครีมอุ่นกับดินปั้นส้มอิฐ แบบ Self-Contained เจาะตัวคนพูดด้วย Apple Vision (macOS) หรือ RVM ONNX (Windows) ซ้อนตัวอักษร 3D หลังหัว สลับไดโอรามา Split-Screen 60fps",
+        bestFor: "คลิปแชร์ความรู้ รีวิวเครื่องมือ หรือเล่าเบื้องหลังความยาว 45–120 วินาที ใช้ได้ทั้ง MacBook & Windows",
         colors: ["#F4EDE4", "#1D3347", "#E56B3C", "#F0FF00"],
         features: [
-          "เจาะตัวคนพูดพื้นใส (VP9 Alpha) ด้วย Apple Vision เพื่อวางตัวอักษร 3D และพื้นตารางไว้ด้านหลังหัวและลำตัวจริง",
-          "สลับ Split-Screen จอบน 44% เป็นภาพเปรียบเปรย 60fps เช่น แถบฟิล์ม กราฟเทียบความลื่น กรรไกรตัดเดดแอร์ และตรายางสรุป",
+          "เจาะตัวคนพูดพื้นใส (VP9 Alpha) ข้ามระบบ: macOS ใช้ Apple Vision, Windows ใช้ RVM ONNX เพื่อวางตัวอักษร 3D และพื้นตารางหลังหัวจริง",
+          "ฝังโค้ด Z-Index Layer Stack + Split-Screen จอบน 44% เป็นไดโอรามา 60fps (แถบฟิล์ม, กราฟเทียบความลื่น, กรรไกรตัดเดดแอร์, ตรายางสรุป)",
           "รองรับคิวภาพตามคำพูดสด เช่น การ์ดลอยเหนือหัว พื้นหลังลายตาราง และมาสคอตดินปั้น",
-          "คุมโทนสีครีมอุ่น (#F4EDE4), น้ำเงินสลีท (#1D3347), ส้มอิฐ (#E56B3C) และเหลือง (#F0FF00)",
-          "ถอดเสียง Whisper ระดับคำ ใส่ซับเน้นสีส้มอิฐเฉพาะคำสำคัญ คู่ BGM เบาๆ และ Micro-SFX (Pop, Whoosh, Snip, Stamp, Chime)"
+          "คุมโทนสีครีมอุ่น (#F4EDE4), น้ำเงินสลีท (#1D3347), ส้มอิฐ (#E56B3C) และเหลือง (#F0FF00) พร้อมฟอนต์สำรอง Noto Sans Thai",
+          "ถอดเสียง Whisper ระดับคำ ใส่ซับเน้นสีส้มอิฐ (#FF7A45) เฉพาะคำสำคัญ คู่ BGM + Micro-SFX และ Snapshot QA ก่อนเรนเดอร์"
         ],
         specs: [
-          "HyperFrames 1080×1920 60fps H.264 + AAC 48kHz (-15 ถึง -16 LUFS) + macOS Apple Vision",
-          "สลับ 3 มุม: Behind-Head 3D / Split-Screen Top Diorama (44%) / Live Visual Cues",
-          "ไฟล์สกิล: clay-visual-explainer.md"
+          "HyperFrames 1080×1920 60fps H.264 yuv420p + AAC 48kHz (-15 ถึง -16 LUFS)",
+          "Self-Contained v2.0 (Mac & Windows): Apple Vision / RVM ONNX + Z-Index Starter + Split-Screen 44%",
+          "Skill: ~/.agents/skills/clay-visual-explainer/SKILL.md (สำเนาใน repo: skills/clay-visual-explainer/)"
         ],
-        prompt: "ตัดต่อคลิปพูดหน้ากล้องแนวตั้ง 9:16 (1080×1920, 60fps) สไตล์ clay-visual-explainer (Visual Metaphor + Behind-Head Depth + Split-Screen Diorama): 1) ถอดเสียงคำพูดด้วย Whisper ระดับคำเพื่อซิงก์ภาพเปรียบเปรย ซับ และ SFX ให้ตรงจังหวะพูดทุกประโยค 2) ใช้ macOS Apple Vision Person Segmentation ตัดเจาะตัวคนพูดเป็นพื้นใส (VP9 Alpha .webm) ช่วงไฮไลต์เพื่อซ้อนตัวอักษร 3D และพื้นหลังลายตารางไว้ด้านหลังหัวและลำตัวจริง 3) ใช้โทนสี Warm Editorial Craft (ครีมอุ่น #F4EDE4 + น้ำเงินสลีท #1D3347 + ดินปั้นส้มอิฐ #E56B3C + จุดเน้นเหลือง #F0FF00) สลับ 3 มุมภาพ (Talking-Head + ของลอยหน้า-หลังตัว + มาสคอตดินปั้น / Split-Screen จอบน 44% ไดโอรามาแอนิเมชัน 60fps สื่อความหมายตามคำพูด / Live Visual Cues ตรงคำพูด) 4) ใส่ซับไทยคำสั้น LINE Seed Sans TH Bold เน้นสีส้มอิฐ (#FF7A45) เฉพาะ Keyword ทุกบรรทัด 5) มิกซ์เสียงพูดคมชัดคู่ BGM แนว Groovy เบาๆ + Micro-SFX รับทุกจังหวะ พร้อมตรวจ Snapshot ทุกซีนแล้วเรนเดอร์ MP4 1080×1920 60fps ให้ไฟล์คลิป ... ครับ",
+        prompt: "ใช้สกิล clay-visual-explainer (v2.0 Self-Contained: Visual Metaphor + Behind-Head Depth + Split-Screen Diorama 60fps): 1) ถอดเสียง Whisper ระดับคำ 2) เจาะพื้นใสตัวคนพูด (macOS Apple Vision หรือ Windows RVM ONNX เป็น VP9 Alpha .webm) ซ้อนอักษร 3D และตารางหลังหัวจริง 3) โทนครีมอุ่น #F4EDE4 + #1D3347 + ส้มอิฐ #E56B3C สลับ 3 มุมรวม Split-Screen จอบน 44% 4) ซับไทยเน้นส้มอิฐ #FF7A45 เฉพาะ Keyword + BGM & Micro-SFX 5) ตรวจ Snapshot ทุกซีนแล้วเรนเดอร์ 1080×1920 60fps จากไฟล์ \"<พาธไฟล์คลิป.mp4>\" ครับ",
         previewHtml: `
           <div class="p-bg pv-tt-a" style="background:linear-gradient(180deg, #1d3347 0%, #1d3347 46%, #f4ede4 46%, #e8dccb 100%);">
             <div style="position:absolute;top:11%;left:50%;transform:translateX(-50%);font-size:16px;font-weight:900;color:#e56b3c;text-shadow:0 2px 0 #8d3313;letter-spacing:-0.02em;white-space:nowrap;">4 SKILLS · 3D</div>
@@ -1950,28 +1937,27 @@
         skill: "tiktok-workflow",
         skillLabel: "tiktok-workflow-mode-b-v6",
         skillClass: "skill-tiktok",
-        badge: "Mode B v6 · Liquid Glass",
+        badge: "Mode B v6.1 · Liquid Glass",
         hot: true,
-        title: "TikTok Mode B v6 (J-Cut + Liquid Glass)",
+        title: "TikTok Mode B v6.1 (J-Cut + Liquid Glass)",
         ratio: "9:16",
         ratios: ["9:16"],
-        engine: "CapCut Desktop + HyperFrames ProRes Alpha · 60fps",
-        desc: "เปิดคลิป 5 ช็อตพร้อม J-Cut เสียงพูดทันที ใส่ซูม Bezier Curve บนฟุตเทจจริง และแทรกกราฟิกกระจกใส 60fps เฉพาะ 2–4 จุดตามสินค้า",
-        bestFor: "คลิปรีวิวสินค้า TikTok และ Reels ที่อยากเพิ่มกราฟิกกระจกใสพอประมาณโดยไม่ซ้ำแพทเทิร์น",
+        engine: "HyperFrames ProRes Alpha + FFmpeg / CapCut · 60fps",
+        desc: "เปิดคลิป 5 ช็อตพร้อม J-Cut เสียงพูดทันที ใส่ซูม Bezier Curve บนฟุตเทจจริง และแทรกกราฟิกกระจกใส 60fps เฉพาะ 2–4 จุดตามสินค้า แบบ Self-Contained (Mac & Windows)",
+        bestFor: "คลิปรีวิวสินค้า TikTok และ Reels ที่อยากเพิ่มกราฟิกกระจกใสพอประมาณโดยไม่ซ้ำแพทเทิร์น รันจบได้ทั้ง Standalone FFmpeg และ CapCut Desktop",
         colors: ["#0B1018", "#1B2D44", "#E2ECF8", "#34D399"],
         features: [
-          "เปิดหัวด้วย 5 ช็อตไฮไลต์ (0.55 วิ/ช็อต) พร้อมดึงเสียงพูดเริ่มแบบ J-Cut ทันที (ถ้าเป็นลำโพงหรือไมค์ ให้เปิดเสียงสินค้าจริง 1.3 วิก่อนแล้วต่อเสียงพูด)",
-          "ใส่กราฟซูม Bezier (FreeCurveInOut, 1.00 ถึง 1.16) บนฟุตเทจจริงใน CapCut คู่ Micro-SFX เบาๆ",
-          "เรนเดอร์เฉพาะกราฟิกกระจกใสพื้นโปร่ง ProRes 4444 Alpha 60fps วางบน Overlay Track โดยไม่ใส่ขอบเหลือง ลูกศร PNG นิ่ง หรือป้าย Outro ตะกร้า",
-          "ออกแบบกราฟิกแค่ 2–4 จุดให้เข้ากับสินค้าชิ้นนั้นๆ เช่น ปุ่มสไลด์สเปก ใบพัดหมุน ระดับน้ำ หรือแถบคลื่นเสียง ไม่ใช้การ์ดเปิดหัวซ้ำทุกคลิป",
-          "คงงานซับ Verbatim, ไตเติล, Pocket LUT 78% เฉพาะฟุต D-Log M (เว้น Rec.709), ตัดเทคซ้ำ, Viewer Audit 4 ข้อ และ capcut-cli lint 0 errors"
+          "เปิดหัวด้วย 5 ช็อตไฮไลต์ (0.55 วิ/ช็อต) พร้อมดึงเสียงพูดเริ่มแบบ J-Cut ทันที (สินค้าด้านเสียงเปิดเสียงสินค้า 1.25 วิแล้ว J-Cut ต่อทันที)",
+          "ใส่กราฟซูม Bezier (1.00 ถึง 1.16) บนฟุตเทจจริงคู่ Micro-SFX เบาๆ",
+          "ฝังโค้ด Liquid Glass HyperFrames + GSAP Starter (Diagonal Glass Sheen + Motion Blur, ไม่มีขอบเหลือง/ป้าย Outro) เรนเดอร์ ProRes 4444 Alpha 60fps",
+          "ออกแบบกราฟิกเฉพาะ 2–4 จุดตามสินค้าไม่ซ้ำแพทเทิร์น + คำสั่งคอมโพสิตจบด้วย FFmpeg Standalone หรือวาง Overlay Track ใน CapCut",
+          "คงงานซับ Verbatim, Smart LUT Split (ใส่ LUT เฉพาะ D-Log M เว้น Rec.709), ตัดเทคซ้ำ และ Viewer Audit 4 ข้อ"
         ],
         specs: [
-          "CapCut Desktop 10.0 + HyperFrames 60fps ProRes 4444 Alpha (.mov yuva444p12le)",
-          "Whip Fly-In/Out + Motion Blur + FreeCurveInOut Bezier Zooms + Micro-SFX",
-          "ไฟล์สกิล: tiktok-workflow-mode-b-v6.md"
+          "1080×1920 (9:16) · 60fps · HyperFrames ProRes 4444 Alpha (.mov) + H.264 yuv420p Master",
+          "Self-Contained v6.1 (Mac & Windows): Liquid Glass HTML Starter + FFmpeg Composite + Optional CapCut Overlay"
         ],
-        prompt: "ตัดต่อคลิปรีวิวสินค้าแนวตั้ง 9:16 ใน CapCut สไตล์ Mode B v6 (J-Cut Hook + Bezier Zoom Curve + Liquid Glass Motion 60fps): 1) เปิดหัวด้วยยำ 5 ช็อตไฮไลต์ (0.55 วิ/ช็อต) พร้อมดึงเสียงพากย์จริงมาเริ่มแบบ J-Cut ทับช่วงเปิดทันที ห้ามปล่อยช่วงเปิดเงียบไร้เสียงคนพูด (ถ้าเป็นคลิปลำโพง/ไมค์ให้เปิดเสียงสินค้าจริง 1.2–1.3 วิแล้ว J-Cut เสียงพูดต่อทันที) 2) ใส่กราฟซูมเข้า-ซูมออกแบบ Bezier Curve (FreeCurveInOut พุ่งเร็วแล้วชะลอนุ่ม 1.00 - 1.16) บนฟุตเทจจริง 3) ใช้ CapCut ทำซับ Verbatim ตรงคำพูดทุกคำ, ไตเติลเปิดคลิป, Pocket LUT 78% เฉพาะฟุต D-Log M (เว้นฟุต Rec.709 เช่น iPhone), ตัดเดดแอร์/เทคซ้ำ และ BGM ตามปกติ ห้ามใส่ป้าย Outro ตะกร้าและห้ามใช้ลูกศร PNG นิ่ง 4) สร้างอนิเมชั่นเสริมด้วย HyperFrames + GSAP เรนเดอร์พื้นใส ProRes 4444 Alpha (.mov 60fps) วางบน Overlay Track แค่ 2–4 จุดต่อคลิป ในสไตล์ Apple Liquid Glass (กระจกใสขอบเงาสะท้อนแสง ไม่มีขอบสีเหลืองบนการ์ด) ใช้แอนิเมชันพุ่งปาดพร้อม Motion Blur จริง และออกแบบลูกเล่นเฉพาะตัวตามสินค้าห้ามทำเปิดหัวหรือการ์ดซ้ำกันทุกคลิป 5) ใส่ Micro-SFX เบาๆ รับทุกจังหวะเด้ง/ซูม (เบา SFX ช่วงเปิดไม่ให้กลบเสียงพากย์) พร้อมตรวจ Viewer Audit 4 ข้อ + capcut-cli lint 0 errors · 0 warnings ให้โปรเจกต์ ... ครับ",
+        prompt: "ใช้สกิล tiktok-workflow-mode-b-v6 (v6.1 Self-Contained: J-Cut Hook 5 ช็อต + Bezier Zoom Curve + Apple Liquid Glass 60fps 2–4 จุดไร้ขอบเหลือง/ไร้ Outro + ซับ Verbatim + Smart LUT Split + Viewer Audit 4 ข้อ) ตัดคลิปจาก \"<พาธโฟลเดอร์ฟุตเทจหรือชื่อโปรเจกต์>\" ครับ",
         previewHtml: `
           <div class="p-bg pv-tt-a" style="background:radial-gradient(ellipse 90% 45% at 50% 15%, rgba(92,138,196,0.35), transparent 70%), linear-gradient(180deg, #1b2d44 0%, #0d1420 100%);">
             <div class="pv-tt-vig"></div>
@@ -1989,28 +1975,27 @@
         skill: "tiktok-workflow",
         skillLabel: "tiktok-workflow-mode-b-v5",
         skillClass: "skill-tiktok",
-        badge: "Mode B v5 · VO + การ์ดสเปก",
+        badge: "Mode B v5.1 · Self-Contained",
         hot: true,
-        title: "TikTok Mode B v5 (Hook 5 ช็อต + การ์ดสเปก)",
+        title: "TikTok Mode B v5.1 (Hook 5 ช็อต + การ์ดสเปก)",
         ratio: "9:16",
         ratios: ["9:16"],
-        engine: "CapCut Desktop (macOS) · 60fps · ≤ 60s",
-        desc: "สำหรับคลิปรีวิวพากย์ทับ B-Roll: เปิดด้วย 5 ช็อตไฮไลต์ ซิงก์เสียงพากย์ 1-ต่อ-1 สร้างการ์ดสเปก Dark-Glass PNG และแทรกคลิปทดสอบจริงแบบ PiP",
-        bestFor: "คลิปรีวิวสินค้าพากย์ทับ B-Roll ที่ต้องโชว์สเปกจากการรีเสิร์ชและคลิปทดสอบเสียงจริง (ต้นแบบ 1228 และ 1229)",
+        engine: "FFmpeg + Whisper + Dark-Glass PNG / CapCut · 60fps",
+        desc: "สำหรับคลิปรีวิวพากย์ทับ B-Roll แบบ Self-Contained: เปิดด้วย 5 ช็อตไฮไลต์ ซิงก์เสียงพากย์ 1-ต่อ-1 ฝังเทมเพลตการ์ดสเปก Dark-Glass PNG และแทรกคลิปทดสอบจริงแบบ PiP (Mac & Windows)",
+        bestFor: "คลิปรีวิวสินค้าพากย์ทับ B-Roll ที่ต้องโชว์สเปกจากการรีเสิร์ชและคลิปทดสอบเสียงจริง ใช้ได้ทั้ง Standalone FFmpeg และ CapCut Desktop",
         colors: ["#0E1320", "#00F0FF", "#F0FF00", "#A855F7"],
         features: [
           "เปิดหัว 0.00–2.80 วิด้วย 5 ช็อตไฮไลต์ (0.55–0.60 วิ/ช็อต) คู่ข้อความ Hook บน-ล่างและ SFX",
-          "วางโครงกับบทพากย์ให้ก่อน หรือรับไฟล์ Voiceover มาตัดเทคซ้ำกับเดดแอร์ ≥ 0.25 วิ แล้วซิงก์ทุกช็อต 1-ต่อ-1 (ไม่เกิน 60 วิ)",
-          "สร้างการ์ดสเปก Dark-Glass PNG 1840×840 ฟอนต์ LINE Seed Sans TH Bold วางที่ y=0.24 ไม่ชนซับ",
-          "แทรกคลิปทดสอบจริง (เช่น เสียงจากไมค์.mp4, vol 1.0) เป็น PiP ตรงกลางบน B-Roll เต็มจอ พร้อมซับตรงคำพูดจริง",
-          "คงสเปก Mode B v4: ซับ Verbatim 2–3 คำ, สเปกไม่เกิน 3 จุด, Pocket LUT 78%, Retouch 25/50, Slow Zoom และ Viewer Audit 4 ข้อ"
+          "วางโครงกับบทพากย์ให้ก่อน หรือรับไฟล์ Voiceover มาตัดเทคซ้ำกับเดดแอร์ ≥ 0.25 วิ แล้วซิงก์ทุกช็อต 1-ต่อ-1 (≤ 60 วิ)",
+          "ฝังโค้ด HTML การ์ดสเปก Dark-Glass PNG 1840×840 พื้นโปร่งใสวางที่ y=24% ไม่ชนซับ",
+          "แทรกคลิปทดสอบจริง (vol 1.0) เป็น PiP ตรงกลางบน B-Roll เต็มจอ 9:16 พร้อมซับตรงคำพูดจริง",
+          "v5.1 Self-Contained: ซับ Verbatim 2–3 คำ, สเปกไม่เกิน 3 จุด, LUT 78%/Color Fallback, Slow Zoom และ Viewer Audit 4 ข้อ"
         ],
         specs: [
-          "CapCut 10.0 Native Draft (5-Shot Hook + Dark-Glass PNG Cards + Real Demo PiP + Pocket LUT 78%)",
-          "ต้นแบบอ้างอิง: โปรเจกต์ 1228 (สาย Amazfit 22.48 วิ) และ 1229 (ไมค์ ONIKUMA M530 55.42 วิ)",
-          "ไฟล์สกิล: tiktok-workflow-mode-b-v5.md"
+          "1080×1920 (9:16) · 60fps · H.264 yuv420p · AAC 48kHz -14 LUFS",
+          "Self-Contained v5.1 (Mac & Windows): 5-Shot Hook + Dark-Glass PNG Template + Real Demo PiP + Optional CapCut"
         ],
-        prompt: "ทำ tiktok-workflow Mode B v5 (Hook ยำวิดีโอล้วน 5 ช็อต + พากย์ทับ B-Roll ซิงก์ 1-ต่อ-1 รองรับ ≤ 60 วิ + การ์ดกราฟิกสเปกจากการรีเสิร์ช + แทรกคลิปทดสอบจริง PiP + ซับตรงคำพูดทุกคำ + สเปกไม่เกิน 3 จุดตรงเหตุผล + Pocket LUT 78% + ตัดเทคซ้ำ + Viewer Audit 4 ข้อ) ให้โปรเจกต์ ... ครับ",
+        prompt: "ใช้สกิล tiktok-workflow-mode-b-v5 (v5.1 Self-Contained: Hook ยำ 5 ช็อต + พากย์ทับ B-Roll ซิงก์ 1-ต่อ-1 ≤ 60 วิ + การ์ดกราฟิกสเปก Dark-Glass PNG + แทรกคลิปทดสอบจริง PiP + ซับ Verbatim + สเปกไม่เกิน 3 จุด + Viewer Audit 4 ข้อ) ให้โฟลเดอร์ฟุตเทจ/โปรเจกต์ \"<พาธโฟลเดอร์หรือชื่อโปรเจกต์>\" ครับ",
         previewHtml: `
           <div class="p-bg pv-tt-a">
             <div class="pv-tt-footage"></div>
@@ -2027,26 +2012,26 @@
         skill: "tiktok-workflow",
         skillLabel: "tiktok-workflow",
         skillClass: "skill-tiktok",
-        badge: "Mode B v2 + HookMix",
+        badge: "Mode B v2 · Self-Contained",
         hot: true,
         title: "TikTok Mode B v2 + Hook Montage",
         ratio: "9:16",
         ratios: ["9:16"],
-        engine: "CapCut Desktop (macOS) · 60fps · Hook Overlay",
-        desc: "ดึง 3 ช็อตเด่นจากกลาง-ท้ายคลิปมาตัดสลับเปิดหัว 3–4 วิบน Overlay Track 1 ซิงก์กับเสียงพูดต้นคลิป คู่ข้อความเหลืองและ SFX",
-        bestFor: "คลิปรีวิวที่มีช็อตเห็นผลลัพธ์ชัดและอยากดึงขึ้นมาเปิดใน 3 วิแรก",
+        engine: "FFmpeg + Whisper + Optional CapCut · 60fps",
+        desc: "ดึง 3–5 ช็อตเด่นจากกลาง-ท้ายคลิปมาตัดสลับเปิดหัว 3–4 วิซิงก์กับเสียงพูดต้นคลิป คู่ข้อความเหลืองและ SFX แบบ Self-Contained (Mac & Windows)",
+        bestFor: "คลิปรีวิวที่มีช็อตเห็นผลลัพธ์ชัดและอยากดึงขึ้นมาเปิดใน 3 วิแรก ใช้ได้ทั้ง Standalone FFmpeg และ CapCut Desktop",
         colors: ["#1C2833", "#F0FF00", "#38BDF8", "#FFFFFF"],
         features: [
-          "ดึง 3 ช็อตเด่น (0.85–0.95 วิ/ช็อต) มาวางบน Overlay Track 1 ช่วง 0.00–3.6 วิ ให้ตรงกับประโยคเปิด",
-          "สลับข้อความ Hook สีเหลือง (#F0FF00) ตามช็อต (ไม่เกิน 20 ตัวอักษร/วิ, อยู่ใน Safe Zone) คู่ SFX ทุกจุดตัด",
-          "คงเงื่อนไข Mode B v2: ตัดเดดแอร์ ≥ 0.25 วิ, ลดคำว่า นะครับ พอดีๆ, ซูม FreeCurveInOut, Auto Retouch 25/50 และตรวจมุมคนดู",
-          "แยกโปรเจกต์เป็น *_HookMix คู่กับไฟล์ปกติ เพื่อให้แก้ช็อตบน Track 1 ใน CapCut ต่อได้โดยไม่กระทบเสียงหลัก"
+          "ดึง 3–5 ช็อตเด่นมาตัดยำเปิดหัวช่วง 0.00–3.6 วิ ให้ตรงกับเสียงพูดประโยคเปิด (J-Cut ไม่ปล่อยเงียบ)",
+          "สลับข้อความ Hook สีเหลือง (#F0FF00) ตามช็อต (อยู่ใน Safe Zone) คู่ SFX ทุกจุดตัด",
+          "ตัดเดดแอร์ ≥ 0.25 วิ, ลดคำว่า นะครับ พอดีๆ, ซูมเคิร์ฟนุ่ม 1.00–1.16x และตรวจ Viewer Audit 3 ข้อ",
+          "v2.0 Self-Contained: ส่งออกจบในตัว 60fps H.264 yuv420p -14 LUFS หรือเปิดแต่งต่อใน CapCut Desktop ได้ทันที"
         ],
         specs: [
-          "CapCut 9.9.0 Native Draft (Track 0 เสียงจริง + Track 1 Overlay ปิดเสียง + capcut-cli lint 0 errors)",
-          "ต้นแบบอ้างอิง: โปรเจกต์ 40_Waist_Fan_HookMix"
+          "1080×1920 (9:16) · 60fps · H.264 yuv420p · AAC 48kHz -14 LUFS",
+          "Self-Contained v2.0 (Mac & Windows): Hook Montage + Tight-Cut + Optional CapCut Overlay"
         ],
-        prompt: "ทำ tiktok-workflow Mode B v2 + Hook Montage (ตัดยำไฮไลท์ช็อตเด็ด 3–4 วิแรกบน Overlay Track 1 ซิงก์ตรงเสียงพูดเปิดคลิป + สลับข้อความ Hook เหลืองทีละจังหวะ + SFX ปั๊มทุกคัต + ตัดเดดแอร์กระชับ + ลดนะครับพอดีๆ + ซูมเคิร์ฟแทร็กใบหน้า + Auto Retouch + ตรวจมุมคนดูจริง) ให้โปรเจกต์ ... ครับ",
+        prompt: "ใช้สกิล tiktok-mode-b-v2-hookmix (v2.0 Self-Contained: ตัดยำไฮไลท์ 3–4 วิแรกซิงก์เสียงเปิดคลิป + ข้อความ Hook เหลือง + ตัดเดดแอร์กระชับ + ซูมเคิร์ฟแทร็กใบหน้า + ซับ Rising Blur-In + ตรวจมุมคนดูจริง) ให้คลิป/โปรเจกต์ \"<พาธไฟล์หรือชื่อโปรเจกต์>\" ครับ",
         previewHtml: `
           <div class="p-bg pv-tt-a">
             <div class="pv-tt-footage"></div>

@@ -32,21 +32,21 @@
       --grid: #E8EAEE;
       --surface: #FFFFFF;
       --surface-soft: #F1F5F9;
-      --surface-glass: rgba(255, 255, 255, 0.78);
+      --surface-glass: rgba(255, 255, 255, 0.82);
       --blue: #0084FF;
       --blue-deep: #0066E6;
       --blue-bright: #38BDF8;
       --blue-soft: #EBF5FF;
-      --blue-glow: rgba(0, 132, 255, 0.22);
+      --blue-glow: rgba(0, 132, 255, 0.20);
       --ink: #111318;
       --ink-soft: #334155;
       --muted: #64748B;
       --border: rgba(15, 23, 42, 0.08);
       --border-strong: rgba(15, 23, 42, 0.14);
       --green: #06C755;
-      --shadow-sm: 0 6px 20px rgba(15, 23, 42, 0.06), 0 1px 4px rgba(15, 23, 42, 0.03);
-      --shadow: 0 22px 54px rgba(15, 23, 42, 0.10), 0 4px 14px rgba(15, 23, 42, 0.04);
-      --shadow-lg: 0 34px 76px rgba(15, 23, 42, 0.16), 0 8px 22px rgba(15, 23, 42, 0.06);
+      --shadow-sm: 0 6px 20px rgba(15, 23, 42, 0.05), 0 1px 4px rgba(15, 23, 42, 0.03);
+      --shadow: 0 22px 54px rgba(15, 23, 42, 0.09), 0 4px 14px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 34px 78px rgba(15, 23, 42, 0.16), 0 8px 24px rgba(15, 23, 42, 0.06);
       --display: "LINESeedTH", "Noto Sans Thai", -apple-system, BlinkMacSystemFont, sans-serif;
       --body: "Noto Sans Thai", "LINESeedTH", -apple-system, BlinkMacSystemFont, sans-serif;
       --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -58,7 +58,7 @@
       --grid: #151D2F;
       --surface: #111726;
       --surface-soft: #172033;
-      --surface-glass: rgba(17, 23, 38, 0.80);
+      --surface-glass: rgba(17, 23, 38, 0.84);
       --blue: #2E9BFF;
       --blue-deep: #0077F0;
       --blue-bright: #5CC8FF;
@@ -107,7 +107,7 @@
     .nav-inner {
       max-width: 1240px;
       margin: 0 auto;
-      height: 66px;
+      height: 64px;
       padding: 0 22px;
       display: flex;
       align-items: center;
@@ -119,7 +119,9 @@
       gap: 10px;
       cursor: pointer;
       flex-shrink: 0;
+      transition: opacity 0.18s;
     }
+    .brand:hover { opacity: 0.88; }
     .brand-mark {
       width: 34px;
       height: 34px;
@@ -132,14 +134,14 @@
     }
     .brand-mark svg { width: 17px; height: 17px; }
     .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
-    .brand-name { font-family: var(--display); font-size: 16.5px; font-weight: 700; letter-spacing: -0.3px; }
-    .brand-sub { font-family: var(--mono); font-size: 10px; color: var(--blue); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 2px; }
+    .brand-name { font-family: var(--display); font-size: 16px; font-weight: 700; letter-spacing: -0.3px; }
+    .brand-sub { font-family: var(--mono); font-size: 9.5px; color: var(--blue); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-top: 2px; }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 4px;
-      margin-left: 10px;
+      gap: 3px;
+      margin-left: 8px;
       background: var(--surface-soft);
       padding: 4px;
       border-radius: 999px;
@@ -151,10 +153,11 @@
       color: var(--muted);
       padding: 6px 13px;
       border-radius: 999px;
-      transition: all 0.18s var(--spring);
+      transition: background 0.2s var(--spring), color 0.2s var(--spring), transform 0.15s;
       white-space: nowrap;
     }
     .nav-pill-btn:hover { color: var(--ink); }
+    .nav-pill-btn:active { transform: scale(0.96); }
     .nav-pill-btn.active {
       background: var(--surface);
       color: var(--blue);
@@ -167,83 +170,66 @@
       align-items: center;
       gap: 8px;
     }
-    .search-box {
-      position: relative;
-      width: 220px;
-    }
+    .search-box { position: relative; width: 210px; }
     .search-box svg {
-      position: absolute;
-      left: 11px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 14px;
-      height: 14px;
-      color: var(--muted);
-      pointer-events: none;
+      position: absolute; left: 11px; top: 50%; transform: translateY(-50%);
+      width: 14px; height: 14px; color: var(--muted); pointer-events: none;
     }
     .search-input {
-      width: 100%;
-      height: 36px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      padding: 0 40px 0 33px;
-      font-size: 12.5px;
-      outline: none;
-      transition: border-color 0.15s, box-shadow 0.15s;
+      width: 100%; height: 36px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface);
+      padding: 0 38px 0 33px; font-size: 12.5px; outline: none;
+      transition: border-color 0.18s, box-shadow 0.18s, width 0.25s var(--spring);
     }
     .search-input:focus {
       border-color: var(--blue);
       box-shadow: 0 0 0 3px var(--blue-soft);
     }
     .search-kbd {
-      position: absolute;
-      right: 9px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-family: var(--mono);
-      font-size: 10px;
-      color: var(--muted);
-      background: var(--surface-soft);
-      padding: 1px 6px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      pointer-events: none;
+      position: absolute; right: 9px; top: 50%; transform: translateY(-50%);
+      font-family: var(--mono); font-size: 10px; color: var(--muted);
+      background: var(--surface-soft); padding: 1px 6px; border-radius: 6px;
+      border: 1px solid var(--border); pointer-events: none;
     }
 
     .icon-circle {
-      width: 36px;
-      height: 36px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      display: grid;
-      place-items: center;
-      color: var(--ink-soft);
-      transition: all 0.18s var(--spring);
-      flex-shrink: 0;
+      width: 36px; height: 36px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface);
+      display: grid; place-items: center; color: var(--ink-soft);
+      transition: all 0.22s var(--spring); flex-shrink: 0;
     }
-    .icon-circle:hover {
-      border-color: var(--blue);
-      color: var(--blue);
-      transform: translateY(-1px);
-    }
+    .icon-circle:hover { border-color: var(--blue); color: var(--blue); transform: translateY(-1px) scale(1.04); }
+    .icon-circle:active { transform: scale(0.94); }
     .icon-circle svg { width: 16px; height: 16px; }
+
+    /* Mobile horizontal nav strip (only shown <= 960px) */
+    .mobile-nav {
+      display: none;
+      overflow-x: auto;
+      scrollbar-width: none;
+      gap: 6px;
+      padding: 8px 14px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-glass);
+    }
+    .mobile-nav::-webkit-scrollbar { display: none; }
 
     /* ==================== APP VIEWS ==================== */
     .app-view { display: none; }
-    .app-view.active { display: block; }
-    .iframe-view {
-      width: 100%;
-      height: calc(100vh - 66px);
-      height: calc(100dvh - 66px);
+    .app-view.active { display: block; animation: viewFade 0.28s var(--spring); }
+    @keyframes viewFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
+    .iframe-view { width: 100%; height: calc(100vh - 64px); height: calc(100dvh - 64px); }
     .app-frame { width: 100%; height: 100%; border: 0; background: var(--bg); }
 
     .page-wrap {
+      width: 100%;
       max-width: 1240px;
       margin: 0 auto;
-      padding: 28px 22px 96px;
+      padding: 26px 22px 92px;
+      overflow-x: clip;
     }
 
     /* ==================== MINIMAL HERO HEADER ==================== */
@@ -251,47 +237,32 @@
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 18px;
+      gap: 16px;
       flex-wrap: wrap;
       margin-bottom: 18px;
     }
     .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--blue);
-      background: var(--blue-soft);
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: var(--mono); font-size: 11px; font-weight: 600;
+      color: var(--blue); background: var(--blue-soft);
       border: 1px solid rgba(0, 132, 255, 0.18);
-      padding: 4px 11px;
-      border-radius: 999px;
-      margin-bottom: 10px;
+      padding: 4px 11px; border-radius: 999px; margin-bottom: 10px;
     }
     .hero-eyebrow .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--blue);
+      width: 6px; height: 6px; border-radius: 50%; background: var(--blue);
       box-shadow: 0 0 0 3px rgba(0, 132, 255, 0.22);
     }
     .hero-title {
       font-family: var(--display);
-      font-size: clamp(26px, 3.2vw, 38px);
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      line-height: 1.16;
+      font-size: clamp(25px, 3vw, 36px);
+      font-weight: 700; letter-spacing: -0.025em; line-height: 1.18;
     }
     .hero-title span { color: var(--blue); }
-    .hero-sub {
-      font-size: 14px;
-      color: var(--muted);
-      margin-top: 6px;
-      max-width: 560px;
-    }
+    .hero-sub { font-size: 13.5px; color: var(--muted); margin-top: 6px; max-width: 560px; }
 
+    /* Sliding Pill Mode Switcher */
     .stage-switcher {
+      position: relative;
       display: inline-flex;
       align-items: center;
       gap: 4px;
@@ -302,105 +273,109 @@
       box-shadow: var(--shadow-sm);
     }
     .stage-mode-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--muted);
-      padding: 7px 14px;
-      border-radius: 999px;
-      transition: all 0.22s var(--spring);
+      position: relative;
+      z-index: 2;
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12.5px; font-weight: 600; color: var(--muted);
+      padding: 7px 14px; border-radius: 999px;
+      transition: color 0.22s ease, transform 0.15s;
     }
+    .stage-mode-btn:active { transform: scale(0.96); }
     .stage-mode-btn svg { width: 14px; height: 14px; }
     .stage-mode-btn.active {
       background: linear-gradient(135deg, #0A96FF, #0066E6);
       color: #fff;
-      box-shadow: 0 4px 14px rgba(0, 132, 255, 0.30);
+      box-shadow: 0 5px 14px rgba(0, 132, 255, 0.30);
     }
 
-    /* ==================== INTERACTIVE SHOWCASE STAGE (FAN DECK & ARC FOCUS) ==================== */
+    /* ==================== 60FPS SPRING PHYSICS SHOWCASE STAGE ==================== */
     .showcase-shell {
       position: relative;
-      background: radial-gradient(ellipse 72% 56% at 50% 42%, var(--blue-soft) 0%, transparent 72%), var(--surface);
+      background: radial-gradient(ellipse 70% 58% at 50% 42%, var(--blue-soft) 0%, transparent 72%), var(--surface);
       border: 1px solid var(--border);
       border-radius: 30px;
-      padding: 26px 20px 26px;
+      padding: 20px 20px 24px;
       box-shadow: var(--shadow);
       overflow: hidden;
       margin-bottom: 30px;
       user-select: none;
     }
+    .stage-hint {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      padding: 0 6px 4px;
+    }
+    .drag-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
 
     .showcase-stage {
       position: relative;
-      height: 490px;
+      height: 472px;
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
-      perspective: 1400px;
+      perspective: 1500px;
       touch-action: pan-y;
+      cursor: grab;
     }
-    .showcase-shell.mode-arc .showcase-stage {
-      height: 455px;
-    }
+    .showcase-stage.is-dragging { cursor: grabbing; }
 
-    /* Shared Specimen Preview Card (Museum-Clean Minimalism from Ethanm876 Ref #4 & #3) */
+    /* Persistent Card Nodes driven smoothly at 60fps by JS Spring Engine */
     .deck-card {
       position: absolute;
-      width: 276px;
-      height: 420px;
+      width: 274px;
+      height: 416px;
       border-radius: 24px;
       background: var(--surface);
       border: 1.5px solid var(--border);
       box-shadow: var(--shadow);
-      padding: 12px 12px 16px;
+      padding: 11px 11px 15px;
       display: flex;
       flex-direction: column;
       cursor: pointer;
-      transition:
-        transform 0.56s var(--spring),
-        opacity 0.45s ease,
-        box-shadow 0.45s ease,
-        border-color 0.3s ease,
-        width 0.45s var(--spring),
-        height 0.45s var(--spring);
       will-change: transform, opacity;
+      transition:
+        width 0.45s var(--spring),
+        height 0.45s var(--spring),
+        border-color 0.28s ease,
+        box-shadow 0.35s ease;
       overflow: hidden;
+      transform-origin: center center;
     }
     .deck-card.is-16x9.is-active {
-      width: 460px;
-      height: 360px;
+      width: 456px;
+      height: 356px;
     }
     .deck-card.is-active {
-      border-color: rgba(0, 132, 255, 0.38);
-      box-shadow: 0 30px 72px rgba(0, 132, 255, 0.14), 0 12px 28px rgba(15, 23, 42, 0.10);
-      cursor: default;
+      border-color: rgba(0, 132, 255, 0.42);
+      box-shadow: 0 30px 72px rgba(0, 132, 255, 0.16), 0 12px 28px rgba(15, 23, 42, 0.10);
+      cursor: grab;
     }
+    .showcase-stage.is-dragging .deck-card.is-active { cursor: grabbing; }
+
     .deck-card-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 2px 4px 8px;
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--muted);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 2px 4px 8px; font-family: var(--mono); font-size: 11px; color: var(--muted);
     }
     .deck-no { font-weight: 600; letter-spacing: 0.03em; }
     .deck-ratio-pill {
-      font-size: 10px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--surface-soft);
-      color: var(--ink-soft);
+      font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      background: var(--surface-soft); color: var(--ink-soft); transition: all 0.25s;
     }
-    .deck-card.is-active .deck-ratio-pill {
-      background: var(--blue-soft);
-      color: var(--blue);
-    }
+    .deck-card.is-active .deck-ratio-pill { background: var(--blue-soft); color: var(--blue); }
 
     .deck-media {
       position: relative;
@@ -410,455 +385,291 @@
       background: #0F172A;
       border: 1px solid var(--border);
     }
-    .deck-media video,
-    .deck-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+    .deck-media video, .deck-media img {
+      width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none;
     }
     .deck-media .pv-video-wrap,
     .deck-media .pv-cover-showcase,
-    .deck-media .p-bg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-    }
-    .deck-media .pv-cover-showcase {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2px;
-      background: #0F172A;
-    }
-    .deck-media .pv-cover-showcase img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+    .deck-media .p-bg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .deck-media .pv-cover-showcase { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: #0F172A; }
+
     .deck-card:not(.is-active) .deck-media::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: rgba(247, 248, 250, 0.22);
-      pointer-events: none;
+      content: ""; position: absolute; inset: 0;
+      background: rgba(247, 248, 250, 0.20);
+      transition: opacity 0.25s; pointer-events: none;
     }
     html[data-theme="dark"] .deck-card:not(.is-active) .deck-media::after {
-      background: rgba(10, 14, 23, 0.36);
+      background: rgba(10, 14, 23, 0.34);
     }
+    .deck-card:not(.is-active):hover .deck-media::after { opacity: 0.06; }
 
-    .deck-foot {
-      padding: 11px 4px 0;
-    }
-    .deck-title {
-      font-family: var(--display);
-      font-size: 14px;
-      font-weight: 700;
-      line-height: 1.28;
-      color: var(--ink);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .deck-cat {
-      font-size: 11.5px;
-      color: var(--muted);
-      margin-top: 2px;
+    /* Floating Sound & Expand Mini Controls on Active Video */
+    .card-quick-tools {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      z-index: 8;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: all 0.24s var(--spring);
+      pointer-events: none;
     }
-    .self-dot {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-family: var(--mono);
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--blue);
+    .deck-card.is-active .card-quick-tools {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
     }
-    .self-dot::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--blue);
-    }
-
-    /* Stage Editorial Readout & Controls (Directly inspired by Ethanm876 Arc Focus & Fan Deck bottom bar) */
-    .stage-readout {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      margin-top: 4px;
-      gap: 10px;
-      position: relative;
-      z-index: 20;
-    }
-    .readout-nav-row {
-      width: 100%;
-      max-width: 680px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-    }
-    .nav-arrow {
-      width: 38px;
-      height: 38px;
+    .card-mini-btn {
+      width: 32px;
+      height: 32px;
       border-radius: 999px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
+      background: rgba(17, 19, 24, 0.72);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(10px);
       display: grid;
       place-items: center;
-      color: var(--ink);
-      box-shadow: var(--shadow-sm);
-      transition: all 0.2s var(--spring);
+      transition: transform 0.16s var(--spring), background 0.16s;
     }
-    .nav-arrow:hover {
-      border-color: var(--blue);
-      color: var(--blue);
-      transform: scale(1.07);
+    .card-mini-btn:hover { background: var(--blue); transform: scale(1.08); }
+    .card-mini-btn:active { transform: scale(0.92); }
+    .card-mini-btn svg { width: 14px; height: 14px; }
+
+    .deck-foot { padding: 10px 4px 0; }
+    .deck-title {
+      font-family: var(--display); font-size: 14px; font-weight: 700; line-height: 1.28;
+      color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-    .nav-arrow:active { transform: scale(0.95); }
+    .deck-cat {
+      font-size: 11.5px; color: var(--muted); margin-top: 2px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .self-dot {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-family: var(--mono); font-size: 10px; font-weight: 700; color: var(--blue);
+    }
+    .self-dot::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
+
+    /* Stage Editorial Readout */
+    .stage-readout {
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      margin-top: 4px; gap: 9px; position: relative; z-index: 20;
+    }
+    .readout-nav-row {
+      width: 100%; max-width: 680px;
+      display: flex; align-items: center; justify-content: center; gap: 14px;
+    }
+    .nav-arrow {
+      width: 40px; height: 40px; border-radius: 999px;
+      border: 1px solid var(--border-strong); background: var(--surface);
+      display: grid; place-items: center; color: var(--ink);
+      box-shadow: var(--shadow-sm); flex-shrink: 0;
+      transition: all 0.22s var(--spring);
+    }
+    .nav-arrow:hover { border-color: var(--blue); color: var(--blue); transform: scale(1.08); }
+    .nav-arrow:active { transform: scale(0.92); }
     .nav-arrow svg { width: 16px; height: 16px; }
 
     .readout-title-wrap { min-width: 0; flex: 1; max-width: 540px; }
     .readout-title {
-      font-family: var(--display);
-      font-size: clamp(18px, 2vw, 23px);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.25;
+      font-family: var(--display); font-size: clamp(17px, 2vw, 22px);
+      font-weight: 700; letter-spacing: -0.02em; line-height: 1.25;
+      transition: opacity 0.2s ease, transform 0.25s var(--spring);
     }
-    .readout-counter {
-      font-family: var(--mono);
-      font-size: 11.5px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-    .readout-desc {
-      font-size: 13.5px;
-      color: var(--muted);
-      max-width: 620px;
-      line-height: 1.5;
-    }
+    .readout-title.swap { opacity: 0.35; transform: translateY(4px); }
+    .readout-counter { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .readout-desc { font-size: 13.5px; color: var(--muted); max-width: 620px; line-height: 1.5; }
     .readout-actions {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 2px;
+      display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 2px;
     }
+
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      height: 40px;
-      padding: 0 18px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      transition: all 0.2s var(--spring);
-      white-space: nowrap;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      height: 40px; padding: 0 18px; border-radius: 999px;
+      font-size: 13px; font-weight: 700; white-space: nowrap;
+      transition: transform 0.22s var(--spring), box-shadow 0.22s ease, background 0.18s, border-color 0.18s, color 0.18s;
     }
+    .btn:active { transform: scale(0.95) !important; }
     .btn svg { width: 15px; height: 15px; }
     .btn-primary {
-      background: linear-gradient(135deg, #0A96FF, #0066E6);
-      color: #fff;
+      background: linear-gradient(135deg, #0A96FF, #0066E6); color: #fff;
       box-shadow: 0 8px 22px rgba(0, 132, 255, 0.28);
     }
-    .btn-primary:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 12px 26px rgba(0, 132, 255, 0.36);
-    }
-    .btn-soft {
-      background: var(--blue-soft);
-      color: var(--blue-deep);
-      border: 1px solid rgba(0, 132, 255, 0.18);
-    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0, 132, 255, 0.38); }
+    .btn-soft { background: var(--blue-soft); color: var(--blue-deep); border: 1px solid rgba(0, 132, 255, 0.18); }
     html[data-theme="dark"] .btn-soft { color: var(--blue-bright); }
-    .btn-soft:hover { background: rgba(0, 132, 255, 0.20); transform: translateY(-1px); }
-    .btn-outline {
-      background: var(--surface);
-      color: var(--ink);
-      border: 1px solid var(--border-strong);
-    }
-    .btn-outline:hover { border-color: var(--blue); color: var(--blue); transform: translateY(-1px); }
+    .btn-soft:hover { background: rgba(0, 132, 255, 0.20); transform: translateY(-1.5px); }
+    .btn-outline { background: var(--surface); color: var(--ink); border: 1px solid var(--border-strong); }
+    .btn-outline:hover { border-color: var(--blue); color: var(--blue); transform: translateY(-1.5px); }
 
     .stage-dots {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      margin-top: 4px;
-      flex-wrap: wrap;
-      max-width: 460px;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      margin-top: 4px; flex-wrap: wrap; max-width: 460px;
     }
     .stage-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 999px;
-      background: var(--border-strong);
-      transition: all 0.25s var(--spring);
-      cursor: pointer;
+      width: 7px; height: 7px; border-radius: 999px;
+      background: var(--border-strong); transition: all 0.32s var(--spring); cursor: pointer;
     }
-    .stage-dot.active {
-      width: 22px;
-      background: var(--blue);
-    }
+    .stage-dot:hover { background: var(--blue-bright); transform: scale(1.25); }
+    .stage-dot.active { width: 24px; background: var(--blue); }
 
-    /* ==================== FROSTED-GLASS CATEGORY FOLDERS (ETHANM876 VIDEO 2 #3!) ==================== */
+    /* ==================== TACTILE FROSTED-GLASS FOLDERS (ETHANM876 VIDEO 2 #3) ==================== */
     .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; margin-bottom: 18px;
     }
-    .section-title {
-      font-family: var(--display);
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-    }
+    .section-title { font-family: var(--display); font-size: 18px; font-weight: 700; letter-spacing: -0.015em; }
     .section-sub { font-size: 12.5px; color: var(--muted); }
 
     .folders-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 22px;
-      margin-bottom: 42px;
+      margin-bottom: 40px;
+      perspective: 1100px;
     }
 
     .glass-folder {
       position: relative;
-      height: 204px;
+      height: 206px;
       padding-top: 42px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
-      transition: transform 0.35s var(--spring);
+      transform-style: preserve-3d;
+      transition: transform 0.38s var(--spring);
     }
-    .glass-folder:hover { transform: translateY(-4px); }
+    .glass-folder:active { transform: scale(0.98); }
 
-    /* Back Tab Plate */
     .folder-back {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 26px;
-      bottom: 0;
-      border-radius: 22px;
-      border: 1px solid var(--border);
+      position: absolute; left: 0; right: 0; top: 26px; bottom: 0;
+      border-radius: 22px; border: 1px solid var(--border);
       transition: border-color 0.25s, box-shadow 0.25s;
     }
     .folder-back::before {
-      content: "";
-      position: absolute;
-      top: -16px;
-      left: 16px;
-      width: 94px;
-      height: 22px;
-      border-radius: 12px 14px 0 0;
-      background: inherit;
-      border: inherit;
-      border-bottom: none;
+      content: ""; position: absolute; top: -16px; left: 16px;
+      width: 94px; height: 22px; border-radius: 12px 14px 0 0;
+      background: inherit; border: inherit; border-bottom: none;
     }
 
-    /* 3 Peeking Mini Preview Cards inside Folder */
     .folder-cards {
-      position: absolute;
-      left: 18px;
-      right: 18px;
-      top: 30px;
-      height: 112px;
-      pointer-events: none;
+      position: absolute; left: 18px; right: 18px; top: 30px; height: 114px; pointer-events: none;
     }
     .f-mini {
-      position: absolute;
-      top: 8px;
-      width: 38%;
-      height: 98px;
-      border-radius: 13px;
-      overflow: hidden;
-      background: #0F172A;
-      border: 2px solid rgba(255, 255, 255, 0.88);
+      position: absolute; top: 8px; width: 38%; height: 98px;
+      border-radius: 13px; overflow: hidden; background: #0F172A;
+      border: 2px solid rgba(255, 255, 255, 0.9);
       box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
-      transition: transform 0.45s var(--spring), box-shadow 0.35s ease;
+      transition: transform 0.52s var(--spring), box-shadow 0.38s ease;
     }
     .f-mini img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .f-mini.m1 { left: 6%; transform: rotate(-6deg) translateY(8px); z-index: 1; }
-    .f-mini.m2 { left: 31%; transform: rotate(0deg) translateY(2px); z-index: 3; }
-    .f-mini.m3 { right: 6%; transform: rotate(6deg) translateY(9px); z-index: 2; }
+    .f-mini.m1 { left: 6%; transform: rotate(-6deg) translateY(8px); z-index: 1; transition-delay: 0ms; }
+    .f-mini.m2 { left: 31%; transform: rotate(0deg) translateY(2px); z-index: 3; transition-delay: 40ms; }
+    .f-mini.m3 { right: 6%; transform: rotate(6deg) translateY(9px); z-index: 2; transition-delay: 80ms; }
 
     .glass-folder:hover .f-mini.m1,
     .glass-folder.active .f-mini.m1 {
-      transform: rotate(-11deg) translate(-8px, -24px) scale(1.05);
+      transform: rotate(-13deg) translate(-12px, -30px) scale(1.06);
     }
     .glass-folder:hover .f-mini.m2,
     .glass-folder.active .f-mini.m2 {
-      transform: rotate(1deg) translateY(-32px) scale(1.08);
-      box-shadow: 0 18px 34px rgba(15, 23, 42, 0.24);
+      transform: rotate(1.5deg) translateY(-38px) scale(1.10);
+      box-shadow: 0 20px 38px rgba(15, 23, 42, 0.26);
     }
     .glass-folder:hover .f-mini.m3,
     .glass-folder.active .f-mini.m3 {
-      transform: rotate(11deg) translate(8px, -22px) scale(1.05);
+      transform: rotate(13deg) translate(12px, -28px) scale(1.06);
     }
 
-    /* Translucent Frosted Glass Front Pocket */
     .folder-front {
       position: relative;
       z-index: 6;
       height: 112px;
       border-radius: 20px;
       padding: 16px 18px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 12px;
-      backdrop-filter: blur(18px) saturate(150%);
-      -webkit-backdrop-filter: blur(18px) saturate(150%);
-      border: 1.5px solid rgba(255, 255, 255, 0.65);
-      box-shadow:
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.78),
-        0 14px 32px rgba(15, 23, 42, 0.08);
-      transition: all 0.28s var(--spring);
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
+      backdrop-filter: blur(18px) saturate(155%);
+      -webkit-backdrop-filter: blur(18px) saturate(155%);
+      border: 1.5px solid rgba(255, 255, 255, 0.68);
+      box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.8), 0 14px 32px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+      transition: all 0.3s var(--spring);
     }
+    .folder-front::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle 140px at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, 0.38), transparent 72%);
+      opacity: 0;
+      transition: opacity 0.28s ease;
+      pointer-events: none;
+    }
+    .glass-folder:hover .folder-front::after { opacity: 1; }
 
-    /* 3 Distinct Minimal TaddAI Blue Folder Finishes */
-    .folder-theme-blue .folder-back {
-      background: linear-gradient(150deg, #DBEAFE 0%, #BFDBFE 100%);
-    }
-    .folder-theme-blue .folder-front {
-      background: linear-gradient(145deg, rgba(235, 245, 255, 0.80), rgba(191, 219, 254, 0.56));
-      color: #0F172A;
-    }
+    .folder-theme-blue .folder-back { background: linear-gradient(150deg, #DBEAFE 0%, #BFDBFE 100%); }
+    .folder-theme-blue .folder-front { background: linear-gradient(145deg, rgba(235, 245, 255, 0.82), rgba(191, 219, 254, 0.56)); color: #0F172A; }
 
-    .folder-theme-frost .folder-back {
-      background: linear-gradient(150deg, #F1F5F9 0%, #E2E8F0 100%);
-    }
-    .folder-theme-frost .folder-front {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.84), rgba(241, 245, 249, 0.62));
-      color: #0F172A;
-    }
+    .folder-theme-frost .folder-back { background: linear-gradient(150deg, #F1F5F9 0%, #E2E8F0 100%); }
+    .folder-theme-frost .folder-front { background: linear-gradient(145deg, rgba(255, 255, 255, 0.86), rgba(241, 245, 249, 0.62)); color: #0F172A; }
 
-    .folder-theme-navy .folder-back {
-      background: linear-gradient(150deg, #0F1E3A 0%, #091326 100%);
-    }
+    .folder-theme-navy .folder-back { background: linear-gradient(150deg, #0F1E3A 0%, #091326 100%); }
     .folder-theme-navy .folder-front {
-      background: linear-gradient(145deg, rgba(15, 30, 58, 0.76), rgba(9, 19, 38, 0.88));
-      border-color: rgba(148, 197, 255, 0.24);
+      background: linear-gradient(145deg, rgba(15, 30, 58, 0.78), rgba(9, 19, 38, 0.90));
+      border-color: rgba(148, 197, 255, 0.26);
       box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.22), 0 18px 38px rgba(9, 19, 38, 0.26);
       color: #F8FAFC;
     }
 
     html[data-theme="dark"] .folder-theme-blue .folder-back { background: linear-gradient(150deg, #102B52, #0C1F3D); }
-    html[data-theme="dark"] .folder-theme-blue .folder-front { background: linear-gradient(145deg, rgba(16, 48, 92, 0.78), rgba(10, 29, 58, 0.82)); border-color: rgba(56, 189, 248, 0.30); color: #F8FAFC; }
+    html[data-theme="dark"] .folder-theme-blue .folder-front { background: linear-gradient(145deg, rgba(16, 48, 92, 0.80), rgba(10, 29, 58, 0.84)); border-color: rgba(56, 189, 248, 0.30); color: #F8FAFC; }
     html[data-theme="dark"] .folder-theme-frost .folder-back { background: linear-gradient(150deg, #1A2438, #121A2A); }
-    html[data-theme="dark"] .folder-theme-frost .folder-front { background: linear-gradient(145deg, rgba(30, 41, 59, 0.76), rgba(17, 23, 38, 0.84)); border-color: rgba(255, 255, 255, 0.16); color: #F8FAFC; }
+    html[data-theme="dark"] .folder-theme-frost .folder-front { background: linear-gradient(145deg, rgba(30, 41, 59, 0.78), rgba(17, 23, 38, 0.86)); border-color: rgba(255, 255, 255, 0.16); color: #F8FAFC; }
 
     .glass-folder.active .folder-front {
       border-color: var(--blue);
-      box-shadow:
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.85),
-        0 0 0 3px var(--blue-glow),
-        0 20px 44px rgba(0, 132, 255, 0.18);
+      box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.85), 0 0 0 3px var(--blue-glow), 0 20px 44px rgba(0, 132, 255, 0.18);
     }
-
-    .folder-name {
-      font-family: var(--display);
-      font-size: 17px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-    }
-    .folder-meta {
-      font-family: var(--mono);
-      font-size: 11px;
-      opacity: 0.72;
-      margin-top: 3px;
-    }
+    .folder-name { font-family: var(--display); font-size: 17px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+    .folder-meta { font-family: var(--mono); font-size: 11px; opacity: 0.72; margin-top: 3px; }
     .folder-badge-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 11px;
-      background: rgba(15, 23, 42, 0.08);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      transition: all 0.22s var(--spring);
+      width: 34px; height: 34px; border-radius: 11px;
+      background: rgba(15, 23, 42, 0.08); display: grid; place-items: center; flex-shrink: 0;
+      transition: all 0.24s var(--spring);
     }
     .folder-theme-navy .folder-badge-btn { background: rgba(255, 255, 255, 0.12); color: #fff; }
-    .glass-folder.active .folder-badge-btn {
-      background: var(--blue);
-      color: #fff;
-    }
+    .glass-folder:hover .folder-badge-btn { transform: translateX(2px); }
+    .glass-folder.active .folder-badge-btn { background: var(--blue); color: #fff; transform: rotate(90deg); }
     .folder-badge-btn svg { width: 15px; height: 15px; }
 
-    /* Mini stylized art inside CapCut folder cards */
     .f-mini-art {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 8px;
-      text-align: center;
-      font-family: var(--display);
-      font-size: 11px;
-      font-weight: 700;
-      color: #fff;
+      width: 100%; height: 100%; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; padding: 8px; text-align: center;
+      font-family: var(--display); font-size: 11px; font-weight: 700; color: #fff;
     }
 
     /* ==================== FILTER BAR + MINIMAL GALLERY GRID ==================== */
     .filter-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; margin-bottom: 18px;
     }
-    .filter-pills {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .filter-pills { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .fpill {
-      height: 34px;
-      padding: 0 13px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--muted);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.18s var(--spring);
+      height: 34px; padding: 0 13px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface);
+      font-size: 12.5px; font-weight: 600; color: var(--muted);
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: all 0.2s var(--spring);
     }
-    .fpill:hover { border-color: var(--blue); color: var(--ink); }
+    .fpill:hover { border-color: var(--blue); color: var(--ink); transform: translateY(-1px); }
+    .fpill:active { transform: scale(0.95); }
     .fpill.active {
-      background: var(--blue);
-      border-color: var(--blue);
-      color: #fff;
+      background: var(--blue); border-color: var(--blue); color: #fff;
       box-shadow: 0 4px 12px rgba(0, 132, 255, 0.24);
     }
-    .fpill .cnt {
-      font-family: var(--mono);
-      font-size: 10.5px;
-      opacity: 0.78;
-    }
+    .fpill .cnt { font-family: var(--mono); font-size: 10.5px; opacity: 0.8; }
 
     .catalog-grid {
       display: grid;
@@ -866,511 +677,231 @@
       gap: 18px;
     }
     .g-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 22px; padding: 12px;
+      display: flex; flex-direction: column; gap: 11px;
       box-shadow: var(--shadow-sm);
-      transition: transform 0.28s var(--spring), border-color 0.2s, box-shadow 0.28s;
+      transition: transform 0.34s var(--spring), border-color 0.22s, box-shadow 0.34s ease;
       cursor: pointer;
     }
     .g-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(0, 132, 255, 0.34);
+      transform: translateY(-6px);
+      border-color: rgba(0, 132, 255, 0.38);
       box-shadow: var(--shadow);
     }
-    .g-card.selected {
-      border-color: var(--blue);
-      box-shadow: 0 0 0 2px var(--blue-glow), var(--shadow);
-    }
+    .g-card:active { transform: translateY(-2px) scale(0.99); }
     .g-thumb {
-      position: relative;
-      height: 224px;
-      border-radius: 15px;
-      overflow: hidden;
-      background: #0F172A;
-      border: 1px solid var(--border);
+      position: relative; height: 224px; border-radius: 15px; overflow: hidden;
+      background: #0F172A; border: 1px solid var(--border);
     }
-    .g-thumb .pv-video-wrap,
-    .g-thumb .pv-cover-showcase,
-    .g-thumb .p-bg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
+    .g-thumb .pv-video-wrap, .g-thumb .pv-cover-showcase, .g-thumb .p-bg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
     }
-    .g-thumb video,
-    .g-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+    .g-thumb video, .g-thumb img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.55s var(--spring);
     }
-    .g-thumb .pv-cover-showcase {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2px;
-    }
+    .g-card:hover .g-thumb img, .g-card:hover .g-thumb video { transform: scale(1.045); }
+    .g-thumb .pv-cover-showcase { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+
     .g-top-chips {
-      position: absolute;
-      top: 9px;
-      left: 9px;
-      right: 9px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      z-index: 5;
-      pointer-events: none;
+      position: absolute; top: 9px; left: 9px; right: 9px;
+      display: flex; align-items: center; justify-content: space-between;
+      z-index: 5; pointer-events: none;
     }
     .g-no {
-      font-family: var(--mono);
-      font-size: 10.5px;
-      font-weight: 700;
-      background: rgba(17, 19, 24, 0.72);
-      color: #fff;
-      padding: 3px 9px;
-      border-radius: 999px;
-      backdrop-filter: blur(8px);
+      font-family: var(--mono); font-size: 10.5px; font-weight: 700;
+      background: rgba(17, 19, 24, 0.72); color: #fff;
+      padding: 3px 9px; border-radius: 999px; backdrop-filter: blur(8px);
     }
     .g-star {
-      pointer-events: auto;
-      width: 30px;
-      height: 30px;
-      border-radius: 999px;
-      background: rgba(17, 19, 24, 0.62);
-      color: rgba(255, 255, 255, 0.85);
-      display: grid;
-      place-items: center;
-      backdrop-filter: blur(8px);
-      transition: transform 0.15s;
+      pointer-events: auto; width: 30px; height: 30px; border-radius: 999px;
+      background: rgba(17, 19, 24, 0.62); color: rgba(255, 255, 255, 0.85);
+      display: grid; place-items: center; backdrop-filter: blur(8px);
+      transition: transform 0.2s var(--spring);
     }
-    .g-star:hover { transform: scale(1.1); }
+    .g-star:hover { transform: scale(1.14); }
     .g-star.starred { color: #FACC15; background: rgba(17, 19, 24, 0.82); }
     .g-star svg { width: 14px; height: 14px; }
 
     .g-body { padding: 0 4px 2px; display: flex; flex-direction: column; flex: 1; }
-    .g-meta-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      margin-bottom: 5px;
-    }
+    .g-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 5px; }
     .g-badge {
-      font-family: var(--mono);
-      font-size: 10.5px;
-      font-weight: 600;
-      color: var(--blue);
-      background: var(--blue-soft);
-      padding: 2px 8px;
-      border-radius: 999px;
+      font-family: var(--mono); font-size: 10.5px; font-weight: 600;
+      color: var(--blue); background: var(--blue-soft); padding: 2px 8px; border-radius: 999px;
     }
-    .g-ratio {
-      font-family: var(--mono);
-      font-size: 10.5px;
-      color: var(--muted);
-    }
-    .g-title {
-      font-family: var(--display);
-      font-size: 15px;
-      font-weight: 700;
-      line-height: 1.32;
-      color: var(--ink);
-      margin-bottom: 5px;
-    }
+    .g-ratio { font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
+    .g-title { font-family: var(--display); font-size: 15px; font-weight: 700; line-height: 1.32; color: var(--ink); margin-bottom: 5px; }
     .g-desc {
-      font-size: 12.5px;
-      color: var(--muted);
-      line-height: 1.48;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
+      font-size: 12.5px; color: var(--muted); line-height: 1.48;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
       margin-bottom: 12px;
     }
-    .g-actions {
-      margin-top: auto;
-      display: flex;
-      gap: 6px;
-    }
+    .g-actions { margin-top: auto; display: flex; gap: 6px; }
     .gbtn {
-      height: 34px;
-      border-radius: 11px;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 0 11px;
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--ink);
-      transition: all 0.16s var(--spring);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
+      height: 34px; border-radius: 11px; font-size: 12px; font-weight: 700; padding: 0 11px;
+      border: 1px solid var(--border); background: var(--surface-soft); color: var(--ink);
+      transition: all 0.2s var(--spring); display: inline-flex; align-items: center; justify-content: center; gap: 5px;
     }
-    .gbtn:hover { border-color: var(--blue); color: var(--blue); }
-    .gbtn.primary {
-      flex: 1;
-      background: var(--blue-soft);
-      border-color: rgba(0, 132, 255, 0.18);
-      color: var(--blue-deep);
-    }
+    .gbtn:hover { border-color: var(--blue); color: var(--blue); transform: translateY(-1px); }
+    .gbtn:active { transform: scale(0.95); }
+    .gbtn.primary { flex: 1; background: var(--blue-soft); border-color: rgba(0, 132, 255, 0.18); color: var(--blue-deep); }
     html[data-theme="dark"] .gbtn.primary { color: var(--blue-bright); }
     .gbtn.primary:hover { background: var(--blue); color: #fff; border-color: var(--blue); }
 
-    /* Preserved CSS miniature artwork for TikTok/CapCut cards without MP4 */
+    /* TikTok/CapCut CSS previews */
     .p-bg { position: relative; overflow: hidden; }
-    .pv-tt-a {
-      background: linear-gradient(160deg, #0F1E3A 0%, #172B52 55%, #0B1222 100%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-    .pv-tt-footage {
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 50% 25%, rgba(56, 189, 248, 0.24), transparent 62%);
-    }
-    .pv-tt-vig {
-      position: absolute;
-      inset: 0;
-      box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.55);
-      pointer-events: none;
-    }
-    .pv-tt-hook {
-      position: relative;
-      z-index: 2;
-      text-align: center;
-      padding: 0 14px;
-    }
-    .pv-tt-hook .t1 {
-      font-family: var(--display);
-      font-size: 18px;
-      font-weight: 700;
-      color: #fff;
-      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.55);
-    }
-    .pv-tt-hook .t2 {
-      font-family: var(--display);
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #F0FF00;
-      margin-top: 3px;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
-    }
-    .pv-tt-wave {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      align-items: flex-end;
-      gap: 4px;
-      margin-top: 12px;
-      height: 24px;
-    }
-    .pv-tt-wave span {
-      width: 4px;
-      border-radius: 99px;
-      background: #38BDF8;
-    }
-    .pv-tt-hm-strip {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      gap: 5px;
-      margin-top: 12px;
-    }
-    .pv-tt-hm-cut {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      border-radius: 8px;
-      padding: 4px 7px;
-      color: #fff;
-      font-size: 9.5px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
+    .pv-tt-a { background: linear-gradient(160deg, #0F1E3A 0%, #172B52 55%, #0B1222 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .pv-tt-footage { position: absolute; inset: 0; background: radial-gradient(circle at 50% 25%, rgba(56, 189, 248, 0.24), transparent 62%); }
+    .pv-tt-vig { position: absolute; inset: 0; box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.55); pointer-events: none; }
+    .pv-tt-hook { position: relative; z-index: 2; text-align: center; padding: 0 14px; }
+    .pv-tt-hook .t1 { font-family: var(--display); font-size: 18px; font-weight: 700; color: #fff; text-shadow: 0 3px 12px rgba(0, 0, 0, 0.55); }
+    .pv-tt-hook .t2 { font-family: var(--display); font-size: 12.5px; font-weight: 700; color: #F0FF00; margin-top: 3px; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55); }
+    .pv-tt-wave { position: relative; z-index: 2; display: flex; align-items: flex-end; gap: 4px; margin-top: 12px; height: 24px; }
+    .pv-tt-wave span { width: 4px; border-radius: 99px; background: #38BDF8; }
+    .pv-tt-hm-strip { position: relative; z-index: 2; display: flex; gap: 5px; margin-top: 12px; }
+    .pv-tt-hm-cut { background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.24); border-radius: 8px; padding: 4px 7px; color: #fff; font-size: 9.5px; display: flex; flex-direction: column; align-items: center; }
     .pv-tt-hm-cut b { font-family: var(--mono); color: #38BDF8; }
-    .p-cap.pv-tt-sub {
-      position: absolute;
-      bottom: 14px;
-      left: 12px;
-      right: 12px;
-      text-align: center;
-      font-family: var(--display);
-      font-size: 12.5px;
-      color: #fff;
-      z-index: 3;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.72);
-    }
+    .p-cap.pv-tt-sub { position: absolute; bottom: 14px; left: 12px; right: 12px; text-align: center; font-family: var(--display); font-size: 12.5px; color: #fff; z-index: 3; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.72); }
     .p-cap .hl { color: #38BDF8; font-weight: 700; }
 
     /* ==================== VAULT VIEW ==================== */
-    .vault-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 14px;
-    }
+    .vault-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
     .vault-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      box-shadow: var(--shadow-sm);
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      box-shadow: var(--shadow-sm); transition: transform 0.24s var(--spring), border-color 0.2s;
     }
+    .vault-card:hover { transform: translateY(-2px); border-color: rgba(0, 132, 255, 0.32); }
 
-    /* ==================== DETAIL + PROMPT BUILDER MODAL ==================== */
+    /* ==================== SMOOTH ANIMATED MODALS ==================== */
     .backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 120;
-      background: rgba(10, 14, 23, 0.62);
-      backdrop-filter: blur(10px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
+      position: fixed; inset: 0; z-index: 120;
+      background: rgba(10, 14, 23, 0.60);
+      backdrop-filter: blur(12px);
+      display: flex; align-items: center; justify-content: center; padding: 18px;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.24s ease;
     }
-    .backdrop.open { display: flex; }
+    .backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .modal-card, .pw-card {
+      transform: translateY(16px) scale(0.95);
+      transition: transform 0.36s var(--spring);
+    }
+    .backdrop.open .modal-card, .backdrop.open .pw-card {
+      transform: translateY(0) scale(1);
+    }
 
     .modal-card {
-      width: 100%;
-      max-width: 980px;
-      max-height: 90vh;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 28px;
-      box-shadow: var(--shadow-lg);
-      display: grid;
-      grid-template-columns: 360px minmax(0, 1fr);
-      overflow: hidden;
-      position: relative;
+      width: 100%; max-width: 980px; max-height: 90vh;
+      background: var(--surface); border: 1px solid var(--border-strong);
+      border-radius: 28px; box-shadow: var(--shadow-lg);
+      display: grid; grid-template-columns: 360px minmax(0, 1fr);
+      overflow: hidden; position: relative;
     }
     .modal-close {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      z-index: 10;
-      width: 36px;
-      height: 36px;
-      border-radius: 999px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      color: var(--ink);
-      display: grid;
-      place-items: center;
-      font-size: 16px;
+      position: absolute; top: 14px; right: 14px; z-index: 10;
+      width: 36px; height: 36px; border-radius: 999px;
+      background: var(--surface-soft); border: 1px solid var(--border);
+      color: var(--ink); display: grid; place-items: center; font-size: 16px;
+      transition: all 0.2s var(--spring);
     }
-    .modal-close:hover { border-color: var(--blue); color: var(--blue); }
+    .modal-close:hover { border-color: var(--blue); color: var(--blue); transform: rotate(90deg); }
 
     .modal-media {
-      background: #0B101B;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      border-right: 1px solid var(--border);
+      background: #0B101B; display: flex; align-items: center; justify-content: center;
+      padding: 18px; border-right: 1px solid var(--border);
     }
     .modal-stage {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 9 / 16;
-      max-height: 540px;
-      border-radius: 18px;
-      overflow: hidden;
-      background: #0F172A;
+      position: relative; width: 100%; aspect-ratio: 9 / 16; max-height: 540px;
+      border-radius: 18px; overflow: hidden; background: #0F172A;
     }
-    .modal-stage.is-16x9 {
-      aspect-ratio: 16 / 9;
-      max-height: 280px;
-    }
-    .modal-stage .pv-video-wrap,
-    .modal-stage .pv-cover-showcase,
-    .modal-stage .p-bg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .modal-stage.is-16x9 { aspect-ratio: 16 / 9; max-height: 280px; }
+    .modal-stage .pv-video-wrap, .modal-stage .pv-cover-showcase, .modal-stage .p-bg { position: absolute; inset: 0; width: 100%; height: 100%; }
     .modal-stage video, .modal-stage img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .modal-stage .pv-cover-showcase { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
 
-    .modal-body {
-      padding: 24px 26px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .modal-title {
-      font-family: var(--display);
-      font-size: 21px;
-      font-weight: 700;
-      padding-right: 40px;
-      line-height: 1.28;
-    }
-    .modal-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      font-size: 13px;
-      color: var(--ink-soft);
-    }
-    .modal-list li {
-      position: relative;
-      padding-left: 16px;
-    }
-    .modal-list li::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 8px;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--blue);
-    }
+    .modal-body { padding: 24px 26px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+    .modal-title { font-family: var(--display); font-size: 21px; font-weight: 700; padding-right: 40px; line-height: 1.28; }
+    .modal-list { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 13px; color: var(--ink-soft); }
+    .modal-list li { position: relative; padding-left: 16px; }
+    .modal-list li::before { content: ""; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
 
     .pb-box {
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      background: var(--surface-soft); border: 1px solid var(--border);
+      border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 10px;
     }
-    .pb-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
+    .pb-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .pb-input, .pb-textarea {
-      width: 100%;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      padding: 9px 12px;
-      font-size: 12.5px;
-      outline: none;
+      width: 100%; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface); padding: 9px 12px; font-size: 12.5px; outline: none;
     }
     .pb-input:focus, .pb-textarea:focus { border-color: var(--blue); }
-    .pb-textarea {
-      font-family: var(--mono);
-      font-size: 11.5px;
-      min-height: 112px;
-      resize: vertical;
-      line-height: 1.5;
-    }
+    .pb-textarea { font-family: var(--mono); font-size: 11.5px; min-height: 112px; resize: vertical; line-height: 1.5; }
     .chip-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
     .opt-chip {
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--muted);
+      font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+      border: 1px solid var(--border-strong); background: var(--surface); color: var(--muted);
+      transition: all 0.16s var(--spring);
     }
-    .opt-chip.active {
-      background: var(--blue);
-      border-color: var(--blue);
-      color: #fff;
-    }
+    .opt-chip.active { background: var(--blue); border-color: var(--blue); color: #fff; }
 
-    /* ==================== PASSWORD MODAL ==================== */
     .pw-card {
-      width: 100%;
-      max-width: 420px;
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 24px;
-      padding: 24px;
-      box-shadow: var(--shadow-lg);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      position: relative;
+      width: 100%; max-width: 420px; background: var(--surface);
+      border: 1px solid var(--border-strong); border-radius: 24px; padding: 24px;
+      box-shadow: var(--shadow-lg); display: flex; flex-direction: column; gap: 12px; position: relative;
     }
     .pw-input {
-      flex: 1;
-      height: 42px;
-      border-radius: 12px;
-      border: 1.5px solid var(--border-strong);
-      background: var(--surface-soft);
-      padding: 0 13px;
-      font-size: 14px;
-      outline: none;
+      flex: 1; height: 42px; border-radius: 12px; border: 1.5px solid var(--border-strong);
+      background: var(--surface-soft); padding: 0 13px; font-size: 14px; outline: none;
     }
     .pw-input:focus { border-color: var(--blue); }
     .pw-input.err { border-color: #EF4444; }
     .pw-status { font-size: 12.5px; min-height: 18px; color: #EF4444; }
     .pw-status.ok { color: var(--green); }
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-6px); }
-      75% { transform: translateX(6px); }
-    }
+    @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
     .shake { animation: shake 0.28s ease; }
 
     /* ==================== TOAST & FOOTER ==================== */
     .toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
+      position: fixed; bottom: 24px; left: 50%;
       transform: translateX(-50%) translateY(16px);
-      background: #111318;
-      color: #fff;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 10px 18px;
-      border-radius: 999px;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.22s var(--spring);
-      z-index: 200;
+      background: #111318; color: #fff; font-size: 13px; font-weight: 600;
+      padding: 10px 18px; border-radius: 999px; opacity: 0; pointer-events: none;
+      transition: all 0.26s var(--spring); z-index: 200;
       box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     .footer {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 24px 22px 44px;
+      max-width: 1240px; margin: 0 auto; padding: 24px 22px 44px;
       border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      font-size: 12px;
-      color: var(--muted);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--muted);
     }
     .footer-sync { font-family: var(--mono); }
 
     /* ==================== RESPONSIVE ==================== */
     @media (max-width: 960px) {
       .nav-links { display: none; }
-      .search-box { width: 160px; }
+      .mobile-nav { display: flex; }
+      .search-box { width: 155px; }
       .folders-grid { grid-template-columns: 1fr; gap: 18px; }
       .modal-card { grid-template-columns: 1fr; max-height: 92vh; overflow-y: auto; }
       .modal-media { border-right: none; border-bottom: 1px solid var(--border); }
-      .deck-card { width: 236px; height: 372px; }
-      .deck-card.is-16x9.is-active { width: 320px; height: 270px; }
-      .showcase-stage { height: 425px; }
+      .deck-card { width: 232px; height: 368px; }
+      .deck-card.is-16x9.is-active { width: 320px; height: 268px; }
+      .showcase-stage { height: 420px; }
     }
     @media (max-width: 540px) {
       .nav-inner { padding: 0 14px; }
       .search-box { display: none; }
       .page-wrap { padding: 18px 12px 72px; }
-      .showcase-shell { padding: 18px 12px 20px; border-radius: 24px; }
-      .showcase-stage { height: 376px; }
-      .deck-card { width: 212px; height: 336px; border-radius: 20px; padding: 10px 10px 12px; }
-      .deck-card.is-16x9.is-active { width: 286px; height: 248px; }
+      .showcase-shell { padding: 14px 12px 20px; border-radius: 24px; }
+      .showcase-stage { height: 372px; }
+      .deck-card { width: 208px; height: 332px; border-radius: 20px; padding: 10px 10px 12px; }
+      .deck-card.is-16x9.is-active { width: 280px; height: 242px; }
       .readout-nav-row { gap: 8px; }
       .readout-title { font-size: 16.5px; }
       .readout-desc { font-size: 12.5px; }
@@ -1408,21 +939,28 @@
           <span class="search-kbd">⌘K</span>
         </div>
         <button type="button" class="icon-circle" id="theme-toggle" title="สลับโหมดสว่าง / มืด">
-          <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
         </button>
       </div>
     </div>
+    <!-- Mobile Nav Strip -->
+    <nav class="mobile-nav" id="mobile-nav">
+      <button type="button" class="nav-pill-btn active" data-view="catalog">Style Catalog</button>
+      <button type="button" class="nav-pill-btn" data-view="capcut">CapCut Studio</button>
+      <button type="button" class="nav-pill-btn" data-view="cover-studio">Cover Studio</button>
+      <button type="button" class="nav-pill-btn" data-view="motion-picker">Motion Picker</button>
+      <button type="button" class="nav-pill-btn" data-view="vault">Skill Vault</button>
+    </nav>
   </header>
 
   <!-- ==================== VIEW 1: MINIMAL CATALOG ==================== -->
   <main class="app-view active" id="view-catalog">
     <div class="page-wrap">
-      <!-- Minimal Hero Top -->
       <div class="hero-top">
         <div>
           <div class="hero-eyebrow"><span class="dot"></span> TADDAI STYLE VAULT · SELF-CONTAINED READY</div>
           <h1 class="hero-title">เลือกสไตล์คลิป <span>พร้อมสกิลรันได้ทันที</span></h1>
-          <p class="hero-sub">พรีวิวสไตล์วิดีโอ 60fps ทั้ง 9:16 และ 16:9 — คลิกการ์ดหรือหมุนดูทีละชิ้น ก๊อป Prompt หรือโหลดไฟล์ .md ไปใช้ได้ทั้ง Mac &amp; Windows</p>
+          <p class="hero-sub">ลากการ์ด เลื่อน Trackpad หรือคลิกสลับโหมดพรีวิวได้อิสระ — ก๊อปคำสั่งหรือโหลดไฟล์ .md รันได้ทั้ง Mac &amp; Windows</p>
         </div>
 
         <div class="stage-switcher" id="stage-switcher" role="tablist" aria-label="รูปแบบพรีวิว">
@@ -1437,8 +975,13 @@
         </div>
       </div>
 
-      <!-- INTERACTIVE SHOWCASE STAGE (Fan Deck + Arc Focus Carousel) -->
+      <!-- 60FPS SPRING PHYSICS SHOWCASE STAGE -->
       <section class="showcase-shell mode-fan" id="showcase-shell">
+        <div class="stage-hint">
+          <span class="drag-cue">↔ ลากซ้าย-ขวา · เลื่อน Trackpad · กดลูกศร ← →</span>
+          <span id="stage-filter-pill" style="color:var(--blue); font-weight:700;">ทั้งหมด 19 สไตล์</span>
+        </div>
+
         <div class="showcase-stage" id="showcase-stage"></div>
 
         <div class="stage-readout">
@@ -1471,13 +1014,12 @@
       <div class="section-head">
         <div>
           <h2 class="section-title">เลือกตามหมวดสกิล</h2>
-          <p class="section-sub">ชี้ที่โฟลเดอร์เพื่อดูพรีวิวด้านใน หรือคลิกเพื่อกรองทั้ง Stage และแกลเลอรีด้านล่าง</p>
+          <p class="section-sub">ชี้โฟลเดอร์ให้การ์ดคลี่ออก หรือคลิกเพื่อกรองทั้ง Stage และแกลเลอรี</p>
         </div>
         <button type="button" class="fpill active" id="folder-reset-btn">ทั้งหมด <span class="cnt" id="cnt-all">19</span></button>
       </div>
 
       <section class="folders-grid" id="folders-grid">
-        <!-- Folder 1: AI Motion -->
         <div class="glass-folder folder-theme-blue" data-folder="ai-motion">
           <div class="folder-back"></div>
           <div class="folder-cards">
@@ -1496,7 +1038,6 @@
           </div>
         </div>
 
-        <!-- Folder 2: Minecraft 3D -->
         <div class="glass-folder folder-theme-frost" data-folder="minecraft-sammy">
           <div class="folder-back"></div>
           <div class="folder-cards">
@@ -1515,19 +1056,12 @@
           </div>
         </div>
 
-        <!-- Folder 3: CapCut & TikTok Studio -->
         <div class="glass-folder folder-theme-navy" data-folder="tiktok-workflow">
           <div class="folder-back"></div>
           <div class="folder-cards">
-            <div class="f-mini m1">
-              <div class="f-mini-art" style="background:linear-gradient(155deg,#1D3347,#E56B3C);">Clay 3D<br/><span style="font-size:9px;opacity:.85;">Explainer</span></div>
-            </div>
-            <div class="f-mini m2">
-              <div class="f-mini-art" style="background:linear-gradient(155deg,#0A96FF,#0B1426);">Liquid Glass<br/><span style="font-size:9px;opacity:.85;">Mode B v6.1</span></div>
-            </div>
-            <div class="f-mini m3">
-              <div class="f-mini-art" style="background:linear-gradient(155deg,#1E293B,#0066E6);">HookMix<br/><span style="font-size:9px;opacity:.85;">Mode B v5.1</span></div>
-            </div>
+            <div class="f-mini m1"><div class="f-mini-art" style="background:linear-gradient(155deg,#1D3347,#E56B3C);">Clay 3D<br/><span style="font-size:9px;opacity:.85;">Explainer</span></div></div>
+            <div class="f-mini m2"><div class="f-mini-art" style="background:linear-gradient(155deg,#0A96FF,#0B1426);">Liquid Glass<br/><span style="font-size:9px;opacity:.85;">Mode B v6.1</span></div></div>
+            <div class="f-mini m3"><div class="f-mini-art" style="background:linear-gradient(155deg,#1E293B,#0066E6);">HookMix<br/><span style="font-size:9px;opacity:.85;">Mode B v5.1</span></div></div>
           </div>
           <div class="folder-front">
             <div>
@@ -1541,7 +1075,7 @@
         </div>
       </section>
 
-      <!-- FILTER BAR + MINIMAL GALLERY GRID -->
+      <!-- FILTER BAR + GALLERY GRID -->
       <div class="filter-bar">
         <div class="filter-pills" id="ratio-pills">
           <button type="button" class="fpill active" data-ratio="all">ทุกสัดส่วน</button>
@@ -1561,7 +1095,7 @@
     </footer>
   </main>
 
-  <!-- ==================== VIEW 2..4: EMBEDDED STUDIOS ==================== -->
+  <!-- EMBEDDED STUDIOS -->
   <section class="app-view iframe-view" id="view-capcut">
     <iframe id="frame-capcut" class="app-frame" data-src="capcut-studio/index.html" title="CapCut &amp; TikTok Studio"></iframe>
   </section>
@@ -1572,7 +1106,7 @@
     <iframe id="frame-motion-picker" class="app-frame" data-src="https://sakdinanxz.github.io/motion-picker/" title="Motion Picker"></iframe>
   </section>
 
-  <!-- ==================== VIEW 5: SKILL VAULT ==================== -->
+  <!-- SKILL VAULT VIEW -->
   <section class="app-view" id="view-vault">
     <div class="page-wrap">
       <div class="section-head" style="margin-bottom:22px;">
@@ -1585,13 +1119,11 @@
     </div>
   </section>
 
-  <!-- ==================== DETAIL + PROMPT BUILDER MODAL ==================== -->
+  <!-- DETAIL + PROMPT BUILDER MODAL -->
   <div class="backdrop" id="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-card">
       <button type="button" class="modal-close" id="modal-close" aria-label="ปิด">✕</button>
-      <div class="modal-media">
-        <div class="modal-stage" id="modal-stage"></div>
-      </div>
+      <div class="modal-media"><div class="modal-stage" id="modal-stage"></div></div>
       <div class="modal-body">
         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
           <span class="g-badge" id="modal-badge">-</span>
@@ -1599,10 +1131,8 @@
         </div>
         <h3 class="modal-title" id="modal-title">-</h3>
         <p style="font-size:13.5px; color:var(--muted);" id="modal-desc">-</p>
-
         <ul class="modal-list" id="modal-features"></ul>
 
-        <!-- Inline Minimal Prompt Customizer -->
         <div class="pb-box">
           <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
             <span style="font-size:12px; font-weight:700; color:var(--blue);">ปรับแต่งคำสั่งพร้อมใช้ (Prompt Builder)</span>
@@ -1624,7 +1154,7 @@
     </div>
   </div>
 
-  <!-- ==================== PASSWORD MODAL (.MD DECRYPTION) ==================== -->
+  <!-- PASSWORD MODAL -->
   <div class="backdrop" id="pw-backdrop" role="dialog" aria-modal="true">
     <form class="pw-card" id="pw-form" autocomplete="off">
       <button type="button" class="modal-close" id="pw-close" aria-label="ปิด">✕</button>
@@ -2335,10 +1865,9 @@
 
     // ==================== STATE ====================
     let activeView = "catalog";
-    let activeFolder = "all";       // all | ai-motion | minecraft-sammy | tiktok-workflow
-    let activeRatio = "all";        // all | 9:16 | 16:9 | starred
-    let stageMode = "fan";          // fan | arc
-    let activeStageIdx = 0;
+    let activeFolder = "all";
+    let activeRatio = "all";
+    let stageMode = "fan";          // "fan" (morph=0) <-> "arc" (morph=1)
     let searchQuery = "";
     let currentModalStyle = null;
     let topicValue = "";
@@ -2376,11 +1905,7 @@
         showToast("✓ ก๊อปปี้คำสั่งเรียบร้อย");
       } catch {
         const ta = document.createElement("textarea");
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        ta.remove();
+        ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
         showToast("✓ ก๊อปปี้คำสั่งเรียบร้อย");
       }
     }
@@ -2431,174 +1956,412 @@
       return p;
     }
 
-    // ==================== INTERACTIVE SHOWCASE STAGE (FAN DECK + ARC FOCUS) ====================
-    const stageShell = document.getElementById("showcase-shell");
+    // ==================== 60FPS CONTINUOUS SPRING PHYSICS CAROUSEL ENGINE ====================
+    // Persistent card nodes -> smooth real-time dragging, flick momentum, trackpad scroll,
+    // hover peek lift, and LIVE MORPH between Fan Deck (0) & Arc Focus (1)!
     const stageEl = document.getElementById("showcase-stage");
     const dotsEl = document.getElementById("stage-dots");
 
-    function renderShowcase() {
-      const list = getFilteredStyles();
-      if (!list.length) {
-        stageEl.innerHTML = `<div style="color:var(--muted); font-size:14px;">ไม่พบสไตล์ที่ตรงกับตัวกรอง ลองรีเซ็ตตัวกรองด้านล่างครับ</div>`;
+    let stageList = [];
+    let cardNodes = [];
+    let hoveredCardIdx = -1;
+    let activeSoundOn = false;
+
+    // Continuous spring state
+    let pos = 0;            // continuous float index (can wrap smoothly)
+    let vel = 0;
+    let targetPos = 0;
+    let modeMorph = 0;      // 0 = Fan Deck, 1 = Arc Focus
+    let modeVel = 0;
+    let modeTarget = 0;
+    let lastActiveSnapped = -1;
+
+    // Pointer drag state
+    let isDragging = false;
+    let dragMoved = false;
+    let dragStartX = 0;
+    let dragStartPos = 0;
+    let lastPointerX = 0;
+    let lastPointerTime = 0;
+    let dragVelocity = 0;
+
+    function mod(n, m) { return ((n % m) + m) % m; }
+    function shortestOffset(idx, curPos, len) {
+      if (len <= 1) return 0;
+      let d = idx - mod(curPos, len);
+      if (d > len / 2) d -= len;
+      if (d < -len / 2) d += len;
+      return d;
+    }
+
+    function getActiveStyle() {
+      if (!stageList.length) return null;
+      return stageList[mod(Math.round(targetPos), stageList.length)];
+    }
+
+    function updateReadout(snappedIdx) {
+      if (!stageList.length) {
         document.getElementById("readout-title").textContent = "ไม่พบสไตล์";
         document.getElementById("readout-counter").textContent = "00 / 00";
         document.getElementById("readout-desc").textContent = "";
+        return;
+      }
+      const s = stageList[snappedIdx];
+      if (!s) return;
+      const titleEl = document.getElementById("readout-title");
+      titleEl.classList.add("swap");
+      requestAnimationFrame(() => {
+        titleEl.textContent = s.title;
+        titleEl.classList.remove("swap");
+      });
+      document.getElementById("readout-counter").textContent =
+        `${String(snappedIdx + 1).padStart(2, "0")} / ${String(stageList.length).padStart(2, "0")} · ${s.badge}`;
+      document.getElementById("readout-desc").textContent = s.desc;
+
+      dotsEl.querySelectorAll(".stage-dot").forEach((d, i) => {
+        d.classList.toggle("active", i === snappedIdx);
+      });
+
+      // Play video ONLY on the active card; pause background videos smoothly
+      cardNodes.forEach((node, i) => {
+        const isAct = i === snappedIdx;
+        node.classList.toggle("is-active", isAct);
+        const vid = node.querySelector("video");
+        if (vid) {
+          if (isAct) {
+            vid.muted = !activeSoundOn;
+            vid.play().catch(() => { vid.muted = true; vid.play().catch(() => {}); });
+          } else {
+            vid.pause();
+            vid.muted = true;
+          }
+        }
+      });
+    }
+
+    function rebuildStageCards() {
+      stageList = getFilteredStyles();
+      stageEl.innerHTML = "";
+      cardNodes = [];
+      hoveredCardIdx = -1;
+      pos = 0;
+      vel = 0;
+      targetPos = 0;
+      lastActiveSnapped = -1;
+
+      const filterPill = document.getElementById("stage-filter-pill");
+      const folderName = activeFolder === "all" ? "ทั้งหมด" : getCategoryLabel(activeFolder);
+      filterPill.textContent = `${folderName} · ${stageList.length} สไตล์`;
+
+      if (!stageList.length) {
+        stageEl.innerHTML = `<div style="color:var(--muted); font-size:14px;">ไม่พบสไตล์ที่ตรงกับตัวกรอง ลองล้างตัวกรองครับ</div>`;
         dotsEl.innerHTML = "";
+        updateReadout(0);
         return;
       }
 
-      if (activeStageIdx >= list.length) activeStageIdx = 0;
-      if (activeStageIdx < 0) activeStageIdx = list.length - 1;
-      const activeStyle = list[activeStageIdx];
-
-      stageShell.classList.toggle("mode-fan", stageMode === "fan");
-      stageShell.classList.toggle("mode-arc", stageMode === "arc");
-
-      // Render up to 7 cards around active index (offset -3..+3) for buttery 60fps spring transitions
-      const visibleRange = Math.min(3, Math.floor((list.length - 1) / 2));
-      const cardsHtml = [];
-      const seen = new Set();
-
-      for (let off = -visibleRange; off <= visibleRange; off++) {
-        const idx = (activeStageIdx + off + list.length) % list.length;
-        if (seen.has(idx)) continue;
-        seen.add(idx);
-        const s = list[idx];
-        const isAct = off === 0;
-        const absOff = Math.abs(off);
+      const frag = document.createDocumentFragment();
+      stageList.forEach((s, i) => {
         const num = String(STYLES.findIndex(x => x.id === s.id) + 1).padStart(2, "0");
-
-        let transform = "";
-        let opacity = 1;
-        let zIndex = 20 - absOff * 3;
-
-        if (stageMode === "fan") {
-          // Video 2 #4 — Layered Fan Card Stack
-          const tx = off * (window.innerWidth < 640 ? 48 : 88);
-          const ty = absOff * 16 + (isAct ? -6 : 10);
-          const rot = off * 5.2;
-          const sc = isAct ? 1.0 : Math.max(0.78, 0.94 - absOff * 0.06);
-          transform = `translate3d(${tx}px, ${ty}px, 0) rotate(${rot}deg) scale(${sc})`;
-          opacity = isAct ? 1 : Math.max(0.45, 0.92 - absOff * 0.16);
-        } else {
-          // Video 1 #3 — 05 Arc Focus Carousel
-          const degStep = window.innerWidth < 640 ? 18 : 17.5;
-          const rad = (off * degStep * Math.PI) / 180;
-          const R = window.innerWidth < 640 ? 340 : 590;
-          const tx = Math.sin(rad) * R;
-          const ty = (1 - Math.cos(rad)) * R + (isAct ? -22 : 16);
-          const rot = off * degStep * 0.85;
-          const sc = isAct ? 1.06 : Math.max(0.72, 0.88 - absOff * 0.07);
-          transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotate(${rot.toFixed(1)}deg) scale(${sc})`;
-          opacity = isAct ? 1 : Math.max(0.42, 0.88 - absOff * 0.16);
-        }
-
-        // Only mount autoplay <video> on active card; use poster/art on background cards for silky perf
-        let mediaHtml = s.previewHtml;
-        if (!isAct && mediaHtml.includes("<video")) {
-          const pm = mediaHtml.match(/poster="([^"]+)"/);
-          if (pm) {
-            mediaHtml = `<img src="${pm[1]}" alt="${s.title}" loading="lazy" />`;
-          }
-        }
-
-        cardsHtml.push(`
-          <div class="deck-card ${isAct ? "is-active" : ""} ${s.ratio === "16:9" ? "is-16x9" : ""}"
-               data-stage-idx="${idx}"
-               data-style-id="${s.id}"
-               style="transform:${transform}; opacity:${opacity}; z-index:${zIndex};">
-            <div class="deck-card-head">
-              <span class="deck-no">no. ${num}</span>
-              <span class="deck-ratio-pill">${s.ratio}</span>
-            </div>
-            <div class="deck-media">${mediaHtml}</div>
-            <div class="deck-foot">
-              <div class="deck-title">${s.title}</div>
-              <div class="deck-cat">
-                <span>${getCategoryLabel(s.skill)}</span>
-                ${isSelfContained(s) ? `<span class="self-dot">READY</span>` : ``}
-              </div>
+        const hasVideo = s.previewHtml.includes("<video");
+        const card = document.createElement("div");
+        card.className = `deck-card ${s.ratio === "16:9" ? "is-16x9" : ""}`;
+        card.dataset.idx = String(i);
+        card.dataset.id = s.id;
+        card.innerHTML = `
+          <div class="deck-card-head">
+            <span class="deck-no">no. ${num}</span>
+            <span class="deck-ratio-pill">${s.ratio}</span>
+          </div>
+          <div class="deck-media">
+            ${s.previewHtml}
+            <div class="card-quick-tools">
+              ${hasVideo ? `<button type="button" class="card-mini-btn" data-card-sound title="เปิด/ปิดเสียง">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+              </button>` : ``}
+              <button type="button" class="card-mini-btn" data-card-expand="${s.id}" title="ดูจอใหญ่ & ปรับ Prompt">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+              </button>
             </div>
           </div>
-        `);
-      }
+          <div class="deck-foot">
+            <div class="deck-title">${s.title}</div>
+            <div class="deck-cat">
+              <span>${getCategoryLabel(s.skill)}</span>
+              ${isSelfContained(s) ? `<span class="self-dot">READY</span>` : ``}
+            </div>
+          </div>
+        `;
+        // Prevent autoplaying all 19 videos at once; updateReadout plays ONLY active!
+        card.querySelectorAll("video").forEach(v => {
+          v.removeAttribute("autoplay");
+          v.pause();
+          v.preload = "metadata";
+        });
+        card.addEventListener("mouseenter", () => { hoveredCardIdx = i; });
+        card.addEventListener("mouseleave", () => { if (hoveredCardIdx === i) hoveredCardIdx = -1; });
+        frag.appendChild(card);
+        cardNodes.push(card);
+      });
 
-      stageEl.innerHTML = cardsHtml.join("");
-
-      // Update Editorial Readout
-      const displayIdx = String(activeStageIdx + 1).padStart(2, "0");
-      const displayTot = String(list.length).padStart(2, "0");
-      document.getElementById("readout-title").textContent = activeStyle.title;
-      document.getElementById("readout-counter").textContent = `${displayIdx} / ${displayTot} · ${activeStyle.badge}`;
-      document.getElementById("readout-desc").textContent = activeStyle.desc;
-
-      dotsEl.innerHTML = list.map((s, i) => `
-        <button type="button" class="stage-dot ${i === activeStageIdx ? "active" : ""}" data-dot-idx="${i}" aria-label="${s.title}"></button>
+      stageEl.appendChild(frag);
+      dotsEl.innerHTML = stageList.map((s, i) => `
+        <button type="button" class="stage-dot ${i === 0 ? "active" : ""}" data-dot-idx="${i}" aria-label="${s.title}"></button>
       `).join("");
+
+      updateReadout(0);
+      lastActiveSnapped = 0;
     }
 
-    function stepStage(delta) {
-      const list = getFilteredStyles();
-      if (!list.length) return;
-      activeStageIdx = (activeStageIdx + delta + list.length) % list.length;
-      renderShowcase();
+    function stepTo(newTarget) {
+      if (!stageList.length) return;
+      targetPos = Math.round(newTarget);
     }
 
-    // Drag / Swipe support on Showcase Stage
-    let dragStartX = null;
-    stageEl.addEventListener("pointerdown", (e) => { dragStartX = e.clientX; });
-    stageEl.addEventListener("pointerup", (e) => {
-      if (dragStartX === null) return;
-      const dx = e.clientX - dragStartX;
-      dragStartX = null;
-      if (Math.abs(dx) > 42) {
-        stepStage(dx < 0 ? 1 : -1);
+    function stepDelta(delta) {
+      if (!stageList.length) return;
+      targetPos = Math.round(targetPos) + delta;
+    }
+
+    function tickSpring() {
+      // 1) Spring integrate carousel position (silky damped harmonic spring)
+      if (!isDragging && stageList.length) {
+        const force = (targetPos - pos) * 0.14;
+        vel = (vel + force) * 0.76;
+        if (Math.abs(targetPos - pos) < 0.0008 && Math.abs(vel) < 0.0008) {
+          pos = targetPos;
+          vel = 0;
+        } else {
+          pos += vel;
+        }
       }
-    });
 
-    stageEl.addEventListener("click", (e) => {
-      const card = e.target.closest(".deck-card");
-      if (!card) return;
-      const idx = Number(card.dataset.stageIdx);
-      if (idx === activeStageIdx) {
-        openModal(card.dataset.styleId);
+      // 2) Spring integrate mode morph (0 = Fan Deck <-> 1 = Arc Focus)
+      const mForce = (modeTarget - modeMorph) * 0.15;
+      modeVel = (modeVel + mForce) * 0.76;
+      if (Math.abs(modeTarget - modeMorph) < 0.0008 && Math.abs(modeVel) < 0.0008) {
+        modeMorph = modeTarget;
+        modeVel = 0;
       } else {
-        activeStageIdx = idx;
-        renderShowcase();
+        modeMorph += modeVel;
+      }
+
+      const len = stageList.length;
+      if (len > 0) {
+        const snapped = mod(Math.round(isDragging ? pos : targetPos), len);
+        if (snapped !== lastActiveSnapped) {
+          lastActiveSnapped = snapped;
+          updateReadout(snapped);
+        }
+
+        const narrow = window.innerWidth < 640;
+        const m = modeMorph; // 0..1 live blend between Fan & Arc!
+
+        for (let i = 0; i < len; i++) {
+          const node = cardNodes[i];
+          const off = shortestOffset(i, pos, len);
+          const absOff = Math.abs(off);
+
+          if (absOff > 3.65) {
+            node.style.opacity = "0";
+            node.style.pointerEvents = "none";
+            node.style.zIndex = "0";
+            continue;
+          }
+
+          // Fan Deck coordinates (Ethanm876 Video 2 #4)
+          const fanX = off * (narrow ? 56 : 96);
+          const fanY = absOff * 16 + (absOff < 0.35 ? -6 * (1 - absOff / 0.35) : 6);
+          const fanRot = off * 5.6;
+          const fanSc = Math.max(0.76, 1.0 - absOff * 0.068);
+          const fanOp = Math.max(0, 1.0 - Math.max(0, absOff - 0.15) * 0.18);
+
+          // Arc Focus coordinates (Ethanm876 Video 1 #3)
+          const degStep = narrow ? 18 : 17.5;
+          const rad = (off * degStep * Math.PI) / 180;
+          const R = narrow ? 350 : 610;
+          const arcX = Math.sin(rad) * R;
+          const arcY = (1 - Math.cos(rad)) * R + (absOff < 0.5 ? -24 * (1 - absOff * 2) : 14);
+          const arcRot = off * degStep * 0.88;
+          const arcSc = Math.max(0.72, 1.04 - absOff * 0.088);
+          const arcOp = Math.max(0, 1.0 - Math.max(0, absOff - 0.15) * 0.19);
+
+          // Blend smoothly between Fan Deck & Arc Focus!
+          let tx = fanX + (arcX - fanX) * m;
+          let ty = fanY + (arcY - fanY) * m;
+          let rot = fanRot + (arcRot - fanRot) * m;
+          let sc = fanSc + (arcSc - fanSc) * m;
+          let op = fanOp + (arcOp - fanOp) * m;
+
+          // Subtle hover peek lift on neighbor cards!
+          if (!isDragging && hoveredCardIdx === i && absOff >= 0.45) {
+            ty -= 16;
+            tx += Math.sign(off) * 10;
+            sc += 0.03;
+            op = Math.min(1, op + 0.14);
+          }
+
+          // Edge fade for smooth infinite wraparound
+          if (absOff > 2.8) {
+            op *= Math.max(0, (3.65 - absOff) / 0.85);
+          }
+
+          node.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+          node.style.opacity = op.toFixed(3);
+          node.style.zIndex = String(Math.round(40 - absOff * 8));
+          node.style.pointerEvents = op > 0.15 ? "auto" : "none";
+        }
+      }
+
+      requestAnimationFrame(tickSpring);
+    }
+
+    // Live 1:1 Pointer Drag + Momentum Throw
+    stageEl.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("button")) return;
+      isDragging = true;
+      dragMoved = false;
+      dragStartX = e.clientX;
+      dragStartPos = pos;
+      lastPointerX = e.clientX;
+      lastPointerTime = performance.now();
+      dragVelocity = 0;
+      vel = 0;
+      stageEl.classList.add("is-dragging");
+      stageEl.setPointerCapture(e.pointerId);
+    });
+
+    stageEl.addEventListener("pointermove", (e) => {
+      if (!isDragging || !stageList.length) return;
+      const dx = e.clientX - dragStartX;
+      if (Math.abs(dx) > 6) dragMoved = true;
+      const pxPerCard = window.innerWidth < 640 ? 115 : 155;
+      pos = dragStartPos - dx / pxPerCard;
+
+      const now = performance.now();
+      const dt = Math.max(8, now - lastPointerTime);
+      dragVelocity = -(e.clientX - lastPointerX) / pxPerCard / (dt / 16.67);
+      lastPointerX = e.clientX;
+      lastPointerTime = now;
+    });
+
+    function endDrag(e) {
+      if (!isDragging) return;
+      isDragging = false;
+      stageEl.classList.remove("is-dragging");
+      try { stageEl.releasePointerCapture(e.pointerId); } catch {}
+      if (dragMoved) {
+        // Momentum throw!
+        const momentum = Math.max(-2.6, Math.min(2.6, dragVelocity * 4.5));
+        targetPos = Math.round(pos + momentum);
+        vel = dragVelocity * 0.55;
+      }
+    }
+    stageEl.addEventListener("pointerup", endDrag);
+    stageEl.addEventListener("pointercancel", endDrag);
+
+    // Click card: focus side card OR handle quick sound/expand buttons
+    stageEl.addEventListener("click", (e) => {
+      const soundBtn = e.target.closest("[data-card-sound]");
+      if (soundBtn) {
+        e.stopPropagation();
+        activeSoundOn = !activeSoundOn;
+        const card = soundBtn.closest(".deck-card");
+        const vid = card && card.querySelector("video");
+        if (vid) {
+          vid.muted = !activeSoundOn;
+          vid.play().catch(() => {});
+        }
+        soundBtn.innerHTML = activeSoundOn
+          ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`
+          : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`;
+        showToast(activeSoundOn ? "🔊 เปิดเสียงพรีวิวแล้ว" : "🔇 ปิดเสียงพรีวิว");
+        return;
+      }
+      const expandBtn = e.target.closest("[data-card-expand]");
+      if (expandBtn) {
+        e.stopPropagation();
+        openModal(expandBtn.dataset.cardExpand);
+        return;
+      }
+      if (dragMoved) return;
+      const card = e.target.closest(".deck-card");
+      if (!card || !stageList.length) return;
+      const idx = Number(card.dataset.idx);
+      const off = shortestOffset(idx, targetPos, stageList.length);
+      if (Math.abs(off) < 0.1) {
+        openModal(card.dataset.id);
+      } else {
+        targetPos = Math.round(targetPos) + Math.round(off);
       }
     });
+
+    // Smooth Trackpad Horizontal & Wheel Scrubbing over Showcase Stage!
+    let wheelAccum = 0;
+    let wheelResetTimer = null;
+    stageEl.addEventListener("wheel", (e) => {
+      if (!stageList.length) return;
+      const primaryDelta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
+      if (Math.abs(primaryDelta) < 2) return;
+      e.preventDefault();
+      wheelAccum += primaryDelta;
+      if (Math.abs(wheelAccum) >= 48) {
+        stepDelta(wheelAccum > 0 ? 1 : -1);
+        wheelAccum = 0;
+      }
+      clearTimeout(wheelResetTimer);
+      wheelResetTimer = setTimeout(() => { wheelAccum = 0; }, 160);
+    }, { passive: false });
 
     dotsEl.addEventListener("click", (e) => {
       const d = e.target.closest(".stage-dot");
-      if (!d) return;
-      activeStageIdx = Number(d.dataset.dotIdx);
-      renderShowcase();
+      if (!d || !stageList.length) return;
+      const idx = Number(d.dataset.dotIdx);
+      const off = shortestOffset(idx, targetPos, stageList.length);
+      targetPos = Math.round(targetPos) + Math.round(off);
     });
 
-    document.getElementById("stage-prev").addEventListener("click", () => stepStage(-1));
-    document.getElementById("stage-next").addEventListener("click", () => stepStage(1));
+    document.getElementById("stage-prev").addEventListener("click", () => stepDelta(-1));
+    document.getElementById("stage-next").addEventListener("click", () => stepDelta(1));
     document.getElementById("stage-detail-btn").addEventListener("click", () => {
-      const list = getFilteredStyles();
-      if (list[activeStageIdx]) openModal(list[activeStageIdx].id);
+      const s = getActiveStyle(); if (s) openModal(s.id);
     });
     document.getElementById("stage-copy-btn").addEventListener("click", () => {
-      const list = getFilteredStyles();
-      if (list[activeStageIdx]) copyText(list[activeStageIdx].prompt);
+      const s = getActiveStyle(); if (s) copyText(s.prompt);
     });
     document.getElementById("stage-dl-btn").addEventListener("click", () => {
-      const list = getFilteredStyles();
-      if (list[activeStageIdx]) openPasswordModal(list[activeStageIdx]);
+      const s = getActiveStyle(); if (s) openPasswordModal(s);
     });
 
     document.getElementById("stage-switcher").addEventListener("click", (e) => {
       const btn = e.target.closest("[data-stage-mode]");
       if (!btn) return;
       stageMode = btn.dataset.stageMode;
+      modeTarget = stageMode === "arc" ? 1 : 0;
       document.querySelectorAll(".stage-mode-btn").forEach(b => b.classList.toggle("active", b === btn));
-      renderShowcase();
     });
 
-    // ==================== INTERACTIVE GLASS FOLDERS & GALLERY GRID ====================
+    // ==================== 3D TILT + SPECULAR SHEEN ON GLASS FOLDERS ====================
+    document.querySelectorAll(".glass-folder").forEach(folder => {
+      const front = folder.querySelector(".folder-front");
+      folder.addEventListener("pointermove", (e) => {
+        const r = folder.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width;
+        const ny = (e.clientY - r.top) / r.height;
+        const rx = (0.5 - ny) * 8;
+        const ry = (nx - 0.5) * 9;
+        folder.style.transform = `translateY(-5px) rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg)`;
+        if (front) {
+          front.style.setProperty("--mx", `${(nx * 100).toFixed(0)}%`);
+          front.style.setProperty("--my", `${(ny * 100).toFixed(0)}%`);
+        }
+      });
+      folder.addEventListener("pointerleave", () => {
+        folder.style.transform = "";
+      });
+    });
+
+    // ==================== FOLDERS + GALLERY GRID ====================
     function syncFolderCounts() {
       const aiCount = STYLES.filter(s => s.skill === "ai-motion").length;
       const mcCount = STYLES.filter(s => s.skill === "minecraft-sammy").length;
@@ -2628,7 +2391,6 @@
       gridEl.innerHTML = list.map(s => {
         const num = String(STYLES.findIndex(x => x.id === s.id) + 1).padStart(2, "0");
         const isStar = starredIds.has(s.id);
-        // Use lightweight poster image in grid cards; hover plays video cleanly in modal/stage
         let thumbHtml = s.previewHtml;
         if (thumbHtml.includes("<video")) {
           const pm = thumbHtml.match(/poster="([^"]+)"/);
@@ -2665,7 +2427,7 @@
 
     function renderAll() {
       syncFolderCounts();
-      renderShowcase();
+      rebuildStageCards();
       renderGrid();
     }
 
@@ -2673,12 +2435,11 @@
       const f = e.target.closest(".glass-folder");
       if (!f) return;
       activeFolder = activeFolder === f.dataset.folder ? "all" : f.dataset.folder;
-      activeStageIdx = 0;
       renderAll();
+      showToast(activeFolder === "all" ? "แสดงครบทุกหมวด (19 สไตล์)" : `กรองหมวด: ${getCategoryLabel(activeFolder)}`);
     });
     document.getElementById("folder-reset-btn").addEventListener("click", () => {
       activeFolder = "all";
-      activeStageIdx = 0;
       renderAll();
     });
 
@@ -2687,7 +2448,6 @@
       if (!btn) return;
       activeRatio = btn.dataset.ratio;
       document.querySelectorAll("#ratio-pills .fpill").forEach(b => b.classList.toggle("active", b === btn));
-      activeStageIdx = 0;
       renderAll();
     });
 
@@ -2701,7 +2461,8 @@
         if (btn.dataset.action === "star") {
           if (starredIds.has(id)) starredIds.delete(id); else starredIds.add(id);
           localStorage.setItem(STAR_KEY, JSON.stringify([...starredIds]));
-          renderAll();
+          syncFolderCounts();
+          renderGrid();
         } else if (btn.dataset.action === "copy") {
           copyText(s.prompt);
         } else if (btn.dataset.action === "download") {
@@ -2749,9 +2510,7 @@
           ${activeChips.has(c.id) ? "✓" : "+"} ${c.label}
         </button>
       `).join("");
-      if (!customPromptEdited) {
-        modalPromptEl.value = buildAssembledPrompt(currentModalStyle);
-      }
+      if (!customPromptEdited) modalPromptEl.value = buildAssembledPrompt(currentModalStyle);
     }
 
     function openModal(id) {
@@ -2798,8 +2557,7 @@
       if (!btn) return;
       const cid = btn.dataset.chip;
       if (activeChips.has(cid)) activeChips.delete(cid); else activeChips.add(cid);
-      customPromptEdited = false;
-      refreshModalPrompt();
+      customPromptEdited = false; refreshModalPrompt();
     });
     document.getElementById("modal-close").addEventListener("click", closeModal);
     modalBackdrop.addEventListener("click", e => { if (e.target === modalBackdrop) closeModal(); });
@@ -2808,7 +2566,7 @@
       if (currentModalStyle) openPasswordModal(currentModalStyle);
     });
 
-    // ==================== PASSWORD-PROTECTED .MD DOWNLOAD (AES-256-GCM) ====================
+    // ==================== PASSWORD-PROTECTED .MD DOWNLOAD ====================
     const PW_VERIFIER = {
       iterations: 120000,
       salt: "Z3i1PUac9QkL8LVRavSg2w==",
@@ -2865,7 +2623,7 @@
       pwToggle.textContent = "แสดง"; pwStatus.textContent = ""; pwStatus.classList.remove("ok");
       pwSubmit.disabled = false; pwSubmit.textContent = "ดาวน์โหลด .md";
       pwBackdrop.classList.add("open");
-      setTimeout(() => pwInput.focus(), 30);
+      setTimeout(() => pwInput.focus(), 40);
     }
     function closePasswordModal() { pendingStyle = null; pwBackdrop.classList.remove("open"); }
     function shakePassword(msg) {
@@ -2920,7 +2678,7 @@
       const target = VALID_VIEWS.has(v) ? v : "catalog";
       activeView = target;
       document.querySelectorAll(".app-view").forEach(el => el.classList.remove("active"));
-      document.querySelectorAll("#top-nav .nav-pill-btn").forEach(b => b.classList.toggle("active", b.dataset.view === target));
+      document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("active", b.dataset.view === target));
       const viewEl = document.getElementById(`view-${target}`);
       if (viewEl) viewEl.classList.add("active");
       const frame = document.getElementById(`frame-${target}`);
@@ -2930,14 +2688,15 @@
 
     document.getElementById("brand-home-btn").addEventListener("click", () => switchView("catalog"));
     document.getElementById("top-nav").addEventListener("click", (e) => {
-      const b = e.target.closest("[data-view]");
-      if (b) switchView(b.dataset.view);
+      const b = e.target.closest("[data-view]"); if (b) switchView(b.dataset.view);
+    });
+    document.getElementById("mobile-nav").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-view]"); if (b) switchView(b.dataset.view);
     });
 
     const searchInput = document.getElementById("search-input");
     searchInput.addEventListener("input", (e) => {
       searchQuery = e.target.value;
-      activeStageIdx = 0;
       if (activeView !== "catalog") switchView("catalog");
       renderAll();
     });
@@ -2953,15 +2712,13 @@
 
     document.addEventListener("keydown", (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        switchView("catalog");
-        searchInput.focus();
+        e.preventDefault(); switchView("catalog"); searchInput.focus();
       } else if (e.key === "Escape") {
         if (pwBackdrop.classList.contains("open")) closePasswordModal();
         else if (modalBackdrop.classList.contains("open")) closeModal();
       } else if (activeView === "catalog" && !modalBackdrop.classList.contains("open") && !pwBackdrop.classList.contains("open") && document.activeElement !== searchInput) {
-        if (e.key === "ArrowRight") stepStage(1);
-        else if (e.key === "ArrowLeft") stepStage(-1);
+        if (e.key === "ArrowRight") stepDelta(1);
+        else if (e.key === "ArrowLeft") stepDelta(-1);
       }
     });
 
@@ -2969,7 +2726,6 @@
       const h = location.hash.replace(/^#/, "");
       if (VALID_VIEWS.has(h)) switchView(h);
     });
-    window.addEventListener("resize", renderShowcase);
 
     fetch("downloads/manifest.json", { cache: "no-store" })
       .then(r => r.ok ? r.json() : null)
@@ -2982,6 +2738,7 @@
 
     renderVault();
     renderAll();
+    requestAnimationFrame(tickSpring);
     const initHash = location.hash.replace(/^#/, "");
     switchView(VALID_VIEWS.has(initHash) ? initHash : "catalog");
   </script>

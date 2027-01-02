@@ -909,6 +909,116 @@
     @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
     .shake { animation: shake 0.28s ease; }
 
+    /* ==================== SKILL GUIDE (CHEAT SHEET) VIEW ==================== */
+    .sg-hero {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 16px; flex-wrap: wrap; margin-bottom: 18px;
+    }
+    .sg-search-wrap {
+      position: relative; width: 320px; max-width: 100%;
+    }
+    .sg-search-wrap svg {
+      position: absolute; left: 13px; top: 50%; transform: translateY(-50%);
+      width: 16px; height: 16px; color: var(--muted); pointer-events: none;
+    }
+    .sg-search-input {
+      width: 100%; height: 42px; border-radius: 999px;
+      border: 1.5px solid var(--border-strong); background: var(--surface);
+      color: var(--ink); padding: 0 16px 0 38px; font-size: 13.5px; outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .sg-search-input:focus { border-color: var(--blue); box-shadow: 0 0 0 4px rgba(0, 132, 255, 0.14); }
+
+    .sg-recipes {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;
+      margin-bottom: 20px;
+    }
+    .sg-recipe {
+      text-align: left; padding: 14px 16px; border-radius: 18px;
+      background: var(--surface); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 6px;
+      transition: all 0.2s var(--spring); cursor: pointer;
+    }
+    .sg-recipe:hover { border-color: var(--blue); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+    .sg-recipe.active { border-color: var(--blue); background: rgba(0, 132, 255, 0.08); box-shadow: 0 0 0 1px var(--blue); }
+    .sg-recipe-tag { font-size: 11px; font-weight: 700; color: var(--blue); letter-spacing: 0.03em; text-transform: uppercase; }
+    .sg-recipe-title { font-family: var(--display); font-size: 14.5px; font-weight: 700; color: var(--ink); }
+    .sg-recipe-flow { font-size: 12px; color: var(--muted); line-height: 1.45; }
+
+    .sg-cats {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px; margin-bottom: 18px;
+    }
+    .sg-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;
+    }
+    .sg-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 16px 18px;
+      display: flex; flex-direction: column; gap: 10px;
+      transition: transform 0.22s var(--spring), border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .sg-card:hover { transform: translateY(-3px); border-color: var(--blue); box-shadow: var(--shadow-md); }
+    .sg-card.is-new { border-color: rgba(0, 132, 255, 0.35); }
+    .sg-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .sg-slug {
+      font-family: var(--mono); font-size: 12.5px; font-weight: 700;
+      padding: 4px 10px; border-radius: 999px;
+      background: rgba(0, 132, 255, 0.11); color: var(--blue);
+      border: 1px solid rgba(0, 132, 255, 0.22);
+    }
+    .sg-badges { display: flex; align-items: center; gap: 5px; }
+    .sg-new-pill {
+      font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+      background: var(--blue); color: #fff; letter-spacing: 0.04em;
+    }
+    .sg-cat-pill {
+      font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+      background: var(--surface-soft); color: var(--muted); border: 1px solid var(--border);
+    }
+    .sg-title { font-family: var(--display); font-size: 15.5px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+    .sg-what { font-size: 13px; color: var(--ink-soft); line-height: 1.5; }
+    .sg-when {
+      font-size: 12px; color: var(--muted); line-height: 1.45;
+      padding: 8px 11px; border-radius: 12px; background: var(--surface-soft);
+      border-left: 3px solid var(--blue);
+    }
+    .sg-when strong { color: var(--ink); }
+    .sg-pairs { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin-top: auto; padding-top: 2px; }
+    .sg-pair-lbl { font-size: 11px; color: var(--muted); margin-right: 2px; }
+    .sg-pair-chip {
+      font-family: var(--mono); font-size: 11px; padding: 2px 8px; border-radius: 999px;
+      background: var(--surface-soft); border: 1px solid var(--border); color: var(--ink-soft);
+      transition: all 0.16s ease;
+    }
+    .sg-pair-chip:hover { border-color: var(--blue); color: var(--blue); }
+    .sg-actions { display: flex; gap: 7px; padding-top: 4px; }
+    .sg-btn-main {
+      flex: 1; height: 35px; border-radius: 11px; background: var(--blue); color: #fff;
+      font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      transition: opacity 0.18s ease, transform 0.16s var(--spring);
+    }
+    .sg-btn-main:hover { opacity: 0.92; transform: translateY(-1px); }
+    .sg-btn-sub {
+      height: 35px; padding: 0 11px; border-radius: 11px;
+      background: var(--surface-soft); border: 1px solid var(--border-strong); color: var(--ink-soft);
+      font-size: 12px; font-weight: 600; transition: all 0.16s ease;
+    }
+    .sg-btn-sub:hover { border-color: var(--blue); color: var(--blue); }
+    .sg-empty {
+      grid-column: 1 / -1; text-align: center; padding: 48px 20px;
+      color: var(--muted); font-size: 14px; background: var(--surface);
+      border: 1px dashed var(--border-strong); border-radius: 20px;
+    }
+    @media (max-width: 1020px) {
+      .sg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sg-recipes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .sg-grid, .sg-recipes { grid-template-columns: 1fr; }
+      .sg-search-wrap { width: 100%; }
+    }
+
     /* ==================== TOAST & FOOTER ==================== */
     .toast {
       position: fixed; bottom: 24px; left: 50%;
@@ -972,6 +1082,7 @@
 
       <nav class="nav-links" id="top-nav">
         <button type="button" class="nav-pill-btn active" data-view="catalog">Style Catalog</button>
+        <button type="button" class="nav-pill-btn" data-view="skill-guide">คู่มือสกิล</button>
         <button type="button" class="nav-pill-btn" data-view="capcut">CapCut Studio</button>
         <button type="button" class="nav-pill-btn" data-view="cover-studio">Cover Studio</button>
         <button type="button" class="nav-pill-btn" data-view="motion-picker">Motion Picker</button>
@@ -993,6 +1104,7 @@
     <!-- Mobile Nav Strip -->
     <nav class="mobile-nav" id="mobile-nav">
       <button type="button" class="nav-pill-btn active" data-view="catalog">Style Catalog</button>
+      <button type="button" class="nav-pill-btn" data-view="skill-guide">คู่มือสกิล</button>
       <button type="button" class="nav-pill-btn" data-view="capcut">CapCut Studio</button>
       <button type="button" class="nav-pill-btn" data-view="cover-studio">Cover Studio</button>
       <button type="button" class="nav-pill-btn" data-view="motion-picker">Motion Picker</button>
@@ -1155,6 +1267,62 @@
   </section>
   <section class="app-view iframe-view" id="view-ae-shots">
     <iframe id="frame-ae-shots" class="app-frame" data-src="ae-shots-studio/index.html?v=20270102c" title="AE Shot Studio"></iframe>
+  </section>
+
+  <!-- SKILL GUIDE (QUICK CHEAT SHEET) VIEW -->
+  <section class="app-view" id="view-skill-guide">
+    <div class="page-wrap">
+      <div class="sg-hero">
+        <div>
+          <div class="hero-eyebrow"><span class="dot"></span> PERSONAL SKILL CHEAT SHEET · อ่านไวใน 3 วิ</div>
+          <h2 class="hero-title" style="font-size:28px;">คู่มือสกิลทั้งหมด <span>เลือกใช้ให้ถูกตัว</span></h2>
+          <p class="hero-sub">สรุปสั้นๆ ว่าแต่ละสกิลทำอะไรได้ + ใช้ตอนไหน + จับคู่กับอะไร กดก๊อปคำสั่งเอาไปใช้งานได้ทันที</p>
+        </div>
+        <div class="sg-search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="sg-search-input" class="sg-search-input" type="text" placeholder="ค้นหา เช่น กล้อง, แกะคลิป, ปก, 60fps..." autocomplete="off" />
+        </div>
+      </div>
+
+      <!-- QUICK COMBO RECIPES -->
+      <div class="sg-recipes" id="sg-recipes">
+        <button type="button" class="sg-recipe" data-recipe="motion-pro">
+          <span class="sg-recipe-tag">สูตรใหม่ · 7 สกิล</span>
+          <span class="sg-recipe-title">ทำ Motion สายแพงจากคลิปเรฟ</span>
+          <span class="sg-recipe-flow">แกะเรฟ → คุมโทนไม่รก → เด้ง 12 หลัก → กล้องหนัง Remotion</span>
+        </button>
+        <button type="button" class="sg-recipe" data-recipe="tiktok-reel">
+          <span class="sg-recipe-tag">ตัดคลิปรีวิว</span>
+          <span class="sg-recipe-title">รีวิวสินค้า 60fps + CapCut</span>
+          <span class="sg-recipe-flow">J-Cut 5 ช็อต → ซูม Bezier → โมชั่นคลีน + ซับตรงคำพูด</span>
+        </button>
+        <button type="button" class="sg-recipe" data-recipe="cartoon-3d">
+          <span class="sg-recipe-tag">เล่าเรื่อง 2.5D / 3D</span>
+          <span class="sg-recipe-title">การ์ตูนตัวละครในฉาก 3D</span>
+          <span class="sg-recipe-flow">ฉาก 3D + กล้องโบเก้ + หุ่นขยับ 60fps + ซับไทยตัวใหญ่</span>
+        </button>
+        <button type="button" class="sg-recipe" data-recipe="minecraft">
+          <span class="sg-recipe-tag">ช่อง Minecraft</span>
+          <span class="sg-recipe-title">คลิป 3D Shader + ปกไวรัล</span>
+          <span class="sg-recipe-flow">เลือกแนวเรื่อง 16:9 / 9:16 → ทำปก High-CTR พร้อมโพสต์</span>
+        </button>
+      </div>
+
+      <!-- CATEGORY FILTER BAR -->
+      <div class="sg-cats">
+        <div class="filter-pills" id="sg-cat-pills">
+          <button type="button" class="fpill active" data-sg-cat="all">ทั้งหมด <span class="cnt" id="sg-cnt-all">0</span></button>
+          <button type="button" class="fpill" data-sg-cat="motion-pro">Motion &amp; Remotion (7 ใหม่)</button>
+          <button type="button" class="fpill" data-sg-cat="ai-motion">AI Motion &amp; การ์ตูน</button>
+          <button type="button" class="fpill" data-sg-cat="tiktok-capcut">CapCut &amp; TikTok</button>
+          <button type="button" class="fpill" data-sg-cat="minecraft">Minecraft 3D &amp; ปก</button>
+          <button type="button" class="fpill" data-sg-cat="utility">เครื่องมือ &amp; ระบบ</button>
+        </div>
+        <div class="section-sub" id="sg-count-label" style="font-family:var(--mono);">0 สกิล</div>
+      </div>
+
+      <section class="sg-grid" id="sg-grid"></section>
+    </div>
   </section>
 
   <!-- SKILL VAULT VIEW -->
@@ -2599,8 +2767,479 @@
       if (vid) vid.pause();
     }, true);
 
+    // ==================== SKILL GUIDE (CHEAT SHEET) DATA & ENGINE ====================
+    const SKILL_GUIDE_DATA = [
+      // --- 7 NEW MOTION & REMOTION PRO SKILLS ---
+      {
+        slug: "remotion-best-practices",
+        title: "Remotion ตัวหลักเขียนวิดีโอด้วยโค้ด React",
+        cat: "motion-pro", catLabel: "Motion & Remotion", isNew: true,
+        what: "คู่มือแม่สำหรับสร้างโปรเจกต์วิดีโอด้วยโค้ด Remotion ตั้งแต่ตั้งโปรเจกต์ คำนวณเฟรม/สปริง ซับไตเติล แผนที่ 3D จนถึงเรนเดอร์ไม่พัง",
+        when: "จะสร้างหรือแก้งานวิดีโอด้วยโค้ด Remotion ทุกโปรเจกต์",
+        pairs: ["cinematic-camera", "motion-art-direction", "video-motion-graphics"],
+        prompt: "ใช้สกิล remotion-best-practices สร้างโปรเจกต์วิดีโอ Remotion 9:16 60fps เรื่อง <หัวข้อ> ความยาว <วินาที> วินาที",
+        install: "npx skills add remotion-dev/skills --skill remotion-best-practices -g -y",
+        recipes: ["motion-pro"]
+      },
+      {
+        slug: "reference-to-motion",
+        title: "แกะคลิปเรฟเป็น Motion Prompt ทีละฉาก",
+        cat: "motion-pro", catLabel: "Motion & Remotion", isNew: true,
+        what: "เอาคลิปตัวอย่างที่ชอบ (แกะจังหวะ/การเปลี่ยนฉาก) ผสมสีและฟอนต์แบรนด์เรา สรุปเป็น Prompt ทีละวินาทีพร้อมเอาไปสั่งทำคลิปใหม่โดยไม่ก๊อปของเดิม",
+        when: "เจอคลิป Reel หรือโฆษณาที่ชอบแล้วอยากทำแนวเดียวกันในหัวข้อของเรา",
+        pairs: ["motion-art-direction", "motion-effects", "cinematic-camera"],
+        prompt: "ใช้สกิล reference-to-motion แกะจังหวะและสไตล์จากคลิปเรฟนี้ แล้วเขียน Motion Prompt ทีละฉากสำหรับหัวข้อ <หัวข้อของเรา>",
+        install: "npx skills add charlie947/motion-graphics-skills --skill reference-to-motion -g -y",
+        recipes: ["motion-pro"]
+      },
+      {
+        slug: "motion-art-direction",
+        title: "ผู้กำกับศิลป์ คุมโทนและจังหวะงานไม่ให้รก",
+        cat: "motion-pro", catLabel: "Motion & Remotion", isNew: true,
+        what: "ล็อก Motion Language ก่อนลงมือทำ (Easing ตระกูลเดียว, สเกลเวลา, จัดลำดับว่าอะไรควรขยับ/อะไรควรนิ่ง) ให้งานทั้งคลิปดูแพงเป็นมืออาชีพ",
+        when: "เริ่มโปรเจกต์ใหม่ หรือตอนที่งานดูรก เด้งมั่ว ไม่เป็นสไตล์เดียวกัน",
+        pairs: ["video-motion-graphics", "cinematic-camera", "remotion-best-practices"],
+        prompt: "ใช้สกิล motion-art-direction วาง Motion Language, โทนสี, จังหวะ และลำดับการขยับก่อนเริ่มทำคลิป <หัวข้อ>",
+        install: "npx skills add iart-ai/motion-design-skills --skill motion-art-direction -g -y",
+        recipes: ["motion-pro"]
+      },
+      {
+        slug: "video-motion-graphics",
+        title: "กฎอนิเมชั่น 12 ข้อดิสนีย์ (เด้ง มีน้ำหนัก ไม่แข็ง)",
+        cat: "motion-pro", catLabel: "Motion & Remotion", isNew: true,
+        what: "ใส่หลัก Squash & Stretch (ยืดหด), Anticipation (ย่อก่อนพุ่ง), Follow Through (ปลายตาม) และ Arc ให้ตัวหนังสือ/การ์ดขยับนุ่มเหมือน After Effects",
+        when: "อยากให้งาน Title, Explainer หรือกราฟิกขยับมีชีวิตชีวา ไม่แข็งทื่อ",
+        pairs: ["motion-art-direction", "motion-effects", "remotion-best-practices"],
+        prompt: "ใช้สกิล video-motion-graphics ปรับอนิเมชั่นให้ใช้หลัก 12 ข้อดิสนีย์ (Squash & Stretch, Anticipation, Overshoot) ในคลิป <หัวข้อ>",
+        install: "npx skills add dylantarre/animation-principles --skill video-motion-graphics -g -y",
+        recipes: ["motion-pro"]
+      },
+      {
+        slug: "reverse-any-video",
+        title: "โคลนคลิปจริงเป็นโค้ด HyperFrames เฟรมต่อเฟรม",
+        cat: "motion-pro", catLabel: "Motion & Remotion", isNew: true,
+        what: "แกะไฟล์วิดีโอจริงทีละเฟรม (จุดตัด, เลเยอร์, ข้อความ, ซับ, การเข้า-ออก) แล้วสร้างใหม่เป็นโปรเจกต์ HyperFrames ที่แก้โค้ดได้ 100% พร้อมเช็ก diff เทียบต้นฉบับ",
+        when: "อยากถอดโครงสร้างหรือรีเมคคลิปตัวอย่างแบบเป๊ะ 1:1 (หมายเหตุ: reverse start ต้องใช้ HyperFrames Pro)",
+        pairs: ["hyperframes", "watch", "reference-to-motion"],
+        prompt: "ใช้สกิล reverse-any-video แกะคลิปต้นฉบับ <พาธไฟล์วิดีโอ> แล้วสร้างใหม่เป็นโปรเจกต์ HyperFrames ที่แก้ไขได้เฟรมต่อเฟรม",
+        install: "npx skills add heygen-com/hyperframes --skill reverse-any-video -g -y",
+        recipes: ["motion-pro"]
+      },
+      {
+        slug: "motion-effects",
+        title: "คลังสูตรสำเร็จ 16 เอฟเฟกต์ UI & Product โมชั่น",
+        cat: "motion-pro", catLabel: "Motion & Remotion", isNew: true,
+        what: "สร้างชิ้นโมชั่น 8 วิ (MP4/GIF ตรงเฟรม) จาก 16 สูตรพร้อมใช้ เช่น ปุ่มขยายเป็นจอวิดีโอ, กราฟเปลี่ยนร่าง, ซูม KPI, ตัวอักษรยืดหยุ่น, โลโก้แตกอนุภาค",
+        when: "ต้องการอินเสิร์ตโมชั่นสวยๆ สั้นๆ ไปแปะคลิปเปิดตัวสินค้าหรือโชว์ฟีเจอร์แอป",
+        pairs: ["motion-art-direction", "video-motion-graphics", "hyperframes"],
+        prompt: "ใช้สกิล motion-effects สร้างเอฟเฟกต์ <ชื่อเอฟเฟกต์ เช่น Chart morph / Dashboard zoom / Button to player> สำหรับแบรนด์/ข้อมูล <รายละเอียด>",
+        install: "npx skills add charlie947/motion-graphics-skills --skill motion-effects -g -y",
+        recipes: ["motion-pro"]
+      },
+      {
+        slug: "cinematic-camera",
+        title: "กล้องหนังต่อเนื่องในฉากเดียว (สายคลีน ไร้นีออน)",
+        cat: "motion-pro", catLabel: "Motion & Remotion", isNew: true,
+        what: "สร้างโลกฉากเดียวแล้วลากกล้อง Remotion เคลื่อนผ่านต่อเนื่องแทนการตัดแผ่นลอยๆ พร้อมกฎเหล็กห้ามไฟนีออน/โกลว์ เน้นโทนคลีนหรูแบบ Editorial",
+        when: "ทำคลิป Explainer / Motion Graphics ที่ต้องการกล้องเลื่อนลื่นๆ สไตล์ IG มินิมอลสายแพง",
+        pairs: ["remotion-best-practices", "motion-art-direction", "video-motion-graphics"],
+        prompt: "ใช้สกิล cinematic-camera คู่กับ remotion-best-practices สร้างคลิปกล้องเคลื่อนต่อเนื่องฉากเดียวโทนคลีนไร้นีออน เรื่อง <หัวข้อ>",
+        install: "npx skills add liamrjohnston/remotion-motion-graphics-skill --skill cinematic-camera -g -y",
+        recipes: ["motion-pro"]
+      },
+
+      // --- AI MOTION & CARTOON ---
+      {
+        slug: "hybrid-25d-camera",
+        title: "การ์ตูน 2D ในโลก 3D PBR + กล้องโบเก้ (Zero-Blender)",
+        cat: "ai-motion", catLabel: "AI Motion & การ์ตูน",
+        what: "สร้างคลิปการ์ตูน 9:16 60fps ฉาก 3D Three.js + โบเก้ Tilt-Shift + หุ่นตัวละครขยับแขน IK, Whip Pan, Squash & Stretch ไม่ง้อ Blender เรนเดอร์ 2 นาที",
+        when: "ทำคลิปเล่าเรื่องสั้นไวรัลแนว @treyscalez / การ์ตูนในฉาก 3D",
+        pairs: ["remotion-cartoon-replica", "hyperframes", "watch"],
+        prompt: "ใช้สกิล hybrid-25d-camera สร้างคลิปการ์ตูน 3D Diorama 9:16 60fps เรื่อง <หัวข้อ> (ทำภาพ 0 เครดิตก่อน)",
+        recipes: ["cartoon-3d"]
+      },
+      {
+        slug: "remotion-cartoon-replica",
+        title: "การ์ตูน 2.5D งอศอก-เข่า + ซับทอง 70px (Remotion)",
+        cat: "ai-motion", catLabel: "AI Motion & การ์ตูน",
+        what: "สร้างหรือแกะคลิปการ์ตูน 2.5D 9:16 60fps ด้วย Remotion พร้อม Rig งอศอก-เข่า 14 ท่าทาง, Crash Zoom, Camera Shake และซับไทยตัวใหญ่ไฮไลต์ทอง",
+        when: "ทำคลิปการ์ตูนแบน 2.5D จากพล็อตใหม่ หรือแกะจังหวะจากคลิป .mp4 ต้นฉบับ",
+        pairs: ["hybrid-25d-camera", "remotion-best-practices"],
+        prompt: "ใช้สกิล remotion-cartoon-replica สร้างคลิปการ์ตูน 2.5D 9:16 60fps พล็อตเรื่อง <หัวข้อ>",
+        recipes: ["cartoon-3d"]
+      },
+      {
+        slug: "ig-edit",
+        title: "Talking-Head มินิมอล กล้อง AE ซูมเข้า-ออก 60fps",
+        cat: "ai-motion", catLabel: "AI Motion & การ์ตูน",
+        what: "ตัดต่อคลิปพูดหน้ากล้องแนวตั้ง 9:16 สไตล์มินิมอล กล้องเสมือนซูมเข้า-ออก สลับ Bento หัวทะลุกรอบ 3D กับโมชั่นเต็มจอ 3 ธีม (Light Grid / Blueprint)",
+        when: "มีคลิปพูดหน้ากล้องแล้วอยากได้ลุค IG Reels สายความรู้มินิมอลแบบ After Effects",
+        pairs: ["ai-bento-popout-60fps", "hyperframes", "gsap-timeline"],
+        prompt: "ใช้สกิล ig-edit ตัดต่อคลิปพูดหน้ากล้อง <พาธไฟล์วิดีโอ> สไตล์มินิมอลกล้อง AE ซูมเข้า-ออก 60fps",
+        recipes: ["tiktok-reel"]
+      },
+      {
+        slug: "ai-bento-popout-60fps",
+        title: "Talking-Head Bento หัวทะลุกรอบ 3D 60fps",
+        cat: "ai-motion", catLabel: "AI Motion & การ์ตูน",
+        what: "ตัดคลิปพูดหน้ากล้องพื้นขาวลายตาราง 56px + AI Matting หัวทะลุกรอบ 3D + การ์ด Bento UI ซิงก์คำพูด + ซับเบลอเฟดลอยขึ้นทีละ 1–2 คำ",
+        when: "ทำคลิปเล่าเรื่อง Tech / AI พูดหน้ากล้องให้ดูทันสมัยแบบ Bento Grid",
+        pairs: ["ig-edit", "hyperframes", "gsap-timeline"],
+        prompt: "ใช้สกิล ai-bento-popout-60fps ตัดคลิปพูดหน้ากล้อง <พาธไฟล์วิดีโอ> แนวหัวทะลุกรอบ Bento 60fps",
+        recipes: ["tiktok-reel"]
+      },
+      {
+        slug: "shopee100ai",
+        title: "คลิปรีวิวสินค้า Shopee Affiliate หลายโหมด (A–I)",
+        cat: "ai-motion", catLabel: "AI Motion & การ์ตูน",
+        what: "สร้างคลิปขายของ 9:16 60fps ครบตั้งแต่โหมดโมชั่น 7 ฉาก, Vox Science, Voxel, Pixel Art ไปจนถึง 3D Thai Diorama พร้อมซับคาราโอเกะและเสียงพากย์",
+        when: "ต้องการทำคลิปโปรโมตสินค้าแบบไม่ต้องถ่ายเองหรือใช้ภาพสินค้ามาปั้นโมชั่น",
+        pairs: ["tiktok-workflow-mode-b-v6", "hyperframes"],
+        prompt: "ใช้สกิล shopee100ai ทำคลิปรีวิวสินค้า <ชื่อสินค้า/ลิงก์> โหมด <A-I> ความยาว 30 วินาที",
+        recipes: ["tiktok-reel"]
+      },
+      {
+        slug: "explainer-video",
+        title: "Explainer 132 สไตล์ช่องดัง YouTube (Vox / Kurzgesagt / 3B1B)",
+        cat: "ai-motion", catLabel: "AI Motion & การ์ตูน",
+        what: "สร้างคลิปสารคดี/อธิบายความรู้ใน 132 เทมเพลตช่องดัง (Vox, Kurzgesagt, Fern, LEMMiNO, 3Blue1Brown) ด้วย Three.js + Canvas โค้ดล้วน $0",
+        when: "ทำคลิปสารคดีหน้ามืด (Faceless Documentary) หรือคลิปอธิบายความรู้ยาว/สั้น",
+        pairs: ["animate", "motion-art-direction"],
+        prompt: "ใช้สกิล explainer-video สร้างคลิปอธิบายเรื่อง <หัวข้อ> สไตล์ <Vox / Kurzgesagt / Fern> สัดส่วน <9:16 / 16:9>",
+        recipes: ["cartoon-3d"]
+      },
+      {
+        slug: "animate",
+        title: "ทำอนิเมชั่นโค้ด Canvas ไฟล์เดียว (7 สไตล์ภาพวาด)",
+        cat: "ai-motion", catLabel: "AI Motion & การ์ตูน",
+        what: "ทำคลิปสั้นสไตล์กระดาษตัด, หมึกแรเงา, Riso Print, สมุดสเก็ตช์, คณิต Manim, Pixel Art หรือ Isometric ในไฟล์ Canvas เดียวพร้อมดนตรีสังเคราะห์",
+        when: "อยากได้คลิปเล่าประวัติศาสตร์/เรื่องสั้นที่มีลายเส้นอาร์ตไม่ซ้ำใคร",
+        pairs: ["explainer-video", "motion-art-direction"],
+        prompt: "ใช้สกิล animate สร้างอนิเมชั่นสั้นเรื่อง <หัวข้อ> สไตล์ <cut paper / sketchbook / riso print / pixel art>",
+        recipes: ["cartoon-3d"]
+      },
+      {
+        slug: "scroll-craft",
+        title: "สร้างเว็บ Landing Page เลื่อนจอแบบ Apple / Scrollytelling",
+        cat: "ai-motion", catLabel: "AI Motion & การ์ตูน",
+        what: "ออกแบบเว็บเล่าเรื่องตามการเลื่อนเมาส์ (Layered Hero, 3D Scroll, แยกเลย์เอาต์มือถือ) ให้แบรนด์/สินค้าดูพรีเมียมไม่เหมือนเทมเพลตทั่วไป",
+        when: "อยากทำหน้าเว็บเปิดตัวสินค้าหรือพอร์ตโฟลิโอที่เลื่อนแล้วขยับแบบ Apple",
+        pairs: ["motion-art-direction", "gsap-timeline"],
+        prompt: "ใช้สกิล scroll-craft ออกแบบ Landing Page แบบ Scrollytelling สำหรับ <แบรนด์/สินค้า>",
+        recipes: []
+      },
+
+      // --- CAPCUT & TIKTOK ---
+      {
+        slug: "tiktok-workflow-mode-b-v6",
+        title: "รีวิวสินค้า 60fps · J-Cut 5 ช็อต + ซูม Bezier + โมชั่นโปร่งใส",
+        cat: "tiktok-capcut", catLabel: "CapCut & TikTok",
+        what: "สูตรหลักตัดคลิปรีวิวสินค้า: เปิดหัว J-Cut 5 ช็อตไว, ซูม Bezier นุ่มๆ, โมชั่นโปร่งใส 60fps เฉพาะสินค้า (ไร้ Liquid Glass), Smart LUT เฉพาะ D-Log M และซับตรงคำพูด",
+        when: "มีฟุตเทจสินค้า + เสียงพากย์ใน CapCut หรือโฟลเดอร์ แล้วอยากตัดคลิปขายของระดับโปร",
+        pairs: ["capcut-edit", "hyperframes", "talking-head-hookmix"],
+        prompt: "ใช้สกิล tiktok-workflow-mode-b-v6 ตัดต่อโปรเจกต์ CapCut <ชื่อโปรเจกต์> พร้อมโมชั่นโปร่งใส 60fps และซับไทย",
+        recipes: ["tiktok-reel"]
+      },
+      {
+        slug: "capcut-edit",
+        title: "แต่งสี รีทัช และ Vignette ตามสไตล์ประจำช่องใน CapCut",
+        cat: "tiktok-capcut", catLabel: "CapCut & TikTok",
+        what: "จำค่ารีทัชหน้า (Smooth 36, Whitening 29, Dewrinkle 29) + Vignette 10 สำหรับคลิปแนวตั้ง และพรีเซ็ตสีคลิปแนวนอน พร้อมสคริปต์ตรวจ draft_info.json",
+        when: "อยากแต่งคลิปใน CapCut Desktop ให้ได้ลุค/รีทัชเดิมของช่องเป๊ะๆ",
+        pairs: ["tiktok-workflow-mode-b-v6", "talking-head-hookmix"],
+        prompt: "ใช้สกิล capcut-edit ตรวจและใส่รีทัช + Vignette สไตล์ช่องลงในโปรเจกต์ CapCut <ชื่อโปรเจกต์>",
+        recipes: ["tiktok-reel"]
+      },
+      {
+        slug: "talking-head-hookmix",
+        title: "ตัดคลิปพูดหน้ากล้อง + ยำ Hook 5 ช็อต + ซูมตามหน้า",
+        cat: "tiktok-capcut", catLabel: "CapCut & TikTok",
+        what: "ตัดเดดแอร์และเทคพูดซ้ำอัตโนมัติ ยำ Hook Montage 3–4 วิแรกแบบ J-Cut ซูมตามใบหน้า 1.0x–1.18x + ซับไทย Rising Blur-Fade และคุมเสียง -14 LUFS",
+        when: "ถ่ายคลิปพูดหน้ากล้องยาวๆ หลายเทค แล้วอยากให้ตัดเหลือ 1 เทคเนียนๆ พร้อม Hook เปิดหัว",
+        pairs: ["tiktok-workflow-mode-b-v6", "capcut-edit"],
+        prompt: "ใช้สกิล talking-head-hookmix ตัดเดดแอร์ + ยำ Hook เปิดหัวจากไฟล์ <พาธวิดีโอ>",
+        recipes: ["tiktok-reel"]
+      },
+      {
+        slug: "watch",
+        title: "ดูและแกะวิดีโอจากไฟล์หรือลิงก์ (เฟรม + ถอดเสียง)",
+        cat: "tiktok-capcut", catLabel: "CapCut & TikTok",
+        what: "ดาวน์โหลดหรืออ่านไฟล์วิดีโอ แตกเฟรมสำคัญและถอดคำพูดด้วย Whisper เพื่อให้ AI เข้าใจทุกช็อตในคลิปต้นฉบับก่อนวางแผนตัดต่อหรือโคลน",
+        when: "ส่งคลิปเรฟหรือฟุตเทจดิบให้ AI ช่วยดูและวิเคราะห์โครงสร้าง/บทพูด",
+        pairs: ["reference-to-motion", "reverse-any-video", "tiktok-workflow-mode-b-v6"],
+        prompt: "ใช้สกิล watch วิเคราะห์คลิป <ลิงก์หรือพาธไฟล์> แยกช็อต จังหวะการตัด และถอดคำพูดให้หน่อย",
+        recipes: ["motion-pro", "tiktok-reel"]
+      },
+      {
+        slug: "video-use",
+        title: "ตัดต่อวิดีโอทั่วไปแบบคุยสั่งงาน (No-Preset)",
+        cat: "tiktok-capcut", catLabel: "CapCut & TikTok",
+        what: "สั่งตัดคลิป ใส่สี ซ้อนกราฟิก ฝังซับ สำหรับ Vlog, ท่องเที่ยว, สัมภาษณ์ หรือคลิปรวมช็อตที่ไม่ยึดติดพรีเซ็ตตายตัว",
+        when: "ตัดคลิปแนวทั่วไป (Vlog / ท่องเที่ยว / สัมภาษณ์) ที่อยากคุยปรับอิสระ",
+        pairs: ["watch", "capcut-edit"],
+        prompt: "ใช้สกิล video-use ช่วยวางแผนและตัดต่อฟุตเทจใน <โฟลเดอร์> ให้เป็นคลิปสั้น <วินาที> วินาที",
+        recipes: []
+      },
+
+      // --- MINECRAFT 3D & COVER ---
+      {
+        slug: "minecraft-hybrid-story-16x9",
+        title: "เล่าเรื่องสั้น Minecraft 16:9 (<50 วิ + Crafting + @lumibon)",
+        cat: "minecraft", catLabel: "Minecraft 3D",
+        what: "สร้างคลิปเล่าเรื่องสั้น Minecraft แนวนอน 60fps ด้วย Remotion Three.js มีฉากหมู่บ้าน, UI โต๊ะคราฟต์กระดาษ 3x3, ป้ายบอสตาย และซีน Zoomify โบเก้",
+        when: "ทำคลิปเล่าเรื่องสั้น Minecraft สไตล์ @lumibon จบไวไม่เกิน 50 วิ",
+        pairs: ["minecraft-3d-viral-cover", "remotion-best-practices"],
+        prompt: "ใช้สกิล minecraft-hybrid-story-16x9 สร้างคลิปเล่าเรื่อง Minecraft 16:9 60fps เรื่อง <หัวข้อ>",
+        recipes: ["minecraft"]
+      },
+      {
+        slug: "minecraft-remotion-bsl-replica-16x9",
+        title: "โคลนคลิป Minecraft 3D BSL Shader (Remotion)",
+        cat: "minecraft", catLabel: "Minecraft 3D",
+        what: "สร้าง/โคลนคลิป Minecraft 16:9 60fps แสงเงา BSL Bloom + น้ำสะท้อน + ตัวละครงอเข่างอศอกได้ พร้อมเทียบเฟรมต่อเฟรมกับต้นฉบับ",
+        when: "อยากทำคลิป Minecraft ภาพสวยแสง BSL เงาชัด น้ำใส และตัวละครขยับสมจริง",
+        pairs: ["minecraft-3d-viral-cover", "remotion-best-practices"],
+        prompt: "ใช้สกิล minecraft-remotion-bsl-replica-16x9 สร้างคลิป Minecraft 3D BSL 16:9 เรื่อง <หัวข้อ>",
+        recipes: ["minecraft"]
+      },
+      {
+        slug: "minecraft-3char-cinema-16x9",
+        title: "หนังสั้น Minecraft 3 ตัวละครโต้ตอบ 16:9 (6 องก์)",
+        cat: "minecraft", catLabel: "Minecraft 3D",
+        what: "ผลิตหนังสั้น Minecraft 3D 50–60 ช็อต 3 ตัวละครคุยโต้ตอบ (สีหน้า 3D, พร็อพหีบเพชร/บ่อลาวา, ภาษากล้อง 12 แบบ, ซับแยกสีผู้พูด, เสียง 5 แทร็ก)",
+        when: "ทำหนังสั้นดราม่า/ตลก Minecraft ที่มีตัวละคร 3 คนคุยกันเป็นเรื่องเป็นราว",
+        pairs: ["minecraft-3d-viral-cover"],
+        prompt: "ใช้สกิล minecraft-3char-cinema-16x9 สร้างหนังสั้น Minecraft 3 ตัวละคร 16:9 60fps เรื่อง <พล็อตเรื่อง>",
+        recipes: ["minecraft"]
+      },
+      {
+        slug: "minecraft-vertical-1m-zombie",
+        title: "เอาชีวิตรอด Minecraft 9:16 (40–48 ช็อตไว V6)",
+        cat: "minecraft", catLabel: "Minecraft 3D",
+        what: "สร้าง Shorts เอาชีวิตรอด 9:16 60fps ฟิสิกส์กระโดด Minecraft จริง, รอยแตกบล็อก 10 สเตจ, UI เตาเผา/โต๊ะคราฟต์ และมุม Ghost ผ่าตัดขวาง",
+        when: "ทำคลิป Shorts เอาชีวิตรอด Minecraft แนวตั้ง 1 นาที จังหวะตัดไวมาก",
+        pairs: ["minecraft-3d-viral-cover"],
+        prompt: "ใช้สกิล minecraft-vertical-1m-zombie สร้างคลิปเอาชีวิตรอด Minecraft 9:16 60fps โจทย์ <ภารกิจ>",
+        recipes: ["minecraft"]
+      },
+      {
+        slug: "minecraft-horizontal-16x9",
+        title: "Minecraft แนวนอน 16:9 ฝูงม็อบ 3,000+ ตัว (Sildur v2.03)",
+        cat: "minecraft", catLabel: "Minecraft 3D",
+        what: "เรนเดอร์ฝูงม็อบนับพันด้วย InstancedMesh แสงเงา Sildur Vibrant + มุม FPV + ฟอนต์ JUNGLE SMP 3D สไตล์ชาเลนจ์สุดเดือด",
+        when: "ทำคลิปแนวนอนแนวชาเลนจ์เสกม็อบ/ไก่/ซอมบี้เป็นพันตัว",
+        pairs: ["minecraft-3d-viral-cover"],
+        prompt: "ใช้สกิล minecraft-horizontal-16x9 สร้างคลิป Minecraft ฝูงม็อบ 16:9 เรื่อง <ชาเลนจ์>",
+        recipes: ["minecraft"]
+      },
+      {
+        slug: "minecraft-stickman",
+        title: "Minecraft 2.5D Stickman ผ้าพันคอส้ม 9:16 60fps",
+        cat: "minecraft", catLabel: "Minecraft 3D",
+        what: "มาสคอต Stickman ผ้าพันคอส้มขอบสติกเกอร์ขาวในโลก Minecraft 3D + HUD โซนบนปลอดภัย YouTube Shorts + ซับ 1–2 คำ",
+        when: "ทำคลิปตลก/เอาชีวิตรอด Minecraft Shorts แนวตัวการ์ตูน Stickman",
+        pairs: ["minecraft-stickman-cover"],
+        prompt: "ใช้สกิล minecraft-stickman สร้างคลิป Stickman Minecraft 9:16 60fps เรื่อง <หัวข้อ>",
+        recipes: ["minecraft"]
+      },
+      {
+        slug: "minecraft-3d-viral-cover",
+        title: "ทำปกคลิป 3D Minecraft High-CTR 9:16 (PNG)",
+        cat: "minecraft", catLabel: "ปกคลิป",
+        what: "เรนเดอร์ฉาก 3D จริง + โบเก้ + พาดหัว JUNGLE SMP 3D สองสี + วงกลมแดง/ลูกศรชี้จุดพีค + สติกเกอร์ไอเทมพิกเซล พร้อมชื่อคลิปและคอมเมนต์ปักหมุด",
+        when: "ทำคลิป Minecraft เสร็จแล้วอยากได้ปก 9:16 ดึงคลิกพร้อมแคปชั่นลงช่อง",
+        pairs: ["minecraft-hybrid-story-16x9", "minecraft-vertical-1m-zombie"],
+        prompt: "ใช้สกิล minecraft-3d-viral-cover ทำปก 9:16 High-CTR พร้อมชื่อคลิปสำหรับตอน <ชื่อตอน>",
+        recipes: ["minecraft"]
+      },
+      {
+        slug: "minecraft-stickman-cover",
+        title: "ทำปกคลิป Stickman สไตล์ C Minimal Editorial 9:16",
+        cat: "minecraft", catLabel: "ปกคลิป",
+        what: "ปกคลีนพาดหัวสีขาวนุ่มไร้ขอบดำ + ป้ายแคปซูลเรืองแสง + เฟรม 3D จริง + สติกเกอร์ไอเทมพิกเซล พร้อมชุดแคปชั่น",
+        when: "ทำปกให้คลิปแนว minecraft-stickman โดยเฉพาะ",
+        pairs: ["minecraft-stickman"],
+        prompt: "ใช้สกิล minecraft-stickman-cover ทำปก Style C 9:16 สำหรับคลิป Stickman เรื่อง <หัวข้อ>",
+        recipes: ["minecraft"]
+      },
+
+      // --- UTILITY & SYSTEM ---
+      {
+        slug: "skill-lukkaa",
+        title: "ตรวจรอยรั่ว อัปเกรด และซิงก์สกิลขายลูกค้าขึ้นเว็บ",
+        cat: "utility", catLabel: "ระบบ & ขายสกิล",
+        what: "สแกนหาพาธส่วนตัว ไฟล์ขาด ปลั๊กอินเฉพาะเครื่อง อัปเกรดให้รันได้ทั้ง Mac/Windows แล้วเข้ารหัสซิงก์ขึ้น Catalog / Tester จน TOTAL_LEAKS=0",
+        when: "ก่อนอัปเดตสกิลตัวไหนขึ้นเว็บขายลูกค้าทุกครั้ง (พิมพ์ /skill-lukkaa)",
+        pairs: ["tiktok-workflow-mode-b-v6", "hybrid-25d-camera"],
+        prompt: "/skill-lukkaa ตรวจรอยรั่ว อัปเกรดสกิล <ชื่อสกิล> และเตรียมซิงก์ขึ้นเว็บให้เรียบร้อย",
+        recipes: []
+      },
+      {
+        slug: "hyperframes",
+        title: "เอนจินหลักเรนเดอร์ HTML/GSAP/Three.js เป็นวิดีโอ 60fps",
+        cat: "utility", catLabel: "เครื่องมือหลัก",
+        what: "คู่มือสร้างและเรนเดอร์หน้า HTML/Canvas/WebGL เป็น MP4 หรือ ProRes 4444 Alpha (.mov โปร่งใส) ตรงเฟรมทุกเฟรม",
+        when: "จะสร้างวิดีโอหรือกราฟิกพื้นโปร่งใสด้วย HTML + GSAP ตั้งแต่ศูนย์",
+        pairs: ["hyperframes-registry", "gsap-timeline", "reverse-any-video"],
+        prompt: "ใช้สกิล hyperframes สร้างโปรเจกต์วิดีโอ 9:16 60fps สำหรับ <รายละเอียด>",
+        recipes: ["motion-pro"]
+      },
+      {
+        slug: "hyperframes-registry",
+        title: "คลังบล็อกสำเร็จรูป HyperFrames 450+ ชิ้น",
+        cat: "utility", catLabel: "เครื่องมือหลัก",
+        what: "ดึงเอฟเฟกต์สำเร็จรูปกว่า 450 ชิ้น (CRT, Glitch, Film Grain, กราฟ, แผนที่, 3D, Camera Moves) มาติดตั้งเป็นโค้ดที่แก้ต่อได้ทันที ไม่ต้องเขียนเองหมด",
+        when: "อยากใส่เอฟเฟกต์หรือทรานซิชันสวยๆ ในโปรเจกต์ HyperFrames อย่างไว",
+        pairs: ["hyperframes", "motion-effects"],
+        prompt: "ใช้สกิล hyperframes-registry ค้นหาและติดตั้งบล็อกเอฟเฟกต์ <ชื่อเอฟเฟกต์> เข้าโปรเจกต์",
+        recipes: ["motion-pro"]
+      },
+      {
+        slug: "gsap-timeline",
+        title: "จัดคิวเวลาอนิเมชั่นด้วย GSAP Timeline",
+        cat: "utility", catLabel: "เครื่องมือหลัก",
+        what: "แนวทางจัดลำดับคีย์เฟรม, position parameter, stagger และการซ้อน Timeline ใน GSAP ให้ขยับแม่นยำและซิงก์กับเสียงพูดเป๊ะๆ",
+        when: "ต้องจัดลำดับการเข้า-ออกของกราฟิกหลายชิ้นในโปรเจกต์ HTML/HyperFrames",
+        pairs: ["hyperframes", "video-motion-graphics"],
+        prompt: "ใช้สกิล gsap-timeline จัดคิวแอนิเมชันและจังหวะ stagger ในไฟล์ <ชื่อไฟล์>",
+        recipes: []
+      },
+      {
+        slug: "humanizer",
+        title: "เกลาบท/ข้อความ AI ให้เป็นภาษาคนธรรมชาติ",
+        cat: "utility", catLabel: "เครื่องมือหลัก",
+        what: "ตัดคำพูดสไตล์ AI ที่ดูแข็งหรือขายของเกินจริง ให้เป็นภาษาพูดที่อ่านลื่นและเป็นธรรมชาติโดยไม่เปลี่ยนใจความเดิม",
+        when: "เขียนสคริปต์พากย์ แคปชั่น หรือคำอธิบายเสร็จแล้วอยากเกลาให้ดูเป็นคนพูดจริง",
+        pairs: ["tiktok-workflow-mode-b-v6"],
+        prompt: "ใช้สกิล humanizer เกลาบทพากย์/แคปชั่นนี้ให้ดูเป็นธรรมชาติแบบคนพูดจริง: <ข้อความ>",
+        recipes: []
+      },
+      {
+        slug: "zernio-publish",
+        title: "โพสต์ / ตั้งเวลาลง TikTok, IG Reels, YouTube Shorts",
+        cat: "utility", catLabel: "เครื่องมือหลัก",
+        what: "อัปโหลด ตั้งเวลาโพสต์ หรือเซฟเป็นดราฟต์วิดีโอที่ตัดเสร็จแล้วขึ้น TikTok, Instagram หรือ YouTube Shorts ผ่าน Zernio",
+        when: "ตัดคลิปเสร็จและพร้อมกดโพสต์หรือตั้งเวลาลงโซเชียล",
+        pairs: ["tiktok-workflow-mode-b-v6"],
+        prompt: "ใช้สกิล zernio-publish อัปโหลดไฟล์ <พาธวิดีโอ> ลง <TikTok / IG / Shorts> เป็นดราฟต์ก่อน",
+        recipes: []
+      }
+    ];
+
+    let sgCat = "all";
+    let sgRecipe = null;
+    let sgQuery = "";
+    const sgGridEl = document.getElementById("sg-grid");
+    const sgCountEl = document.getElementById("sg-count-label");
+    const sgSearchEl = document.getElementById("sg-search-input");
+    const sgEsc = (s) => String(s ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+
+    function renderSkillGuide() {
+      if (!sgGridEl) return;
+      const cntAll = document.getElementById("sg-cnt-all");
+      if (cntAll) cntAll.textContent = SKILL_GUIDE_DATA.length;
+
+      const q = sgQuery.trim().toLowerCase();
+      const filtered = SKILL_GUIDE_DATA.filter((sk) => {
+        if (sgRecipe && !(sk.recipes || []).includes(sgRecipe)) return false;
+        if (!sgRecipe && sgCat !== "all" && sk.cat !== sgCat) return false;
+        if (!q) return true;
+        const hay = `${sk.slug} ${sk.title} ${sk.catLabel} ${sk.what} ${sk.when} ${(sk.pairs || []).join(" ")}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      if (sgCountEl) sgCountEl.textContent = `${filtered.length} / ${SKILL_GUIDE_DATA.length} สกิล`;
+      if (!filtered.length) {
+        sgGridEl.innerHTML = `<div class="sg-empty">ไม่พบสกิลที่ตรงกับ "${sgEsc(sgQuery)}" — ลองค้นด้วยคำสั้นๆ เช่น กล้อง, แกะคลิป, ปก, 60fps หรือกดปุ่ม "ทั้งหมด"</div>`;
+        return;
+      }
+
+      sgGridEl.innerHTML = filtered.map((sk) => `
+        <article class="sg-card ${sk.isNew ? "is-new" : ""}">
+          <div class="sg-card-top">
+            <span class="sg-slug">${sgEsc(sk.slug)}</span>
+            <div class="sg-badges">
+              ${sk.isNew ? `<span class="sg-new-pill">NEW</span>` : ""}
+              <span class="sg-cat-pill">${sgEsc(sk.catLabel)}</span>
+            </div>
+          </div>
+          <h3 class="sg-title">${sgEsc(sk.title)}</h3>
+          <p class="sg-what">${sgEsc(sk.what)}</p>
+          <div class="sg-when"><strong>ใช้ตอนไหน:</strong> ${sgEsc(sk.when)}</div>
+          ${sk.pairs && sk.pairs.length ? `
+            <div class="sg-pairs">
+              <span class="sg-pair-lbl">ใช้คู่กับ:</span>
+              ${sk.pairs.map(p => `<button type="button" class="sg-pair-chip" data-sg-jump="${sgEsc(p)}">${sgEsc(p)}</button>`).join("")}
+            </div>
+          ` : ""}
+          <div class="sg-actions">
+            <button type="button" class="sg-btn-main" data-sg-copy-prompt="${sgEsc(sk.slug)}">ก๊อปคำสั่งใช้</button>
+            <button type="button" class="sg-btn-sub" data-sg-copy-slug="${sgEsc(sk.slug)}" title="ก๊อปชื่อสกิล">ก๊อปชื่อ</button>
+            ${sk.install ? `<button type="button" class="sg-btn-sub" data-sg-copy-install="${sgEsc(sk.slug)}" title="ก๊อปคำสั่งติดตั้ง">Install</button>` : ""}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    document.getElementById("sg-cat-pills")?.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-sg-cat]");
+      if (!btn) return;
+      sgCat = btn.dataset.sgCat;
+      sgRecipe = null;
+      document.querySelectorAll("#sg-cat-pills [data-sg-cat]").forEach(b => b.classList.toggle("active", b === btn));
+      document.querySelectorAll("#sg-recipes [data-recipe]").forEach(b => b.classList.remove("active"));
+      renderSkillGuide();
+    });
+
+    document.getElementById("sg-recipes")?.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-recipe]");
+      if (!btn) return;
+      const r = btn.dataset.recipe;
+      sgRecipe = sgRecipe === r ? null : r;
+      document.querySelectorAll("#sg-recipes [data-recipe]").forEach(b => b.classList.toggle("active", b.dataset.recipe === sgRecipe));
+      if (sgRecipe) {
+        sgCat = "all";
+        document.querySelectorAll("#sg-cat-pills [data-sg-cat]").forEach(b => b.classList.toggle("active", b.dataset.sgCat === "all"));
+      }
+      renderSkillGuide();
+    });
+
+    sgSearchEl?.addEventListener("input", (e) => {
+      sgQuery = e.target.value;
+      renderSkillGuide();
+    });
+
+    sgGridEl?.addEventListener("click", (e) => {
+      const jumpBtn = e.target.closest("[data-sg-jump]");
+      if (jumpBtn) {
+        sgRecipe = null; sgCat = "all"; sgQuery = jumpBtn.dataset.sgJump;
+        if (sgSearchEl) sgSearchEl.value = sgQuery;
+        document.querySelectorAll("#sg-recipes [data-recipe]").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll("#sg-cat-pills [data-sg-cat]").forEach(b => b.classList.toggle("active", b.dataset.sgCat === "all"));
+        renderSkillGuide();
+        return;
+      }
+      const pBtn = e.target.closest("[data-sg-copy-prompt]");
+      if (pBtn) {
+        const sk = SKILL_GUIDE_DATA.find(x => x.slug === pBtn.dataset.sgCopyPrompt);
+        if (sk) copyText(sk.prompt).then(() => showToast(`✓ ก๊อปคำสั่ง ${sk.slug} แล้ว!`));
+        return;
+      }
+      const sBtn = e.target.closest("[data-sg-copy-slug]");
+      if (sBtn) {
+        copyText(sBtn.dataset.sgCopySlug).then(() => showToast(`✓ ก๊อปชื่อสกิล ${sBtn.dataset.sgCopySlug} แล้ว!`));
+        return;
+      }
+      const iBtn = e.target.closest("[data-sg-copy-install]");
+      if (iBtn) {
+        const sk = SKILL_GUIDE_DATA.find(x => x.slug === iBtn.dataset.sgCopyInstall);
+        if (sk && sk.install) copyText(sk.install).then(() => showToast(`✓ ก๊อปคำสั่งติดตั้ง ${sk.slug} แล้ว!`));
+      }
+    });
+
     // ==================== NAVIGATION, SEARCH & UNIFIED THEME SYNC ====================
-    const VALID_VIEWS = new Set(["catalog", "capcut", "cover-studio", "motion-picker", "ae-shots", "vault"]);
+    const VALID_VIEWS = new Set(["catalog", "skill-guide", "capcut", "cover-studio", "motion-picker", "ae-shots", "vault"]);
     window.addEventListener("message", (ev) => {
       if (ev && ev.data && ev.data.type === "taddai-switch-view" && VALID_VIEWS.has(ev.data.view)) {
         switchView(ev.data.view);
@@ -2648,6 +3287,12 @@
 
     const searchInput = document.getElementById("search-input");
     searchInput.addEventListener("input", (e) => {
+      if (activeView === "skill-guide") {
+        sgQuery = e.target.value;
+        if (sgSearchEl) sgSearchEl.value = sgQuery;
+        renderSkillGuide();
+        return;
+      }
       searchQuery = e.target.value;
       if (activeView !== "catalog") switchView("catalog");
       renderAll();
@@ -2689,6 +3334,7 @@
       })
       .catch(() => {});
 
+    renderSkillGuide();
     renderVault();
     renderAll();
     requestAnimationFrame(tickSpring);

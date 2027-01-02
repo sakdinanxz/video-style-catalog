@@ -1396,6 +1396,39 @@
 
   <script>
     const STYLES = [
+      // ==================== diorama-25d-cinema (NEW Flagship 2D-in-3D Cinema Miniature) ====================
+      {
+        id: "diorama-25d-cinema",
+        skill: "ai-motion",
+        skillLabel: "diorama-25d-cinema",
+        skillClass: "skill-motion",
+        badge: "NEW · 9:16 2D-in-3D 60fps",
+        hot: true,
+        title: "การ์ตูน 2D-in-3D Diorama Cinema + ซับคำต่อคำ 72px (v1.1)",
+        ratio: "9:16",
+        ratios: ["9:16"],
+        engine: "Three.js PBR + Depth Bokeh + Rubber-Hose Rig + HyperFrames · 60fps",
+        desc: "เอนจินการ์ตูน 2D Cutout ในฉาก 3D ดิโอรามาแสงอุ่น 9:16 60fps ฉบับ Self-Contained (ไม่ต้องลง Blender): ตัวละครแขนขา Rubber-Hose ไร้รอยต่อหัวไหล่ + มือขาว 4 นิ้ว + Disney Anticipation & Squash-Stretch + คัตเอาต์พร็อพวาดเส้น 2D-in-3D + กล้อง Whip-Pan & ปาดหน้าเลนส์ 3D + ซับไทยแบบ A ทีละ 1–2 คำใหญ่ 72px + ระบบเสียง BGM 3 องก์ & Foley ในตัว ใช้ได้ทันทีทั้ง macOS & Windows",
+        bestFor: "คลิปเล่าเรื่องสั้น รีวิวความรู้ เปรียบเทียบสินค้า หรือคอนเทนต์แบรนด์แนวตั้ง 9:16 ที่ต้องการภาพ 3D ดิโอรามาอบอุ่นพรีเมียม ผสมตัวละครการ์ตูนมีชีวิตและซับอ่านง่ายระดับไวรัล",
+        colors: ["#D98A3C", "#386346", "#FDE68A", "#C25E35", "#2B2832"],
+        features: [
+          "ตัวละคร 2D-in-3D Rubber-Hose ปรับแต่งชุดได้ทุกอาชีพ: หัวกลมขาวไล่เงา 2.5D + แขนโค้งไร้รอยต่อหัวไหล่ + มือการ์ตูนสีขาว 4 นิ้ว + ขาเรียวบู๊ตหนัง + ขอบกระดาษ 3D & เงาสัมผัสพื้นจริง",
+          "Disney 12 Principles & Dynamic Acting: หายใจอัตโนมัติ, กะพริบตา, ย่อตัวเตรียม (Anticipation) + เด้งสปริง (OutBack Squash & Stretch) + สีหน้าครบ (Deadpan / สงสัย / กัดฟันขาว / ยิ้มฟิน / Lip-Sync)",
+          "ฉาก 3D PBR อบอุ่น + คัตเอาต์พร็อพ 2D-in-3D: ACESFilmic + Procedural IBL (ไม่ง้อไฟล์ HDRI) + 16-Tap Depth-Buffer Bokeh + Passing-Lens 3D Occlusion Wipes + พร็อพวาดเส้น makeCutoutStandee เข้าชุด 100%",
+          "ซับไทยแบบ A ตัวใหญ่คม 72px: ขึ้นทีละ 1–2 คำตรงปากพูด (ซิงก์ด้วย Whisper) ขอบดำคม 20px เด้ง Pop-in อ่านชัดทันทีบนมือถือ",
+          "Self-Contained 100% (macOS & Windows): รองรับทั้งเสียงพากย์ ElevenLabs และ edge-tts ฟรี + มีสคริปต์สังเคราะห์ BGM 3 องก์ & Foley ในตัว (ไม่ต้องหาไฟล์ SFX แยก)"
+        ],
+        specs: [
+          "1080×1920 (9:16) · 60fps · H.264 yuv420p · AAC 48kHz (-14 LUFS) · Three.js WebGL2 + HyperFrames + GSAP",
+          "Self-Contained v1.0 (Mac & Windows): Zero Blender · Zero External HDRI/SFX Required · Google Fonts Noto Sans Thai",
+          "Skill: ~/.agents/skills/diorama-25d-cinema/SKILL.md (สำเนาพร้อมรันใน repo: skills/diorama-25d-cinema/)"
+        ],
+        prompt: "ใช้สกิล diorama-25d-cinema (v1.1 Full-Code Self-Contained — macOS & Windows) สร้างคลิปการ์ตูน 2D-in-3D Diorama แนวตั้ง 9:16 60fps เรื่อง \"<หัวข้อเรื่อง>\" ความยาว ~32–40 วินาที: ตัวละครหลัก <ระบุอาชีพ/ชุด/หมวก/ผม>, สถานที่ <ระบุฉากหลัง> — 1) ใช้เอนจิน Three.js PBR (dofPost.js + cameraRig.js + worldBase.js + Passing-Lens 3D Occlusion Wipes) ไม่ต้องลง Blender 2) ใช้คลาส LivingCharacter3D ปรับ wardrobe ตามบท (แขน Rubber-Hose ไร้รอยต่อหัวไหล่ + มือขาว 4 นิ้ว + Disney Anticipation & Squash-Stretch) 3) พร็อพ/ฉากเปรียบเทียบใช้ makeCutoutStandee() ลายเส้น 2D-in-3D เข้าชุดกับตัวละคร 4) ซับไทยแบบ A 72px ขึ้นทีละ 1–2 คำซิงก์เสียงพากย์ (เลือก edge-tts ฟรี หรือ ElevenLabs โดยแจ้งเครดิตก่อน) + BGM 3 องก์ & Foley ในตัว (-14 LUFS) 5) แคปภาพนิ่งตรวจทุกซีนก่อนเรนเดอร์ 1080×1920 60fps ครับ",
+        previewHtml: `
+          <div class="pv-video-wrap" oncontextmenu="return false">
+            <video src="media/diorama_25d_cinema_9x16_preview.mp4" poster="media/diorama_25d_cinema_9x16_poster.jpg" autoplay loop muted playsinline preload="metadata" controlsList="nodownload" disablePictureInPicture></video>
+          </div>`
+      },
       // ==================== remotion-cartoon-replica ====================
       {
         id: "remotion-cartoon-replica",
@@ -2849,6 +2882,16 @@
       },
 
       // --- AI MOTION & CARTOON ---
+      {
+        slug: "diorama-25d-cinema",
+        title: "การ์ตูน 2D-in-3D ดิโอรามา + ซับคำต่อคำ 72px (v1.0)",
+        cat: "ai-motion", catLabel: "AI Motion & การ์ตูน", isNew: true,
+        what: "สร้างคลิปการ์ตูน 2D Cutout แขนขา Rubber-Hose ในโลก 3D PBR อบอุ่น 60fps พร้อมปาดหน้าเลนส์ 3D, คัตเอาต์พร็อพวาดเส้น, ซับไทยทีละ 1–2 คำคม 72px และเสียง BGM/Foley ในตัว (ไม่ต้องลง Blender)",
+        when: "ทำคลิปเล่าเรื่องสั้น เปรียบเทียบความรู้ หรือคอนเทนต์แบรนด์แนวตั้ง 9:16 ที่พร้อมโหลดไปรันได้ทันทีทั้ง Mac & Windows",
+        pairs: ["hyperframes", "cinematic-camera", "video-motion-graphics"],
+        prompt: "ใช้สกิล diorama-25d-cinema สร้างคลิปการ์ตูน 2D-in-3D Diorama 9:16 60fps เรื่อง <หัวข้อ> (ทำภาพตรวจก่อน 0 เครดิต)",
+        recipes: ["cartoon-3d"]
+      },
       {
         slug: "hybrid-25d-camera",
         title: "การ์ตูน 2D ในโลก 3D PBR + กล้องโบเก้ (Zero-Blender)",

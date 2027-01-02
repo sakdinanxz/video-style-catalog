@@ -32,6 +32,7 @@ const SKILL_ROOTS = [
 
 // Explicit style-id -> skill folder(s) mapping (auto-fallback parses skillLabel for any future style!)
 const STYLE_TO_SKILLS = {
+  "diorama-25d-cinema": ["diorama-25d-cinema"],
   "remotion-cartoon-replica": ["remotion-cartoon-replica"],
   "ai-bento-popout-60fps": ["ai-bento-popout-60fps"],
   "ig-edit": ["ig-edit"],

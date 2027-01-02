@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AE Shot Studio — 44 Live Motion Previews (13 TikTok References)</title>
+    <script>
+      (function () {
+        function applySharedTheme(mode) {
+          var m = mode === "dark" ? "dark" : "light";
+          document.documentElement.setAttribute("data-theme", m);
+          try { localStorage.setItem("taddai-catalog-theme", m); } catch (e) {}
+        }
+        var qTheme = new URLSearchParams(location.search).get("theme");
+        var saved = null;
+        try { saved = localStorage.getItem("taddai-catalog-theme"); } catch (e) {}
+        applySharedTheme(qTheme || saved || "dark");
+        window.addEventListener("message", function (ev) {
+          if (ev && ev.data && ev.data.type === "taddai-theme") {
+            applySharedTheme(ev.data.theme);
+          }
+        });
+        window.addEventListener("storage", function (ev) {
+          if (ev.key === "taddai-catalog-theme" && ev.newValue) {
+            applySharedTheme(ev.newValue);
+          }
+        });
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "LINESeedTH";
+        src: url("../fonts/LINESeedSansTH_A_Bd.otf") format("opentype");
+        font-weight: 700;
+        font-display: swap;
+      }
+      :root {
+        --bg: #f7f8fa;
+        --grid: #e8eaee;
+        --surface: #ffffff;
+        --surface-2: #f1f5f9;
+        --header-bg: rgba(255, 255, 255, 0.88);
+        --drawer-bg: rgba(255, 255, 255, 0.94);
+        --border: rgba(15, 23, 42, 0.09);
+        --border-hi: rgba(0, 132, 255, 0.55);
+        --text: #111318;
+        --muted: #64748b;
+        --pill-text: #334155;
+        --accent: #0084ff;
+        --accent-2: #6366f1;
+        --green: #059669;
+        --card-shadow: 0 14px 34px rgba(15, 23, 42, 0.08);
+        --role-bg: rgba(99, 102, 241, 0.12);
+        --role-text: #4338ca;
+        --ref-link: #0284c7;
+        --chip-bg: rgba(5, 150, 105, 0.11);
+        --chip-text: #065f46;
+      }
+      html[data-theme="dark"] {
+        --bg: #07090f;
+        --grid: #151d2f;
+        --surface: #0f131d;
+        --surface-2: #161c2b;
+        --header-bg: rgba(7, 9, 15, 0.88);
+        --drawer-bg: rgba(10, 13, 22, 0.94);
+        --border: rgba(255, 255, 255, 0.09);
+        --border-hi: rgba(56, 189, 248, 0.55);
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --pill-text: #cbd5e1;
+        --accent: #38bdf8;
+        --accent-2: #818cf8;
+        --green: #34d399;
+        --card-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+        --role-bg: rgba(129, 140, 248, 0.16);
+        --role-text: #c7d2fe;
+        --ref-link: #7dd3fc;
+        --chip-bg: rgba(16, 185, 129, 0.16);
+        --chip-text: #d1fae5;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body {
+        background-color: var(--bg);
+        background-image:
+          linear-gradient(to right, var(--grid) 1px, transparent 1px),
+          linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+        background-size: 56px 56px;
+        color: var(--text);
+        font-family: "Noto Sans Thai", "LINESeedTH", -apple-system, sans-serif;
+        min-height: 100vh;
+        padding-bottom: 168px;
+        -webkit-font-smoothing: antialiased;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: var(--header-bg);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-bottom: 1px solid var(--border);
+        padding: 16px 28px;
+      }
+      .head-inner {
+        max-width: 1480px;
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+      .brand { display: flex; align-items: center; gap: 14px; }
+      .brand-pill {
+        padding: 6px 12px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #2563eb, #38bdf8);
+        color: #fff;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .brand h1 { font-family: "LINESeedTH", "Noto Sans Thai", sans-serif; font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
+      .brand p { font-size: 12px; color: var(--muted); }
+      .controls-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+      .speed-group {
+        display: inline-flex;
+        padding: 3px;
+        border-radius: 10px;
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+      }
+      .speed-btn {
+        border: none;
+        background: transparent;
+        color: var(--muted);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        padding: 6px 10px;
+        border-radius: 7px;
+        cursor: pointer;
+        transition: all 0.18s;
+      }
+      .speed-btn.active { background: #2563eb; color: #fff; }
+      .nav-btn {
+        text-decoration: none;
+        padding: 8px 14px;
+        border-radius: 10px;
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        color: var(--text);
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .nav-btn:hover { border-color: var(--border-hi); color: var(--accent); }
+
+      .filters-wrap {
+        max-width: 1480px;
+        margin: 18px auto 0;
+        padding: 0 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .filter-row {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .filter-label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-right: 4px;
+      }
+      .pill {
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--pill-text);
+        font-size: 12px;
+        font-weight: 600;
+        padding: 6px 12px;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: all 0.18s;
+      }
+      .pill:hover { border-color: rgba(56, 189, 248, 0.45); color: var(--accent); }
+      .pill.active {
+        background: linear-gradient(135deg, rgba(37, 99, 235, 0.16), rgba(56, 189, 248, 0.18));
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      html[data-theme="dark"] .pill.active {
+        background: linear-gradient(135deg, rgba(37, 99, 235, 0.35), rgba(56, 189, 248, 0.28));
+        color: #fff;
+      }
+      .search-bar {
+        width: 100%;
+        max-width: 440px;
+        padding: 10px 14px;
+        border-radius: 12px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        color: var(--text);
+        font-size: 13px;
+        outline: none;
+      }
+      .search-bar:focus { border-color: var(--accent); }
+
+      main {
+        max-width: 1480px;
+        margin: 22px auto 0;
+        padding: 0 28px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+        gap: 20px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1.5px solid var(--border);
+        border-radius: 18px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        cursor: pointer;
+        transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      }
+      .card:hover {
+        transform: translateY(-3px);
+        border-color: rgba(56, 189, 248, 0.55);
+        box-shadow: var(--card-shadow);
+      }
+      .card.selected {
+        border-color: var(--green);
+        box-shadow: 0 0 0 1px var(--green), 0 18px 42px rgba(16, 185, 129, 0.22);
+      }
+      .stage-wrap {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        background: #05070c;
+        color: #f8fafc;
+        overflow: hidden;
+        border-bottom: 1px solid var(--border);
+      }
+      .stage-inner {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #f8fafc;
+      }
+      .stage-inner.cam-bg {
+        background: radial-gradient(circle at 30% 30%, #1e293b, #090d16);
+      }
+      .card-actions {
+        position: absolute;
+        top: 9px;
+        right: 9px;
+        z-index: 10;
+        display: flex;
+        gap: 6px;
+      }
+      .mini-btn {
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: rgba(7, 9, 15, 0.78);
+        backdrop-filter: blur(8px);
+        color: #fff;
+        font-size: 11px;
+        font-weight: 600;
+        padding: 4px 8px;
+        border-radius: 7px;
+        cursor: pointer;
+      }
+      .mini-btn:hover { border-color: #38bdf8; color: #38bdf8; }
+      .check-badge {
+        position: absolute;
+        top: 9px;
+        left: 9px;
+        z-index: 10;
+        padding: 3px 8px;
+        border-radius: 99px;
+        background: rgba(7, 9, 15, 0.8);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        font-weight: 600;
+        color: #e2e8f0;
+      }
+      .card.selected .check-badge {
+        background: #059669;
+        border-color: #34d399;
+        color: #fff;
+      }
+      .card-body {
+        padding: 14px 16px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        flex: 1;
+      }
+      .meta-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        color: var(--accent);
+      }
+      .role-tag {
+        padding: 2px 7px;
+        border-radius: 6px;
+        background: var(--role-bg);
+        color: var(--role-text);
+        font-size: 10px;
+      }
+      .card-title { font-size: 15px; font-weight: 700; color: var(--text); line-height: 1.35; }
+      .card-desc { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+      .easing-line {
+        margin-top: auto;
+        padding-top: 8px;
+        border-top: 1px dashed var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10.5px;
+        color: var(--muted);
+      }
+      .ref-link { color: var(--ref-link); text-decoration: none; }
+      .ref-link:hover { text-decoration: underline; }
+
+      /* Focus Modal */
+      .modal {
+        position: fixed;
+        inset: 0;
+        z-index: 90;
+        background: rgba(2, 4, 9, 0.86);
+        backdrop-filter: blur(12px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+      .modal.open { display: flex; }
+      .modal-box {
+        width: 100%;
+        max-width: 820px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        overflow: hidden;
+        box-shadow: 0 34px 90px rgba(0, 0, 0, 0.7);
+      }
+      .modal-head {
+        padding: 14px 18px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: var(--text);
+      }
+      .modal-stage {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        background: #04060b;
+        color: #f8fafc;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transform-origin: center;
+        overflow: hidden;
+      }
+      .modal-stage-scale {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transform: scale(1.75);
+        color: #f8fafc;
+      }
+      .modal-stage-scale.is-video { transform: scale(1); }
+      .modal-foot {
+        padding: 14px 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      /* Sticky Bottom Shotlist Drawer */
+      .drawer {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 50;
+        background: var(--drawer-bg);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border-top: 1px solid var(--border);
+        padding: 14px 28px;
+      }
+      .drawer-inner {
+        max-width: 1480px;
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .chips { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; min-width: 240px; max-height: 62px; overflow-y: auto; }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 99px;
+        background: var(--chip-bg);
+        border: 1px solid rgba(52, 211, 153, 0.5);
+        color: var(--chip-text);
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .chip button {
+        border: none;
+        background: transparent;
+        color: var(--green);
+        cursor: pointer;
+        font-weight: 800;
+      }
+      .drawer-actions { display: flex; gap: 8px; }
+      .btn-primary {
+        border: none;
+        background: linear-gradient(135deg, #2563eb, #0ea5e9);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 700;
+        padding: 10px 18px;
+        border-radius: 11px;
+        cursor: pointer;
+      }
+      .btn-ghost {
+        border: 1px solid var(--border);
+        background: var(--surface-2);
+        color: var(--text);
+        font-size: 13px;
+        font-weight: 600;
+        padding: 10px 14px;
+        border-radius: 11px;
+        cursor: pointer;
+      }
+      @media (max-width: 640px) {
+        header, .filters-wrap, main, .drawer { padding-left: 14px; padding-right: 14px; }
+        .grid { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="head-inner">
+        <div class="brand">
+          <div class="brand-pill">AE SHOT STUDIO • 13 REFS</div>
+          <div>
+            <h1>คลังช็อตโมชั่น 2D สไตล์ After Effects (44 ช็อตพรีวิวสด)</h1>
+            <p>แกะครบทั้ง 13 เรฟ TikTok เป็นช็อตย่อย กดดูสโลว์โมชัน 0.5x / 0.25x เพื่อศึกษา Easing &amp; Motion Blur แล้วติ๊กเลือกจัดลำดับช็อตได้ทันที</p>
+          </div>
+        </div>
+        <div class="controls-right">
+          <div class="speed-group" id="speed-group" title="ปรับความเร็วอนิเมชันเพื่อดู Easing">
+            <button class="speed-btn active" data-speed="1">1.0x</button>
+            <button class="speed-btn" data-speed="0.5">0.5x Slow</button>
+            <button class="speed-btn" data-speed="0.25">0.25x Study</button>
+          </div>
+          <button type="button" class="nav-btn" id="btn-back-catalog">← กลับหน้า Style Catalog</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="filters-wrap">
+      <div class="filter-row" id="role-bar">
+        <span class="filter-label">Role:</span>
+        <button class="pill active" data-role="all">ทั้งหมด (44)</button>
+        <button class="pill" data-role="Full Demo">🎬 Full Render (2)</button>
+        <button class="pill" data-role="Hook">⚡ Hook / Intro</button>
+        <button class="pill" data-role="Prompt UI">💻 Prompt &amp; AI UI</button>
+        <button class="pill" data-role="Data">📊 Data &amp; Charts</button>
+        <button class="pill" data-role="Kinetic Type">🔤 Kinetic Type</button>
+        <button class="pill" data-role="Showcase">🧩 Cards &amp; Showcase</button>
+        <button class="pill" data-role="Finale">🏁 Finale / CTA</button>
+        <input class="search-bar" id="search" type="text" placeholder="ค้นหาช็อต เช่น halftone, particle, blur, chart, paper, apple..." style="margin-left:auto;" />
+      </div>
+      <div class="filter-row" id="creator-bar">
+        <span class="filter-label">Ref Creator (13):</span>
+      </div>
+    </section>
+
+    <main>
+      <div class="grid" id="grid"></div>
+    </main>
+
+    <!-- Large Preview Modal -->
+    <div class="modal" id="focus-modal">
+      <div class="modal-box">
+        <div class="modal-head">
+          <strong id="modal-title">Shot Preview</strong>
+          <div style="display:flex;gap:8px;">
+            <button class="mini-btn" id="modal-replay">↻ Replay</button>
+            <button class="mini-btn" id="modal-close">✕ ปิด</button>
+          </div>
+        </div>
+        <div class="modal-stage">
+          <div class="modal-stage-scale" id="modal-stage-inner"></div>
+        </div>
+        <div class="modal-foot">
+          <span id="modal-desc"></span>
+          <a id="modal-ref" class="ref-link" href="#" target="_blank" rel="noopener">เปิดคลิปต้นฉบับ ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Selection Drawer -->
+    <div class="drawer">
+      <div class="drawer-inner">
+        <div class="chips" id="chips">
+          <span style="font-size:13px;color:var(--muted);">คลิกที่การ์ดช็อตที่ชอบเพื่อจัดลำดับ Storyboard ของคุณ</span>
+        </div>
+        <div class="drawer-actions">
+          <button class="btn-ghost" id="btn-clear">ล้างที่เลือก</button>
+          <button class="btn-primary" id="btn-copy">📋 คัดลอก Shotlist ส่งให้ AI สร้างคลิป</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="ae-study-shots.js"></script>
+    <script>
+      (function () {
+        document.getElementById("btn-back-catalog").addEventListener("click", () => {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({ type: "taddai-switch-view", view: "catalog" }, "*");
+          } else {
+            window.location.href = "../index.html#catalog";
+          }
+        });
+
+        const items = window.AE_STUDY_ITEMS || [];
+        const creators = ["all", ...Array.from(new Set(items.map((i) => i.creator)))];
+        let activeRole = "all";
+        let activeCreator = "all";
+        let searchQ = "";
+        let globalSpeed = 1.0;
+        const selected = [];
+        const timelines = new Map();
+        let observer = null;
+        let modalTl = null;
+
+        // Build creator filter pills
+        const creatorBar = document.getElementById("creator-bar");
+        creators.forEach((c) => {
+          const btn = document.createElement("button");
+          btn.className = "pill" + (c === "all" ? " active" : "");
+          btn.dataset.creator = c;
+          const cnt = c === "all" ? items.length : items.filter((i) => i.creator === c).length;
+          btn.textContent = c === "all" ? `ทุกเรฟ (${cnt})` : `${c} (${cnt})`;
+          creatorBar.appendChild(btn);
+        });
+
+        const grid = document.getElementById("grid");
+
+        function render() {
+          if (observer) observer.disconnect();
+          timelines.forEach((tl) => tl && tl.kill());
+          timelines.clear();
+          grid.innerHTML = "";
+
+          observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((en) => {
+                const tl = timelines.get(en.target.dataset.id);
+                if (!tl) return;
+                if (en.isIntersecting) tl.play();
+                else tl.pause();
+              });
+            },
+            { rootMargin: "120px" }
+          );
+
+          const filtered = items.filter((item) => {
+            if (activeRole !== "all" && item.role !== activeRole) return false;
+            if (activeCreator !== "all" && item.creator !== activeCreator) return false;
+            if (searchQ) {
+              const hay = `${item.id} ${item.creator} ${item.title} ${item.desc} ${item.easing} ${item.role}`.toLowerCase();
+              if (!hay.includes(searchQ)) return false;
+            }
+            return true;
+          });
+
+          filtered.forEach((item) => {
+            const isSel = selected.includes(item.id);
+            const card = document.createElement("div");
+            card.className = "card" + (isSel ? " selected" : "");
+            card.dataset.id = item.id;
+            card.innerHTML = `
+              <div class="stage-wrap">
+                <div class="check-badge">${isSel ? "✓ " : ""}${item.id}</div>
+                <div class="card-actions">
+                  <button class="mini-btn btn-replay" title="เล่นช็อตนี้ใหม่">↻</button>
+                  <button class="mini-btn btn-zoom" title="ขยายดูเต็มจอ">⤢</button>
+                </div>
+                <div class="stage-inner ${item.stageClass || ""}">${item.html}</div>
+              </div>
+              <div class="card-body">
+                <div class="meta-row">
+                  <span>${item.creator}</span>
+                  <span class="role-tag">${item.role}</span>
+                </div>
+                <div class="card-title">${item.title}</div>
+                <div class="card-desc">${item.desc}</div>
+                <div class="easing-line">
+                  <span>⚡ ${item.easing}</span>
+                  <a class="ref-link" href="${item.refUrl}" target="_blank" rel="noopener">ต้นฉบับ ↗</a>
+                </div>
+              </div>
+            `;
+
+            const stage = card.querySelector(".stage-inner");
+            const tl = item.animate(stage);
+            if (tl) {
+              tl.timeScale(globalSpeed);
+              tl.pause();
+              timelines.set(item.id, tl);
+            }
+            observer.observe(card);
+
+            card.querySelector(".ref-link").addEventListener("click", (e) => e.stopPropagation());
+            card.querySelector(".btn-replay").addEventListener("click", (e) => {
+              e.stopPropagation();
+              const t = timelines.get(item.id);
+              if (t) t.restart();
+              const v = card.querySelector("video");
+              if (v) { v.currentTime = 0; v.play(); }
+            });
+            card.querySelector(".btn-zoom").addEventListener("click", (e) => {
+              e.stopPropagation();
+              openFocusModal(item);
+            });
+            card.addEventListener("click", () => {
+              const idx = selected.indexOf(item.id);
+              if (idx >= 0) selected.splice(idx, 1);
+              else selected.push(item.id);
+              card.classList.toggle("selected", selected.includes(item.id));
+              card.querySelector(".check-badge").textContent = (selected.includes(item.id) ? "✓ " : "") + item.id;
+              updateDrawer();
+            });
+
+            grid.appendChild(card);
+          });
+        }
+
+        function openFocusModal(item) {
+          if (modalTl) modalTl.kill();
+          const modal = document.getElementById("focus-modal");
+          const inner = document.getElementById("modal-stage-inner");
+          const isVideo = item.html.includes("<video");
+          inner.className = "modal-stage-scale" + (isVideo ? " is-video" : "");
+          inner.innerHTML = item.html;
+          if (isVideo) {
+            const v = inner.querySelector("video");
+            if (v) { v.muted = false; v.controls = true; v.currentTime = 0; }
+          }
+          document.getElementById("modal-title").textContent = `${item.id} · ${item.title} (${item.creator})`;
+          document.getElementById("modal-desc").textContent = `${item.desc} — [${item.easing}]`;
+          document.getElementById("modal-ref").href = item.refUrl;
+          modalTl = item.animate(inner);
+          if (modalTl) modalTl.timeScale(globalSpeed);
+          modal.classList.add("open");
+        }
+
+        function closeFocusModal() {
+          if (modalTl) { modalTl.kill(); modalTl = null; }
+          document.getElementById("modal-stage-inner").innerHTML = "";
+          document.getElementById("focus-modal").classList.remove("open");
+        }
+
+        function updateDrawer() {
+          const chips = document.getElementById("chips");
+          if (!selected.length) {
+            chips.innerHTML = `<span style="font-size:13px;color:var(--muted);">คลิกที่การ์ดช็อตที่ชอบเพื่อจัดลำดับ Storyboard ของคุณ</span>`;
+            return;
+          }
+          chips.innerHTML = selected
+            .map((id, i) => {
+              const it = items.find((x) => x.id === id);
+              return `<span class="chip">${i + 1}. ${it.id} · ${it.creator} <button data-rm="${id}">×</button></span>`;
+            })
+            .join("");
+          chips.querySelectorAll("button[data-rm]").forEach((b) => {
+            b.addEventListener("click", () => {
+              const idx = selected.indexOf(b.dataset.rm);
+              if (idx >= 0) selected.splice(idx, 1);
+              render();
+              updateDrawer();
+            });
+          });
+        }
+
+        document.getElementById("role-bar").addEventListener("click", (e) => {
+          const btn = e.target.closest(".pill");
+          if (!btn) return;
+          document.querySelectorAll("#role-bar .pill").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeRole = btn.dataset.role;
+          render();
+        });
+
+        creatorBar.addEventListener("click", (e) => {
+          const btn = e.target.closest(".pill");
+          if (!btn) return;
+          creatorBar.querySelectorAll(".pill").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeCreator = btn.dataset.creator;
+          render();
+        });
+
+        document.getElementById("search").addEventListener("input", (e) => {
+          searchQ = e.target.value.trim().toLowerCase();
+          render();
+        });
+
+        document.getElementById("speed-group").addEventListener("click", (e) => {
+          const btn = e.target.closest(".speed-btn");
+          if (!btn) return;
+          document.querySelectorAll(".speed-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          globalSpeed = parseFloat(btn.dataset.speed);
+          timelines.forEach((tl) => tl && tl.timeScale(globalSpeed));
+          if (modalTl) modalTl.timeScale(globalSpeed);
+        });
+
+        document.getElementById("modal-replay").addEventListener("click", () => {
+          if (modalTl) modalTl.restart();
+          const v = document.querySelector("#modal-stage-inner video");
+          if (v) { v.currentTime = 0; v.play(); }
+        });
+        document.getElementById("modal-close").addEventListener("click", closeFocusModal);
+        document.getElementById("focus-modal").addEventListener("click", (e) => {
+          if (e.target.id === "focus-modal") closeFocusModal();
+        });
+        document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeFocusModal(); });
+
+        document.getElementById("btn-clear").addEventListener("click", () => {
+          selected.length = 0;
+          render();
+          updateDrawer();
+        });
+
+        document.getElementById("btn-copy").addEventListener("click", async () => {
+          if (!selected.length) return;
+          const lines = selected.map((id, i) => {
+            const it = items.find((x) => x.id === id);
+            return `${i + 1}. [${it.id}] ${it.title} (${it.creator} — ${it.easing})`;
+          });
+          const out = `สร้างวิดีโอสไตล์ After Effects 2D (60fps + Directional Motion Blur) ตามลำดับช็อตที่เลือก:\n${lines.join("\n")}`;
+          await navigator.clipboard.writeText(out);
+          const btn = document.getElementById("btn-copy");
+          const old = btn.textContent;
+          btn.textContent = "✅ คัดลอก Shotlist แล้ว!";
+          setTimeout(() => { btn.textContent = old; }, 1600);
+        });
+
+        render();
+      })();
+    </script>
+  </body>
+</html>

@@ -975,6 +975,7 @@
         <button type="button" class="nav-pill-btn" data-view="capcut">CapCut Studio</button>
         <button type="button" class="nav-pill-btn" data-view="cover-studio">Cover Studio</button>
         <button type="button" class="nav-pill-btn" data-view="motion-picker">Motion Picker</button>
+        <button type="button" class="nav-pill-btn" data-view="ae-shots">AE Shot Studio</button>
         <button type="button" class="nav-pill-btn" data-view="vault">Skill Vault</button>
       </nav>
 
@@ -995,6 +996,7 @@
       <button type="button" class="nav-pill-btn" data-view="capcut">CapCut Studio</button>
       <button type="button" class="nav-pill-btn" data-view="cover-studio">Cover Studio</button>
       <button type="button" class="nav-pill-btn" data-view="motion-picker">Motion Picker</button>
+      <button type="button" class="nav-pill-btn" data-view="ae-shots">AE Shot Studio</button>
       <button type="button" class="nav-pill-btn" data-view="vault">Skill Vault</button>
     </nav>
   </header>
@@ -1150,6 +1152,9 @@
   </section>
   <section class="app-view iframe-view" id="view-motion-picker">
     <iframe id="frame-motion-picker" class="app-frame" data-src="https://sakdinanxz.github.io/motion-picker/?v=20270102b" title="Motion Picker"></iframe>
+  </section>
+  <section class="app-view iframe-view" id="view-ae-shots">
+    <iframe id="frame-ae-shots" class="app-frame" data-src="ae-shots-studio/index.html?v=20270102c" title="AE Shot Studio"></iframe>
   </section>
 
   <!-- SKILL VAULT VIEW -->
@@ -2595,7 +2600,12 @@
     }, true);
 
     // ==================== NAVIGATION, SEARCH & UNIFIED THEME SYNC ====================
-    const VALID_VIEWS = new Set(["catalog", "capcut", "cover-studio", "motion-picker", "vault"]);
+    const VALID_VIEWS = new Set(["catalog", "capcut", "cover-studio", "motion-picker", "ae-shots", "vault"]);
+    window.addEventListener("message", (ev) => {
+      if (ev && ev.data && ev.data.type === "taddai-switch-view" && VALID_VIEWS.has(ev.data.view)) {
+        switchView(ev.data.view);
+      }
+    });
     function getCurrentTheme() {
       return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
     }

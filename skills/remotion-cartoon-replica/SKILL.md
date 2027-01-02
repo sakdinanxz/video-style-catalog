@@ -1,12 +1,15 @@
 ---
 name: remotion-cartoon-replica
-description: สร้างหรือแกะคลิปการ์ตูน 2.5D ขนาด 9:16 60fps ด้วย Remotion ให้ภาพตรงสไตล์ Hybrid Stickman-Cartoon ใน Catalog 100% (หัวขาวครีม #FBFBF2 + แขนขาสติ๊กแมนเส้นหนา #1A1817 + ฉากเวกเตอร์สีสด + Production Bible + Base Rig + กล้อง 3 ระนาบ DOF + ไวป์ 22 เฟรม + ซับ LINESeedTH) รองรับทั้งโหมด A (แกะคลิป .mp4) และโหมด B (สร้างเรื่องใหม่จากพล็อต) ใช้ได้ทั้ง macOS และ Windows
-version: 2.4
+description: สร้างหรือแกะคลิปการ์ตูน 2.5D ขนาด 9:16 60fps ด้วย Remotion ฉบับ v2.5 (Self-Contained Mac & Windows) — Base Rig งอศอก-งอเข่าได้ 2 ข้อ + 14 ท่าทาง + พร็อพยึดติดข้อมือจริง + ภาษากล้อง Close-Up / Crash Zoom / Camera Shake / Foreground DOF + ซับไทยตัวใหญ่ 70px ไฮไลต์คำเด็ดสีทอง + ไวป์ 22 เฟรม + validate_spec.py รองรับทั้งโหมด A (แกะคลิป .mp4) และโหมด B (สร้างเรื่องใหม่จากพล็อต)
+version: 2.5
 ---
 
-# `remotion-cartoon-replica` v2.4 — Visual Style DNA + Base Rig + Production Bible + Strict QA
+# `remotion-cartoon-replica` v2.5 — Articulated Base Rig + Cinema Camera + Bold Subtitles + Strict QA
 
-สกิลสร้างและแกะคลิปการ์ตูนเล่าเรื่อง 2.5D แนวตั้ง **9:16 (1080×1920 · 60fps)** ด้วย **Remotion (React + TypeScript)** ที่รวม **เอกลักษณ์ภาพแบบคลิปตัวอย่างใน Video Style Catalog (v2.2)** เข้ากับ **ระบบกฎเหล็กและการตรวจสอบอัตโนมัติ (v2.3)** เพื่อให้ลูกค้าหรือเครื่องปลายทางรันแล้วได้สไตล์ภาพ ลายเส้น สเกลตัวละคร โทนสี และจังหวะแอนิเมชันตรงมาตรฐานสตูดิโอทุกครั้ง ทั้งบน **macOS (MacBook)** และ **Windows**
+สกิลสร้างและแกะคลิปการ์ตูนเล่าเรื่อง 2.5D แนวตั้ง **9:16 (1080×1920 · 60fps)** ด้วย **Remotion (React + TypeScript)** ฉบับ **v2.5 Self-Contained (macOS & Windows)** ที่อัปเกรดจาก v2.4 ใน 3 จุดหลัก:
+- **Articulated 2-Segment Base Rig (`CharacterBase.tsx` v2.5):** แขนขาสติ๊กแมนงอข้อศอก-งอเข่าได้ 2 ท่อน + `14` ท่าทาง (`crossArms`, `pointAccuse`, `begHands`, `shrug`, `shockedJump`, ฯลฯ) + จุดยึดข้อมือจริง (`handProp` & `leftHandProp`) + แก้มชมพูอ่อนและเอียงหัวตามอารมณ์
+- **Cinema Camera Grammar:** บังคับผสมจังหวะกล้องทุกคลิป — Wide Establishing → Medium 2-Shot พร้อม Foreground Prop ระยะหน้า → **Tight Close-Up (`1.45–1.55x`)** จับสีหน้าอารมณ์ → **Crash Zoom + 8–12f Micro Camera Shake + Comic Speed-Burst** จังหวะมุกหักมุม
+- **Bold Mobile-First Subtitles (`AnimatedSubtitle.tsx` v2.5):** ฟอนต์ใหญ่คม **`70px`** (`WebkitTextStroke: 18px #111318`) วางที่ `top: 73%` พร้อม **ไฮไลต์คำเด็ดสีทอง `#FFD426`** อ่านชัดทันทีบนจอมือถือโดยไม่ทับหน้าและไม่ชนปุ่ม TikTok/Shorts
 
 ---
 

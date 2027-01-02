@@ -1,12 +1,12 @@
 ---
 name: hybrid-25d-camera
-description: ระบบผลิตคลิปการ์ตูน 3D Cinema 9:16 60fps ระดับ @treyscalez (Emu War 1932) ด้วย Three.js PBR + ACESFilmicToneMapping + Procedural Studio IBL (PMREM) + Telephoto Diorama Perspective (FOV 34°, Horizon Y=40%, 40% Open Sky, Blurred Foreground Ground Y=65-100%) + Real Depth-Buffer Tilt-Shift Bokeh DOF Shader + Camera-Attached 3D Foreground Occlusion Wipes + 2D Ink-Outline Y-Billboard Characters + 3D Directional Cast Shadows + Instanced Ground Stones/Foliage + Organic Multi-Branch Trees + 5-Mode 3D Camera Rig + Physics Drop Crates & 24-Entity Crowd Scatter + Diegetic 3D Live Counters + Creamy Sunset Magenta Lighting + HyperFrames 60fps Render (macOS & Windows)
-version: 3.2
+description: ระบบผลิตคลิปการ์ตูน 3D Cinema 9:16 60fps ระดับ @treyscalez ด้วย Three.js PBR + ACESFilmicToneMapping + Procedural Studio IBL (PMREM) + Telephoto Diorama Perspective (FOV 34°, Horizon Y=40%, 40% Open Sky, Blurred Foreground Ground Y=65-100%) + Real Depth-Buffer Tilt-Shift Bokeh DOF Shader + Camera-Attached 3D Foreground Occlusion Wipes + 2D Ink-Outline Y-Billboard Characters + 3D Directional Cast Shadows + 100% Script-Matched Acting/Props/Color-Script/3-Act Audio Directing Gate + HyperFrames 60fps Render (macOS & Windows)
+version: 3.3
 ---
 
-# `hybrid-25d-camera` v3.2 — Three.js PBR Telephoto Diorama + 2D Ink-Outline Billboard Cinema Engine (`@treyscalez` Grade)
+# `hybrid-25d-camera` v3.3 — Three.js PBR Telephoto Diorama + 2D Ink-Outline Billboard Cinema Engine (`@treyscalez` Grade + Director's Logic Gate)
 
-เอนจินผลิตคลิปการ์ตูนเล่าเรื่องแนวตั้ง **9:16 (1080×1920 · 60fps)** ที่จูนมุมมองกล้องและเลนส์ **Telephoto Diorama Perspective (`fov 33–36°`, เส้นขอบฟ้า `Y = 39–43%`, ท้องฟ้าเปิด + เมฆ 40%, พื้นหน้าเบลอ Bokeh `Y = 65–100%`)** ให้เทียบเท่าระดับ **Blender EEVEE / `@treyscalez`** โดยไม่ต้องติดตั้ง Blender บนเครื่องลูกค้า: ใช้ **Three.js PBR (`MeshStandardMaterial` + Bump/Roughness Map + `ACESFilmicToneMapping` + Procedural PMREM IBL)**, **Depth-Buffer Tilt-Shift Bokeh DOF**, **3D Foreground Occlusion Wipes (ลังไม้/ลำต้น 3D กวาดผ่านหน้าเลนส์จริงระหว่างคัต)**, **Instanced 3D Stones/Tufts & Organic Multi-Branch Trees**, **ตัวละคร 2D ลายเส้น Y-Billboard พร้อมเฉด 3 มิติและเงาตกทอด 3D จริง**, **กล้อง 3D 5 โหมด (รวม 45° Overhead Crane และ Side Tracking)**, **ลังไม้ 3D หล่นกระแทกพื้นพร้อมฝุ่นฟุ้ง**, และ **ป้าย 3D Diegetic Counter นับเลขสดกลางช็อต** (เรนเดอร์ 40 วิ 60fps ใน ~1.5–2 นาทีผ่าน WebGL GPU ทั้ง macOS & Windows)
+เอนจินผลิตคลิปการ์ตูนเล่าเรื่องแนวตั้ง **9:16 (1080×1920 · 60fps)** ที่ผสานมุมกล้อง **Telephoto Diorama Perspective (`fov 33–36°`, เส้นขอบฟ้า `Y = 39–43%`, ท้องฟ้าเปิด + เมฆ 40%, พื้นหน้าเบลอ Bokeh `Y = 65–100%`)** ระดับ **Blender EEVEE / `@treyscalez`** เข้ากับ **Director's Logic, Acting Continuity & 3-Act Audio Gate** (ห้ามคัดลอกพร็อพ/ฉากจากเรฟแบบไร้เหตุผล ทุกฉาก ทุกท่าทาง สีหน้า เสียงพากย์ 1 ตัวเอก และ 3-Act BGM/SFX ต้องตรงบทพูดและบริบทท้องถิ่น 100%) โดยไม่ต้องติดตั้ง Blender บนเครื่องลูกค้า (macOS & Windows)
 
 ---
 
@@ -133,6 +133,20 @@ export function createBillboardActorMesh(canvasTex, width = 1.85, height = 2.45)
 
 ### 1.7 Multi-Pass Visual QA Rule (Zero Artifacts)
 - ตรวจจุดยอดฮิตใน contact sheet ก่อนเรนเดอร์จริงเสมอ: (1) ห้ามมีเส้นขอบหลงบนแก้ม/หน้าของ `Character3D` (วาด `stroke()` หัวก่อนแล้วค่อย `fill()` แก้มชมพูโดยไม่ `stroke()`), (2) หญ้า/หินบนพื้นต้องเป็นทรงโค้งเตี้ยไม่เป็นกรวยแหลมทิ่มตา, (3) ตัวละครและป้าย 3D ไม่โดนขอบ 9:16 ตัดขาด
+
+### 1.8 Mandatory Director's Logic, Acting Continuity & 3-Act Audio Audit Gate (NEW v3.3!)
+ห้ามคัดลอกพร็อพ ฉาก หรือมุกจากคลิปเรฟมาแปะแบบไร้เหตุผลเด็ดขาด — ก่อนลงมือโค้ดและก่อนเรนเดอร์ ต้องตรวจผ่าน **5 กฎเหล็กผู้กำกับ** ครบ 100%:
+1. **No Spoiler Props & Exact Visual-Script Alignment:** หากบทเปิดแบบหลอกตา (เช่น "หมอกสวยจัง → เอ๊ะไม่ใช่หมอก!") ห้ามตั้งป้ายเฉลยไว้ตั้งแต่เฟรมแรก และต้องสร้างหมอกขาวจริง (`morningHaze`) แล้วค่อยย้อมเป็นหมอกพิษ (`toxicHaze`) เมื่อถึงจังหวะเฉลย
+2. **100% Authentic Local Context (Zero Foreign Prop Clutter):** เล่าเรื่องไทยต้องใช้ฉากไทยจริง (รถติดแท็กซี่ชมพู/เขียว-เหลือง + รถเมล์พ่นควัน, เผาไร่นาชานเมืองพร้อมเปลวไฟ 3D, ฝาแก้วใส 3D ครอบเมืองสื่อคำว่า "หม้ออบ", รถไถกลบตอซัง, รถไฟฟ้า BTS) — ห้ามเอาทะเลทรายดินแดง ต้นอะคาเซีย หรือลังไม้ปริศนาที่บทไม่ได้พูดถึงมาใส่!
+3. **Real Physical Acting & Continuity:**
+   - ยึด **ตัวเอก 1 คน + เสียงพากย์ 1 เสียงตลอดเรื่อง** (อย่าใส่ตัวละครเสริมมายิ้มร่าหน้าฉากวิกฤต หรือสลับเสียงพากย์ไปมาจนคนดูสับสน)
+   - บทพูดอาการไหนต้องแสดงอาการนั้นจริง (แสบตา → ขยี้ตาแดงน้ำตาคลอ, คัดจมูก → ถือทิชชู่จามจมูกแดง, ไอ → ปิดปากไอพร้อมตัวสั่น `coughShake`)
+   - บทสั่งทำอะไรต้องเห็นการกระทำจริงตามลำดับเหตุผล (ใส่หน้ากากผ้าฝุ่นลอดเข้าได้ ❌ → สลับใส่ N95 กดสันจมูกฝุ่นกระเด้งออก ✅ → ปิดหน้าต่างกระจกเลื่อนจริง → เปิดเครื่องฟอกอากาศ AQI ลดจริง → ถอดหน้ากากได้เมื่ออากาศในห้องสะอาดแล้ว + เช็กแอปมือถือจริง)
+4. **4-Stage Color Script:** วางโทนสีไล่ตามอารมณ์เรื่อง (เช่น `morningHaze` ขาวขุ่น → `toxicHaze` ส้มแดงอึดอัด → `safeClean` ขาว-ฟ้าคลีน → `hopeBlue` ฟ้าใส-เขียวสด)
+5. **3-Act Audio & SFX Arc (ห้ามใช้เพลงชิลล์ทั้งคลิป!):**
+   - **Act 1 (Hook):** บรรยากาศเริ่มต้น (เช่น นกร้องยามเช้า) → ตัดฉับด้วย Record Scratch / Alert Beep ตอนหักมุม
+   - **Act 2 (Crisis):** เปลี่ยนเป็นดนตรีโทนจริงจัง/ชีพจรเต้น (Tense Pulse / Minor Lo-Fi) + SFX ตรงเหตุการณ์ (แตรรถติด, ไฟปะทุ, เสียงฝาแก้วครอบ ฟุ่บ!, ไอเบาๆ, Buzz ผิด)
+   - **Act 3 (Solution & Hope):** เสียง Ding! ปลดล็อก → เปลี่ยนเป็นดนตรีสดใสมีพลัง (Upbeat Acoustic/Pop) + SFX ปิดหน้าต่าง กริ๊ก!, เครื่องฟอก ปิ๊บ!, ลมสะอาด
 
 ---
 

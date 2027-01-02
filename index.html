@@ -1025,7 +1025,7 @@
       <section class="showcase-shell mode-fan" id="showcase-shell">
         <div class="stage-hint">
           <span class="drag-cue">↔ ลากซ้าย-ขวา · เลื่อน Trackpad · กดลูกศร ← →</span>
-          <span id="stage-filter-pill" style="color:var(--blue); font-weight:700;">ทั้งหมด 19 สไตล์</span>
+          <span id="stage-filter-pill" style="color:var(--blue); font-weight:700;">ทั้งหมด 14 สไตล์</span>
         </div>
 
         <div class="showcase-stage" id="showcase-stage"></div>
@@ -1129,7 +1129,7 @@
           <button type="button" class="fpill" data-ratio="16:9">16:9 แนวนอน</button>
           <button type="button" class="fpill" data-ratio="starred">★ ปักดาว <span class="cnt" id="cnt-starred">0</span></button>
         </div>
-        <div class="section-sub" id="result-label" style="font-family:var(--mono);">19 สไตล์</div>
+        <div class="section-sub" id="result-label" style="font-family:var(--mono);">14 สไตล์</div>
       </div>
 
       <section class="catalog-grid" id="catalog-grid"></section>
@@ -1143,13 +1143,13 @@
 
   <!-- EMBEDDED STUDIOS -->
   <section class="app-view iframe-view" id="view-capcut">
-    <iframe id="frame-capcut" class="app-frame" data-src="capcut-studio/index.html" title="CapCut &amp; TikTok Studio"></iframe>
+    <iframe id="frame-capcut" class="app-frame" data-src="capcut-studio/index.html?v=20270102b" title="CapCut &amp; TikTok Studio"></iframe>
   </section>
   <section class="app-view iframe-view" id="view-cover-studio">
-    <iframe id="frame-cover-studio" class="app-frame" data-src="cover-studio/index.html" title="MC Viral Cover Studio"></iframe>
+    <iframe id="frame-cover-studio" class="app-frame" data-src="cover-studio/index.html?v=20270102b" title="MC Viral Cover Studio"></iframe>
   </section>
   <section class="app-view iframe-view" id="view-motion-picker">
-    <iframe id="frame-motion-picker" class="app-frame" data-src="https://sakdinanxz.github.io/motion-picker/" title="Motion Picker"></iframe>
+    <iframe id="frame-motion-picker" class="app-frame" data-src="https://sakdinanxz.github.io/motion-picker/?v=20270102b" title="Motion Picker"></iframe>
   </section>
 
   <!-- SKILL VAULT VIEW -->
@@ -2296,7 +2296,7 @@
       if (!f) return;
       activeFolder = activeFolder === f.dataset.folder ? "all" : f.dataset.folder;
       renderAll();
-      showToast(activeFolder === "all" ? "แสดงครบทุกหมวด (19 สไตล์)" : `กรองหมวด: ${getCategoryLabel(activeFolder)}`);
+      showToast(activeFolder === "all" ? `แสดงครบทุกหมวด (${STYLES.length} สไตล์)` : `กรองหมวด: ${getCategoryLabel(activeFolder)}`);
     });
     document.getElementById("folder-reset-btn").addEventListener("click", () => {
       activeFolder = "all";

@@ -1105,14 +1105,14 @@
         <div class="glass-folder folder-theme-navy" data-folder="tiktok-workflow">
           <div class="folder-back"></div>
           <div class="folder-cards">
-            <div class="f-mini m1"><div class="f-mini-art" style="background:linear-gradient(155deg,#1D3347,#E56B3C);">Clay 3D<br/><span style="font-size:9px;opacity:.85;">Explainer</span></div></div>
-            <div class="f-mini m2"><div class="f-mini-art" style="background:linear-gradient(155deg,#0A96FF,#0B1426);">J-Cut Motion<br/><span style="font-size:9px;opacity:.85;">Mode B v6.2</span></div></div>
-            <div class="f-mini m3"><div class="f-mini-art" style="background:linear-gradient(155deg,#1E293B,#0066E6);">HookMix<br/><span style="font-size:9px;opacity:.85;">Mode B v5.1</span></div></div>
+            <div class="f-mini m1"><img src="media/tt_broll_vo_poster.jpg" alt="B-Roll โชว์สินค้า + บทพากย์" loading="lazy" /></div>
+            <div class="f-mini m2"><img src="media/tt_pro_jcut_60fps_poster.jpg" alt="รีวิวสินค้า 60fps J-Cut + โมชั่นคลีน" loading="lazy" /></div>
+            <div class="f-mini m3"><img src="media/tt_talking_1take_poster.jpg" alt="พูดหน้ากล้อง เสียงดิบ 1 เทคเนียนๆ" loading="lazy" /></div>
           </div>
           <div class="folder-front">
             <div>
               <div class="folder-name">CapCut &amp; TikTok Reels</div>
-              <div class="folder-meta" id="fmeta-tiktok-workflow">7 items · Self-Contained</div>
+              <div class="folder-meta" id="fmeta-tiktok-workflow">3 items · Self-Contained</div>
             </div>
             <div class="folder-badge-btn">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l6-6-6-6"/></svg>
@@ -1594,38 +1594,35 @@
             <img class="alt" src="media/mc_stickman_cover_jump.jpg" alt="ปกสไตล์ C รองเท้ากระโดดสูง LV.100" loading="lazy" />
           </div>`
       },
-      // ==================== tiktok-workflow (CapCut Modes) ====================
+      // ==================== CapCut & TikTok Reels (3 Core Styles) ====================
       {
         id: "tiktok-mode-a",
         skill: "tiktok-workflow",
         skillLabel: "tiktok-workflow",
         skillClass: "skill-tiktok",
-        badge: "B-Roll + บทพากย์",
+        badge: "B-Roll · 25 วิ",
         hot: true,
-        title: "ตัดคลิปสินค้า B-Roll + ทำบทพากย์ให้พร้อม (25 วิ)",
+        title: "B-Roll โชว์สินค้า + เขียนบทพากย์ให้พร้อม",
         ratio: "9:16",
         ratios: ["9:16"],
         engine: "FFmpeg + Whisper + Optional CapCut · 60fps",
-        desc: "คัดและเรียงช็อตโชว์สินค้า 24–26 วิ ซูมนุ่ม ใส่สีให้สวย พร้อมเขียนบทพากย์ซิงก์เวลาให้คุณอัดเสียงแล้วใส่ซับตามคำพูด (Mac & Windows)",
+        desc: "คัดและเรียงช็อตโชว์สินค้า 24–26 วิ ซูมนุ่ม ใส่สีให้สวย พร้อมเขียนบทพากย์ซิงก์เวลาให้คุณอัดเสียงแล้วซิงก์ภาพกับซับตามคำพูด (Mac & Windows)",
         bestFor: "คลิปรีวิวหรือแกะกล่องที่ถ่ายแยกหลายช็อต ไม่มีเสียงพูดหน้ากล้อง ใช้ได้ทั้ง Standalone FFmpeg และ CapCut Desktop",
         colors: ["#273746", "#F0FF00", "#FFFFFF", "#1E8E4A"],
         features: [
-          "คัดและเรียงช็อตตามโครง Hook -> Problem -> Unbox -> Feature -> CTA ความยาวราว 24–26 วิ",
-          "ใส่ House Look: Color Grade โทนอุ่น-ทีล + Vignette (หรือ .cube LUT ถ้ามี) และซับ Rising Blur-In ไม่ล้น Safe Zone",
+          "คัดและเรียงช็อตตามโครง Hook → Problem → Unbox → Feature → CTA ความยาวราว 24–26 วิ",
+          "ใส่ Color Grade โทนอุ่น-ทีล + Vignette (หรือ .cube LUT ถ้ามี) และซับ Rising Blur-In ไม่ล้น Safe Zone",
           "ใส่ Slow Zoom เข้า-ออกแบบ Curve และส่งออก H.264 yuv420p 60fps + AAC 48kHz -14 LUFS",
-          "v2.0 Self-Contained: รันจบได้ทันทีทั้ง MacBook & Windows ด้วย FFmpeg + Whisper (รองรับโหมดเสริม CapCut Desktop)"
+          "Self-Contained: รันจบได้ทันทีทั้ง MacBook & Windows ด้วย FFmpeg + Whisper (รองรับโหมดเสริม CapCut Desktop)"
         ],
         specs: [
           "1080×1920 (9:16) · 60fps · H.264 yuv420p · AAC 48kHz -14 LUFS",
-          "Self-Contained v2.0 (Mac & Windows): FFmpeg + Whisper Standalone + Optional CapCut Desktop"
+          "Self-Contained (Mac & Windows): FFmpeg + Whisper Standalone + Optional CapCut Desktop"
         ],
-        prompt: "ใช้สกิล tiktok-mode-a (v2.0 Self-Contained: ตัดคลิปสินค้า B-Roll 24–26 วิ + เขียนบทพากย์ให้ก่อน -> ซิงก์ซับ Rising Blur-In) ให้โฟลเดอร์ฟุตเทจ/โปรเจกต์ \"<พาธโฟลเดอร์>\" ครับ",
+        prompt: "ใช้สกิล tiktok-mode-a (B-Roll โชว์สินค้า 24–26 วิ + เขียนบทพากย์ให้พร้อม แล้วซิงก์ภาพกับซับ Rising Blur-In) ให้โฟลเดอร์ฟุตเทจ/โปรเจกต์ \"<พาธโฟลเดอร์>\" ครับ",
         previewHtml: `
-          <div class="p-bg pv-tt-a">
-            <div class="pv-tt-footage"></div>
-            <div class="pv-tt-vig"></div>
-            <div class="pv-tt-hook"><div class="t1">แกะน้ำพุแมว</div><div class="t2">น้องกินน้ำเก่งขึ้น</div></div>
-            <div class="p-cap pv-tt-sub">ซับ <span class="hl">Rising Blur-In</span></div>
+          <div class="pv-video-wrap" oncontextmenu="return false">
+            <video src="media/tt_broll_vo_preview.mp4" poster="media/tt_broll_vo_poster.jpg" autoplay loop muted playsinline preload="metadata" controlsList="nodownload" disablePictureInPicture></video>
           </div>`
       },
       {
@@ -1633,72 +1630,29 @@
         skill: "tiktok-workflow",
         skillLabel: "tiktok-workflow",
         skillClass: "skill-tiktok",
-        badge: "เสียงดิบ 1 เทค",
+        badge: "เสียงดิบ · 1 เทค",
         hot: true,
-        title: "ตัดคลิปพูดหน้ากล้อง เสียงดิบเหลือ 1 เทคเนียนๆ",
+        title: "พูดหน้ากล้อง เสียงดิบ 1 เทคเนียนๆ",
         ratio: "9:16",
         ratios: ["9:16"],
         engine: "FFmpeg + Whisper + Optional CapCut · 60fps",
-        desc: "ตัดเทคเสีย พูดซ้ำ และเดดแอร์ออกให้เหลือ 1 เทคลื่นไหล คงเสียงพูดจริงในคลิป ไม่ต้องอัดพากย์ใหม่ พร้อมสี ซูม และซับจบในรอบเดียว (Mac & Windows)",
+        desc: "ตัดเทคพลาด พูดซ้ำ และเดดแอร์ออกให้เหลือ 1 เทคลื่นไหล คงเสียงพูดจริงในคลิป ไม่ต้องอัดพากย์ใหม่ พร้อมสี ซูม และซับจบในรอบเดียว (Mac & Windows)",
         bestFor: "คลิปพูดหน้ากล้องที่อัดยาวและใช้เสียงจริงจากคลิปได้เลย รันจบได้ทันทีทั้ง MacBook & Windows",
         colors: ["#1C2833", "#86EFAC", "#F0FF00", "#FFFFFF"],
         features: [
-          "ถอดเสียง Whisper คู่ silencedetect ตัดคำว่า เอาใหม่ ช่วงพูดซ้ำ และเดดแอร์ ต่อรอยเนียน acrossfade 10ms",
+          "ถอดเสียง Whisper คู่ silencedetect ตัดคำว่า 'เอาใหม่' ช่วงพูดซ้ำ และเดดแอร์ ต่อรอยเนียน acrossfade 10ms",
           "คงเสียงพูดจริงในคลิปและปรับระดับ -14 LUFS ไม่ต้องอัดพากย์ใหม่",
-          "ใส่ House Look Color Grade, Slow Zoom Curve สลับคัต และปรับข้อความให้อยู่ใน Safe Zone 9:16",
-          "v2.0 Self-Contained: ใส่ Hook, Key Points และซับ Rising Blur-In ส่งออก 60fps ทันที (รองรับโหมดเสริม CapCut Desktop)"
+          "ใส่ Color Grade, Slow Zoom Curve สลับคัต และปรับข้อความให้อยู่ใน Safe Zone 9:16",
+          "Self-Contained: ใส่ Hook, Key Points และซับ Rising Blur-In ส่งออก 60fps ทันที (รองรับโหมดเสริม CapCut Desktop)"
         ],
         specs: [
           "1080×1920 (9:16) · 60fps · H.264 yuv420p · AAC 48kHz -14 LUFS",
-          "Self-Contained v2.0 (Mac & Windows): FFmpeg + Whisper Standalone + Optional CapCut Desktop"
+          "Self-Contained (Mac & Windows): FFmpeg + Whisper Standalone + Optional CapCut Desktop"
         ],
-        prompt: "ใช้สกิล tiktok-mode-b (v2.0 Self-Contained: ตัดคลิปพูดหน้ากล้องเสียงดิบ ตัดเทคเสีย/เดดแอร์เหลือ 1 เทค acrossfade 10ms + ใส่ซับ Rising Blur-In + -14 LUFS) ให้คลิป \"<พาธไฟล์คลิป.mp4>\" ครับ",
+        prompt: "ใช้สกิล tiktok-mode-b (พูดหน้ากล้อง เสียงดิบ ตัดเทคเสีย/เดดแอร์เหลือ 1 เทคเนียนๆ acrossfade 10ms + ใส่ซับ Rising Blur-In + -14 LUFS) ให้คลิป \"<พาธไฟล์คลิป.mp4>\" ครับ",
         previewHtml: `
-          <div class="p-bg pv-tt-a">
-            <div class="pv-tt-footage"></div>
-            <div class="pv-tt-vig"></div>
-            <div class="pv-tt-hook"><div class="t1">พัดลมคล้องคอ</div><div class="t2">5 ระดับ หนีบเอวได้</div></div>
-            <div class="pv-tt-wave">
-              <span style="height:8px"></span><span style="height:16px"></span><span style="height:12px"></span><span style="height:18px"></span><span style="height:10px"></span><span style="height:14px"></span>
-            </div>
-            <div class="p-cap pv-tt-sub">เสียงพูดจริง <span class="hl">1 เทค</span></div>
-          </div>`
-      },
-      {
-        id: "tiktok-mode-b-v4",
-        skill: "tiktok-workflow",
-        skillLabel: "tiktok-workflow-mode-b-v4",
-        skillClass: "skill-tiktok",
-        badge: "Mode B v4.1 · Self-Contained",
-        hot: true,
-        title: "TikTok Mode B v4.1 (ซับตรงทุกคำ + LUT 78%)",
-        ratio: "9:16",
-        ratios: ["9:16"],
-        engine: "FFmpeg + Whisper + Optional CapCut · 60fps",
-        desc: "ซับตรงคำพูดทุกคำตาม word timestamps, ขึ้นสเปกไม่เกิน 3 จุดเฉพาะตอนมีเหตุผล, LUT 78% (พร้อม Color Grade สำรอง), ตัดเทคซ้ำ และตรวจ Viewer Audit 4 ข้อ (Mac & Windows)",
-        bestFor: "คลิปพูดหน้ากล้องขายของที่ต้องการซับตรงคำ คัดเทคซ้ำเกลี้ยง และรันได้ทันทีทั้ง macOS & Windows",
-        colors: ["#1C2833", "#38BDF8", "#F0FF00", "#10B981"],
-        features: [
-          "ซับ Verbatim ตรงคำพูดทุกคำ ทีละ 2–3 คำ ซิงก์ตาม Whisper word timestamps (Rising Blur-In 0.5s, ไม่เกิน 20 ตัวอักษร/วิ)",
-          "ขึ้น Key Spec ไม่เกิน 3 ครั้งต่อคลิป เฉพาะช่วงที่พูดเหตุผลรองรับและไม่ซ้ำคำกับซับ",
-          "รองรับ LUT 75–80% (ค่าตั้งต้น 78%) พร้อม FFmpeg Color Grade สำรองเมื่อไม่มีไฟล์ .cube LUT",
-          "เช็ก Duplicate Take หากพูดซ้ำเกิน ~60% ในช่วง 5 วิ ให้เก็บเฉพาะเทคที่ลื่นและครบที่สุด ลบเทคซ้ำทั้งภาพและเสียง",
-          "v4.1 Self-Contained: ตรวจ Viewer Audit 4 ข้อก่อนส่งมอบ ใช้ได้ทั้ง Standalone FFmpeg และ CapCut Desktop"
-        ],
-        specs: [
-          "1080×1920 (9:16) · 60fps · H.264 yuv420p · AAC 48kHz -14 LUFS",
-          "Self-Contained v4.1 (Mac & Windows): Verbatim Subs + ≤3 Specs + 78% LUT/Color Fallback + Viewer Audit 4 ข้อ"
-        ],
-        prompt: "ใช้สกิล tiktok-workflow-mode-b-v4 (v4.1 Self-Contained: ซับตรงคำพูดทุกคำ + สเปกไม่เกิน 3 จุดตรงเหตุผล + LUT 78%/Color Grade + ตัดเทคซ้ำ + Viewer Audit 4 ข้อ) ให้คลิป/โปรเจกต์ \"<พาธไฟล์หรือชื่อโปรเจกต์>\" ครับ",
-        previewHtml: `
-          <div class="p-bg pv-tt-a">
-            <div class="pv-tt-footage"></div>
-            <div class="pv-tt-vig"></div>
-            <div class="pv-tt-hook"><div class="t1">Mode B v4</div><div class="t2">ซับตรงทุกคำ · LUT 78%</div></div>
-            <div class="pv-tt-wave">
-              <span style="height:14px"></span><span style="height:20px"></span><span style="height:16px"></span><span style="height:19px"></span><span style="height:15px"></span><span style="height:18px"></span>
-            </div>
-            <div class="p-cap pv-tt-sub">CapCut <span class="hl">Mode B v4</span></div>
+          <div class="pv-video-wrap" oncontextmenu="return false">
+            <video src="media/tt_talking_1take_preview.mp4" poster="media/tt_talking_1take_poster.jpg" autoplay loop muted playsinline preload="metadata" controlsList="nodownload" disablePictureInPicture></video>
           </div>`
       },
       {
@@ -1706,112 +1660,30 @@
         skill: "tiktok-workflow",
         skillLabel: "tiktok-workflow-mode-b-v6",
         skillClass: "skill-tiktok",
-        badge: "Mode B v6.2 · J-Cut + Motion 60fps",
+        badge: "Pro · 60fps",
         hot: true,
-        title: "รีวิวสินค้า 60fps — เปิดหัว J-Cut 5 ช็อต + ซูม Bezier + โมชั่นโปร่งใส",
+        title: "รีวิวสินค้า 60fps · เปิดหัว 5 ช็อตไว + ซูมเด้ง + โมชั่นคลีน",
         ratio: "9:16",
         ratios: ["9:16"],
         engine: "HyperFrames ProRes Alpha + FFmpeg / CapCut · 60fps",
-        desc: "เปิดคลิป 5 ช็อตไวพร้อม J-Cut เสียงพูดทันที ใส่ซูม Bezier Curve บนฟุตเทจจริง และแทรกโมชั่นมินิมอลพื้นโปร่งใส 60fps เฉพาะ 2–4 จุดตามสินค้า (ไม่ใช้ Liquid Glass · Mac & Windows)",
+        desc: "เปิดคลิป 5 ช็อตไวพร้อมเสียงพูดนำทันที (J-Cut) ซูมเคิร์ฟเด้งนุ่มบนฟุตเทจจริง และแทรกโมชั่นสเปกพื้นโปร่งใสสไตล์คลีน 60fps เฉพาะ 2–4 จุดตามสินค้า (ไม่บังของ · Mac & Windows)",
         bestFor: "คลิปรีวิวสินค้า TikTok และ Reels ที่เน้นภาพสินค้าชัด โมชั่นคลีนมินิมอลไม่บังของ รันจบได้ทั้ง Standalone FFmpeg และ CapCut Desktop",
         colors: ["#0B1018", "#0084FF", "#E2ECF8", "#34D399"],
         features: [
           "เปิดหัวด้วย 5 ช็อตไฮไลต์ (0.55 วิ/ช็อต) พร้อมดึงเสียงพูดเริ่มแบบ J-Cut ทันที (สินค้าด้านเสียงเปิดเสียงสินค้า 1.25 วิแล้ว J-Cut ต่อทันที)",
           "ใส่กราฟซูม Bezier (1.00 ถึง 1.16) บนฟุตเทจจริงคู่ Micro-SFX เบาๆ",
-          "ฝังโค้ด Clean Minimal Overlay HyperFrames + GSAP Starter (Motion Blur จริง, ไม่ใช้ Liquid Glass, ไร้ขอบเหลือง/ไร้ป้าย Outro) เรนเดอร์ ProRes 4444 Alpha 60fps",
+          "ฝังโค้ด Clean Minimal Overlay HyperFrames + GSAP Starter (Motion Blur จริง, ไร้กรอบเทอะทะ/ไร้ขอบเหลือง/ไร้ป้าย Outro) เรนเดอร์ ProRes 4444 Alpha 60fps",
           "ออกแบบกราฟิกเฉพาะ 2–4 จุดตามสินค้าไม่ซ้ำแพทเทิร์น + คำสั่งคอมโพสิตจบด้วย FFmpeg Standalone หรือวาง Overlay Track ใน CapCut",
-          "คงงานซับ Verbatim, Smart LUT Split (ใส่ LUT เฉพาะ D-Log M เว้น Rec.709), ตัดเทคซ้ำ และ Viewer Audit 4 ข้อ"
+          "ซับ Verbatim ตรงทุกคำ, Smart LUT Split (ใส่ LUT เฉพาะ D-Log M เว้น Rec.709), ตัดเทคซ้ำ และ Viewer Audit 4 ข้อ"
         ],
         specs: [
           "1080×1920 (9:16) · 60fps · HyperFrames ProRes 4444 Alpha (.mov) + H.264 yuv420p Master",
-          "Self-Contained v6.2 (Mac & Windows): Clean Minimal Motion Starter + FFmpeg Composite + Optional CapCut Overlay"
+          "Self-Contained (Mac & Windows): Clean Minimal Motion Starter + FFmpeg Composite + Optional CapCut Overlay"
         ],
-        prompt: "ใช้สกิล tiktok-workflow-mode-b-v6 (v6.2 Self-Contained: เปิดหัว J-Cut 5 ช็อต + ซูม Bezier Curve + โมชั่นมินิมอลโปร่งใส 60fps 2–4 จุดเฉพาะสินค้า ไม่ใช้ Liquid Glass/ไร้ขอบเหลือง/ไร้ Outro + ซับ Verbatim + Smart LUT Split + Viewer Audit 4 ข้อ) ตัดคลิปจาก \"<พาธโฟลเดอร์ฟุตเทจหรือชื่อโปรเจกต์>\" ครับ",
+        prompt: "ใช้สกิล tiktok-workflow-mode-b-v6 (รีวิวสินค้า 60fps เปิดหัว J-Cut 5 ช็อตไว + ซูม Bezier เด้งนุ่ม + โมชั่นมินิมอลพื้นโปร่งใส 2–4 จุดเฉพาะสินค้า ไร้ขอบเหลือง/ไร้ Outro + ซับ Verbatim + Smart LUT Split + Viewer Audit 4 ข้อ) ตัดคลิปจาก \"<พาธโฟลเดอร์ฟุตเทจหรือชื่อโปรเจกต์>\" ครับ",
         previewHtml: `
-          <div class="p-bg pv-tt-a" style="background:radial-gradient(ellipse 90% 45% at 50% 15%, rgba(0,132,255,0.28), transparent 70%), linear-gradient(180deg, #111b2e 0%, #090e18 100%);">
-            <div class="pv-tt-vig"></div>
-            <div style="position:absolute;top:16%;left:50%;transform:translateX(-50%);padding:6px 14px;border-radius:999px;background:rgba(15,23,42,0.9);border:1.5px solid rgba(56,189,248,0.55);box-shadow:0 8px 20px rgba(0,0,0,0.45);color:#fff;font-size:11px;font-weight:700;white-space:nowrap;">Clean Motion 60fps</div>
-            <div style="position:absolute;top:41%;left:50%;transform:translateX(-50%);display:flex;gap:6px;">
-              <div style="width:42px;height:38px;border-radius:10px;background:rgba(0,132,255,0.18);border:1.2px solid rgba(56,189,248,0.5);display:flex;align-items:center;justify-content:center;color:#fff;font-size:9px;font-weight:700;">J-Cut</div>
-              <div style="width:42px;height:38px;border-radius:10px;background:rgba(0,132,255,0.26);border:1.2px solid rgba(56,189,248,0.7);display:flex;align-items:center;justify-content:center;color:#fff;font-size:9px;font-weight:700;">Curve</div>
-              <div style="width:42px;height:38px;border-radius:10px;background:rgba(0,132,255,0.18);border:1.2px solid rgba(56,189,248,0.5);display:flex;align-items:center;justify-content:center;color:#fff;font-size:9px;font-weight:700;">Alpha</div>
-            </div>
-            <div class="p-cap pv-tt-sub">J-Cut + <span class="hl">Mode B v6.2</span></div>
-          </div>`
-      },
-      {
-        id: "tiktok-mode-b-v5",
-        skill: "tiktok-workflow",
-        skillLabel: "tiktok-workflow-mode-b-v5",
-        skillClass: "skill-tiktok",
-        badge: "Mode B v5.1 · Self-Contained",
-        hot: true,
-        title: "TikTok Mode B v5.1 (Hook 5 ช็อต + การ์ดสเปก)",
-        ratio: "9:16",
-        ratios: ["9:16"],
-        engine: "FFmpeg + Whisper + Dark-Glass PNG / CapCut · 60fps",
-        desc: "สำหรับคลิปรีวิวพากย์ทับ B-Roll แบบ Self-Contained: เปิดด้วย 5 ช็อตไฮไลต์ ซิงก์เสียงพากย์ 1-ต่อ-1 ฝังเทมเพลตการ์ดสเปก Dark-Glass PNG และแทรกคลิปทดสอบจริงแบบ PiP (Mac & Windows)",
-        bestFor: "คลิปรีวิวสินค้าพากย์ทับ B-Roll ที่ต้องโชว์สเปกจากการรีเสิร์ชและคลิปทดสอบเสียงจริง ใช้ได้ทั้ง Standalone FFmpeg และ CapCut Desktop",
-        colors: ["#0E1320", "#00F0FF", "#F0FF00", "#A855F7"],
-        features: [
-          "เปิดหัว 0.00–2.80 วิด้วย 5 ช็อตไฮไลต์ (0.55–0.60 วิ/ช็อต) คู่ข้อความ Hook บน-ล่างและ SFX",
-          "วางโครงกับบทพากย์ให้ก่อน หรือรับไฟล์ Voiceover มาตัดเทคซ้ำกับเดดแอร์ ≥ 0.25 วิ แล้วซิงก์ทุกช็อต 1-ต่อ-1 (≤ 60 วิ)",
-          "ฝังโค้ด HTML การ์ดสเปก Dark-Glass PNG 1840×840 พื้นโปร่งใสวางที่ y=24% ไม่ชนซับ",
-          "แทรกคลิปทดสอบจริง (vol 1.0) เป็น PiP ตรงกลางบน B-Roll เต็มจอ 9:16 พร้อมซับตรงคำพูดจริง",
-          "v5.1 Self-Contained: ซับ Verbatim 2–3 คำ, สเปกไม่เกิน 3 จุด, LUT 78%/Color Fallback, Slow Zoom และ Viewer Audit 4 ข้อ"
-        ],
-        specs: [
-          "1080×1920 (9:16) · 60fps · H.264 yuv420p · AAC 48kHz -14 LUFS",
-          "Self-Contained v5.1 (Mac & Windows): 5-Shot Hook + Dark-Glass PNG Template + Real Demo PiP + Optional CapCut"
-        ],
-        prompt: "ใช้สกิล tiktok-workflow-mode-b-v5 (v5.1 Self-Contained: Hook ยำ 5 ช็อต + พากย์ทับ B-Roll ซิงก์ 1-ต่อ-1 ≤ 60 วิ + การ์ดกราฟิกสเปก Dark-Glass PNG + แทรกคลิปทดสอบจริง PiP + ซับ Verbatim + สเปกไม่เกิน 3 จุด + Viewer Audit 4 ข้อ) ให้โฟลเดอร์ฟุตเทจ/โปรเจกต์ \"<พาธโฟลเดอร์หรือชื่อโปรเจกต์>\" ครับ",
-        previewHtml: `
-          <div class="p-bg pv-tt-a">
-            <div class="pv-tt-footage"></div>
-            <div class="pv-tt-vig"></div>
-            <div class="pv-tt-hook"><div class="t1">Mode B v5</div><div class="t2">Hook 5 ช็อต · การ์ดสเปก · LUT 78%</div></div>
-            <div class="pv-tt-wave">
-              <span style="height:15px"></span><span style="height:22px"></span><span style="height:17px"></span><span style="height:21px"></span><span style="height:16px"></span><span style="height:20px"></span>
-            </div>
-            <div class="p-cap pv-tt-sub">VO + <span class="hl">Mode B v5</span></div>
-          </div>`
-      },
-      {
-        id: "tiktok-mode-b-v2-hookmix",
-        skill: "tiktok-workflow",
-        skillLabel: "tiktok-workflow",
-        skillClass: "skill-tiktok",
-        badge: "Mode B v2 · Self-Contained",
-        hot: true,
-        title: "TikTok Mode B v2 + Hook Montage",
-        ratio: "9:16",
-        ratios: ["9:16"],
-        engine: "FFmpeg + Whisper + Optional CapCut · 60fps",
-        desc: "ดึง 3–5 ช็อตเด่นจากกลาง-ท้ายคลิปมาตัดสลับเปิดหัว 3–4 วิซิงก์กับเสียงพูดต้นคลิป คู่ข้อความเหลืองและ SFX แบบ Self-Contained (Mac & Windows)",
-        bestFor: "คลิปรีวิวที่มีช็อตเห็นผลลัพธ์ชัดและอยากดึงขึ้นมาเปิดใน 3 วิแรก ใช้ได้ทั้ง Standalone FFmpeg และ CapCut Desktop",
-        colors: ["#1C2833", "#F0FF00", "#38BDF8", "#FFFFFF"],
-        features: [
-          "ดึง 3–5 ช็อตเด่นมาตัดยำเปิดหัวช่วง 0.00–3.6 วิ ให้ตรงกับเสียงพูดประโยคเปิด (J-Cut ไม่ปล่อยเงียบ)",
-          "สลับข้อความ Hook สีเหลือง (#F0FF00) ตามช็อต (อยู่ใน Safe Zone) คู่ SFX ทุกจุดตัด",
-          "ตัดเดดแอร์ ≥ 0.25 วิ, ลดคำว่า นะครับ พอดีๆ, ซูมเคิร์ฟนุ่ม 1.00–1.16x และตรวจ Viewer Audit 3 ข้อ",
-          "v2.0 Self-Contained: ส่งออกจบในตัว 60fps H.264 yuv420p -14 LUFS หรือเปิดแต่งต่อใน CapCut Desktop ได้ทันที"
-        ],
-        specs: [
-          "1080×1920 (9:16) · 60fps · H.264 yuv420p · AAC 48kHz -14 LUFS",
-          "Self-Contained v2.0 (Mac & Windows): Hook Montage + Tight-Cut + Optional CapCut Overlay"
-        ],
-        prompt: "ใช้สกิล tiktok-mode-b-v2-hookmix (v2.0 Self-Contained: ตัดยำไฮไลท์ 3–4 วิแรกซิงก์เสียงเปิดคลิป + ข้อความ Hook เหลือง + ตัดเดดแอร์กระชับ + ซูมเคิร์ฟแทร็กใบหน้า + ซับ Rising Blur-In + ตรวจมุมคนดูจริง) ให้คลิป/โปรเจกต์ \"<พาธไฟล์หรือชื่อโปรเจกต์>\" ครับ",
-        previewHtml: `
-          <div class="p-bg pv-tt-a">
-            <div class="pv-tt-footage"></div>
-            <div class="pv-tt-vig"></div>
-            <div class="pv-tt-hook"><div class="t1">Hook Montage</div><div class="t2">ตัดยำไฮไลท์ 3.5 วิแรก</div></div>
-            <div class="pv-tt-hm-strip">
-              <div class="pv-tt-hm-cut"><b>0.0s</b><span>ช็อตเด่น 1</span></div>
-              <div class="pv-tt-hm-cut"><b>1.0s</b><span>ช็อตเด่น 2</span></div>
-              <div class="pv-tt-hm-cut"><b>1.9s</b><span>ช็อตเด่น 3</span></div>
-            </div>
-            <div class="p-cap pv-tt-sub">เสียงพูดลื่น <span class="hl">เปิดหัวไว</span></div>
+          <div class="pv-video-wrap" oncontextmenu="return false">
+            <video src="media/tt_pro_jcut_60fps_preview.mp4" poster="media/tt_pro_jcut_60fps_poster.jpg" autoplay loop muted playsinline preload="metadata" controlsList="nodownload" disablePictureInPicture></video>
           </div>`
       }
     ];

@@ -688,7 +688,7 @@
         <div class="studio-logo">✂️</div>
         <div>
           <h1>CapCut &amp; TikTok Studio</h1>
-          <p>6 โหมดตัดต่อ TikTok (9:16 60fps) • กรอกชื่อโปรเจกต์แล้วกดก๊อปปี้คำสั่งได้เลย</p>
+          <p>3 สไตล์ตัดต่อคลิปรีวิว TikTok / Reels (9:16 60fps) • กรอกชื่อโปรเจกต์แล้วกดก๊อปปี้คำสั่งได้เลย</p>
         </div>
       </div>
       <div class="project-bar">
@@ -757,165 +757,74 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    // ==================== CAPCUT & TIKTOK MODES (แก้ไข/เพิ่มโหมดได้ตรงนี้เลย) ====================
+    // ==================== 3 CORE TIKTOK / REELS EDITING STYLES ====================
     const MODES = [
       {
         id: "tiktok-mode-a",
-        badge: "B-Roll + บทพากย์",
-        tag: "9:16 • 24–26 วิ",
-        color: "#f25c2a",
-        title: "ตัดคลิปสินค้า B-Roll + ทำบทพากย์ให้พร้อม (25 วิ)",
-        desc: "คัดช็อตโชว์สินค้า 24–26 วิ ใส่ House Look + Slow Zoom แล้วเขียนบทพากย์ซิงก์เวลาให้คุณอัดเสียงก่อนใส่ซับ",
+        badge: "B-Roll · 25 วิ",
+        tag: "9:16 • คัดช็อต + บทพากย์",
+        color: "#0084FF",
+        title: "B-Roll โชว์สินค้า + เขียนบทพากย์ให้พร้อม",
+        desc: "คัดช็อตโชว์สินค้า 24–26 วิ ซูมนุ่ม ใส่สีให้สวย แล้วเขียนบทพากย์ซิงก์เวลาให้คุณอัดเสียงก่อนซิงก์ภาพกับซับ",
+        video: "../media/tt_broll_vo_preview.mp4",
+        poster: "../media/tt_broll_vo_poster.jpg",
         points: [
           "เรียงเรื่อง Hook → Problem → Unbox → Feature → CTA",
-          "ปิดเสียงคลิปหลัก + Slow Zoom Curve 1.00–1.17x",
-          "อัดเสียงเสร็จค่อยซิงค์ภาพ 1-to-1 + ซับ Rising Blur-In"
+          "ปิดเสียงรบกวน + Slow Zoom Curve 1.00–1.17x",
+          "อัดเสียงเสร็จซิงก์ภาพ 1-ต่อ-1 + ซับ Rising Blur-In"
         ],
         features: [
-          "วิเคราะห์ contact sheet คัดช็อตสวย เรียงเรื่อง 5 ช่วงรวม ~24–26 วินาที",
-          "ใส่ House Look ครบ: LUT Pocket 78%, Vignette 26, Green Orange 15, Retouch 25/50",
-          "ส่งตารางบทพากย์ภาษาพูดให้คุณอัดก่อน แล้วซิงค์ซับ Rising Blur-In ใน Step 5",
-          "ตรวจ Viewer Audit 4 ข้อ + capcut-cli lint 0 errors · 0 warnings"
+          "วิเคราะห์ฟุตเทจคัดช็อตสวย เรียงเรื่อง 5 ช่วงรวม ~24–26 วินาที",
+          "ใส่ Color Grade โทนอุ่น-ทีล + Vignette + Retouch ครบชุด (Mac & Windows)",
+          "ส่งตารางบทพากย์ภาษาพูดให้คุณอัดก่อน แล้วซิงค์ซับ Rising Blur-In ตรงคำ",
+          "ตรวจ Viewer Audit 4 ข้อ + เรนเดอร์ 1080×1920 60fps -14 LUFS"
         ],
-        promptTemplate: "ใช้สกิล tiktok-mode-a (ตัดคลิปสินค้า B-Roll 24–26 วิ + เขียนบทพากย์ให้ก่อน) ให้โปรเจกต์ {PROJECT} ครับ",
-        phone: {
-          t1: "พัดลมน้ำแข็ง!",
-          t2: "ประคบเย็นได้จริง!",
-          mid: "wave",
-          sub: "เย็นเจี๊ยบ <span>ภายใน 3 วิ</span>"
-        }
+        promptTemplate: "ใช้สกิล tiktok-mode-a (B-Roll โชว์สินค้า 24–26 วิ + เขียนบทพากย์ให้พร้อม) ให้โปรเจกต์ {PROJECT} ครับ"
       },
       {
         id: "tiktok-mode-b",
-        badge: "เสียงดิบ 1 เทค",
-        tag: "9:16 • Talking-Head",
-        color: "#22c55e",
-        title: "ตัดคลิปพูดหน้ากล้อง เสียงดิบเหลือ 1 เทคเนียนๆ",
-        desc: "ตัดเทคเสีย พูดซ้ำ และเดดแอร์ออก คงเสียงพูดจริงในคลิป ไม่ต้องอัดพากย์ใหม่ ใส่สี + ซับจบในรอบเดียว",
+        badge: "เสียงดิบ · 1 เทค",
+        tag: "9:16 • พูดหน้ากล้อง",
+        color: "#0084FF",
+        title: "พูดหน้ากล้อง เสียงดิบ 1 เทคเนียนๆ",
+        desc: "ตัดเทคพลาด พูดซ้ำ และเดดแอร์ออก คงเสียงพูดจริงในคลิป ไม่ต้องอัดพากย์ใหม่ ใส่สี ซูม และซับจบในรอบเดียว",
+        video: "../media/tt_talking_1take_preview.mp4",
+        poster: "../media/tt_talking_1take_poster.jpg",
         points: [
-          "ฟังเสียงจริง + silencedetect ตัดเทคเสีย/คำว่า 'เอาใหม่'",
+          "ถอดเสียงจริง + silencedetect ตัดเทคเสีย/คำว่า 'เอาใหม่'",
           "คงเสียงพูดจริง (volume 1.0) ไม่ต้องอัดพากย์ใหม่",
           "ซับตรงคำพูด + Key Spec ≤ 3 จุด + Viewer Audit 4 ข้อ"
         ],
         features: [
-          "เลือกเทคดีที่สุดต่อประเด็น ตัดเดดแอร์ ≥ 0.25s และ Duplicate Take Check",
-          "ลดคำว่า 'นะครับ' แบบพอดี (~30–50%) คงจังหวะธรรมชาติ",
-          "ใส่ House Look ครบ + Slow Zoom Curve + Auto Scale กันล้นขอบ",
-          "ตรวจ Viewer Audit 4 ข้อ + capcut-cli lint 0 errors · 0 warnings"
+          "เลือกเทคดีที่สุดต่อประเด็น ตัดเดดแอร์ ≥ 0.25s ต่อรอย acrossfade 10ms",
+          "ลดคำฟุ่มเฟือยแบบพอดี คงจังหวะการพูดเป็นธรรมชาติ",
+          "ใส่ Color Grade + Slow Zoom Curve + ซับ Rising Blur-In ใน Safe-Zone",
+          "ตรวจ Viewer Audit 4 ข้อ + เรนเดอร์ 1080×1920 60fps -14 LUFS"
         ],
-        promptTemplate: "ใช้สกิล tiktok-mode-b (ตัดคลิปพูดหน้ากล้องเสียงดิบ ตัดเทคเสียเหลือ 1 เทค + ใส่ซับเลย) ให้โปรเจกต์ {PROJECT} ครับ",
-        phone: {
-          t1: "พัดลมคล้องคอ!",
-          t2: "5 ระดับ หนีบเอวได้!",
-          mid: "wave",
-          sub: "เสียงพูดจริง <span>1 เทคเนียนๆ</span>"
-        }
+        promptTemplate: "ใช้สกิล tiktok-mode-b (พูดหน้ากล้อง เสียงดิบ ตัดเทคเสีย/เดดแอร์เหลือ 1 เทคเนียนๆ + ใส่ซับเลย) ให้โปรเจกต์ {PROJECT} ครับ"
       },
       {
         id: "tiktok-mode-b-v6",
-        badge: "Mode B v6.2 • ใหม่ล่าสุด!",
-        tag: "9:16 • J-Cut + Motion 60fps",
-        color: "#60a5fa",
-        title: "รีวิวสินค้า 60fps — เปิดหัว J-Cut 5 ช็อต + ซูม Bezier + โมชั่นโปร่งใส",
-        desc: "เปิดหัว 5 ช็อตไวพร้อม J-Cut เสียงพูดทันที + กราฟซูม Bezier เด้งนุ่ม + โมชั่นมินิมอลพื้นโปร่งใส 60fps เฉพาะตัวตามสินค้า (ไม่ใช้ Liquid Glass)",
+        badge: "Pro · 60fps",
+        tag: "9:16 • J-Cut + โมชั่นคลีน",
+        color: "#0084FF",
+        title: "รีวิวสินค้า 60fps · เปิดหัว 5 ช็อตไว + ซูมเด้ง + โมชั่นคลีน",
+        desc: "เปิดหัว 5 ช็อตไวพร้อมเสียงพูดนำทันที (J-Cut) + ซูมเคิร์ฟเด้งนุ่ม + โมชั่นสเปกพื้นโปร่งใส 60fps เฉพาะตัวตามสินค้า (คลีนไม่บังของ)",
+        video: "../media/tt_pro_jcut_60fps_preview.mp4",
+        poster: "../media/tt_pro_jcut_60fps_poster.jpg",
         points: [
-          "J-Cut Voiceover เปิดหัวทันทีไม่เงียบ + เบา SFX ไม่กลบเสียงคนพูด",
-          "Bezier Zoom Curve (1.00 ↔ 1.16) + Micro-SFX รับทุกจังหวะ",
-          "Clean Minimal Motion 60fps พื้นโปร่งใส 2–4 จุดเฉพาะสินค้า (ไม่ใช้ Liquid Glass/ไร้ขอบเหลือง/ไร้ Outro)"
+          "J-Cut เสียงพูดเปิดหัวทันทีไม่เงียบ + เบา SFX ไม่กลบเสียงพูด",
+          "กราฟซูม Bezier (1.00 ↔ 1.16) + Micro-SFX รับทุกจังหวะ",
+          "Clean Minimal Motion 60fps พื้นโปร่งใส 2–4 จุดเฉพาะสินค้า (ไร้กรอบเทอะทะ/ไร้ Outro)"
         ],
         features: [
-          "J-Cut Voiceover Opening: ยำ 5 ช็อตไฮไลต์ (0.55 วิ/ช็อต) พร้อมดึงเสียงพากย์จริงเริ่มทับช่วงเปิดทันที (คลิปลำโพง/ไมค์เปิดเสียงสินค้า 1.3 วิแล้ว J-Cut เสียงพูดต่อ)",
-          "Bezier Graph-Curve Zooms (FreeCurveInOut): ซูมเข้า-ออกแบบพุ่งเร็วแล้วชะลอนุ่ม (1.00 ↔ 1.16) บนฟุตเทจจริง พร้อม Micro-SFX รับทุกจังหวะ",
-          "Clean Minimal Motion 60fps (HyperFrames ProRes 4444 Alpha): ป้ายสเปกและไอคอนพื้นโปร่งใส + Motion Blur จริง ไม่ใช้ Liquid Glass ไม่บังสินค้า ไร้ขอบเหลือง ไร้ป้าย Outro",
-          "ไม่ซ้ำแพทเทิร์นทุกคลิป: ออกแบบอนิเมชั่น 2–4 จุดตามสินค้าจริง (ป้ายสไลด์สลับโหมด, ใบพัดหมุน, ระดับน้ำไหลขึ้น, คลื่นเสียง EQ)",
-          "ซับ Verbatim ตรงทุกคำ + Smart LUT Split (ใส่ LUT เฉพาะ D-Log M เว้น Rec.709) + ตัดเทคซ้ำ + Viewer Audit 4 ข้อ"
+          "J-Cut Voiceover Opening: ยำ 5 ช็อตไฮไลต์ (0.55 วิ/ช็อต) พร้อมดึงเสียงพากย์จริงเริ่มทับช่วงเปิดทันที",
+          "Bezier Graph-Curve Zooms: ซูมเข้า-ออกแบบพุ่งเร็วแล้วชะลอนุ่ม (1.00 ↔ 1.16) บนฟุตเทจจริง",
+          "Clean Minimal Motion 60fps (HyperFrames ProRes 4444 Alpha): ป้ายสเปกและไอคอนพื้นโปร่งใส + Motion Blur จริง ไม่บังสินค้า ไร้ขอบเหลือง",
+          "ไม่ซ้ำแพทเทิร์นทุกคลิป: ออกแบบอนิเมชั่น 2–4 จุดตามสินค้าจริง (สไลด์สลับโหมด, ใบพัดหมุน, ระดับน้ำ, คลื่นเสียง EQ)",
+          "ซับ Verbatim ตรงทุกคำ + Smart LUT Split (เฉพาะ D-Log M) + ตัดเทคซ้ำ + Viewer Audit 4 ข้อ"
         ],
-        promptTemplate: "ใช้สกิล tiktok-workflow-mode-b-v6 (v6.2 Self-Contained: เปิดหัว J-Cut 5 ช็อต + ซูม Bezier Curve + โมชั่นมินิมอลโปร่งใส 60fps 2–4 จุดเฉพาะสินค้า ไม่ใช้ Liquid Glass/ไร้ขอบเหลือง/ไร้ Outro + ซับ Verbatim + Smart LUT Split + Viewer Audit 4 ข้อ) ให้โปรเจกต์ {PROJECT} ครับ",
-        phone: {
-          t1: "Mode B v6.2",
-          t2: "J-Cut • Curve • Motion 60fps",
-          mid: "cuts",
-          sub: "J-Cut + <span>Clean Motion</span>"
-        }
-      },
-      {
-        id: "tiktok-mode-b-v5",
-        badge: "🚀 Mode B v5 • VO HookMix + การ์ดสเปก",
-        tag: "9:16 • ≤ 60 วิ",
-        color: "#a855f7",
-        title: "Mode B v5 — Hook ยำ 5 ช็อต + พากย์ B-Roll + การ์ดสเปก + Demo PiP",
-        desc: "เปิด Hook ยำวิดีโอ 5 ช็อต ซิงก์เสียงพากย์ 1-ต่อ-1 เจนการ์ด Dark-Glass สเปกรีเสิร์ช + แทรกคลิปทดสอบจริง PiP",
-        points: [
-          "Video-Only 5-Shot Hook (0.00–2.80s) + SFX ปั๊มหยุดนิ้ว",
-          "การ์ด Dark-Glass PNG สเปกจากการรีเสิร์ช + Real Demo PiP",
-          "ซับ Verbatim + สเปก ≤ 3 จุด + LUT 78% + Viewer Audit 4 ข้อ"
-        ],
-        features: [
-          "⚡ Video-Only 5-Shot Montage Hook (0.00–2.80 วิ): ตัดยำ 5 ช็อตไฮไลต์เด็ด (0.55–0.60 วิ/ช็อต) เปิดหัวพร้อม SFX",
-          "🎙️ VO-First 2-Step & Long-Form Spec Sync (≤ 60 วิ): หั่นเทคซ้ำ + เดดแอร์ ≥ 0.25 วิ + ซิงก์ทุกช็อต 1-ต่อ-1",
-          "📊 Research Graphic Cards (Dark-Glass PNG 1840×840): เจนการ์ดสเปกฟอนต์ LINE Seed วางโซน y=0.24 ไม่ชนซับ",
-          "🎧 Real Demo PiP (ไร้ขอบดำ 9:16): แทรกคลิปทดสอบเสียงจริงเป็น PiP บนพื้นหลัง B-Roll เต็มจอ",
-          "🔥 ครบสเปก Mode B v4: ซับ Verbatim 2–3 คำ + สเปก ≤ 3 จุด + LUT 78% + Viewer Audit 4 ข้อ + lint 0 errors"
-        ],
-        promptTemplate: "ทำ tiktok-workflow Mode B v5 (Hook ยำวิดีโอล้วน 5 ช็อต + พากย์ทับ B-Roll ซิงก์ 1-ต่อ-1 รองรับ ≤ 60 วิ + การ์ดกราฟิกสเปกจากการรีเสิร์ช + แทรกคลิปทดสอบจริง PiP + ซับตรงคำพูดทุกคำ + สเปกไม่เกิน 3 จุดตรงเหตุผล + Pocket LUT 78% + ตัดเทคซ้ำ + Viewer Audit 4 ข้อ) ให้โปรเจกต์ {PROJECT} ครับ",
-        phone: {
-          t1: "🚀 Mode B v5",
-          t2: "Hook 5 ช็อต • การ์ดสเปก • PiP",
-          mid: "cuts",
-          sub: "VO + <span>Mode B v5</span>"
-        }
-      },
-      {
-        id: "tiktok-mode-b-v4",
-        badge: "🔥 Mode B v4 • Verbatim + LUT 78%",
-        tag: "9:16 • แนะนำ",
-        color: "#25f4ee",
-        title: "Mode B v4 — ซับเป๊ะทุกคำ + LUT 78% + ตัดเทคซ้ำ",
-        desc: "อัปเกรด 5 จุดใหญ่: ซับ Verbatim ตรงทุกคำ, สเปก ≤ 3 จุดตรงเหตุผล, LUT 78%, ตัดเทคซ้ำ, Audit 4 ข้อ",
-        points: [
-          "ซับตรงคำพูดทุกคำตาม Whisper word timestamps + ฟังยืนยัน",
-          "Key Spec ไม่เกิน 3 จุด ขึ้นเฉพาะตอนพูดเหตุผลรองรับ",
-          "Pocket LUT 78% + Duplicate Take Check + Viewer Audit 4 ข้อ"
-        ],
-        features: [
-          "ซับไตเติล Verbatim ตรงคำพูดทุกคำ (ห้ามเรียบเรียง/ดัดแปลง) 2–3 คำ ซิงก์ระดับคำ",
-          "Key Spec Captions น้อยลงแต่คม: ≤ 3 ครั้ง/คลิป ห้ามซ้ำคำกับซับ",
-          "อัปเกรด Pocket 3 LUT เป็น 75–80% (ค่าเริ่มต้น 78%) + House Look ครบชุด",
-          "บังคับ Duplicate Take Check ลบเทคซ้ำทั้งภาพและเสียง + Viewer Audit 4 ข้อทุกครั้ง"
-        ],
-        promptTemplate: "ทำ tiktok-workflow Mode B v4 (ซับตรงคำพูดทุกคำ + สเปกไม่เกิน 3 จุดตรงเหตุผล + Pocket LUT 78% + ตัดเทคซ้ำ + Viewer Audit 4 ข้อ) ให้โปรเจกต์ {PROJECT} ครับ",
-        phone: {
-          t1: "🔥 Mode B v4",
-          t2: "ซับเป๊ะ • LUT 78% • ไร้เทคซ้ำ",
-          mid: "wave",
-          sub: "อัปเกรด <span>Mode B v4</span>"
-        }
-      },
-      {
-        id: "tiktok-mode-b-v2-hookmix",
-        badge: "⚡ Hook Montage • ตัดยำ 3 วิแรก",
-        tag: "9:16 • Overlay Track 1",
-        color: "#facc15",
-        title: "Mode B + Hook Montage — ตัดยำไฮไลท์เปิดคลิป",
-        desc: "ดึง 3 ช็อตเด็ดมาตัดยำเปิดหัว 3–4 วิบน Overlay Track 1 ซิงก์เสียงพูด + ข้อความเหลือง + SFX ทุกคัต",
-        points: [
-          "สับ 3 ช็อตเด็ด 0.85–0.95s/ช็อตบน Overlay Track 1 (ปิดเสียง)",
-          "สลับ Hook เหลืองทีละจังหวะ + SFX ปั๊มทุกจุดตัด",
-          "สร้างเป็นโปรเจกต์แยก *_HookMix เทียบกับเวอร์ชันปกติได้"
-        ],
-        features: [
-          "Rapid Highlight Hook Montage (0.00–3.6s) ซิงก์ตรงคำพูดสำคัญในประโยคเปิด",
-          "SFX ครบทุกจุดตัด (patchon → click → snap → boom) + ข้อความเหลือง Safe-Zone 100%",
-          "ได้สเปก Mode B ครบ: ตัดเดดแอร์ ≥ 0.25s + LUT 78% + FreeCurveInOut + Auto Retouch",
-          "ตรวจ Viewer Audit 4 ข้อ + capcut-cli lint 0 errors · 0 warnings"
-        ],
-        promptTemplate: "ทำ tiktok-workflow Mode B v2 + Hook Montage (ตัดยำไฮไลท์ช็อตเด็ด 3–4 วิแรกบน Overlay Track 1 ซิงก์ตรงเสียงพูดเปิดคลิป + สลับข้อความ Hook เหลืองทีละจังหวะ + SFX ปั๊มทุกคัต) ให้โปรเจกต์ {PROJECT} ครับ",
-        phone: {
-          t1: "⚡ Hook Montage",
-          t2: "ตัดยำไฮไลท์ 3.5 วิแรก!",
-          mid: "cuts",
-          sub: "เสียงลื่น <span>ภาพสับหยุดนิ้ว</span>"
-        }
+        promptTemplate: "ใช้สกิล tiktok-workflow-mode-b-v6 (รีวิวสินค้า 60fps เปิดหัว J-Cut 5 ช็อตไว + ซูม Bezier เด้งนุ่ม + โมชั่นมินิมอลพื้นโปร่งใส 2–4 จุดเฉพาะสินค้า ไร้ขอบเหลือง/ไร้ Outro + ซับ Verbatim + Smart LUT Split + Viewer Audit 4 ข้อ) ให้โปรเจกต์ {PROJECT} ครับ"
       }
     ];
 
@@ -955,30 +864,8 @@
       grid.innerHTML = MODES.map(m => `
         <article class="mode-card" data-id="${m.id}" style="--mode-color:${m.color}">
           <div class="phone-col">
-            <div class="phone-frame">
-              <div class="phone-vig"></div>
-              <div class="phone-hook">
-                <div class="t1">${m.phone.t1}</div>
-                <div class="t2">${m.phone.t2}</div>
-              </div>
-              <div class="phone-mid">
-                ${m.phone.mid === "cuts" ? `
-                  <div class="phone-cuts">
-                    <div class="phone-cut"><b>0.0s</b>ช็อต 1</div>
-                    <div class="phone-cut"><b>1.0s</b>ช็อต 2</div>
-                    <div class="phone-cut"><b>1.9s</b>ช็อต 3</div>
-                  </div>
-                ` : `
-                  <div class="phone-wave">
-                    <span style="height:10px"></span>
-                    <span style="height:20px"></span>
-                    <span style="height:14px"></span>
-                    <span style="height:22px"></span>
-                    <span style="height:12px"></span>
-                  </div>
-                `}
-              </div>
-              <div class="phone-sub">${m.phone.sub}</div>
+            <div class="phone-frame" style="padding:0; background:#090d16;">
+              <video class="phone-vid" src="${m.video}" poster="${m.poster}" muted loop playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;display:block;"></video>
             </div>
           </div>
           <div class="mode-body">
@@ -992,8 +879,8 @@
               ${m.points.map(p => `<li>${p}</li>`).join("")}
             </ul>
             <div class="mode-actions">
-              <button class="btn btn-primary" data-act="copy" type="button">📋 ก๊อปปี้คำสั่ง</button>
-              <button class="btn btn-dl" data-act="dl" type="button">🔒 .md</button>
+              <button class="btn btn-primary" data-act="copy" type="button">ก๊อปปี้คำสั่ง</button>
+              <button class="btn btn-dl" data-act="dl" type="button">.md</button>
               <button class="btn" data-act="detail" type="button">รายละเอียด</button>
             </div>
           </div>
@@ -1002,6 +889,11 @@
 
       grid.querySelectorAll(".mode-card").forEach(card => {
         const mode = MODES.find(x => x.id === card.dataset.id);
+        const vid = card.querySelector("video.phone-vid");
+        if (vid) {
+          card.addEventListener("mouseenter", () => { vid.play().catch(() => {}); });
+          card.addEventListener("mouseleave", () => { vid.pause(); });
+        }
         card.addEventListener("click", (e) => {
           const btn = e.target.closest("[data-act]");
           if (btn) {

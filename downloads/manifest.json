@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2027-01-02 09:15",
-  "count": 17,
+  "updatedAt": "2027-01-02 09:24",
+  "count": 14,
   "items": [
     {
       "id": "remotion-cartoon-replica",
@@ -93,7 +93,7 @@
     {
       "id": "tiktok-mode-a",
       "filename": "tiktok-mode-a.md",
-      "bytes": 11841,
+      "bytes": 11835,
       "sources": [
         "tiktok-workflow-portable"
       ]
@@ -101,17 +101,9 @@
     {
       "id": "tiktok-mode-b",
       "filename": "tiktok-mode-b.md",
-      "bytes": 11942,
+      "bytes": 11864,
       "sources": [
         "tiktok-workflow-portable"
-      ]
-    },
-    {
-      "id": "tiktok-mode-b-v4",
-      "filename": "tiktok-workflow-mode-b-v4.md",
-      "bytes": 16410,
-      "sources": [
-        "tiktok-workflow-mode-b-v4"
       ]
     },
     {
@@ -120,22 +112,6 @@
       "bytes": 16207,
       "sources": [
         "tiktok-workflow-mode-b-v6"
-      ]
-    },
-    {
-      "id": "tiktok-mode-b-v5",
-      "filename": "tiktok-workflow-mode-b-v5.md",
-      "bytes": 15728,
-      "sources": [
-        "tiktok-workflow-mode-b-v5"
-      ]
-    },
-    {
-      "id": "tiktok-mode-b-v2-hookmix",
-      "filename": "tiktok-mode-b-v2-hookmix.md",
-      "bytes": 12141,
-      "sources": [
-        "tiktok-workflow-portable"
       ]
     }
   ]

@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2027-01-02 00:21",
-  "count": 19,
+  "updatedAt": "2027-01-02 09:15",
+  "count": 17,
   "items": [
     {
       "id": "remotion-cartoon-replica",
@@ -75,14 +75,6 @@
       ]
     },
     {
-      "id": "minecraft-shader-clone-16x9",
-      "filename": "minecraft-shader-clone-16x9.md",
-      "bytes": 14603,
-      "sources": [
-        "minecraft-shader-clone-16x9"
-      ]
-    },
-    {
       "id": "minecraft-stickman",
       "filename": "minecraft-stickman.md",
       "bytes": 19726,
@@ -101,7 +93,7 @@
     {
       "id": "tiktok-mode-a",
       "filename": "tiktok-mode-a.md",
-      "bytes": 11655,
+      "bytes": 11841,
       "sources": [
         "tiktok-workflow-portable"
       ]
@@ -109,7 +101,7 @@
     {
       "id": "tiktok-mode-b",
       "filename": "tiktok-mode-b.md",
-      "bytes": 11761,
+      "bytes": 11942,
       "sources": [
         "tiktok-workflow-portable"
       ]
@@ -123,17 +115,9 @@
       ]
     },
     {
-      "id": "clay-visual-explainer",
-      "filename": "clay-visual-explainer.md",
-      "bytes": 18762,
-      "sources": [
-        "clay-visual-explainer"
-      ]
-    },
-    {
       "id": "tiktok-mode-b-v6",
       "filename": "tiktok-workflow-mode-b-v6.md",
-      "bytes": 17441,
+      "bytes": 16207,
       "sources": [
         "tiktok-workflow-mode-b-v6"
       ]

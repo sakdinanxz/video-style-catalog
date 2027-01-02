@@ -688,7 +688,7 @@
         <div class="studio-logo">✂️</div>
         <div>
           <h1>CapCut &amp; TikTok Studio</h1>
-          <p>5 โหมดตัดต่อ TikTok (9:16 60fps) • กรอกชื่อโปรเจกต์แล้วกดก๊อปปี้คำสั่งได้เลย</p>
+          <p>6 โหมดตัดต่อ TikTok (9:16 60fps) • กรอกชื่อโปรเจกต์แล้วกดก๊อปปี้คำสั่งได้เลย</p>
         </div>
       </div>
       <div class="project-bar">
@@ -761,11 +761,11 @@
     const MODES = [
       {
         id: "tiktok-mode-a",
-        badge: "Mode A • B-Roll + บทพากย์",
+        badge: "B-Roll + บทพากย์",
         tag: "9:16 • 24–26 วิ",
         color: "#f25c2a",
-        title: "Mode A — ตัด B-Roll + ส่งบทพากย์ก่อน",
-        desc: "คัดช็อต B-Roll 24–26 วิ ใส่ House Look + Slow Zoom แล้วส่งบทพากย์ให้ก่อนซิงค์ซับ",
+        title: "ตัดคลิปสินค้า B-Roll + ทำบทพากย์ให้พร้อม (25 วิ)",
+        desc: "คัดช็อตโชว์สินค้า 24–26 วิ ใส่ House Look + Slow Zoom แล้วเขียนบทพากย์ซิงก์เวลาให้คุณอัดเสียงก่อนใส่ซับ",
         points: [
           "เรียงเรื่อง Hook → Problem → Unbox → Feature → CTA",
           "ปิดเสียงคลิปหลัก + Slow Zoom Curve 1.00–1.17x",
@@ -777,7 +777,7 @@
           "ส่งตารางบทพากย์ภาษาพูดให้คุณอัดก่อน แล้วซิงค์ซับ Rising Blur-In ใน Step 5",
           "ตรวจ Viewer Audit 4 ข้อ + capcut-cli lint 0 errors · 0 warnings"
         ],
-        promptTemplate: "ทำ tiktok-workflow Mode A (ตัด B-Roll + ส่งบทพากย์ก่อน) ให้โปรเจกต์ {PROJECT} ครับ",
+        promptTemplate: "ใช้สกิล tiktok-mode-a (ตัดคลิปสินค้า B-Roll 24–26 วิ + เขียนบทพากย์ให้ก่อน) ให้โปรเจกต์ {PROJECT} ครับ",
         phone: {
           t1: "พัดลมน้ำแข็ง!",
           t2: "ประคบเย็นได้จริง!",
@@ -787,11 +787,11 @@
       },
       {
         id: "tiktok-mode-b",
-        badge: "Mode B • เสียงดิบ 1 เทค",
+        badge: "เสียงดิบ 1 เทค",
         tag: "9:16 • Talking-Head",
         color: "#22c55e",
-        title: "Mode B — ใช้เสียงดิบในคลิป ตัดเหลือ 1 เทค",
-        desc: "ตัดเทคเสีย พูดซ้ำ และเดดแอร์ออก คงเสียงพูดจริง ใส่ House Look + ซับจบในรอบเดียว",
+        title: "ตัดคลิปพูดหน้ากล้อง เสียงดิบเหลือ 1 เทคเนียนๆ",
+        desc: "ตัดเทคเสีย พูดซ้ำ และเดดแอร์ออก คงเสียงพูดจริงในคลิป ไม่ต้องอัดพากย์ใหม่ ใส่สี + ซับจบในรอบเดียว",
         points: [
           "ฟังเสียงจริง + silencedetect ตัดเทคเสีย/คำว่า 'เอาใหม่'",
           "คงเสียงพูดจริง (volume 1.0) ไม่ต้องอัดพากย์ใหม่",
@@ -803,7 +803,7 @@
           "ใส่ House Look ครบ + Slow Zoom Curve + Auto Scale กันล้นขอบ",
           "ตรวจ Viewer Audit 4 ข้อ + capcut-cli lint 0 errors · 0 warnings"
         ],
-        promptTemplate: "ทำ tiktok-workflow Mode B (ใช้เสียงดิบในคลิป ตัดเทคเสียเหลือ 1 เทค + ใส่ซับเลย) ให้โปรเจกต์ {PROJECT} ครับ",
+        promptTemplate: "ใช้สกิล tiktok-mode-b (ตัดคลิปพูดหน้ากล้องเสียงดิบ ตัดเทคเสียเหลือ 1 เทค + ใส่ซับเลย) ให้โปรเจกต์ {PROJECT} ครับ",
         phone: {
           t1: "พัดลมคล้องคอ!",
           t2: "5 ระดับ หนีบเอวได้!",
@@ -812,57 +812,30 @@
         }
       },
       {
-        id: "clay-visual-explainer",
-        badge: "🏺 Clay Explainer • 3D หลังหัว + Split-Screen",
-        tag: "9:16 • 60fps • พัฒนาต่อได้",
-        color: "#e56b3c",
-        title: "Clay Visual-Metaphor Explainer — Talking-Head + 3D/ตารางหลังหัว + Split-Screen ไดโอรามา",
-        desc: "คลิปพูดหน้ากล้องแชร์ความรู้โทนอบอุ่น (ครีม-สลีท-ดินปั้นส้มอิฐ) เจาะตัวด้วย Apple Vision ซ้อน 3D/ตารางหลังหัวจริง + ไดโอรามา Split-Screen 60fps + ซับเน้นสี Keyword",
-        points: [
-          "Apple Vision Cutout ซ้อนตัวอักษร 3D & พื้นหลังตารางไว้หลังหัวจริง",
-          "Split-Screen จอบน 44% แปลงคำพูดเป็นภาพเปรียบเปรย 60fps",
-          "ซับไทยคำสั้นเน้นสีส้มอิฐ + BGM Groovy + Tactile Micro-SFX"
-        ],
-        features: [
-          "🧠 Behind-Head Depth (Apple Vision VP9 Alpha): เจาะตัวคนพูดซ้อนตัวอักษร 3D และพื้นหลังตาราง Vintage Drafting Grid ไว้หลังหัวและลำตัวจริง",
-          "🏺 Split-Screen Top Diorama (44%): แถบฟิล์มเฟรมจริง + แว่นขยาย, กราฟเทียบกระตุก vs สมูท, รางไทม์ไลน์กรรไกรตัดเดดแอร์, กล่องสรุป + ตรายางปั๊ม",
-          "✨ Live Visual Cues ตรงคำพูด: การ์ดลอยเหนือหัว, พื้นหลังตารางสด, เปลี่ยนสไตล์ซับสด, มาสคอตดินปั้นจิ๋ว",
-          "🎨 Warm Editorial Craft Palette: ครีมอุ่น (#F4EDE4) + น้ำเงินสลีท (#1D3347) + ดินปั้นส้มอิฐ (#E56B3C) + จุดเน้นเหลือง (#F0FF00)",
-          "🔊 Broadcast Audio & ซับเน้น Keyword: ถอดเสียง Whisper ระดับคำ + ซับเน้นสีส้มอิฐ + BGM เบาๆ + Micro-SFX ครบจังหวะ"
-        ],
-        promptTemplate: "ตัดต่อคลิปพูดหน้ากล้องแนวตั้ง 9:16 (1080×1920, 60fps) สไตล์ clay-visual-explainer (Visual Metaphor + Behind-Head Depth + Split-Screen Diorama): 1) ถอดเสียงคำพูดด้วย Whisper ระดับคำเพื่อซิงก์ภาพเปรียบเปรย ซับ และ SFX ให้ตรงจังหวะพูดทุกประโยค 2) ใช้ macOS Apple Vision Person Segmentation ตัดเจาะตัวคนพูดเป็นพื้นใส (VP9 Alpha .webm) ช่วงไฮไลต์เพื่อซ้อนตัวอักษร 3D และพื้นหลังลายตารางไว้ด้านหลังหัวและลำตัวจริง 3) ใช้โทนสี Warm Editorial Craft (ครีมอุ่น #F4EDE4 + น้ำเงินสลีท #1D3347 + ดินปั้นส้มอิฐ #E56B3C + จุดเน้นเหลือง #F0FF00) สลับ 3 มุมภาพ (Talking-Head + ของลอยหน้า-หลังตัว + มาสคอตดินปั้น / Split-Screen จอบน 44% ไดโอรามาแอนิเมชัน 60fps สื่อความหมายตามคำพูด / Live Visual Cues ตรงคำพูด) 4) ใส่ซับไทยคำสั้น LINE Seed Sans TH Bold เน้นสีส้มอิฐ (#FF7A45) เฉพาะ Keyword ทุกบรรทัด 5) มิกซ์เสียงพูดคมชัดคู่ BGM แนว Groovy เบาๆ + Micro-SFX รับทุกจังหวะ พร้อมตรวจ Snapshot ทุกซีนแล้วเรนเดอร์ MP4 1080×1920 60fps ให้ไฟล์คลิป {PROJECT} ครับ",
-        phone: {
-          t1: "🏺 Clay Explainer",
-          t2: "3D หลังหัว • ตารางสด • 60fps",
-          mid: "cuts",
-          sub: "Clay <span style=\"color:#ff7a45\">Explainer</span>"
-        }
-      },
-      {
         id: "tiktok-mode-b-v6",
-        badge: "🧊 Mode B v6 • ใหม่ล่าสุด!",
-        tag: "9:16 • Liquid Glass 60fps",
+        badge: "Mode B v6.2 • ใหม่ล่าสุด!",
+        tag: "9:16 • J-Cut + Motion 60fps",
         color: "#60a5fa",
-        title: "Mode B v6 — J-Cut เสียงพูดเปิดหัว + Bezier Zoom Curve + Liquid Glass 60fps",
-        desc: "เปิดหัว 5 ช็อตพร้อม J-Cut เสียงพูดทันที + กราฟซูม Bezier เด้งนุ่ม + อนิเมชั่นกระจกใส ProRes 4444 Alpha เฉพาะตัวตามสินค้าไม่ซ้ำกันทุกคลิป",
+        title: "รีวิวสินค้า 60fps — เปิดหัว J-Cut 5 ช็อต + ซูม Bezier + โมชั่นโปร่งใส",
+        desc: "เปิดหัว 5 ช็อตไวพร้อม J-Cut เสียงพูดทันที + กราฟซูม Bezier เด้งนุ่ม + โมชั่นมินิมอลพื้นโปร่งใส 60fps เฉพาะตัวตามสินค้า (ไม่ใช้ Liquid Glass)",
         points: [
           "J-Cut Voiceover เปิดหัวทันทีไม่เงียบ + เบา SFX ไม่กลบเสียงคนพูด",
           "Bezier Zoom Curve (1.00 ↔ 1.16) + Micro-SFX รับทุกจังหวะ",
-          "Apple Liquid Glass 60fps พื้นใส 2–4 จุดเฉพาะสินค้า (ไร้ขอบเหลือง/ไร้ลูกศรนิ่ง/ไร้ Outro)"
+          "Clean Minimal Motion 60fps พื้นโปร่งใส 2–4 จุดเฉพาะสินค้า (ไม่ใช้ Liquid Glass/ไร้ขอบเหลือง/ไร้ Outro)"
         ],
         features: [
-          "🎙️ J-Cut Voiceover Opening: ยำ 5 ช็อตไฮไลต์ (0.55 วิ/ช็อต) พร้อมดึงเสียงพากย์จริงเริ่มทับช่วงเปิดทันที (คลิปลำโพง/ไมค์เปิดเสียงสินค้า 1.3 วิแล้ว J-Cut เสียงพูดต่อ)",
-          "📈 Bezier Graph-Curve Zooms (FreeCurveInOut): ซูมเข้า-ออกแบบพุ่งเร็วแล้วชะลอนุ่ม (1.00 ↔ 1.16) บนฟุตเทจจริง พร้อม Micro-SFX รับทุกจังหวะ",
-          "🧊 Apple Liquid Glass 60fps (HyperFrames ProRes 4444 Alpha): อนิเมชั่นกระจกใสขอบเงา + Motion Blur จริง วางแยกชิ้นบน Overlay Track (ไม่มีขอบเหลือง ไม่มีลูกศร PNG นิ่ง ไม่มีป้าย Outro ตะกร้า)",
-          "🎨 ไม่ซ้ำแพทเทิร์นทุกคลิป: ออกแบบอนิเมชั่น 2–4 จุดตามสินค้าจริง (ไทล์กระจกรวมร่าง, Toggle สไลด์สเปก, ใบพัดหมุน, ระดับน้ำไหลขึ้น, ป้ายหมุนสลับคำ, คลื่นเสียง EQ) ห้ามทำเปิดหัวการ์ดซ้ำกันทุกคลิป",
-          "🎬 คง CapCut 100% + Smart LUT Split: ซับ Verbatim ตรงทุกคำ, ไตเติล, Pocket LUT 78% เฉพาะ D-Log M (เว้น Rec.709 เช่น iPhone), ตัดเทคซ้ำ + Viewer Audit 4 ข้อ + lint 0 errors"
+          "J-Cut Voiceover Opening: ยำ 5 ช็อตไฮไลต์ (0.55 วิ/ช็อต) พร้อมดึงเสียงพากย์จริงเริ่มทับช่วงเปิดทันที (คลิปลำโพง/ไมค์เปิดเสียงสินค้า 1.3 วิแล้ว J-Cut เสียงพูดต่อ)",
+          "Bezier Graph-Curve Zooms (FreeCurveInOut): ซูมเข้า-ออกแบบพุ่งเร็วแล้วชะลอนุ่ม (1.00 ↔ 1.16) บนฟุตเทจจริง พร้อม Micro-SFX รับทุกจังหวะ",
+          "Clean Minimal Motion 60fps (HyperFrames ProRes 4444 Alpha): ป้ายสเปกและไอคอนพื้นโปร่งใส + Motion Blur จริง ไม่ใช้ Liquid Glass ไม่บังสินค้า ไร้ขอบเหลือง ไร้ป้าย Outro",
+          "ไม่ซ้ำแพทเทิร์นทุกคลิป: ออกแบบอนิเมชั่น 2–4 จุดตามสินค้าจริง (ป้ายสไลด์สลับโหมด, ใบพัดหมุน, ระดับน้ำไหลขึ้น, คลื่นเสียง EQ)",
+          "ซับ Verbatim ตรงทุกคำ + Smart LUT Split (ใส่ LUT เฉพาะ D-Log M เว้น Rec.709) + ตัดเทคซ้ำ + Viewer Audit 4 ข้อ"
         ],
-        promptTemplate: "ตัดต่อคลิปรีวิวสินค้าแนวตั้ง 9:16 ใน CapCut สไตล์ Mode B v6 (J-Cut Hook + Bezier Zoom Curve + Liquid Glass Motion 60fps): 1) เปิดหัวด้วยยำ 5 ช็อตไฮไลต์ (0.55 วิ/ช็อต) พร้อมดึงเสียงพากย์จริงมาเริ่มแบบ J-Cut ทับช่วงเปิดทันที ห้ามปล่อยช่วงเปิดเงียบไร้เสียงคนพูด (ถ้าเป็นคลิปลำโพง/ไมค์ให้เปิดเสียงสินค้าจริง 1.2–1.3 วิแล้ว J-Cut เสียงพูดต่อทันที) 2) ใส่กราฟซูมเข้า-ซูมออกแบบ Bezier Curve (FreeCurveInOut พุ่งเร็วแล้วชะลอนุ่ม 1.00 ↔ 1.16) บนฟุตเทจจริง 3) ใช้ CapCut ทำซับ Verbatim ตรงคำพูดทุกคำ, ไตเติลเปิดคลิป, Pocket LUT 78% เฉพาะฟุต D-Log M (เว้นฟุต Rec.709 เช่น iPhone), ตัดเดดแอร์/เทคซ้ำ และ BGM ตามปกติ ห้ามใส่ป้าย Outro ตะกร้าและห้ามใช้ลูกศร PNG นิ่ง 4) สร้างอนิเมชั่นเสริมด้วย HyperFrames + GSAP เรนเดอร์พื้นใส ProRes 4444 Alpha (.mov 60fps) วางบน Overlay Track แค่ 2–4 จุดต่อคลิป ในสไตล์ Apple Liquid Glass (กระจกใสขอบเงาสะท้อนแสง ไม่มีขอบสีเหลืองบนการ์ด) ใช้แอนิเมชันพุ่งปาดพร้อม Motion Blur จริง และออกแบบลูกเล่นเฉพาะตัวตามสินค้าห้ามทำเปิดหัวหรือการ์ดซ้ำกันทุกคลิป 5) ใส่ Micro-SFX เบาๆ รับทุกจังหวะเด้ง/ซูม (เบา SFX ช่วงเปิดไม่ให้กลบเสียงพากย์) พร้อมตรวจ Viewer Audit 4 ข้อ + capcut-cli lint 0 errors · 0 warnings ให้โปรเจกต์ {PROJECT} ครับ",
+        promptTemplate: "ใช้สกิล tiktok-workflow-mode-b-v6 (v6.2 Self-Contained: เปิดหัว J-Cut 5 ช็อต + ซูม Bezier Curve + โมชั่นมินิมอลโปร่งใส 60fps 2–4 จุดเฉพาะสินค้า ไม่ใช้ Liquid Glass/ไร้ขอบเหลือง/ไร้ Outro + ซับ Verbatim + Smart LUT Split + Viewer Audit 4 ข้อ) ให้โปรเจกต์ {PROJECT} ครับ",
         phone: {
-          t1: "🧊 Mode B v6",
-          t2: "J-Cut • Curve • Liquid Glass",
+          t1: "Mode B v6.2",
+          t2: "J-Cut • Curve • Motion 60fps",
           mid: "cuts",
-          sub: "J-Cut + <span>Liquid Glass</span>"
+          sub: "J-Cut + <span>Clean Motion</span>"
         }
       },
       {

@@ -1,29 +1,29 @@
 ---
 name: tiktok-workflow-mode-b-v6
 description: >
-  Thai TikTok affiliate & gadget review workflow (Mode B v6.1 Self-Contained — macOS & Windows) combining 60fps Apple Liquid
-  Glass motion-graphics overlays rendered via HyperFrames + GSAP (ProRes 4444 alpha .mov) with True J-Cut voiceover opening
-  right over a 5-shot rapid highlight montage, snappy Bezier zoom ramps, varied product-specific Liquid Glass animations with
-  directional motion blur and glossy sheen (zero yellow borders, zero outro CTA cards), verbatim subtitles, Smart LUT Split
-  (only on Log footage), tactile micro-SFX, and 4-point Viewer Audit. Runs standalone via FFmpeg + HyperFrames on macOS &
-  Windows, or composites directly onto CapCut Desktop Overlay Tracks.
-version: 6.1
+  Thai TikTok affiliate & gadget review workflow (Mode B v6.2 Self-Contained — macOS & Windows) combining True J-Cut voiceover
+  opening right over a 5-shot rapid highlight montage, snappy Bezier zoom ramps (1.00 ↔ 1.16), varied product-specific
+  Clean Minimal 60fps motion overlays rendered via HyperFrames + GSAP (ProRes 4444 alpha .mov with directional motion blur,
+  zero Liquid Glass, zero yellow borders, zero outro CTA cards), verbatim subtitles, Smart LUT Split (only on Log footage),
+  tactile micro-SFX, and 4-point Viewer Audit. Runs standalone via FFmpeg + HyperFrames on macOS & Windows, or composites
+  directly onto CapCut Desktop Overlay Tracks.
+version: 6.2
 ---
 
-# tiktok-workflow — Mode B v6.1 (Self-Contained: J-Cut Hook + Bezier Zoom + Apple Liquid Glass 60fps)
+# tiktok-workflow — Mode B v6.2 (Self-Contained: รีวิวสินค้า 60fps · J-Cut 5 ช็อต + ซูม Bezier + โมชั่นโปร่งใสเฉพาะสินค้า)
 
-> แนวทางการตัดต่อคลิปรีวิวสินค้าแนวตั้ง 9:16 (`1080×1920`, `60fps`) แบบ **จบในไฟล์เดียว (macOS & Windows)** ที่ผสานฟุตเทจจริงกับ **อนิเมชั่นพื้นโปร่งใสระดับสตูดิโอสไตล์ Apple Liquid Glass** เรนเดอร์จาก **HyperFrames + GSAP** (ProRes 4444 Alpha `.mov`) — รองรับทั้งการคอมโพสิตจบในตัวด้วย **FFmpeg Standalone** (ไม่ต้องมี CapCut Pro/พรีเซ็ตส่วนตัว) และ **โหมดวาง Overlay Track ใน CapCut Desktop**
+> แนวทางการตัดต่อคลิปรีวิวสินค้าแนวตั้ง 9:16 (`1080×1920`, `60fps`) แบบ **จบในไฟล์เดียว (macOS & Windows)** ที่ผสานฟุตเทจจริงกับ **J-Cut เสียงพูดเปิดหัว 5 ช็อตไว + กราฟซูม Bezier เด้งนุ่ม + อนิเมชั่นพื้นโปร่งใสสไตล์ Clean Minimal 60fps** เรนเดอร์จาก **HyperFrames + GSAP** (ProRes 4444 Alpha `.mov`) — **ไม่ใช้เอฟเฟกต์ Liquid Glass / กรอบกระจกเทอะทะ** เน้นภาพสินค้าจริงคมชัด รองรับทั้ง **FFmpeg Standalone** (ไม่ต้องมี CapCut Pro) และ **โหมดวาง Overlay Track ใน CapCut Desktop**
 
 ---
 
 ## คำสั่งใช้งานด่วน (Prompt Template สำหรับทุกเครื่อง)
 
 ```text
-ใช้สกิล tiktok-workflow-mode-b-v6 (v6.1 Self-Contained: J-Cut Hook + Bezier Zoom Curve + Liquid Glass Motion 60fps):
+ใช้สกิล tiktok-workflow-mode-b-v6 (v6.2 Self-Contained: รีวิวสินค้า 60fps · เปิดหัว J-Cut 5 ช็อต + ซูม Bezier + โมชั่นโปร่งใสเฉพาะสินค้า):
 1) เปิดหัวด้วยยำ 5 ช็อตไฮไลต์ (0.55 วิ/ช็อต) พร้อมดึงเสียงพากย์จริงเริ่มแบบ J-Cut ทันทีที่ 0.00s (ยกเว้นสินค้าด้านเสียงให้เปิดเสียงสินค้า 1.25s แล้ว J-Cut ทับต่อทันที)
 2) ใส่กราฟซูมเข้า-ออกนุ่มแบบ Bezier Curve (1.00 ↔ 1.16) สลับจังหวะบนฟุตเทจจริง
 3) ซับไทย Verbatim ตรงคำพูดทุกคำ (Rising Blur-In 0.5s), Smart LUT Split (ใส่ LUT เฉพาะฟุต D-Log M เว้นฟุต Rec.709 เช่น iPhone), ตัดเดดแอร์/เทคซ้ำ และ BGM — ห้ามใส่ป้าย Outro ตะกร้า และห้ามใช้ลูกศร PNG นิ่ง
-4) สร้างอนิเมชั่นเสริม 2–4 จุดต่อคลิปด้วย HyperFrames + GSAP สไตล์ Apple Liquid Glass (พื้นกระจกใสขอบขาวเงาสะท้อน + Diagonal Glass Sheen + Directional Motion Blur, ไม่มีขอบสีเหลือง, ดีไซน์เฉพาะสินค้าไม่ซ้ำคลิปเก่า) เรนเดอร์ ProRes 4444 Alpha (.mov 60fps) แล้วคอมโพสิตด้วย FFmpeg (หรือวาง Overlay Track ใน CapCut)
+4) สร้างอนิเมชั่นเสริม 2–4 จุดต่อคลิปด้วย HyperFrames + GSAP สไตล์ Clean Minimal 60fps พื้นโปร่งใส (ตัวอักษร/ป้ายสเปกคลีนๆ + ไอคอนขยับตามสินค้าจริง + Directional Motion Blur, ไม่ใช้ Liquid Glass, ไม่มีขอบสีเหลือง, ดีไซน์เฉพาะสินค้าไม่ซ้ำคลิปเก่า) เรนเดอร์ ProRes 4444 Alpha (.mov 60fps) แล้วคอมโพสิตด้วย FFmpeg (หรือวาง Overlay Track ใน CapCut)
 5) ใส่ Micro-SFX เบาๆ รับจังหวะ (เบาช่วง Hook ไม่กลบเสียงพากย์) + ตรวจ Viewer Audit 4 ข้อ และสเปกเอาต์พุต H.264 yuv420p 60fps AAC 48kHz -14 LUFS ก่อนส่งมอบ
 
 แหล่งฟุตเทจ/โปรเจกต์: <พาธโฟลเดอร์วิดีโอ หรือชื่อโปรเจกต์ CapCut>
@@ -39,58 +39,56 @@ version: 6.1
 - **Audio Balance ช่วงเปิด:** ลดระดับเสียง SFX เปิดหัว (`0.00–2.75s`) ลงมาที่ประมาณ `0.30` เพื่อให้เสียงพากย์ J-Cut ชัดเจน ไม่โดนเสียงสแนปกลบ
 
 ### 2. ห้ามซ้ำแพทเทิร์นทุกคลิป (Anti-Template / Human-Editor Variety)
-- **ห้ามใช้การ์ดคลี่พัดหรือโครงเปิดหัวแบบเดียวกันทุกคลิป** หากทำหลายคลิปต่อเนื่อง ให้สลับรูปแบบการเปิดหัวและประเภทอนิเมชั่นตามลักษณะสินค้าจริง เช่น:
-  - *สินค้ามีหลายโหมด/มุมพับ:* ไทล์กระจก 3D ปาดเข้าจากด้านข้างแล้วรวมร่างเป็นแคปซูลกระจกใส หรือปุ่ม Toggle สไลด์สลับสเปก
-  - *สินค้ามีพัดลม/กลไกหมุน/รับน้ำหนัก:* แคปซูลกระจกพร้อมไอคอนใบพัดหมุนจริง, วงโคจร 360°, แถบเกจรับน้ำหนักวิ่งขึ้น
-  - *สินค้าแก้วน้ำ/ความจุ/เครื่องดื่ม:* ไอคอนแก้วใสระดับน้ำไหลขึ้นตามตัวเลขความจุ, ชิปวัสดุซ้อนกัน, ป้ายข้อความหมุนสลับชื่อเมนูตรงคำพูด
-  - *สินค้าลำโพง/เครื่องเสียง:* แถบ Dynamic-Island Live EQ ขนาดกะทัดรัดช่วงเปิดหัว, แถบแบตเตอรี่ชาร์จเต็มสลับหยดน้ำกันน้ำ, แท่งคลื่นเสียง 16 แท่งระหว่างเทสเสียงจริง
+- **ห้ามใช้การ์ดคลี่พัดหรือโครงเปิดหัวแบบเดียวกันทุกคลิป** ให้สลับรูปแบบอนิเมชั่นตามลักษณะสินค้าจริง เช่น:
+  - *สินค้ามีหลายโหมด/มุมพับ:* ป้ายสเปกมินิมอลปาดเข้าจากด้านข้างแล้วสไลด์สลับโหมดตรงคำพูด
+  - *สินค้ามีพัดลม/กลไกหมุน/รับน้ำหนัก:* ไอคอนใบพัดหมุนจริง, วงโคจร 360°, ตัวเลขหรือแถบเกจวิ่งขึ้น
+  - *สินค้าแก้วน้ำ/ความจุ/เครื่องดื่ม:* ไอคอนระดับน้ำไหลขึ้นตามตัวเลขความจุ, ชิปวัสดุ, ป้ายข้อความหมุนสลับชื่อเมนูตรงคำพูด
+  - *สินค้าลำโพง/เครื่องเสียง:* แถบ Live EQ ขนาดกะทัดรัด, ไอคอนแบตเตอรี่ชาร์จเต็มสลับหยดน้ำกันน้ำ, แท่งคลื่นเสียงระหว่างเทสเสียงจริง
 - **ปริมาณพอดีไม่รก:** ใส่เฉพาะ **2–4 จุดต่อคลิป** ปล่อยช่วงเล่าเรื่องและโชว์มือจับสินค้าให้หายใจได้ตามธรรมชาติ
-- **ห้ามใส่ป้าย Outro ตะกร้า** (ปล่อยให้คำพูดและซับ CapCut ปิดท้ายแบบธรรมชาติ) และ **ห้ามใช้ลูกศร PNG นิ่ง** หรือกรอบสเปกทึบขนาดใหญ่บังสินค้า
+- **ห้ามใส่ป้าย Outro ตะกร้า** (ปล่อยให้คำพูดและซับปิดท้ายแบบธรรมชาติ) และ **ห้ามใช้ลูกศร PNG นิ่ง** หรือกรอบทึบขนาดใหญ่บังสินค้า
 
-### 3. กฎความงามสไตล์ Apple Liquid Glass (No Yellow Borders)
-- **วัสดุกระจกใส:** พื้นหลังโปร่งแสงไล่ระดับนุ่ม (`rgba(255,255,255,0.24–0.28)` ผสมพื้นกระจกเข้มโปร่ง `rgba(16,24,38,0.58–0.66)`) + ขอบแสงสะท้อนสีขาวใส (`border: 2–2.5px solid rgba(255,255,255,0.52–0.62)`) + ไฮไลต์ในขอบบน-ล่าง (`inset 0 2px 3px rgba(255,255,255,0.82)`) + เงาลึกนุ่ม (`0 22px 48px rgba(0,0,0,0.54)`)
-- **ห้ามใส่ขอบสีเหลืองหรือนีออนจัดบนการ์ด/แคปซูลกระจก** ใช้สีขาวบริสุทธิ์และกระจกใสเป็นหลัก (อนุญาตให้ใช้สีจุดสถานะเล็กๆ เช่น จุดเขียว `#34d399` เฉพาะจุด Live หรือแถบแบตเท่านั้น)
-- **แสงเงาพาดผ่าน (Diagonal Glass Sheen):** เพิ่มแถบแสงขาวจางวิ่งเฉียงผ่านผิวกระจกหลังวัตถุลงจอด (`0.55–0.70s`, `power2.inOut`) เพื่อให้รู้สึกเหมือนกระจกจริง
-- **ฟอนต์:** ใช้ฟอนต์เดียวกับช่อง (`LINE Seed Sans TH Bold`) โดยใช้การตัดน้ำหนัก/ความโปร่งระหว่างคำนำ (`rgba(255,255,255,0.78)`, ขนาดรอง) กับคำหลัก (`#ffffff`, ขนาดใหญ่หนา)
-- **โซนปลอดภัย (9:16 Safe Area):** วางกราฟิกลอยโซนบน-กลาง (`y = 190–580px`) เว้นโซนซับไตเติล (`y ≈ 1200–1400px`) ให้โล่ง 100% หากมีช็อตโชว์เคสเต็มจอ ให้เว้นโซนล่างเป็นพื้นมืดเรียบเพื่อให้ซับสีขาวของ CapCut อ่านชัดเต็มตา
+### 3. กฎความงาม Clean Minimal Overlay (ไม่ใช้ Liquid Glass · ไร้ขอบเหลือง)
+- **คลีนและไม่บังสินค้า:** ใช้ป้ายแคปซูล/การ์ดมินิมอลสีทึบหรือโปร่งนุ่มเรียบง่าย (`rgba(15, 23, 42, 0.84)` หรือขาวคลีน `#FFFFFF` คู่ตัวอักษรคมชัด `#0F172A`) ขอบบาง `1px` + เงาซอฟต์สะอาดตา — **ไม่ใช้เอฟเฟกต์กระจก Liquid Glass, ไม่ใส่แสงเงาฟุ้งทับสินค้า และห้ามใส่ขอบสีเหลือง/นีออนจัด**
+- **ฟอนต์:** ใช้ฟอนต์เดียวกับช่อง (`LINESeedSansTH` หรือ `Noto Sans Thai Bold`) โดยตัดน้ำหนักระหว่างคำนำ (ขนาดรอง สีเทาอ่อน) กับตัวเลข/คำหลัก (ขนาดใหญ่หนา สีขาวบริสุทธิ์หรือสีแบรนด์)
+- **โซนปลอดภัย (9:16 Safe Area):** วางกราฟิกลอยโซนบน-กลาง (`y = 190–560px`) เว้นโซนซับไตเติล (`y ≈ 1200–1400px`) ให้โล่ง 100%
 
 ### 4. Motion Physics & Directional Motion Blur (ห้ามนิ่งแข็ง)
-- **ขาเข้า (Whip Fly-In):** เริ่มนอกกรอบด้วย `filter: blur(14–18px)` + ระยะเคลื่อนที่ (`x`/`y`) + มุมเอียงเล็กน้อย (`rotateY`/`rotateX`) แล้วพุ่งเข้าจุดจบอย่างเร็วพร้อมคืนความคมชัด `blur(0px)` ด้วยเคิร์ฟเด้งนุ่ม `back.out(1.6–1.85)` (`0.38–0.48s`)
-- **จังหวะเปลี่ยนสถานะ (Morph / Roll / Slide):** ใช้การสลับเนื้อหาแบบมีโมเมนตัม (เช่น ไทล์หุบรวมร่างเป็นแคปซูล, ข้อความหมุนเปลี่ยนในแนวตั้งพร้อม `blur(8px)`, ปุ่ม Toggle สไลด์พร้อมเด้งปลาย)
-- **ขาออก (Whip Exit):** ปาดออกเร็วพร้อม `filter: blur(14–20px)` ด้วย `power3.in` (`0.24–0.28s`) ห้ามเฟดจางแข็งๆ แบบ linear
+- **ขาเข้า (Whip Fly-In):** เริ่มนอกกรอบด้วย `filter: blur(12–16px)` + ระยะเคลื่อนที่ (`x`/`y`) แล้วพุ่งเข้าจุดจบอย่างเร็วพร้อมคืนความคมชัด `blur(0px)` ด้วยเคิร์ฟเด้งนุ่ม `back.out(1.6–1.85)` (`0.38–0.46s`)
+- **จังหวะเปลี่ยนสถานะ (Morph / Roll / Slide):** สลับเนื้อหาแบบมีโมเมนตัม (ข้อความหมุนเปลี่ยนในแนวตั้งพร้อม `blur(8px)`, ปุ่มสไลด์พร้อมเด้งปลาย)
+- **ขาออก (Whip Exit):** ปาดออกเร็วพร้อม `filter: blur(12–18px)` ด้วย `power3.in` (`0.24–0.28s`) ห้ามเฟดจางแข็งๆ แบบ linear
 - **Deterministic Timeline:** ใช้ GSAP timeline แบบ `paused: true` และลงทะเบียน `window.__timelines["main"] = tl` ห้ามใช้ `Math.random()` หรือ `repeat: -1` เพื่อให้เรนเดอร์ 60fps ตรงเฟรมทุกครั้ง
 
-### 5. Bezier Graph-Curve Zooms บนฟุตเทจ CapCut (`FreeCurveInOut`)
-- แทนที่ Slow Zoom แบบราบเรียบด้วยคีย์เฟรม `KFTypeScaleX` และ `KFTypeScaleY` แบบ **Steep Ease-Out Bezier Curve**:
-  - **ช็อต Hook 5 ช็อต (`0.55s`):** สลับ `hook_in` (`1.00 → 1.14`) และ `hook_out` (`1.15 → 1.00`) ด้วย `right_control.x ≈ 0.14 * dur`, `left_control.x ≈ -0.65 * dur`
-  - **ช็อตเนื้อหาหลัก:** สลับ `punch_in` (`1.00 → 1.13` ภายใน `0.42–0.44s` แรกแล้วไหลนุ่มถึง `1.17`) และ `punch_out` (`1.15 → 1.00` ภายใน `0.42s` แล้วคลายนุ่มถึง `1.03`)
-  - **Micro-SFX รับกราฟ:** ซิงก์เสียง `Pop` นุ่มๆ ตอนการ์ด/คำเปลี่ยน, `Checkmark Chime` ตอนรวมร่างหรือยืนยันสเปก และ `Soft Whoosh` ตอนปาดเข้า/ออกหรือจังหวะซูมเปลี่ยนช็อต
+### 5. Bezier Graph-Curve Zooms บนฟุตเทจจริง (`FreeCurveInOut`)
+- แทนที่ Slow Zoom แบบราบเรียบด้วยคีย์เฟรมซูมแบบ **Steep Ease-Out Bezier Curve**:
+  - **ช็อต Hook 5 ช็อต (`0.55s`):** สลับ `hook_in` (`1.00 → 1.14`) และ `hook_out` (`1.15 → 1.00`)
+  - **ช็อตเนื้อหาหลัก:** สลับ `punch_in` (`1.00 → 1.13` ภายใน `0.42s` แรกแล้วไหลนุ่มถึง `1.17`) และ `punch_out` (`1.15 → 1.00` ภายใน `0.42s` แล้วคลายนุ่มถึง `1.03`)
+  - **Micro-SFX รับกราฟ:** ซิงก์เสียง `Pop` นุ่มๆ ตอนการ์ด/คำเปลี่ยน, `Checkmark Chime` ตอนยืนยันสเปก และ `Soft Whoosh` ตอนปาดเข้า/ออกหรือจังหวะซูมเปลี่ยนช็อต
 
-### 6. Starter Liquid Glass HyperFrames Overlay + Dual-Engine Composite & QA Gate
+### 6. Starter Clean Minimal HyperFrames Overlay + Dual-Engine Composite & QA Gate
 
-**ตัวอย่างโครง Liquid Glass Overlay (`overlay_spec.html` — 1080×1920 โปร่งใส 60fps):**
+**ตัวอย่างโครง Clean Minimal Overlay (`overlay_spec.html` — 1080×1920 โปร่งใส 60fps):**
 ```html
 <!doctype html>
 <html lang="th"><head><meta charset="utf-8" />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@700;800&display=swap" rel="stylesheet">
 <style>
   html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:'LINESeedSansTH','Noto Sans Thai',sans-serif;}
-  .glass-pill{position:absolute;top:290px;left:50%;transform:translateX(-50%);padding:26px 46px;border-radius:999px;
-    background:linear-gradient(135deg,rgba(255,255,255,.26),rgba(16,24,38,.62));
-    border:2.5px solid rgba(255,255,255,.58);box-shadow:inset 0 2px 3px rgba(255,255,255,.82),0 22px 48px rgba(0,0,0,.52);
-    color:#fff;font-size:52px;font-weight:800;white-space:nowrap;overflow:hidden;}
-  .sheen{position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-120%);}
+  .spec-pill{position:absolute;top:290px;left:50%;transform:translateX(-50%);padding:22px 42px;border-radius:999px;
+    background:rgba(15,23,42,0.88);border:1.5px solid rgba(255,255,255,0.18);
+    box-shadow:0 18px 40px rgba(0,0,0,0.42);color:#fff;font-size:48px;font-weight:800;white-space:nowrap;
+    display:inline-flex;align-items:center;gap:16px;}
+  .spec-dot{width:14px;height:14px;border-radius:50%;background:#38BDF8;flex-shrink:0;}
+  .spec-k{opacity:.72;font-size:36px;font-weight:700;}
 </style></head>
 <body>
-  <div id="stage" data-composition-id="liquid-glass-pill" data-width="1080" data-height="1920" data-fps="60" data-duration="3.2">
-    <div class="glass-pill" id="pill"><span style="opacity:.78;font-size:38px;margin-right:14px;">น้ำหนักเบา</span>เพียง 9 กรัม<div class="sheen" id="sheen"></div></div>
+  <div id="stage" data-composition-id="clean-spec-pill" data-width="1080" data-height="1920" data-fps="60" data-duration="3.2">
+    <div class="spec-pill" id="pill"><span class="spec-dot"></span><span class="spec-k">น้ำหนักเบา</span><span>เพียง 9 กรัม</span></div>
   </div>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#pill",{x:-420,opacity:0,filter:"blur(16px)"},{x:0,opacity:1,filter:"blur(0px)",duration:0.42,ease:"back.out(1.7)"},0.05)
-      .to("#sheen",{x:"140%",duration:0.65,ease:"power2.inOut"},0.55)
-      .to("#pill",{x:420,opacity:0,filter:"blur(16px)",duration:0.26,ease:"power3.in"},2.85);
+    tl.fromTo("#pill",{x:-420,opacity:0,filter:"blur(14px)"},{x:0,opacity:1,filter:"blur(0px)",duration:0.42,ease:"back.out(1.7)"},0.05)
+      .to("#pill",{x:420,opacity:0,filter:"blur(14px)",duration:0.26,ease:"power3.in"},2.85);
     window.__timelines = { main: tl };
   </script>
 </body></html>

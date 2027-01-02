@@ -1106,7 +1106,7 @@
           <div class="folder-back"></div>
           <div class="folder-cards">
             <div class="f-mini m1"><div class="f-mini-art" style="background:linear-gradient(155deg,#1D3347,#E56B3C);">Clay 3D<br/><span style="font-size:9px;opacity:.85;">Explainer</span></div></div>
-            <div class="f-mini m2"><div class="f-mini-art" style="background:linear-gradient(155deg,#0A96FF,#0B1426);">Liquid Glass<br/><span style="font-size:9px;opacity:.85;">Mode B v6.1</span></div></div>
+            <div class="f-mini m2"><div class="f-mini-art" style="background:linear-gradient(155deg,#0A96FF,#0B1426);">J-Cut Motion<br/><span style="font-size:9px;opacity:.85;">Mode B v6.2</span></div></div>
             <div class="f-mini m3"><div class="f-mini-art" style="background:linear-gradient(155deg,#1E293B,#0066E6);">HookMix<br/><span style="font-size:9px;opacity:.85;">Mode B v5.1</span></div></div>
           </div>
           <div class="folder-front">
@@ -1527,59 +1527,6 @@
             <video src="media/mc_chicken_16x9_preview.mp4" poster="media/mc_chicken_16x9_poster.jpg" autoplay loop muted playsinline preload="metadata"></video>
           </div>`
       },
-      // ==================== minecraft-shader-clone-16x9 ====================
-      {
-        id: "minecraft-shader-clone-16x9",
-        skill: "minecraft-sammy",
-        skillLabel: "minecraft-shader-clone-16x9",
-        skillClass: "skill-motion",
-        badge: "16:9 Clone Prompt 8 ขั้น",
-        hot: true,
-        title: "โคลน Storytelling 16:9 (Prompt 8 ขั้น)",
-        ratio: "16:9",
-        ratios: ["16:9"],
-        engine: "Three.js / Remotion · Voxel Shader",
-        desc: "คำสั่ง 8 ขั้นสำหรับแกะมุมกล้อง จังหวะตัด และทรานซิชันจากคลิปต้นฉบับ มาสร้างฉากใหม่ในสไตล์ Minecraft Shader",
-        bestFor: "งานเอาโครงและจังหวะของคลิปต้นฉบับมาสร้างเป็นฉาก Minecraft ใหม่",
-        colors: ["#38BDF8", "#4ADE80", "#FACC15", "#F97316", "#0F172A"],
-        features: [
-          "ขั้น 1–3 วิเคราะห์ก่อนเขียนโค้ด: ดึง duration/fps/resolution ด้วย ffprobe แตกเฟรมทุก 0.5 วิ เขียน storyboard.md ทุกช็อต และถอด .srt เพื่อระบุจุดซิงก์เสียง",
-          "ขั้น 4 เลือกใช้ Remotion หรือ HTML/Canvas + Three.js พร้อมระบุเหตุผล",
-          "ขั้น 5 ตั้งค่า Minecraft Shader: เท็กซ์เจอร์พิกเซลแบบ nearest-neighbor, Ambient Occlusion, Cascade Shadow และน้ำกับท้องฟ้าสไตล์ Complementary / BSL",
-          "ขั้น 6–7 ทำทีละช็อตตาม storyboard ให้จุดตัดตรงต้นฉบับ แล้วเรนเดอร์ MP4 แตกเฟรมเทียบทีละช็อตจนตรง",
-          "ขั้น 8 ส่งไฟล์ปลายทางพร้อมสรุปว่าช็อตไหนตรงหรือต่างตรงไหน ถ้าไม่แน่ใจให้ถามก่อนเดา"
-        ],
-        specs: [
-          "1920×1080 (16:9) · 30fps (ปรับตามต้นฉบับได้) · Nearest-Neighbor + AO + Cascade Shadow",
-          "ก๊อปปี้คำสั่งแล้วเปลี่ยนพาธไฟล์ต้นฉบับตามเครื่องที่ใช้",
-          "Skill: ~/.agents/skills/minecraft-shader-clone-16x9/SKILL.md"
-        ],
-        prompt: `คุณคือหัวหน้าทีม Motion Graphics / Shader ผมต้องการให้คุณทำคลิปวิดีโอแนวนอน (16:9) ตามไฟล์ /mnt/user-data/uploads/1225.mp4 ให้เหมือนต้นฉบับ 100% ในด้าน "ท่าทาง Storytelling" และ "Transition" ทุกจังหวะ
-
-เป้าหมาย:
-- ทำฉากใหม่ทั้งหมดด้วย Minecraft-style Shader (บล็อก, สกิน, แสง, เงา, น้ำ, หมอก ฯลฯ)
-- ฉากและวัตถุไม่จำเป็นต้องเหมือนต้นฉบับ แต่ "การเคลื่อนกล้อง จังหวะ การตัด และ transition" ต้องเหมือนทุกประการ
-- ความละเอียด 1920x1080, 16:9, 30fps (ปรับได้ถ้าต้นฉบับต่างออกไป)
-
-ขั้นตอนที่ต้องทำตามลำดับ:
-1. วิเคราะห์คลิปต้นฉบับ: ใช้ ffprobe ดึง duration, fps, resolution, แล้วใช้ ffmpeg แตกเฟรมทุก 0.5 วินาทีลงโฟลเดอร์ /home/claude/ref/ เพื่อดูการเคลื่อนกล้องและการตัดฉาก
-2. สร้าง Storyboard ไฟล์ storyboard.md โดยแยกทุกช่วงเวลาเป็น shot: เวลาเริ่ม-จบ, มุมกล้อง, การเคลื่อนไหว, transition ที่ใช้, และเสียงประกอบ
-3. ถ้ามีเสียงพูด ให้ถอดเสียงเป็น .srt และระบุจุดที่ภาพต้อง sync กับเสียง
-4. เลือกเครื่องมือ: ใช้ Remotion (React) หรือ HTML/Canvas + Three.js สำหรับ shader แบบ voxel/บล็อก ให้เลือกตัวที่ render ได้ราบรื่นที่สุด และอธิบายเหตุผลสั้นๆ
-5. สร้างระบบ Minecraft shader: บล็อก voxel ใช้ texture แบบ pixel (nearest-neighbor filter), มีแสง ambient occlusion, shadow แบบ cascade, น้ำและท้องฟ้าแบบ Minecraft Shaders (เช่น Complementary / BSL style)
-6. Implement ทีละ shot ตาม storyboard โดยทำ transition ให้ตรงกับต้นฉบับทุกจุด
-7. Render เป็น mp4 แล้วเทียบกับต้นฉบับทีละ shot ด้วยการแตกเฟรมเปรียบเทียบ จุดไหนจังหวะเพี้ยนให้แก้จนตรง
-8. ส่งไฟล์ final ที่ /mnt/user-data/outputs/ พร้อมรายงานสั้นๆ ว่า shot ไหนตรงแล้ว และ shot ไหนยังต่างจากต้นฉบับ
-
-กฎ:
-- ห้ามข้ามขั้นตอนที่ 1-2 ก่อนเขียนโค้ดเด็ดขาด
-- ถ้ามีจุดที่ไม่แน่ใจ ให้ถามผมก่อนเดา
-- ทุกครั้งที่ทำเสร็จหนึ่งขั้น ให้รายงานผมสั้นๆ 1-2 บรรทัด`,
-        previewHtml: `
-          <div class="pv-video-wrap">
-            <video src="media/mc_chicken_16x9_preview.mp4" poster="media/mc_chicken_16x9_poster.jpg" autoplay loop muted playsinline preload="metadata"></video>
-          </div>`
-      },
       // ==================== minecraft-stickman ====================
       {
         id: "minecraft-stickman",
@@ -1653,14 +1600,13 @@
         skill: "tiktok-workflow",
         skillLabel: "tiktok-workflow",
         skillClass: "skill-tiktok",
-        badge: "Mode A · B-Roll",
+        badge: "B-Roll + บทพากย์",
         hot: true,
-        title: "TikTok Mode A (ตัด B-Roll + ส่งบทพากย์)",
+        title: "ตัดคลิปสินค้า B-Roll + ทำบทพากย์ให้พร้อม (25 วิ)",
         ratio: "9:16",
         ratios: ["9:16"],
-        engine: "CapCut Desktop (macOS) · 60fps",
         engine: "FFmpeg + Whisper + Optional CapCut · 60fps",
-        desc: "คัดและเรียงช็อต B-Roll 24–26 วิ แบบ Self-Contained (Mac & Windows) ใส่สี House Look กับ Slow Zoom แล้วส่งบทให้พากย์ก่อนซิงก์ซับ",
+        desc: "คัดและเรียงช็อตโชว์สินค้า 24–26 วิ ซูมนุ่ม ใส่สีให้สวย พร้อมเขียนบทพากย์ซิงก์เวลาให้คุณอัดเสียงแล้วใส่ซับตามคำพูด (Mac & Windows)",
         bestFor: "คลิปรีวิวหรือแกะกล่องที่ถ่ายแยกหลายช็อต ไม่มีเสียงพูดหน้ากล้อง ใช้ได้ทั้ง Standalone FFmpeg และ CapCut Desktop",
         colors: ["#273746", "#F0FF00", "#FFFFFF", "#1E8E4A"],
         features: [
@@ -1673,7 +1619,7 @@
           "1080×1920 (9:16) · 60fps · H.264 yuv420p · AAC 48kHz -14 LUFS",
           "Self-Contained v2.0 (Mac & Windows): FFmpeg + Whisper Standalone + Optional CapCut Desktop"
         ],
-        prompt: "ใช้สกิล tiktok-mode-a (v2.0 Self-Contained: ตัด B-Roll 24–26 วิ + ส่งบทพากย์ก่อน -> ซิงก์ซับ Rising Blur-In) ให้โฟลเดอร์ฟุตเทจ/โปรเจกต์ \"<พาธโฟลเดอร์>\" ครับ",
+        prompt: "ใช้สกิล tiktok-mode-a (v2.0 Self-Contained: ตัดคลิปสินค้า B-Roll 24–26 วิ + เขียนบทพากย์ให้ก่อน -> ซิงก์ซับ Rising Blur-In) ให้โฟลเดอร์ฟุตเทจ/โปรเจกต์ \"<พาธโฟลเดอร์>\" ครับ",
         previewHtml: `
           <div class="p-bg pv-tt-a">
             <div class="pv-tt-footage"></div>
@@ -1687,13 +1633,13 @@
         skill: "tiktok-workflow",
         skillLabel: "tiktok-workflow",
         skillClass: "skill-tiktok",
-        badge: "Mode B · Self-Contained",
+        badge: "เสียงดิบ 1 เทค",
         hot: true,
-        title: "TikTok Mode B (ใช้เสียงดิบ เหลือ 1 เทค)",
+        title: "ตัดคลิปพูดหน้ากล้อง เสียงดิบเหลือ 1 เทคเนียนๆ",
         ratio: "9:16",
         ratios: ["9:16"],
         engine: "FFmpeg + Whisper + Optional CapCut · 60fps",
-        desc: "ตัดเทคเสีย พูดซ้ำ และช่วงเงียบออกให้เหลือ 1 เทค คงเสียงพูดจริงในคลิป ใส่สี Slow Zoom และซับจบในรอบเดียว (Mac & Windows)",
+        desc: "ตัดเทคเสีย พูดซ้ำ และเดดแอร์ออกให้เหลือ 1 เทคลื่นไหล คงเสียงพูดจริงในคลิป ไม่ต้องอัดพากย์ใหม่ พร้อมสี ซูม และซับจบในรอบเดียว (Mac & Windows)",
         bestFor: "คลิปพูดหน้ากล้องที่อัดยาวและใช้เสียงจริงจากคลิปได้เลย รันจบได้ทันทีทั้ง MacBook & Windows",
         colors: ["#1C2833", "#86EFAC", "#F0FF00", "#FFFFFF"],
         features: [
@@ -1706,7 +1652,7 @@
           "1080×1920 (9:16) · 60fps · H.264 yuv420p · AAC 48kHz -14 LUFS",
           "Self-Contained v2.0 (Mac & Windows): FFmpeg + Whisper Standalone + Optional CapCut Desktop"
         ],
-        prompt: "ใช้สกิล tiktok-mode-b (v2.0 Self-Contained: ใช้เสียงดิบในคลิป ตัดเทคเสียเหลือ 1 เทค acrossfade 10ms + ใส่ซับ Rising Blur-In + -14 LUFS) ให้คลิป \"<พาธไฟล์คลิป.mp4>\" ครับ",
+        prompt: "ใช้สกิล tiktok-mode-b (v2.0 Self-Contained: ตัดคลิปพูดหน้ากล้องเสียงดิบ ตัดเทคเสีย/เดดแอร์เหลือ 1 เทค acrossfade 10ms + ใส่ซับ Rising Blur-In + -14 LUFS) ให้คลิป \"<พาธไฟล์คลิป.mp4>\" ครับ",
         previewHtml: `
           <div class="p-bg pv-tt-a">
             <div class="pv-tt-footage"></div>
@@ -1756,80 +1702,41 @@
           </div>`
       },
       {
-        id: "clay-visual-explainer",
-        skill: "tiktok-workflow",
-        skillLabel: "clay-visual-explainer",
-        skillClass: "skill-tiktok",
-        badge: "9:16 Clay Explainer v2.0",
-        hot: true,
-        title: "Clay Visual Explainer v2.0 (3D หลังหัว + Split-Screen)",
-        ratio: "9:16",
-        ratios: ["9:16"],
-        engine: "HyperFrames + GSAP + Vision/RVM ONNX · 60fps",
-        desc: "คลิปเล่าเรื่องโทนครีมอุ่นกับดินปั้นส้มอิฐ แบบ Self-Contained เจาะตัวคนพูดด้วย Apple Vision (macOS) หรือ RVM ONNX (Windows) ซ้อนตัวอักษร 3D หลังหัว สลับไดโอรามา Split-Screen 60fps",
-        bestFor: "คลิปแชร์ความรู้ รีวิวเครื่องมือ หรือเล่าเบื้องหลังความยาว 45–120 วินาที ใช้ได้ทั้ง MacBook & Windows",
-        colors: ["#F4EDE4", "#1D3347", "#E56B3C", "#F0FF00"],
-        features: [
-          "เจาะตัวคนพูดพื้นใส (VP9 Alpha) ข้ามระบบ: macOS ใช้ Apple Vision, Windows ใช้ RVM ONNX เพื่อวางตัวอักษร 3D และพื้นตารางหลังหัวจริง",
-          "ฝังโค้ด Z-Index Layer Stack + Split-Screen จอบน 44% เป็นไดโอรามา 60fps (แถบฟิล์ม, กราฟเทียบความลื่น, กรรไกรตัดเดดแอร์, ตรายางสรุป)",
-          "รองรับคิวภาพตามคำพูดสด เช่น การ์ดลอยเหนือหัว พื้นหลังลายตาราง และมาสคอตดินปั้น",
-          "คุมโทนสีครีมอุ่น (#F4EDE4), น้ำเงินสลีท (#1D3347), ส้มอิฐ (#E56B3C) และเหลือง (#F0FF00) พร้อมฟอนต์สำรอง Noto Sans Thai",
-          "ถอดเสียง Whisper ระดับคำ ใส่ซับเน้นสีส้มอิฐ (#FF7A45) เฉพาะคำสำคัญ คู่ BGM + Micro-SFX และ Snapshot QA ก่อนเรนเดอร์"
-        ],
-        specs: [
-          "HyperFrames 1080×1920 60fps H.264 yuv420p + AAC 48kHz (-15 ถึง -16 LUFS)",
-          "Self-Contained v2.0 (Mac & Windows): Apple Vision / RVM ONNX + Z-Index Starter + Split-Screen 44%",
-          "Skill: ~/.agents/skills/clay-visual-explainer/SKILL.md (สำเนาใน repo: skills/clay-visual-explainer/)"
-        ],
-        prompt: "ใช้สกิล clay-visual-explainer (v2.0 Self-Contained: Visual Metaphor + Behind-Head Depth + Split-Screen Diorama 60fps): 1) ถอดเสียง Whisper ระดับคำ 2) เจาะพื้นใสตัวคนพูด (macOS Apple Vision หรือ Windows RVM ONNX เป็น VP9 Alpha .webm) ซ้อนอักษร 3D และตารางหลังหัวจริง 3) โทนครีมอุ่น #F4EDE4 + #1D3347 + ส้มอิฐ #E56B3C สลับ 3 มุมรวม Split-Screen จอบน 44% 4) ซับไทยเน้นส้มอิฐ #FF7A45 เฉพาะ Keyword + BGM & Micro-SFX 5) ตรวจ Snapshot ทุกซีนแล้วเรนเดอร์ 1080×1920 60fps จากไฟล์ \"<พาธไฟล์คลิป.mp4>\" ครับ",
-        previewHtml: `
-          <div class="p-bg pv-tt-a" style="background:linear-gradient(180deg, #1d3347 0%, #1d3347 46%, #f4ede4 46%, #e8dccb 100%);">
-            <div style="position:absolute;top:11%;left:50%;transform:translateX(-50%);font-size:16px;font-weight:900;color:#e56b3c;text-shadow:0 2px 0 #8d3313;letter-spacing:-0.02em;white-space:nowrap;">4 SKILLS · 3D</div>
-            <div style="position:absolute;top:27%;left:50%;transform:translateX(-50%);display:flex;gap:5px;">
-              <div style="padding:3px 7px;border-radius:7px;background:#f4ede4;color:#1d3347;font-size:8px;font-weight:800;box-shadow:0 2px 0 #d5c5af;">Watch</div>
-              <div style="padding:3px 7px;border-radius:7px;background:#e56b3c;color:#fff;font-size:8px;font-weight:800;box-shadow:0 2px 0 #a8421d;">Grid</div>
-              <div style="padding:3px 7px;border-radius:7px;background:#f0ff00;color:#1d3347;font-size:8px;font-weight:800;box-shadow:0 2px 0 #b8c200;">GSAP</div>
-            </div>
-            <div style="position:absolute;top:56%;left:50%;transform:translateX(-50%);width:82%;height:20%;border-radius:10px;background:rgba(29,51,71,0.12);border:1.5px dashed rgba(29,51,71,0.35);display:flex;align-items:center;justify-content:center;color:#1d3347;font-size:9px;font-weight:800;">Split-Screen Diorama</div>
-            <div class="p-cap pv-tt-sub">Clay <span class="hl" style="color:#ff7a45">Explainer</span></div>
-          </div>`
-      },
-      {
         id: "tiktok-mode-b-v6",
         skill: "tiktok-workflow",
         skillLabel: "tiktok-workflow-mode-b-v6",
         skillClass: "skill-tiktok",
-        badge: "Mode B v6.1 · Liquid Glass",
+        badge: "Mode B v6.2 · J-Cut + Motion 60fps",
         hot: true,
-        title: "TikTok Mode B v6.1 (J-Cut + Liquid Glass)",
+        title: "รีวิวสินค้า 60fps — เปิดหัว J-Cut 5 ช็อต + ซูม Bezier + โมชั่นโปร่งใส",
         ratio: "9:16",
         ratios: ["9:16"],
         engine: "HyperFrames ProRes Alpha + FFmpeg / CapCut · 60fps",
-        desc: "เปิดคลิป 5 ช็อตพร้อม J-Cut เสียงพูดทันที ใส่ซูม Bezier Curve บนฟุตเทจจริง และแทรกกราฟิกกระจกใส 60fps เฉพาะ 2–4 จุดตามสินค้า แบบ Self-Contained (Mac & Windows)",
-        bestFor: "คลิปรีวิวสินค้า TikTok และ Reels ที่อยากเพิ่มกราฟิกกระจกใสพอประมาณโดยไม่ซ้ำแพทเทิร์น รันจบได้ทั้ง Standalone FFmpeg และ CapCut Desktop",
-        colors: ["#0B1018", "#1B2D44", "#E2ECF8", "#34D399"],
+        desc: "เปิดคลิป 5 ช็อตไวพร้อม J-Cut เสียงพูดทันที ใส่ซูม Bezier Curve บนฟุตเทจจริง และแทรกโมชั่นมินิมอลพื้นโปร่งใส 60fps เฉพาะ 2–4 จุดตามสินค้า (ไม่ใช้ Liquid Glass · Mac & Windows)",
+        bestFor: "คลิปรีวิวสินค้า TikTok และ Reels ที่เน้นภาพสินค้าชัด โมชั่นคลีนมินิมอลไม่บังของ รันจบได้ทั้ง Standalone FFmpeg และ CapCut Desktop",
+        colors: ["#0B1018", "#0084FF", "#E2ECF8", "#34D399"],
         features: [
           "เปิดหัวด้วย 5 ช็อตไฮไลต์ (0.55 วิ/ช็อต) พร้อมดึงเสียงพูดเริ่มแบบ J-Cut ทันที (สินค้าด้านเสียงเปิดเสียงสินค้า 1.25 วิแล้ว J-Cut ต่อทันที)",
           "ใส่กราฟซูม Bezier (1.00 ถึง 1.16) บนฟุตเทจจริงคู่ Micro-SFX เบาๆ",
-          "ฝังโค้ด Liquid Glass HyperFrames + GSAP Starter (Diagonal Glass Sheen + Motion Blur, ไม่มีขอบเหลือง/ป้าย Outro) เรนเดอร์ ProRes 4444 Alpha 60fps",
+          "ฝังโค้ด Clean Minimal Overlay HyperFrames + GSAP Starter (Motion Blur จริง, ไม่ใช้ Liquid Glass, ไร้ขอบเหลือง/ไร้ป้าย Outro) เรนเดอร์ ProRes 4444 Alpha 60fps",
           "ออกแบบกราฟิกเฉพาะ 2–4 จุดตามสินค้าไม่ซ้ำแพทเทิร์น + คำสั่งคอมโพสิตจบด้วย FFmpeg Standalone หรือวาง Overlay Track ใน CapCut",
           "คงงานซับ Verbatim, Smart LUT Split (ใส่ LUT เฉพาะ D-Log M เว้น Rec.709), ตัดเทคซ้ำ และ Viewer Audit 4 ข้อ"
         ],
         specs: [
           "1080×1920 (9:16) · 60fps · HyperFrames ProRes 4444 Alpha (.mov) + H.264 yuv420p Master",
-          "Self-Contained v6.1 (Mac & Windows): Liquid Glass HTML Starter + FFmpeg Composite + Optional CapCut Overlay"
+          "Self-Contained v6.2 (Mac & Windows): Clean Minimal Motion Starter + FFmpeg Composite + Optional CapCut Overlay"
         ],
-        prompt: "ใช้สกิล tiktok-workflow-mode-b-v6 (v6.1 Self-Contained: J-Cut Hook 5 ช็อต + Bezier Zoom Curve + Apple Liquid Glass 60fps 2–4 จุดไร้ขอบเหลือง/ไร้ Outro + ซับ Verbatim + Smart LUT Split + Viewer Audit 4 ข้อ) ตัดคลิปจาก \"<พาธโฟลเดอร์ฟุตเทจหรือชื่อโปรเจกต์>\" ครับ",
+        prompt: "ใช้สกิล tiktok-workflow-mode-b-v6 (v6.2 Self-Contained: เปิดหัว J-Cut 5 ช็อต + ซูม Bezier Curve + โมชั่นมินิมอลโปร่งใส 60fps 2–4 จุดเฉพาะสินค้า ไม่ใช้ Liquid Glass/ไร้ขอบเหลือง/ไร้ Outro + ซับ Verbatim + Smart LUT Split + Viewer Audit 4 ข้อ) ตัดคลิปจาก \"<พาธโฟลเดอร์ฟุตเทจหรือชื่อโปรเจกต์>\" ครับ",
         previewHtml: `
-          <div class="p-bg pv-tt-a" style="background:radial-gradient(ellipse 90% 45% at 50% 15%, rgba(92,138,196,0.35), transparent 70%), linear-gradient(180deg, #1b2d44 0%, #0d1420 100%);">
+          <div class="p-bg pv-tt-a" style="background:radial-gradient(ellipse 90% 45% at 50% 15%, rgba(0,132,255,0.28), transparent 70%), linear-gradient(180deg, #111b2e 0%, #090e18 100%);">
             <div class="pv-tt-vig"></div>
-            <div style="position:absolute;top:16%;left:50%;transform:translateX(-50%);padding:6px 14px;border-radius:999px;background:linear-gradient(145deg,rgba(255,255,255,0.28),rgba(20,32,48,0.62));border:1.5px solid rgba(255,255,255,0.6);box-shadow:0 8px 20px rgba(0,0,0,0.45);color:#fff;font-size:11px;font-weight:700;white-space:nowrap;">Liquid Glass 60fps</div>
+            <div style="position:absolute;top:16%;left:50%;transform:translateX(-50%);padding:6px 14px;border-radius:999px;background:rgba(15,23,42,0.9);border:1.5px solid rgba(56,189,248,0.55);box-shadow:0 8px 20px rgba(0,0,0,0.45);color:#fff;font-size:11px;font-weight:700;white-space:nowrap;">Clean Motion 60fps</div>
             <div style="position:absolute;top:41%;left:50%;transform:translateX(-50%);display:flex;gap:6px;">
-              <div style="width:42px;height:38px;border-radius:10px;background:rgba(255,255,255,0.18);border:1.2px solid rgba(255,255,255,0.55);display:flex;align-items:center;justify-content:center;color:#fff;font-size:9px;font-weight:700;">J-Cut</div>
-              <div style="width:42px;height:38px;border-radius:10px;background:rgba(255,255,255,0.24);border:1.2px solid rgba(255,255,255,0.7);display:flex;align-items:center;justify-content:center;color:#fff;font-size:9px;font-weight:700;">Curve</div>
-              <div style="width:42px;height:38px;border-radius:10px;background:rgba(255,255,255,0.18);border:1.2px solid rgba(255,255,255,0.55);display:flex;align-items:center;justify-content:center;color:#fff;font-size:9px;font-weight:700;">Blur</div>
+              <div style="width:42px;height:38px;border-radius:10px;background:rgba(0,132,255,0.18);border:1.2px solid rgba(56,189,248,0.5);display:flex;align-items:center;justify-content:center;color:#fff;font-size:9px;font-weight:700;">J-Cut</div>
+              <div style="width:42px;height:38px;border-radius:10px;background:rgba(0,132,255,0.26);border:1.2px solid rgba(56,189,248,0.7);display:flex;align-items:center;justify-content:center;color:#fff;font-size:9px;font-weight:700;">Curve</div>
+              <div style="width:42px;height:38px;border-radius:10px;background:rgba(0,132,255,0.18);border:1.2px solid rgba(56,189,248,0.5);display:flex;align-items:center;justify-content:center;color:#fff;font-size:9px;font-weight:700;">Alpha</div>
             </div>
-            <div class="p-cap pv-tt-sub">J-Cut + <span class="hl">Mode B v6</span></div>
+            <div class="p-cap pv-tt-sub">J-Cut + <span class="hl">Mode B v6.2</span></div>
           </div>`
       },
       {

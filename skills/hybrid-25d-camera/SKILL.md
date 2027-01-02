@@ -1,12 +1,12 @@
 ---
 name: hybrid-25d-camera
-description: ระบบผลิตคลิปการ์ตูน 3D Cinema 9:16 60fps ระดับ @treyscalez (Emu War 1932) ด้วย Three.js PBR + ACESFilmicToneMapping + Procedural Studio IBL (PMREM) + Bump/Roughness Maps + Real Depth-Buffer Tilt-Shift Bokeh DOF Shader + 2D Ink-Outline Y-Billboard Characters + 3D Directional Cast Shadows + Instanced Ground Stones/Foliage + Organic Multi-Branch Trees + 5-Mode 3D Camera Rig (Spherical Orbit / Dolly / Bird's-Eye 70° Crane / Side Tracking / Multi-Stage) + Physics Drop Crates & Twin 3D Dust + 24-Entity Crowd Scatter + Diegetic 3D Live Counters + Creamy Sunset Magenta Lighting + HyperFrames 60fps Render (macOS & Windows)
-version: 3.1
+description: ระบบผลิตคลิปการ์ตูน 3D Cinema 9:16 60fps ระดับ @treyscalez (Emu War 1932) ด้วย Three.js PBR + ACESFilmicToneMapping + Procedural Studio IBL (PMREM) + Telephoto Diorama Perspective (FOV 34°, Horizon Y=40%, 40% Open Sky, Blurred Foreground Ground Y=65-100%) + Real Depth-Buffer Tilt-Shift Bokeh DOF Shader + Camera-Attached 3D Foreground Occlusion Wipes + 2D Ink-Outline Y-Billboard Characters + 3D Directional Cast Shadows + Instanced Ground Stones/Foliage + Organic Multi-Branch Trees + 5-Mode 3D Camera Rig + Physics Drop Crates & 24-Entity Crowd Scatter + Diegetic 3D Live Counters + Creamy Sunset Magenta Lighting + HyperFrames 60fps Render (macOS & Windows)
+version: 3.2
 ---
 
-# `hybrid-25d-camera` v3.1 — Three.js PBR Blender-Look + 2D Ink-Outline Billboard Cinema Engine (`@treyscalez` Grade)
+# `hybrid-25d-camera` v3.2 — Three.js PBR Telephoto Diorama + 2D Ink-Outline Billboard Cinema Engine (`@treyscalez` Grade)
 
-เอนจินผลิตคลิปการ์ตูนเล่าเรื่องแนวตั้ง **9:16 (1080×1920 · 60fps)** ที่ให้ภาพนุ่มหรูระดับ **Blender EEVEE / `@treyscalez`** โดยไม่ต้องติดตั้ง Blender บนเครื่องลูกค้า: ใช้ **Three.js PBR (`MeshStandardMaterial` + Bump/Roughness Map + `ACESFilmicToneMapping` + Procedural PMREM IBL)**, **Depth-Buffer Tilt-Shift Bokeh DOF**, **Instanced 3D Stones/Tufts & Organic Multi-Branch Trees**, **ตัวละคร 2D ลายเส้น Y-Billboard พร้อมเฉด 3 มิติและเงาตกทอด 3D จริง**, **กล้อง 3D 5 โหมด (รวม Bird's-Eye 70° และ Side Tracking)**, **ลังไม้/พร็อพ 3D หล่นกระแทกพื้นพร้อมฝุ่นฟุ้ง**, และ **ป้าย 3D Diegetic Counter นับเลขสดกลางช็อต** (เรนเดอร์ 40 วิ 60fps ใน ~1.5–2 นาทีผ่าน WebGL GPU ทั้ง macOS & Windows)
+เอนจินผลิตคลิปการ์ตูนเล่าเรื่องแนวตั้ง **9:16 (1080×1920 · 60fps)** ที่จูนมุมมองกล้องและเลนส์ **Telephoto Diorama Perspective (`fov 33–36°`, เส้นขอบฟ้า `Y = 39–43%`, ท้องฟ้าเปิด + เมฆ 40%, พื้นหน้าเบลอ Bokeh `Y = 65–100%`)** ให้เทียบเท่าระดับ **Blender EEVEE / `@treyscalez`** โดยไม่ต้องติดตั้ง Blender บนเครื่องลูกค้า: ใช้ **Three.js PBR (`MeshStandardMaterial` + Bump/Roughness Map + `ACESFilmicToneMapping` + Procedural PMREM IBL)**, **Depth-Buffer Tilt-Shift Bokeh DOF**, **3D Foreground Occlusion Wipes (ลังไม้/ลำต้น 3D กวาดผ่านหน้าเลนส์จริงระหว่างคัต)**, **Instanced 3D Stones/Tufts & Organic Multi-Branch Trees**, **ตัวละคร 2D ลายเส้น Y-Billboard พร้อมเฉด 3 มิติและเงาตกทอด 3D จริง**, **กล้อง 3D 5 โหมด (รวม 45° Overhead Crane และ Side Tracking)**, **ลังไม้ 3D หล่นกระแทกพื้นพร้อมฝุ่นฟุ้ง**, และ **ป้าย 3D Diegetic Counter นับเลขสดกลางช็อต** (เรนเดอร์ 40 วิ 60fps ใน ~1.5–2 นาทีผ่าน WebGL GPU ทั้ง macOS & Windows)
 
 ---
 
@@ -87,21 +87,28 @@ export function createBillboardActorMesh(canvasTex, width = 1.85, height = 2.45)
 
 ## 1. 7 กฎเหล็กที่ทำให้ภาพได้ระดับ `@treyscalez` (Emu War 1932)
 
-### 1.1 Real Depth-Buffer 3D Tilt-Shift Bokeh DOF (`dofPost.js`)
-- ห้ามใช้รูป 2D แบนๆ เบลอทั้งแผ่น — เรนเดอร์ฉาก 3D ลง `THREE.WebGLRenderTarget` พร้อม `THREE.DepthTexture` แล้วรัน GLSL 16-tap Vogel-disk Bokeh Pass:
+### 1.1 Real Depth-Buffer 3D Tilt-Shift Bokeh DOF (`dofPost.js`) & 3D Occlusion Wipes
+- ห้ามใช้รูป 2D แบนๆ เบลอทั้งแผ่น — เรนเดอร์ฉาก 3D ลง `THREE.WebGLRenderTarget` พร้อม `THREE.DepthTexture` แล้วรัน GLSL 16-tap Vogel-disk Bokeh Pass (`CoC = pow(abs(depth - focusDist) / (focusDist * 0.32), 1.18)`):
   - คำนวณระยะโฟกัส `focusDist = distance(camera.position, activeCharacterOrProp)` อัตโนมัติทุกเฟรม
-  - **Foreground Near Lens** (พื้นดินแตกระแหงด้านหน้า, ลังไม้ 3D ที่วางที่ `z = +2.1`, รั้ว/ปืน/พร็อพหน้าเลนส์) จะเบลอเป็น **Foreground Bokeh** อัตโนมัติ
-  - **Focal Plane** (ตัวละครและจุดแอ็กชัน) คมกริบ 100%
-  - **Far Background** (ตึก, รถไฟฟ้า, ต้นไม้ไกล, ท้องฟ้า) เบลอนุ่มตามระยะลึกจริง
+  - **Foreground Near Lens** (พื้นดินแตกระแหงกว้าง `64×64` ช่วง `Y = 65%–100%`, ลังไม้ 3D ที่วางที่ `z = +3.35`, รั้ว/ปลอกกระสุน/พร็อพหน้าเลนส์) จะละลายเป็น **Creamy Foreground Bokeh** อัตโนมัติ
+  - **Focal Plane** (ตัวละครและจุดแอ็กชันช่วง `Y = 36%–65%`) คมกริบ 100%
+  - **Far Background** (ตึกเตี้ย `z ≤ -12.5`, รถไฟฟ้า, ต้นไม้ไกล, เมฆ) เบลอนุ่มตามระยะลึกจริง
+- **True 3D Foreground Occlusion Wipes (`wipeGroup` ติดกับ `camera` ที่ `z = -2.55`):** ระหว่างรอยต่อคัตสำคัญ (`wipeOut` / `wipeIn`: `"crates"` หรือ `"trunk"`) ให้กวาดเสาลังไม้หรือลำต้นไม้ 3D ผ่านหน้าเลนส์จากขวาไปซ้าย (`x: +1.65 → -1.65` ภายใน `0.48s`) ซึ่งจะเบลอด้วย Depth-Buffer Bokeh จริงเหมือนกล้องแพนผ่านวัตถุหน้าเลนส์แบบ `@treyscalez`!
 
-### 1.2 5-Mode 3D Camera Grammar (`cameraRig.js`) — 9:16 Safe Framing Rules
-- **ข้อสำคัญของ 9:16 (Aspect 0.5625):** แนวนอนแคบกว่า 16:9 จึงต้องใช้ **`fov: 46–50°`** และระยะ **`radius: 7.0–9.2`** สำหรับช็อต Wide/Two-Shot (และ `radius: 4.3–5.8` สำหรับ Close-Up) เพื่อให้ **ทั้ง 2 ตัวละครและป้าย 3D อยู่ในเฟรมครบไม่ถูกตัดขอบ**
+### 1.2 Telephoto Diorama Perspective & 5-Mode 3D Camera Grammar (`cameraRig.js`)
+- **สูตรตรีโกณมิตินิ่งเป๊ะระดับ `@treyscalez` (ห้ามใช้เลนส์มุมกว้าง `48°+` เด็ดขาด เพราะจะทำให้พื้นแบนและฉากอึดอัด!):**
+  - **Telephoto Miniature Lens:** ใช้ **`fov: 33–36°`** (Two-Shot/Wide: **`radius: 11.4–14.2`**, **`camY: 2.45–3.05`**, **`targetY: 1.15–1.35`**; Close-Up: `radius: 6.6–9.2`, `fov: 33–34°`)
+  - **สัดส่วนเฟรมแนวตั้ง 9:16 ที่ล็อกไว้:**
+    - **`Y = 0%–41%`** ท้องฟ้าเปิด + เมฆ 3D นุ่มๆ (`cy = 4.1–6.8, cz = -24..-30`) — ตึกฉากหลังต้องถอยไป `z ≤ -12.5` และคุมความสูง `h ≤ 3.2` เพื่อไม่บังท้องฟ้า!
+    - **`Y = 39%–43%`** เส้นขอบฟ้า (Horizon)
+    - **`Y = 36%–65%`** ตัวละคร (~29% ของความสูงจอ) + ป้ายไม้ 3D (`x = +1.05..+1.15, z = -1.65..-2.15`, ใช้ `fillText(..., maxWidth)` กันข้อความล้นกรอบ)
+    - **`Y = 65%–100%`** พื้นหน้ากว้าง (`64×64` + ก้อนหิน/กอหญ้าอินสแตนซ์ `spreadZ: 15`) ทอดยาวเข้าหาเลนส์พร้อมละลายเป็น Bokeh นุ่ม
 - **5 โหมดกล้องบังคับใช้สลับกันตลอดคลิป (ห้ามแช่มุมเดิมเกิน 3–4 วินาที):**
-  1. **Spherical 3D Orbit (`orbitFrom → orbitTo`):** กวาดวงโคจร 25–45° รอบเป้าหมายเพื่อดึง Parallax ของตึก/รถ/ป้าย 3D ด้านหลัง + ใช้ 360° Curved Sky Cylinder กันขอบฟ้าขาด
-  2. **Behind-Prop Foreground Bokeh:** วางลังไม้หรือพร็อพ 3D ไว้ที่ `z = +2.0` หน้าตัวละคร แล้วให้กล้องโคจรผ่านหลังพร็อพเพื่อสร้างมิติหน้าเลนส์เบลอ
-  3. **Bird's-Eye 64°–74° Overhead Crane (`elevFrom → elevTo`):** ยกกล้องมุมสูงมองลงพื้น 3D เหนือฝูงตัวละคร 20–30 ตัวที่กำลังวิ่งกระจาย (`CrowdScatter3D`, `radius: 14–18`, `fov: 50–52°`)
-  4. **Side Tracking (`camFrom → camTo`):** กล้องวิ่งขนานถนน 3D คู่กับรถ/รถเมล์ 3D และป้าย Counter
-  5. **Hero Crane-Up + Pull-Out Finale (`camStages`):** Stage 1 โคจรใกล้ → Stage 2 ดึงออกและยกมุมขึ้น (`radius +3.0`, `camY +1.3`, `fov +4°`) เปิดภาพเมือง 3D เต็มตา
+  1. **Telephoto Spherical 3D Orbit (`orbitFrom → orbitTo`):** กวาดวงโคจร 20–35° ที่ `fov 34° / radius 12.0` ดึง Parallax ของตึก/รถ/ป้าย 3D ด้านหลัง + ใช้ 360° Curved Sky Cylinder กันขอบฟ้าขาด
+  2. **Behind-Prop Foreground Bokeh (`DropCrate3D` ที่ `z = +3.35`):** วางลังไม้ 3D ทรงกว้างเตี้ย (`2.35 × 0.86 × 1.12`, สกรีนเฉพาะหน้าด้านหน้า) ในโซนล่าง `Y = 66%–84%` เพื่อไม่บังตัวละครด้านหลังและซับไทยวางขอบบนลังได้พอดี
+  3. **45° Overhead Crane (`elevFrom: 42° → elevTo: 48°`):** ยกกล้องมุมสูงเอียง ~45° (`radius: 16.5–19.5`, `fov: 35–37°`) เหนือฝูง 24 ตัว (`CrowdScatter3D`) ให้เห็นทั้งวงฝูงและโคนต้นไม้/เงายาวด้านบนเฟรม (ไม่กดตั้งฉาก 75° จนแบน)
+  4. **Side Tracking (`camFrom → camTo`):** กล้องวิ่งขนานถนน 3D (`z ≈ 13.5–14.2`, `fov 35°`) คู่กับรถ 3D และป้าย Counter
+  5. **Hero Crane-Up + Pull-Out Finale (`camStages`):** Stage 1 โคจรใกล้ (`radius 12.2 → 13.4`) → Stage 2 ดึงออกและยกมุมขึ้น (`radius 13.4 → 16.5`, `camY 2.85 → 4.2`) เปิดภาพเมือง 3D เต็มตา
 
 ### 1.3 2D-in-3D Billboard Character (`Character3D.js`) — 12fps + 3D Shadows + Visual Gags
 - **หัวขาวครีม `#FBFBF2` มีเฉดเงาโค้ง 3 มิติ** (`createRadialGradient`: `#FFFFFF → #FBFBF2 → #DCD4C2`) + เส้นหมึก `#1A1817` คมชัด — ห้ามปล่อยหัวขาวแบนๆ ไร้มิติ

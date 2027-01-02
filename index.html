@@ -1262,31 +1262,31 @@
         skill: "ai-motion",
         skillLabel: "hybrid-25d-camera",
         skillClass: "skill-motion",
-        badge: "9:16 Three.js 3D PBR v3.1",
+        badge: "9:16 Three.js 3D PBR v3.2",
         hot: true,
-        title: "การ์ตูน 3D PBR Cinema · กล้องหมุน 360° & Depth Bokeh (v3.1)",
+        title: "การ์ตูน 3D PBR Cinema · Telephoto Diorama & Depth Bokeh (v3.2)",
         ratio: "9:16",
         ratios: ["9:16"],
-        engine: "Three.js PBR + ACESFilmic + Depth Bokeh Shader + HyperFrames · 60fps",
-        desc: "เอนจินการ์ตูน 3D Blender-Look ระดับ @treyscalez (Emu War 1932) ไม่ต้องลง Blender: ใช้ Three.js PBR + Procedural Studio IBL + Real Depth-Buffer Tilt-Shift Bokeh DOF + ตัวละคร 2D ลายเส้น Y-Billboard ทอดเงา 3D จริง + กล้อง 5 โหมด (รวม Bird's-Eye 70° และ Orbit 360°) + ลัง 3D หล่นกระแทกพื้น (Mac & Windows)",
-        bestFor: "คลิปเล่าเรื่องแนวสารคดี ข่าว ประวัติศาสตร์ หรือความรู้แบบ 3D Cinema 9:16 ที่ต้องการกล้องหมุน 360° มุมนก 70° และโบเก้ระยะลึกจริง",
+        engine: "Three.js PBR + Telephoto FOV 34° + Depth Bokeh Shader + HyperFrames · 60fps",
+        desc: "เอนจินการ์ตูน 3D Blender-Look มุมกล้อง Telephoto Diorama เป๊ะระดับ @treyscalez (Emu War 1932) ไม่ต้องลง Blender: เลนส์ 34° เส้นขอบฟ้า Y=40% ฟ้าเปิด+เมฆ 40% พื้นหน้าเบลอ Bokeh 3D จริง + 3D Foreground Occlusion Wipe ระหว่างคัต + ตัวละคร 2D Y-Billboard ทอดเงา 3D จริง + กล้อง 5 โหมด (Mac & Windows)",
+        bestFor: "คลิปเล่าเรื่องแนวสารคดี ข่าว ประวัติศาสตร์ หรือความรู้แบบ 3D Cinema 9:16 ที่ต้องการมุมมอง Telephoto Diorama, กล้องหมุน 360°, มุมนก 45° และโบเก้ระยะลึกจริง",
         colors: ["#E9A696", "#9A5686", "#FCE2B8", "#009B8D", "#1A1817"],
         features: [
-          "Three.js PBR Blender-Look: ACESFilmicToneMapping + Procedural PMREM Studio IBL + Bump/Roughness Maps + Instanced หิน/หญ้า 3D และต้นไม้หลายกิ่ง",
-          "Real Depth-Buffer Tilt-Shift Bokeh DOF: GLSL 16-Tap Vogel-disk โฟกัสตามตัวละครอัตโนมัติ เบลอหน้าเลนส์และฉากหลังตามระยะลึก 3D จริง",
-          "5-Mode 3D Cinema Camera Rig: Spherical Orbit 360°, Behind-Prop Foreground Bokeh, Bird's-Eye 70° เหนือฝูง 24 ตัว, Side Tracking และ Hero Crane-Up Finale",
+          "Telephoto Diorama Perspective (v3.2): เลนส์ FOV 33–36° เส้นขอบฟ้า Y=39–43% ท้องฟ้าเปิด+เมฆ 40% พื้นหน้า 64×64 ทอดยาวละลายเป็น Foreground Bokeh จริง",
+          "True 3D Foreground Occlusion Wipes: ลังไม้และลำต้นไม้ 3D กวาดผ่านหน้าเลนส์จริงระหว่างคัตพร้อม Depth-Buffer Tilt-Shift Bokeh 16-Tap",
+          "5-Mode 3D Cinema Camera Rig: Telephoto Orbit 360°, Behind-Prop Crate Bokeh, 45° Overhead Crane เหนือฝูง 24 ตัว, Side Tracking และ Hero Crane-Up Finale",
           "2D-in-3D Y-Billboard Character: หัวขาวครีมเฉดโค้ง 3 มิติ + customDepthMaterial ทอดเงา 3D จริงบนพื้น + 12fps Pose Hold & Comic Gags",
-          "Diegetic 3D Props: ป้าย 3D นับตัวเลขสดกลางช็อต (AQI/สถิติ), ลังไม้ 3D หล่นกระแทกพื้นพร้อมฝุ่นฟุ้ง 2 ข้าง และ HyperFrames 60fps QA Gate"
+          "Three.js PBR Blender-Look: ACESFilmicToneMapping + Procedural PMREM Studio IBL + Bump/Roughness Maps + ป้าย 3D นับเลขสดและลัง 3D หล่นกระแทกพื้น"
         ],
         specs: [
-          "1080×1920 (9:16) · 60fps · Three.js WebGL2 PBR + Depth-Buffer Bokeh + HyperFrames",
-          "Self-Contained v3.1 (Mac & Windows): Zero Blender / Zero External HDRI / Starter PBR + Billboard Code Included",
+          "1080×1920 (9:16) · 60fps · Three.js WebGL2 PBR + Telephoto FOV 34° + Depth-Buffer Bokeh + HyperFrames",
+          "Self-Contained v3.2 (Mac & Windows): Zero Blender / Zero External HDRI / Starter PBR + Billboard + 3D Wipe Code Included",
           "Skill: ~/.agents/skills/hybrid-25d-camera/SKILL.md (สำเนาใน repo: skills/hybrid-25d-camera/)"
         ],
-        prompt: "ใช้สกิล hybrid-25d-camera (v3.1 Three.js PBR Blender-Look + 2D Y-Billboard + Depth-Buffer Bokeh DOF) สร้างคลิปการ์ตูน 3D Cinema 9:16 60fps เรื่อง \"<หัวข้อเรื่อง>\" ความยาว ~40 วิ: 1) สร้างโลก 3D ด้วย ACESFilmicToneMapping + Procedural Studio IBL + PBR Bump/Roughness + ต้นไม้หลายกิ่งและหิน/หญ้า Instanced 2) เปิด 16-Tap Depth-Buffer Tilt-Shift Bokeh DOF โฟกัสตัวละคร 3) สลับกล้อง 5 โหมด (Orbit 360°, Behind-Prop Bokeh, Bird's-Eye 70° ฝูง 24 ตัว, Side Tracking, Crane-Up Finale) 4) ใช้ตัวละคร 2D Y-Billboard ทอดเงา 3D จริง + ป้าย 3D นับเลขสด + ลัง 3D หล่นกระแทกพื้น 5) ตรวจ Snapshot Contact Sheet แล้วเรนเดอร์ 1080×1920 60fps ครับ",
+        prompt: "ใช้สกิล hybrid-25d-camera (v3.2 Three.js PBR Telephoto Diorama FOV 34° + 2D Y-Billboard + Depth-Buffer Bokeh DOF + 3D Foreground Occlusion Wipes) สร้างคลิปการ์ตูน 3D Cinema 9:16 60fps เรื่อง \"<หัวข้อเรื่อง>\" ความยาว ~40 วิ: 1) ตั้งมุมกล้อง Telephoto Diorama (fov 33–36°, radius 11.4–14.2, เส้นขอบฟ้า Y=40%, ท้องฟ้า+เมฆเปิด 40%, พื้นหน้า 64×64 ละลายโบเก้ Y=65–100%) 2) สร้างโลก 3D PBR ด้วย ACESFilmicToneMapping + Procedural Studio IBL + ต้นไม้หลายกิ่งและหิน/หญ้า Instanced 3) ใส่ 3D Foreground Occlusion Wipes (ลังไม้/ลำต้น 3D กวาดผ่านหน้าเลนส์) สลับกล้อง 5 โหมด (Orbit, Behind-Prop Crate, 45° Crane ฝูง 24 ตัว, Side Tracking, Crane-Up Finale) 4) ใช้ตัวละคร 2D Y-Billboard ทอดเงา 3D จริง + ป้าย 3D นับเลขสด 5) ตรวจ Snapshot Contact Sheet แล้วเรนเดอร์ 1080×1920 60fps ครับ",
         previewHtml: `
           <div class="pv-video-wrap" oncontextmenu="return false">
-            <video src="media/hybrid_3d_pbr_9x16_preview.mp4" poster="media/hybrid_3d_pbr_9x16_poster.jpg" autoplay loop muted playsinline preload="metadata" controlsList="nodownload" disablePictureInPicture></video>
+            <video src="media/hybrid_3d_pbr_9x16_preview.mp4?v=32" poster="media/hybrid_3d_pbr_9x16_poster.jpg?v=32" autoplay loop muted playsinline preload="metadata" controlsList="nodownload" disablePictureInPicture></video>
           </div>`
       },
       // ==================== ig-edit ====================
@@ -1776,7 +1776,7 @@
 
     function isSelfContained(s) {
       const hay = (s.badge + " " + s.title + " " + s.desc + " " + (s.specs || []).join(" ")).toLowerCase();
-      return hay.includes("self-contained") || hay.includes("v2.4") || hay.includes("v3.1");
+      return hay.includes("self-contained") || hay.includes("v2.4") || hay.includes("v3.1") || hay.includes("v3.2");
     }
 
     function getFilteredStyles() {
